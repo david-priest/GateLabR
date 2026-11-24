@@ -172,10 +172,12 @@ unpack_bundle <- function(bundle) {
 fcs_content <- function(path) {
   frame <- flowCore::read.FCS(path, transformation = "linearize", truncate_max_range = FALSE)
   keywords <- flowCore::keyword(frame)
-  n <- ncol(flowCore::exprs(frame))
+  values <- flowCore::exprs(frame)
+  attributes(values) <- list(dim = dim(values))
+  n <- ncol(values)
   list(
     pnn = vapply(seq_len(n), function(i) GateLabR:::.gatelabr_keyword(keywords, paste0("$P", i, "N")), character(1)),
     pns = vapply(seq_len(n), function(i) GateLabR:::.gatelabr_keyword(keywords, paste0("$P", i, "S")), character(1)),
-    values = unname(flowCore::exprs(frame))
+    values = values
   )
 }

@@ -357,12 +357,16 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   flowCore::parameters(frame) <- parameters
   flowCore::identifier(frame) <- file_name
   flowCore::keyword(frame)[["$FIL"]] <- file_name
+  # flowFrame() names a temporary file as FILENAME and ORIGINALGUID; neither belongs in the file.
+  frame@description[c("FILENAME", "ORIGINALGUID", "transformation")] <- NULL
   flowCore::write.FCS(frame, path)
   invisible(path)
 }
 
 .gatelabr_zip_bundle <- function(file, dir, entries) {
-  target <- normalizePath(file, mustWork = FALSE)
+  # Absolute: both writers run from `dir`.
+  if (!dir.exists(dirname(file))) stop("The folder '", dirname(file), "' does not exist.", call. = FALSE)
+  target <- file.path(normalizePath(dirname(file)), basename(file))
   if (file.exists(target)) unlink(target)
   if (requireNamespace("zip", quietly = TRUE)) {
     zip::zip(target, files = entries, root = dir, mode = "mirror")

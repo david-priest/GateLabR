@@ -111,6 +111,8 @@ flowWorkspace modifies a `GatingSet` in place. A matrix applied in the app goes 
 
 `gatelabReadWorkspace("experiment.gatelab")` reads a workspace saved by the GateLab app into a `SingleCellExperiment`, and `launchGatingApp()` opens it with its gates, hierarchies, tailored gates, groups and scales. A portable workspace carries its FCS files; a linked one needs the folder they are in (`fcs_dir =`), and each file is checked against the acquisition the workspace recorded. The channels are named as GateLab names them, and a workspace naming a channel the files lack is refused by name. Which events each population holds is computed by the embedded GateLab core when Node.js is installed; otherwise open the object and press "Save to SCE". A workspace with compensation turned on is not yet read.
 
+`gatelabWriteWorkspace(sce, "experiment.gatelab")` goes the other way: it writes the workspace an object carries, with each sample's events as an FCS file, as a portable `.gatelab` file that the GateLab app opens with the same gates and selects the same events, without the app being opened from R. A `GatingSet` saved from the app or built with `gatelabGatingSet()` is written the same way. A workspace in which the app compensates a sample is not yet written.
+
 ## Features
 
 - Gates: rectangle, polygon, ellipse, range and quadrant gates (including curved and spider quadrants), with vertex editing, undo and redo, and a colour and label per gate. A gate can be fitted to the events it holds from its right-click menu.
