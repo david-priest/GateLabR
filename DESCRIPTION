@@ -56,7 +56,8 @@ Suggests:
     png,
     sp,
     uuid,
-    xml2
+    xml2,
+    zip
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 RoxygenNote: 7.3.3

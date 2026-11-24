@@ -196,9 +196,15 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   problem <- .gatelabr_workspace_file_problem(parsed)
   if (!is.null(problem)) stop("The GatingSet's GateLab workspace ", problem, call. = FALSE)
   samples <- flowWorkspace::sampleNames(gs)
-  saved <- vapply(parsed$samples, function(sample) sub("^[^:]*:", "", .gatelabr_json_string(sample$sampleId)), character(1))
-  if (!identical(saved, samples)) {
-    stop("The GatingSet's GateLab workspace was saved for the samples ", paste(saved, collapse = ", "),
+  # Paired as the app pairs them (hostedSamples): by the id a GatingSet save gives a sample,
+  # `<dataset id>:<sample name>`, else by file name, which a GatingSet from gatelabGatingSet()
+  # carries from the SCE's sample labels.
+  saved_ids <- vapply(parsed$samples, function(sample) .gatelabr_json_string(sample$sampleId), character(1))
+  saved_names <- vapply(parsed$samples, function(sample) .gatelabr_json_string(sample$fileName), character(1))
+  paired <- length(saved_ids) == length(samples) &&
+    all(endsWith(saved_ids, paste0(":", samples)) | saved_names == samples)
+  if (!paired) {
+    stop("The GatingSet's GateLab workspace was saved for the samples ", paste(saved_names, collapse = ", "),
          " and the GatingSet holds ", paste(samples, collapse = ", "), "; open it with ",
          "launchGatingApp() and save, then write it.", call. = FALSE)
   }
