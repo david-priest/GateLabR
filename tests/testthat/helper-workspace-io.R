@@ -35,7 +35,7 @@ workspace_io_oracle <- function() {
 
 # A stand-in for a core bundle that exports evaluateWorkspaceArchive: it answers with what
 # GateLab's engine gave for the fixture (the oracle), whatever it is asked.
-fake_evaluator_bundle <- function(workspace_name) {
+fake_evaluator_bundle <- function(workspace_name, edit = character(0)) {
   dir <- tempfile("fake-core-")
   dir.create(dir)
   oracle <- normalizePath(workspace_io_fixture("oracle.json"))
@@ -45,8 +45,10 @@ fake_evaluator_bundle <- function(workspace_name) {
     "export async function evaluateWorkspaceArchive() {",
     sprintf('  const oracle = JSON.parse(readFileSync(%s, "utf8"));', jsonlite::toJSON(oracle, auto_unbox = TRUE)),
     sprintf("  const evaluated = oracle.workspaces[%s];", jsonlite::toJSON(workspace_name, auto_unbox = TRUE)),
-    '  return { format: "gatelab-workspace-evaluation", version: 1, samples: evaluated.samples,',
-    '    memberships: evaluated.memberships, notes: [] };',
+    '  const result = { format: "gatelab-workspace-evaluation", version: 1, samples: evaluated.samples,',
+    '    memberships: evaluated.memberships, channelKeyRemap: {}, notes: [] };',
+    edit,
+    "  return result;",
     "}"
   ), path)
   path

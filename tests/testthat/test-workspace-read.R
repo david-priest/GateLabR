@@ -210,6 +210,31 @@ test_that("an evaluator that reads other channels than the import stops it", {
   )
 })
 
+test_that("an evaluation of sample records without ids, or of restated channels, is read as GateLab means it", {
+  testthat::skip_if_not(nzchar(Sys.which("node")), "node is needed to run an evaluator")
+  # A record without an id: the evaluation names its masks `sample-<n>`, counted from 1.
+  bundle <- fake_evaluator_bundle("portable", edit = c(
+    "  const ids = result.samples.map((s) => s.sampleId);",
+    "  result.memberships.populations.forEach((p) => p.sampleMasks.forEach((m) => {",
+    "    m.sampleId = `sample-${ids.indexOf(m.sampleId) + 1}`;",
+    "  }));",
+    "  result.samples.forEach((s) => { delete s.sampleId; });"
+  ))
+  sce <- testthat::with_mocked_bindings(
+    suppressMessages(gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"))),
+    .gatelabr_evaluator_bundle = function() bundle,
+    .package = "GateLabR"
+  )
+  expected <- oracle_own_tree_memberships(workspace_io_oracle()$workspaces$portable)
+  expect_identical(unname(gatelabPopulations(sce)[, "Cells"]), expected$Cells)
+
+  # Gates GateLab restates when it opens the workspace: their memberships are not the stored gates'.
+  bundle <- fake_evaluator_bundle("portable", edit = '  result.channelKeyRemap = { "CD8": "CD8 (FL3-A)" };')
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  expect_error(gatelabReadWorkspace(workspace_io_fixture("portable.gatelab")),
+               "'CD8' is now 'CD8 \\(FL3-A\\)'.*does not yet")
+})
+
 test_that("with GateLab's own evaluator the memberships are GateLab's, event by event", {
   bundle <- real_evaluator_bundle()
   testthat::skip_if(is.null(bundle), "no GateLab core with evaluateWorkspaceArchive (set GATELABR_EVALUATOR_BUNDLE)")

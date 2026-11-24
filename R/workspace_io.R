@@ -988,11 +988,27 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperim
       )
     }
   }
+  # GateLab restates the channels a gate names when a channel's key has changed since the save
+  # (planChannelKeyRemap); its memberships are then those of the restated gates, which the stored
+  # workspace, kept as saved, would not name.
+  remap <- result$channelKeyRemap
+  if (is.list(remap) && length(remap)) {
+    stop(
+      "GateLab names some of this workspace's channels differently from when it was saved (",
+      paste0("'", names(remap), "' is now '", vapply(remap, .gatelabr_json_string, character(1)), "'",
+             collapse = ", "),
+      ") and restates its gates when it opens it; gatelabReadWorkspace() does not yet. Open the ",
+      "workspace in GateLab and save it, then read it.",
+      call. = FALSE
+    )
+  }
   partition_ids <- paste0("sample-", seq_along(samples) - 1L)
-  by_workspace_id <- stats::setNames(
-    partition_ids,
-    vapply(samples, function(sample) .gatelabr_json_string(sample$sampleId), character(1))
-  )
+  # A sample record without an id is named `sample-<n>`, counted from 1, in the evaluation's masks.
+  workspace_ids <- vapply(seq_along(samples), function(index) {
+    id <- .gatelabr_json_string(samples[[index]]$sampleId)
+    if (nzchar(id)) id else paste0("sample-", index)
+  }, character(1))
+  by_workspace_id <- stats::setNames(partition_ids, workspace_ids)
   memberships <- result$memberships
   memberships$populations <- lapply(memberships$populations, function(population) {
     population$sampleMasks <- lapply(population$sampleMasks, function(mask) {
