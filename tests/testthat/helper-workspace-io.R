@@ -125,3 +125,57 @@ oracle_own_tree_memberships <- function(evaluated) {
     }))
   }), names)
 }
+
+# The portable fixture read into an SCE, with the memberships GateLab's engine gives it (the
+# oracle's payload) stored as "Save to SCE" stores them: an object as the app leaves it after a save.
+reference_flow_object <- function() {
+  sce <- testthat::with_mocked_bindings(
+    suppressMessages(gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"))),
+    .gatelabr_evaluator_bundle = function() tempfile(fileext = ".js"),
+    .package = "GateLabR"
+  )
+  evaluated <- workspace_io_oracle()$workspaces$portable
+  memberships <- evaluated$memberships
+  ids <- stats::setNames(paste0("sample-", seq_along(evaluated$samples) - 1L),
+                         vapply(evaluated$samples, `[[`, character(1), "sampleId"))
+  memberships$populations <- lapply(memberships$populations, function(population) {
+    population$sampleMasks <- lapply(population$sampleMasks, function(mask) {
+      mask$sampleId <- ids[[mask$sampleId]]
+      mask
+    })
+    population
+  })
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  GateLabR:::.gatelabr_store_host_workspace(
+    sce, dataset_id = record$dataset_id, expected_revision = record$revision, client_revision = 2L,
+    reason = "explicit", workspace_json = record$workspace_json, sample_column = record$sample_column,
+    memberships = memberships
+  )$sce
+}
+
+# The bundles gatelabWriteWorkspace() writes from the reference objects, committed so that
+# tools/workspace-evaluate.ts can evaluate them with GateLab's engine (written-oracle.json).
+write_reference_bundles <- function(dir = workspace_io_fixture()) {
+  suppressMessages(gatelabWriteWorkspace(reference_flow_object(), file.path(dir, "written-flow.gatelab"), overwrite = TRUE))
+  invisible(dir)
+}
+
+# A bundle's entries, unpacked into a temporary folder.
+unpack_bundle <- function(bundle) {
+  dir <- tempfile("bundle-")
+  dir.create(dir)
+  utils::unzip(bundle, exdir = dir)
+  dir
+}
+
+# What GateLab reads from an FCS file that decides gating: $PnN, $PnS and the values.
+fcs_content <- function(path) {
+  frame <- flowCore::read.FCS(path, transformation = "linearize", truncate_max_range = FALSE)
+  keywords <- flowCore::keyword(frame)
+  n <- ncol(flowCore::exprs(frame))
+  list(
+    pnn = vapply(seq_len(n), function(i) GateLabR:::.gatelabr_keyword(keywords, paste0("$P", i, "N")), character(1)),
+    pns = vapply(seq_len(n), function(i) GateLabR:::.gatelabr_keyword(keywords, paste0("$P", i, "S")), character(1)),
+    values = unname(flowCore::exprs(frame))
+  )
+}
