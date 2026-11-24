@@ -126,15 +126,16 @@ oracle_own_tree_memberships <- function(evaluated) {
   }), names)
 }
 
-# The portable fixture read into an SCE, with the memberships GateLab's engine gives it (the
-# oracle's payload) stored as "Save to SCE" stores them: an object as the app leaves it after a save.
-reference_flow_object <- function() {
+# A portable fixture ("portable", flow; "cytof", mass cytometry) read into an SCE, with the
+# memberships GateLab's engine gives it (the oracle's payload) stored as "Save to SCE" stores them:
+# an object as the app leaves it after a save.
+reference_object <- function(workspace) {
   sce <- testthat::with_mocked_bindings(
-    suppressMessages(gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"))),
+    suppressMessages(gatelabReadWorkspace(workspace_io_fixture(paste0(workspace, ".gatelab")))),
     .gatelabr_evaluator_bundle = function() tempfile(fileext = ".js"),
     .package = "GateLabR"
   )
-  evaluated <- workspace_io_oracle()$workspaces$portable
+  evaluated <- workspace_io_oracle()$workspaces[[workspace]]
   memberships <- evaluated$memberships
   ids <- stats::setNames(paste0("sample-", seq_along(evaluated$samples) - 1L),
                          vapply(evaluated$samples, `[[`, character(1), "sampleId"))
@@ -153,10 +154,13 @@ reference_flow_object <- function() {
   )$sce
 }
 
+reference_flow_object <- function() reference_object("portable")
+
 # The bundles gatelabWriteWorkspace() writes from the reference objects, committed so that
 # tools/workspace-evaluate.ts can evaluate them with GateLab's engine (written-oracle.json).
 write_reference_bundles <- function(dir = workspace_io_fixture()) {
   suppressMessages(gatelabWriteWorkspace(reference_flow_object(), file.path(dir, "written-flow.gatelab"), overwrite = TRUE))
+  suppressMessages(gatelabWriteWorkspace(reference_object("cytof"), file.path(dir, "written-cytof.gatelab"), overwrite = TRUE))
   invisible(dir)
 }
 

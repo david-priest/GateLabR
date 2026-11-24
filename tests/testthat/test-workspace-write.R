@@ -1,8 +1,8 @@
 # gatelabWriteWorkspace(): an object's GateLab workspace written as a portable .gatelab that the
-# standalone app opens with the same gates and selects the same events. The reference object is
-# the portable fixture with GateLab's memberships stored (helper-workspace-io.R); the bundle it
-# writes is committed, and written-oracle.json is GateLab's engine evaluating that bundle
-# (tools/workspace-evaluate.ts).
+# standalone app opens with the same gates and selects the same events. The reference objects are
+# the flow and mass cytometry fixtures with GateLab's memberships stored (helper-workspace-io.R);
+# the bundles they write are committed, and written-oracle.json is GateLab's engine evaluating
+# those bundles (tools/workspace-evaluate.ts).
 
 uuid_pattern <- "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
 
@@ -72,44 +72,60 @@ test_that("each FCS file holds the drawn float32 values, named so GateLab gives 
   }
 })
 
-test_that("the bundle written is the committed one GateLab's engine evaluated", {
-  written <- unpack_bundle(write_bundle(reference_flow_object()))
-  committed <- unpack_bundle(workspace_io_fixture("written-flow.gatelab"))
-  expect_identical(GateLabR:::.gatelabr_read_text(file.path(written, "workspace.json")),
-                   GateLabR:::.gatelabr_read_text(file.path(committed, "workspace.json")))
-  for (path in c("data/0_D1.fcs", "data/1_D2.fcs", "data/2_D3.fcs")) {
-    expect_identical(fcs_content(file.path(written, path)), fcs_content(file.path(committed, path)), label = path)
+# The reference objects, the bundles they are committed as, and the oracle workspace they were read from.
+written_cases <- list(
+  list(workspace = "portable", bundle = "written-flow.gatelab", instrument = "flow"),
+  list(workspace = "cytof", bundle = "written-cytof.gatelab", instrument = "cytof")
+)
+
+test_that("the bundles written are the committed ones GateLab's engine evaluated", {
+  for (case in written_cases) {
+    written <- unpack_bundle(write_bundle(reference_object(case$workspace)))
+    committed <- unpack_bundle(workspace_io_fixture(case$bundle))
+    expect_identical(GateLabR:::.gatelabr_read_text(file.path(written, "workspace.json")),
+                     GateLabR:::.gatelabr_read_text(file.path(committed, "workspace.json")), label = case$bundle)
+    paths <- utils::unzip(workspace_io_fixture(case$bundle), list = TRUE)$Name
+    expect_identical(utils::unzip(write_bundle(reference_object(case$workspace)), list = TRUE)$Name, paths)
+    for (path in setdiff(paths, "workspace.json")) {
+      expect_identical(fcs_content(file.path(written, path)), fcs_content(file.path(committed, path)),
+                       label = paste(case$bundle, path))
+    }
   }
 })
 
-test_that("GateLab's engine selects the stored memberships in the written bundle, event by event", {
-  evaluated <- jsonlite::fromJSON(workspace_io_fixture("written-oracle.json"), simplifyVector = FALSE)
-  evaluated <- evaluated[["written-flow.gatelab"]]
-  sce <- reference_flow_object()
-  for (sample in evaluated$samples) {
-    expect_identical(unlist(sample$keys), rownames(sce))
-    expect_identical(sample$instrument, "flow")
-    expect_identical(sample$eventCount, 240L)
-  }
+test_that("GateLab's engine selects the stored memberships in the written bundles, event by event", {
+  oracle <- jsonlite::fromJSON(workspace_io_fixture("written-oracle.json"), simplifyVector = FALSE)
+  for (case in written_cases) {
+    evaluated <- oracle[[case$bundle]]
+    source <- workspace_io_oracle()$workspaces[[case$workspace]]
+    sce <- reference_object(case$workspace)
+    expect_identical(length(evaluated$samples), length(source$samples))
+    for (index in seq_along(evaluated$samples)) {
+      sample <- evaluated$samples[[index]]
+      expect_identical(unlist(sample$keys), rownames(sce), label = case$bundle)
+      expect_identical(sample$instrument, case$instrument, label = case$bundle)
+      expect_identical(sample$eventCount, source$samples[[index]]$eventCount, label = case$bundle)
+    }
 
-  # Each file under its own tree: the populations the object holds.
-  expected <- oracle_own_tree_memberships(evaluated)
-  populations <- gatelabPopulations(sce)
-  expect_setequal(colnames(populations), names(expected))
-  for (name in names(expected)) {
-    expect_identical(unname(populations[, name]), expected[[name]], label = name)
-  }
+    # Each file under its own tree: the populations the object holds.
+    expected <- oracle_own_tree_memberships(evaluated)
+    populations <- gatelabPopulations(sce)
+    expect_setequal(colnames(populations), names(expected))
+    for (name in names(expected)) {
+      expect_identical(unname(populations[, name]), expected[[name]], label = paste(case$bundle, name))
+    }
 
-  # Every population of every hierarchy, in every sample: the masks the object stores.
-  stored <- workspace_io_oracle()$workspaces$portable$memberships$populations
-  key <- function(population) paste(population$hierarchyId, population$populationId, sep = "/")
-  stored <- stats::setNames(stored, vapply(stored, key, character(1)))
-  found <- stats::setNames(evaluated$memberships$populations,
-                           vapply(evaluated$memberships$populations, key, character(1)))
-  expect_setequal(names(found), names(stored))
-  for (name in names(stored)) {
-    bits <- function(population) lapply(population$sampleMasks, function(mask) mask$membershipBitsBase64)
-    expect_identical(bits(found[[name]]), bits(stored[[name]]), label = name)
+    # Every population of every hierarchy, in every sample: the masks the object stores.
+    key <- function(population) paste(population$hierarchyId, population$populationId, sep = "/")
+    stored <- stats::setNames(source$memberships$populations,
+                              vapply(source$memberships$populations, key, character(1)))
+    found <- stats::setNames(evaluated$memberships$populations,
+                             vapply(evaluated$memberships$populations, key, character(1)))
+    expect_setequal(names(found), names(stored))
+    for (name in names(stored)) {
+      bits <- function(population) lapply(population$sampleMasks, function(mask) mask$membershipBitsBase64)
+      expect_identical(bits(found[[name]]), bits(stored[[name]]), label = paste(case$bundle, name))
+    }
   }
 })
 
