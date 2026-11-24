@@ -13,6 +13,22 @@ workspace_json_of <- function(bundle) {
   jsonlite::fromJSON(GateLabR:::.gatelabr_read_text(file.path(dir, "workspace.json")), simplifyVector = FALSE)
 }
 
+# The FCS files the linked workspace refers to, which are the portable bundle's, byte for byte:
+# unpacked into a temporary folder under the linked workspace's file names. The repository commits
+# no FCS file (.gitignore), so they travel inside portable.gatelab.
+linked_fcs_dir <- function() {
+  unpacked <- tempfile("portable-")
+  dir.create(unpacked)
+  on.exit(unlink(unpacked, recursive = TRUE), add = TRUE)
+  utils::unzip(workspace_io_fixture("portable.gatelab"), exdir = unpacked)
+  dir <- tempfile("linked-fcs-")
+  dir.create(dir)
+  for (sample in workspace_json_of(workspace_io_fixture("portable.gatelab"))$samples) {
+    file.copy(file.path(unpacked, sample$dataPath), file.path(dir, sample$fileName))
+  }
+  dir
+}
+
 workspace_io_oracle <- function() {
   jsonlite::fromJSON(workspace_io_fixture("oracle.json"), simplifyVector = FALSE)
 }

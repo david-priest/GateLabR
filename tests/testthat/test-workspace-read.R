@@ -98,10 +98,11 @@ test_that("the stored workspace opens in the embedded core with its gates, tailo
 })
 
 test_that("a linked workspace finds its FCS files by name and recorded acquisition", {
+  fcs_dir <- linked_fcs_dir()
   portable <- suppressMessages(gatelabReadWorkspace(workspace_io_fixture("portable.gatelab")))
   linked <- suppressMessages(gatelabReadWorkspace(
     workspace_io_fixture("linked.gatelab"),
-    fcs_dir = workspace_io_fixture("linked-fcs")
+    fcs_dir = fcs_dir
   ))
   expect_identical(SummarizedExperiment::assay(linked), SummarizedExperiment::assay(portable))
   expect_identical(SummarizedExperiment::colData(linked), SummarizedExperiment::colData(portable))
@@ -115,16 +116,16 @@ test_that("a linked workspace finds its FCS files by name and recorded acquisiti
     "linked workspace.*fcs_dir"
   )
   expect_error(
-    gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"), fcs_dir = workspace_io_fixture("linked-fcs")),
+    gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"), fcs_dir = fcs_dir),
     "carries its own FCS files"
   )
 
   # D2.fcs replaced by D1's file of that name: the recorded begin and end times contradict it.
   swapped <- tempfile("swapped-fcs-")
   dir.create(swapped)
-  file.copy(workspace_io_fixture("linked-fcs", "D1.fcs"), file.path(swapped, "D1.fcs"))
-  file.copy(workspace_io_fixture("linked-fcs", "D1.fcs"), file.path(swapped, "D2.fcs"))
-  file.copy(workspace_io_fixture("linked-fcs", "D3.fcs"), file.path(swapped, "D3.fcs"))
+  file.copy(file.path(fcs_dir, "D1.fcs"), file.path(swapped, "D1.fcs"))
+  file.copy(file.path(fcs_dir, "D1.fcs"), file.path(swapped, "D2.fcs"))
+  file.copy(file.path(fcs_dir, "D3.fcs"), file.path(swapped, "D3.fcs"))
   expect_error(
     gatelabReadWorkspace(workspace_io_fixture("linked.gatelab"), fcs_dir = swapped),
     "D2.fcs: every file of that name records another acquisition.*\\$BTIM 10:10:00"
@@ -145,7 +146,7 @@ test_that("a workspace naming a channel the files lack is refused by name", {
   path <- file.path(dir, "absent.gatelab")
   writeLines(text, path, useBytes = TRUE)
   message <- tryCatch(
-    gatelabReadWorkspace(path, fcs_dir = workspace_io_fixture("linked-fcs")),
+    gatelabReadWorkspace(path, fcs_dir = linked_fcs_dir()),
     error = conditionMessage
   )
   expect_match(message, "names channels the FCS files, read as GateLab reads them, do not have", fixed = TRUE)
@@ -217,7 +218,7 @@ test_that("with GateLab's own evaluator the memberships are GateLab's, event by 
   for (case in list(
     list(name = "portable", sce = gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"))),
     list(name = "linked", sce = gatelabReadWorkspace(workspace_io_fixture("linked.gatelab"),
-                                                     fcs_dir = workspace_io_fixture("linked-fcs")))
+                                                     fcs_dir = linked_fcs_dir()))
   )) {
     expected <- oracle_own_tree_memberships(workspace_io_oracle()$workspaces$portable)
     populations <- gatelabPopulations(case$sce)

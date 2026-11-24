@@ -6,9 +6,12 @@
  * SCE" sends. Also the keys GateLab's resolveChannels gives a set of synthetic channel lists, which
  * GateLabR derives again from $PnN and $PnS.
  *
+ * The linked workspace refers to FCS files that are not written: they are the portable bundle's,
+ * which the R tests unpack (linked_fcs_dir()), since the repository commits no FCS file.
+ *
  * Everything is synthetic: generic detector names, common markers, made-up sample and population
  * names, events from a seeded generator and fixed ids, so a run against the same GateLab checkout
- * rewrites the same files.
+ * rewrites the same contents (each ZIP entry carries the time it was written).
  *
  * Build it against the GateLab checkout of the embedded core (inst/react-app/CORE_PROVENANCE.json),
  * then run it from the GateLabR checkout:
@@ -36,7 +39,7 @@ import { buildHostedMemberships, gatingStateForTree, type HierarchyTree } from "
 
 const [outDir] = process.argv.slice(2);
 if (!outDir) throw new Error("usage: workspace-fixtures.mjs <out-dir>");
-mkdirSync(join(outDir, "linked-fcs"), { recursive: true });
+mkdirSync(outDir, { recursive: true });
 
 /** mulberry32: a small seeded generator, so the events never change between runs. */
 function rng(seed: number): () => number {
@@ -246,7 +249,8 @@ const portableBytes = packWorkspace(portable, fcsByPath(portable));
 writeFileSync(join(outDir, "portable.gatelab"), portableBytes);
 const linked = workspace("reference");
 writeFileSync(join(outDir, "linked.gatelab"), packWorkspaceReference(linked));
-SAMPLES.forEach((s, i) => writeFileSync(join(outDir, "linked-fcs", s.file), fcsBytes[i]));
+// The linked workspace's FCS files are the portable bundle's (fcsBytes); the repository commits no FCS
+// file (.gitignore), so the R tests unpack them from portable.gatelab (helper-workspace-io.R).
 const compensated = workspace("bundle", true);
 writeFileSync(join(outDir, "compensated.gatelab"), packWorkspace(compensated, fcsByPath(compensated)));
 
