@@ -41,7 +41,7 @@ launchGatingApp(sce)
 
 **GatingSet round trip.** A `GatingSet` opens with the gates it holds, each in the transformed space the object evaluates it in. "Save to GatingSet" writes the app's populations to the object's hierarchy as flowWorkspace nodes, which `gs_get_pop_paths()`, `gh_pop_get_count()`, `gs_pop_get_data()` and `ggcyto` read as they read any node and `save_gs()` keeps. `gatelabGatingSet(sce)` builds a `GatingSet` from a gated SCE, its populations written as the same nodes.
 
-GateLabR does not read FCS files. A `SingleCellExperiment` is assembled from them with CATALYST's `prepData()` or a `flowCore` pipeline, and a `GatingSet` with `flowWorkspace::GatingSet(read.flowSet(...))` or CytoML, as the vignette shows. To gate FCS files without R, use [GateLab](https://github.com/david-priest/GateLab) in the browser, which is the same application.
+GateLabR reads FCS files only as part of a GateLab workspace, with `gatelabReadWorkspace()`. A `SingleCellExperiment` is otherwise assembled from them with CATALYST's `prepData()` or a `flowCore` pipeline, and a `GatingSet` with `flowWorkspace::GatingSet(read.flowSet(...))` or CytoML, as the vignette shows. To gate FCS files without R, use [GateLab](https://github.com/david-priest/GateLab) in the browser, which is the same application.
 
 ## Installation
 
@@ -107,6 +107,10 @@ Some nodes of the object are not shown in the app and are kept unchanged by ever
 
 flowWorkspace modifies a `GatingSet` in place. A matrix applied in the app goes through `compensate()`, which needs a writable, uncompensated, untransformed object, and replaces the stored values. A `GatingSet` loaded with `load_gs()` is read-only on its data unless loaded with `backend_readonly = FALSE`. Only a flow cytometry spillover matrix can be applied to a `GatingSet`.
 
+### Exchanging workspaces with GateLab
+
+`gatelabReadWorkspace("experiment.gatelab")` reads a workspace saved by the GateLab app into a `SingleCellExperiment`, and `launchGatingApp()` opens it with its gates, hierarchies, tailored gates, groups and scales. A portable workspace carries its FCS files; a linked one needs the folder they are in (`fcs_dir =`), and each file is checked against the acquisition the workspace recorded. The channels are named as GateLab names them, and a workspace naming a channel the files lack is refused by name. Which events each population holds is computed by the embedded GateLab core when Node.js is installed; otherwise open the object and press "Save to SCE". A workspace with compensation turned on is not yet read.
+
 ## Features
 
 - Gates: rectangle, polygon, ellipse, range and quadrant gates (including curved and spider quadrants), with vertex editing, undo and redo, and a colour and label per gate. A gate can be fitted to the events it holds from its right-click menu.
@@ -142,7 +146,7 @@ On a `GatingSet` the workspace is stored in the `GATELAB_WORKSPACE` keyword of e
 
 ## File formats
 
-- **Input:** a `SingleCellExperiment` or a `GatingSet`; Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces (`.wsp`, `.flowjo`); BD FACSChorus experiments (`.cef`); GateLab gating templates and hierarchy CSV.
+- **Input:** a `SingleCellExperiment` or a `GatingSet`; GateLab workspaces (`.gatelab`, into a `SingleCellExperiment` with `gatelabReadWorkspace()`); Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces (`.wsp`, `.flowjo`); BD FACSChorus experiments (`.cef`); GateLab gating templates and hierarchy CSV.
 - **Output:** populations in `colData` or as `GatingSet` nodes; FCS; Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces; BD FACSChorus experiments; a portable `.gatelab` copy; statistics and event memberships as CSV; a MIFlowCyt report; figures as SVG, PDF or PNG.
 
 ## Comparison with other tools

@@ -1,0 +1,109 @@
+# Shared by the tests of gatelabReadWorkspace() and gatelabWriteWorkspace(). The fixtures under
+# fixtures/workspace-io and their oracle are written by tools/workspace-fixtures.ts with GateLab's
+# own FCS writer, workspace packers and engine, at the embedded core's commit.
+
+workspace_io_fixture <- function(...) testthat::test_path("fixtures", "workspace-io", ...)
+
+# The workspace.json a portable bundle holds, parsed.
+workspace_json_of <- function(bundle) {
+  dir <- tempfile("workspace-json-")
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  utils::unzip(bundle, files = "workspace.json", exdir = dir)
+  jsonlite::fromJSON(GateLabR:::.gatelabr_read_text(file.path(dir, "workspace.json")), simplifyVector = FALSE)
+}
+
+workspace_io_oracle <- function() {
+  jsonlite::fromJSON(workspace_io_fixture("oracle.json"), simplifyVector = FALSE)
+}
+
+# A stand-in for a core bundle that exports evaluateWorkspaceArchive: it answers with what
+# GateLab's engine gave for the fixture (the oracle), whatever it is asked.
+fake_evaluator_bundle <- function(workspace_name) {
+  dir <- tempfile("fake-core-")
+  dir.create(dir)
+  oracle <- normalizePath(workspace_io_fixture("oracle.json"))
+  path <- file.path(dir, "gatelab-embed.js")
+  writeLines(c(
+    'import { readFileSync } from "node:fs";',
+    "export async function evaluateWorkspaceArchive() {",
+    sprintf('  const oracle = JSON.parse(readFileSync(%s, "utf8"));', jsonlite::toJSON(oracle, auto_unbox = TRUE)),
+    sprintf("  const evaluated = oracle.workspaces[%s];", jsonlite::toJSON(workspace_name, auto_unbox = TRUE)),
+    '  return { format: "gatelab-workspace-evaluation", version: 1, samples: evaluated.samples,',
+    '    memberships: evaluated.memberships, notes: [] };',
+    "}"
+  ), path)
+  path
+}
+
+# A core bundle that has an evaluator: GATELABR_EVALUATOR_BUNDLE, else the embedded one when it has
+# gained one; NULL otherwise.
+real_evaluator_bundle <- function() {
+  candidates <- c(Sys.getenv("GATELABR_EVALUATOR_BUNDLE"), GateLabR:::.gatelabr_evaluator_bundle())
+  for (candidate in candidates[nzchar(candidates)]) {
+    if (GateLabR:::.gatelabr_bundle_has_evaluator(candidate)) return(candidate)
+  }
+  NULL
+}
+
+# Open the object's stored workspace in the embedded core under `dataset_id`, as the app opens an
+# object launched under that name, and return what the core restored.
+restore_in_embedded_core <- function(sce, dataset_id = "sce-x") {
+  node <- Sys.which("node")
+  testthat::skip_if_not(nzchar(node), "node is needed to run the embedded GateLab core")
+  dir <- tempfile("workspace-restore-")
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  to_json <- function(value, file) {
+    writeLines(
+      jsonlite::toJSON(value, auto_unbox = TRUE, null = "null", na = "null", digits = NA),
+      file.path(dir, file)
+    )
+  }
+  to_json(GateLabR:::.gatelabr_sce_dataset_descriptor(sce, dataset_id = dataset_id), "dataset.json")
+  to_json(GateLabR:::.gatelabr_host_workspace_envelope(sce, dataset_id), "envelope.json")
+  partition <- GateLabR:::.gatelabr_sample_partition(sce, include_metadata = FALSE)
+  for (index in seq_along(partition$samples)) {
+    rows <- partition$event_indices[[index]]
+    id <- partition$samples[[index]]$id
+    GateLabR:::.gatelabr_write_assay_payload(sce, "counts", file.path(dir, paste0(id, "-counts.bin")), rows)
+    GateLabR:::.gatelabr_write_event_index_payload(rows, file.path(dir, paste0(id, "-index.bin")))
+  }
+  output <- suppressWarnings(system2(
+    node,
+    c(
+      shQuote(testthat::test_path("workspace-restore.mjs")),
+      shQuote(file.path(GateLabR:::.gatelabr_react_asset_dir(), "gatelab-embed.js")),
+      shQuote(dir),
+      "envelope.json"
+    ),
+    stdout = TRUE,
+    stderr = TRUE
+  ))
+  status <- attr(output, "status")
+  if (!is.null(status) && status != 0L) stop("node failed:\n", paste(output, collapse = "\n"), call. = FALSE)
+  jsonlite::fromJSON(paste(output, collapse = "\n"), simplifyVector = FALSE)
+}
+
+# What the core selects events by: geometry, the space it lives in and the transforms it was drawn
+# under.
+workspace_gate_selecting_fields <- function(gate) {
+  geometry <- switch(
+    gate$gate_type,
+    ellipse = c("mean", "covariance", "distance_square"),
+    quadrant = c("center", "curl", "arms"),
+    "vertices"
+  )
+  gate[intersect(c("gate_type", "x_channel", "y_channel", "space", "transforms", "bounds", geometry), names(gate))]
+}
+
+# Each population's membership as the oracle's file-own-tree bits give it, by population name, over
+# the events of every sample in order.
+oracle_own_tree_memberships <- function(evaluated) {
+  names <- names(evaluated$samples[[1]]$ownTree)
+  stats::setNames(lapply(names, function(name) {
+    unlist(lapply(evaluated$samples, function(sample) {
+      GateLabR:::.gatelabr_decode_membership_bits(sample$ownTree[[name]], sample$eventCount)
+    }))
+  }), names)
+}
