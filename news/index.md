@@ -1,5 +1,42 @@
 # Changelog
 
+## GateLabR 1.6.8
+
+- The embedded GateLab core is GateLab 0.11.3 (GateLab-dev bbba123d), up
+  from 0.11.2 (9cfd1aff). Its application code is that of GateLab-dev
+  6b599e87, which the frozen validation run of 2026-12-08 passed with
+  this package. From the core: a workspace can hold several population
+  trees, one of them current, managed from the tree’s name in the
+  Populations header; Plotting draws line and donut charts, the change
+  of each replicate unit from a baseline group tested against 0, p
+  values adjusted over the whole chart by Benjamini-Hochberg, tests read
+  from a CSV or TSV file, point shapes and block lines by a column, and
+  event counts on stacked bars; a file gated on a compensation profile
+  exports to Gating-ML with the profile recorded; a saved workspace
+  records the view it was left in; FCS files of 2 GiB or more open. Gate
+  evaluation is unchanged.
+- From the core, for the R host: an object reopened with a saved
+  workspace restores its Layout, where it came back empty and the next
+  autosave wrote the empty sheet into the object; metadata typed in the
+  Metadata tab, division profiles, derived channels, pane widths,
+  biexponential axes and channel display names are restored too, and
+  reopening no longer writes a new revision of the object; Save Portable
+  Copy restates saved gating states on the channel names of the files it
+  writes; a dataset of 700 samples or more loads, its payloads requested
+  a few samples at a time.
+- `install_dependencies.R` installs the packages in DESCRIPTION’s
+  Imports. Its own list had fallen behind and left out `future`,
+  `later`, `promises` and `rlang`, so a clone set up with it failed at
+  launch.
+- The README is rewritten against the package, and the citation and
+  CITATION.cff use the concept DOI 10.5281/zenodo.20404386.
+- A workspace saved into an object by 1.6.8 opens in 1.6.7, which
+  ignores the saved view; a Plotting chart that uses an option new in
+  1.6.8 opens there without it, and saving there removes it. A workspace
+  with several trees opens in 1.6.7 with each sample gated as saved, but
+  group and tailoring edits made there can change the tailoring of trees
+  that are not current.
+
 ## GateLabR 1.6.7
 
 - The embedded GateLab core is GateLab 0.11.2 (GateLab-dev 9cfd1aff), up

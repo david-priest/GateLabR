@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">GateLabR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,64 +63,131 @@
 Open the GateLab app on the object, draw gates on its samples, and read the populations back in R. The gating is stored in the object.
 </p>
 <p align="center">
-<a href="https://doi.org/10.5281/zenodo.20404387" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.20404387.svg" alt="DOI"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-08264c" alt="License: MIT"></a> <img src="https://img.shields.io/badge/works_on-SingleCellExperiment_%C2%B7_GatingSet-08264c" alt="Works on SingleCellExperiment and GatingSet"><img src="https://img.shields.io/badge/exchanges-Gating--ML_2.0-08264c" alt="Exchanges Gating-ML 2.0"></p>
+<a href="https://doi.org/10.5281/zenodo.20404386" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.20404386.svg" alt="DOI"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-08264c" alt="License: MIT"></a> <img src="https://img.shields.io/badge/works_on-SingleCellExperiment_%C2%B7_GatingSet-08264c" alt="Works on SingleCellExperiment and GatingSet"><img src="https://img.shields.io/badge/exchanges-Gating--ML_2.0_%C2%B7_FlowJo_.wsp-08264c" alt="Exchanges Gating-ML 2.0 and FlowJo workspaces"></p>
 <p align="center">
 <a href="https://david-priest.github.io/GateLabR"><img src="https://img.shields.io/badge/Documentation-and_getting_started_%E2%86%92-0866ff?style=for-the-badge&amp;labelColor=0866ff" alt="Documentation and getting started"></a>
 </p>
 <p align="center">
 <a href="https://david-priest.github.io/GateLabR"><b>Documentation</b></a> · <a href="#installation">Installation</a> · <a href="https://github.com/david-priest/GateLab" class="external-link">GateLab in your browser</a>
 </p>
-<p>GateLabR opens the <a href="https://github.com/david-priest/GateLab" class="external-link">GateLab</a> gating application on a <a href="https://bioconductor.org/packages/SingleCellExperiment/" class="external-link"><code>SingleCellExperiment</code></a> or a <a href="https://bioconductor.org/packages/flowWorkspace/" class="external-link">flowWorkspace</a> <code>GatingSet</code> from an R session, for flow cytometry and mass cytometry (CyTOF) data. It does three things.</p>
-<p>The object is gated where it is. <code>launchGatingApp(sce)</code> or <code>launchGatingApp(gs)</code> opens a browser tab on its samples, one at a time or pooled, drawing the assay chosen in the header. Rectangle, polygon, ellipse and quadrant gates build one population tree for the object. The interface is GateLab’s, with its Strategy, Illustration, Layout, Plotting and Statistics tabs, and with shiny 1.14 or later the R prompt stays free while the tab is open.</p>
-<p>The gating is stored in the object. Gates, populations, scales, compensation records and figure settings are written to <code>metadata(sce)</code>, or to a keyword on every sample of a <code>GatingSet</code>, as the work is done and restored when the object is opened again, so saving the object saves the gating. A <code>GatingSet</code> also brings its own hierarchy: the gates it holds open in the app, each in the transformed space the object evaluates it in, with the same counts.</p>
-<p>Populations come back to R as data. “Save to SCE” stores which events each population holds, read with <code><a href="reference/gatelabMemberships.html">gatelabPopulations()</a></code>, <code><a href="reference/gatelabMemberships.html">gatelabHierarchy()</a></code> and <code><a href="reference/gatelabMemberships.html">gatelabLeafPopulation()</a></code>. “Export populations to colData” writes a column per population for <code>diffcyt</code>, <code>CATALYST</code> or any other tool that reads the object. On a <code>GatingSet</code>, “Save to GatingSet” writes the populations to its hierarchy as flowWorkspace gates, so <code>gs_get_pop_paths()</code>, <code>gh_pop_get_count()</code>, <code>gs_pop_get_data()</code> and <code>ggcyto</code> read them as they read any node, and <code>save_gs()</code> keeps them. <code>gatelabGatingSet(sce)</code> builds a <code>GatingSet</code> from a gated SCE, its populations written as the same nodes, for flowWorkspace, openCyto, <code>ggcyto</code> and CytoML.</p>
-<p>It exists because a Bioconductor cytometry analysis holds its events in a <code>SingleCellExperiment</code>, while manual gating is usually done in a separate program on FCS files, and a gate drawn there has to be exported and matched back to the object’s events. GateLabR gates the object itself, so a gated population is a column of the data the next step already uses.</p>
+<p>GateLabR is an R package for manual gating of flow cytometry and mass cytometry (CyTOF) data held in a Bioconductor <a href="https://bioconductor.org/packages/SingleCellExperiment/" class="external-link"><code>SingleCellExperiment</code></a> or a <a href="https://bioconductor.org/packages/flowWorkspace/" class="external-link">flowWorkspace</a> <code>GatingSet</code>. It serves the <a href="https://github.com/david-priest/GateLab" class="external-link">GateLab</a> gating application from the R session, on the object’s own events, and writes the result back into the object.</p>
+<p>A Bioconductor cytometry analysis holds its events in an R object, while manual gating is usually done in a separate program on FCS files, from which a gate has to be exported and matched back to the object’s events. GateLabR gates the object itself, so a gated population is a column of the data the next analysis step reads.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"david-priest/GateLabR"</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://david-priest.github.io/GateLabR">GateLabR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span></span></code></pre></div>
-<p>GateLabR starts from a <code>SingleCellExperiment</code> or a <code>GatingSet</code> and does not read FCS files itself; <code>flowWorkspace::GatingSet(read.flowSet(...))</code> or CATALYST’s <code>prepData()</code> assembles them (the vignette shows both). To gate FCS files without R, use <a href="https://github.com/david-priest/GateLab" class="external-link">GateLab</a> in the browser, which is the same application.</p>
-<p>For flowWorkspace and openCyto users, nothing changes in the object’s conventions: a <code>GatingSet</code> parsed from FlowJo, Cytobank or Diva with CytoML, or gated by openCyto, opens with its hierarchy, transforms and compensation as they are; a gate drawn in the app returns as a <code>rectangleGate</code>, <code>polygonGate</code> or <code>ellipsoidGate</code> under its parent’s node, named as the population; a population the object’s gate types cannot hold (a quadrant, a gate excluded from a population, a polygon drawn in another transform space) returns as its exact per-sample membership, a <code>booleanFilter</code>-class node that <code>gh_pop_get_indices()</code> reads like any other. The object is modified in place, as flowWorkspace always modifies it: a matrix applied in the app goes through <code>compensate()</code> on a writable, uncompensated, untransformed object, and a <code>GatingSet</code> loaded with <code>load_gs()</code> is read-only on its data, so for one of those compensate and transform before launching.</p>
+<div class="section level2">
+<h2 id="what-gatelabr-does">What GateLabR does<a class="anchor" aria-label="anchor" href="#what-gatelabr-does"></a>
+</h2>
+<p><strong>Gating on the object.</strong> <code>launchGatingApp(sce)</code> or <code>launchGatingApp(gs)</code> opens a browser tab on the object’s samples, one at a time or pooled, drawing the assay chosen in the header. Rectangle, polygon, ellipse, range and quadrant gates are drawn on any pair of channels and combined into a population tree; a workspace can hold several trees, one of them current. The interface is GateLab’s, with its Gating, Strategy, Illustration, Plotting, Layout, Division, Statistics, Metadata, Panel, Scales and Compensation tabs. With shiny 1.14 or later the call returns at once and the R prompt stays free while the tab is open.</p>
+<p><strong>Gating stored in the object.</strong> Gates, populations, scales, compensation records and figure settings are written to <code>metadata(sce)</code>, or to a keyword on every sample of a <code>GatingSet</code>, as the work is done. They are restored when the object is opened again, so saving the object saves the gating.</p>
+<p><strong>Populations returned to R.</strong> “Save to SCE” stores which events each population holds, and <code><a href="reference/gatelabMemberships.html">gatelabPopulations()</a></code>, <code><a href="reference/gatelabMemberships.html">gatelabHierarchy()</a></code> and <code><a href="reference/gatelabMemberships.html">gatelabLeafPopulation()</a></code> read them. “Export populations to colData…” writes a column per population, which <code>diffcyt</code>, <code>CATALYST</code> and other tools that read the object can use.</p>
+<p><strong>GatingSet round trip.</strong> A <code>GatingSet</code> opens with the gates it holds, each in the transformed space the object evaluates it in. “Save to GatingSet” writes the app’s populations to the object’s hierarchy as flowWorkspace nodes, which <code>gs_get_pop_paths()</code>, <code>gh_pop_get_count()</code>, <code>gs_pop_get_data()</code> and <code>ggcyto</code> read as they read any node and <code>save_gs()</code> keeps. <code>gatelabGatingSet(sce)</code> builds a <code>GatingSet</code> from a gated SCE, its populations written as the same nodes.</p>
+<p>GateLabR does not read FCS files. A <code>SingleCellExperiment</code> is assembled from them with CATALYST’s <code>prepData()</code> or a <code>flowCore</code> pipeline, and a <code>GatingSet</code> with <code>flowWorkspace::GatingSet(read.flowSet(...))</code> or CytoML, as the vignette shows. To gate FCS files without R, use <a href="https://github.com/david-priest/GateLab" class="external-link">GateLab</a> in the browser, which is the same application.</p>
+</div>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"david-priest/GateLabR"</span><span class="op">)</span></span></code></pre></div>
+<p><code>remotes</code> installs the CRAN and Bioconductor packages GateLabR imports: <code>shiny</code>, <code>jsonlite</code>, <code>base64enc</code>, <code>digest</code>, <code>future</code>, <code>later</code>, <code>promises</code>, <code>nnls</code>, <code>rlang</code>, <code>stringi</code>, <code>methods</code>, <code>grid</code>, <code>SingleCellExperiment</code>, <code>SummarizedExperiment</code>, <code>S4Vectors</code> and <code>flowCore</code>. Gating a <code>GatingSet</code> also needs <a href="https://bioconductor.org/packages/flowWorkspace/" class="external-link"><code>flowWorkspace</code></a>, which is not installed automatically:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="st">"flowWorkspace"</span><span class="op">)</span></span></code></pre></div>
+<p>GateLabR can also be run from a clone of this repository without installing it. <code>source("install_dependencies.R")</code> installs the packages above, read from the clone’s DESCRIPTION, and <code>source("launch.R")</code> then defines <code><a href="reference/launchGatingApp.html">launchGatingApp()</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="using-gatelabr">Using GateLabR<a class="anchor" aria-label="anchor" href="#using-gatelabr"></a>
+</h2>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://david-priest.github.io/GateLabR">GateLabR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>   <span class="co"># gate this object</span></span>
+<span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># gate the first SingleCellExperiment in the global environment,</span></span>
+<span>                       <span class="co"># or the first GatingSet when there is none</span></span></code></pre></div>
+<p>The app opens in the default browser. Only one GateLabR app runs at a time, and launching a second stops the first. <code><a href="reference/gatelabStop.html">gatelabStop()</a></code> stops it. The app writes its results back to the variable that was passed (<code>sce</code> above). An object passed as an expression rather than a variable name is written to <code>gatelabr_sce</code> or <code>gatelabr_gs</code> in the global environment, and the console names it.</p>
+<p>A change made to the object at the console while the app runs is not overwritten: the app refuses its next save until <code><a href="reference/gatelabSync.html">gatelabSync()</a></code> hands it the console’s object. <code><a href="reference/gatelabSync.html">gatelabSync()</a></code> accepts only an object whose cells are the app’s, sample by sample and in order. After a subset or a <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind()</a></code>, stop the app and launch it again. With a shiny older than 1.14, <code><a href="reference/launchGatingApp.html">launchGatingApp()</a></code> blocks the prompt until the app is stopped.</p>
+<p>A typical session:</p>
+<ol style="list-style-type: decimal">
+<li>Build or load a <code>SingleCellExperiment</code> (for example from CATALYST’s <code>prepData()</code>), or a <code>GatingSet</code>.</li>
+<li>Call <code>launchGatingApp(sce)</code>.</li>
+<li>Draw gates on the Gating tab. A population is defined by one or more gates within its parent, combined with AND, and can exclude a gate (NOT). Counts and percentages update as gates move.</li>
+<li>Press <strong>R host ▸ Save to SCE</strong> (Save to GatingSet on a <code>GatingSet</code>). This saves the workspace and every population’s membership in the object.</li>
+<li>Read the populations in R, or write them to <code>colData</code> with <strong>R host ▸ Export populations to colData…</strong>.</li>
+<li>Save the object, for example with <code>saveRDS(sce, "gated.rds")</code>. The workspace travels with it and opens again with <code><a href="reference/launchGatingApp.html">launchGatingApp()</a></code>.</li>
+</ol>
+<div class="section level3">
+<h3 id="reading-populations-in-r">Reading populations in R<a class="anchor" aria-label="anchor" href="#reading-populations-in-r"></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/gatelabMemberships.html">gatelabHierarchy</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>                         <span class="co"># one row per population: parent, depth, path, gates, event_count</span></span>
+<span><span class="va">members</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gatelabMemberships.html">gatelabPopulations</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>            <span class="co"># logical matrix, events × populations</span></span>
+<span><span class="va">sce</span><span class="op">$</span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gatelabMemberships.html">gatelabLeafPopulation</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>  <span class="co"># each event's deepest population, or "ungated"</span></span>
+<span><span class="fu"><a href="reference/gatelabMemberships.html">gatelabHierarchies</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>                       <span class="co"># every population tree the workspace holds</span></span>
+<span><span class="fu"><a href="reference/gatelabTransforms.html">gatelabTransforms</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>                        <span class="co"># each channel's display transform, as the app drew it</span></span></code></pre></div>
+<p>The same readers accept a <code>GatingSet</code> and read its hierarchy.</p>
+<p>These functions read the memberships stored by the last “Save to SCE”. They refuse memberships that are older than the workspace (gates changed after that save) unless <code>allow_stale = TRUE</code>. The save gives every event an id in <code>colData(sce)$gatelab_event_id</code>, and memberships are read through it, so they follow the events through a reorder or a subset. Events the saved object did not hold, such as those added by <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind()</a></code>, have no membership, and reading them is refused. A population that has no counterpart in the tree a sample is gated under is not evaluated for that sample: its events are <code>NA</code>, not <code>FALSE</code>, and the save, the export and each read that returns such an <code>NA</code> warn, naming the sample and the population.</p>
+</div>
+<div class="section level3">
+<h3 id="figures-in-r">Figures in R<a class="anchor" aria-label="anchor" href="#figures-in-r"></a>
+</h3>
+<p><code><a href="reference/gatelabStrategyPlot.html">gatelabStrategyPlot()</a></code> draws a saved gating strategy as the app’s Strategy tab draws it, with each gate’s outline in the space it was drawn in. <code><a href="reference/gatelabPanelGrob.html">gatelabPanelGrob()</a></code> draws one gating panel, and <code><a href="reference/gatelabContour.html">gatelabContour()</a></code> and <code><a href="reference/gatelabDisplayEvents.html">gatelabDisplayEvents()</a></code> return the density contours and the events the app draws for a population.</p>
+</div>
+<div class="section level3">
+<h3 id="working-on-a-gatingset">Working on a GatingSet<a class="anchor" aria-label="anchor" href="#working-on-a-gatingset"></a>
+</h3>
+<p>A <code>GatingSet</code> parsed from FlowJo, Cytobank or Diva with CytoML, or gated by openCyto, opens with its hierarchy, transforms and compensation. A gate drawn in the app returns to the object as a <code>rectangleGate</code>, <code>polygonGate</code> or <code>ellipsoidGate</code> under its parent’s node, named after the population, and a population that excludes its one gate is written as that gate, negated. A population that the object’s gate types cannot hold (a population of several gates, a quadrant, or a polygon or ellipse drawn in another transform space) is written as its exact per-sample membership, a <code>booleanFilter</code> node that <code>gh_pop_get_indices()</code> reads like any other.</p>
+<p>Some nodes of the object are not shown in the app and are kept unchanged by every save: OR nodes, the negation of an AND node, Boolean nodes that differ between samples, and the nodes beneath them. A channel whose transform GateLabR cannot map is left unmapped, and the launch note names it with the reason.</p>
+<p>flowWorkspace modifies a <code>GatingSet</code> in place. A matrix applied in the app goes through <code>compensate()</code>, which needs a writable, uncompensated, untransformed object, and replaces the stored values. A <code>GatingSet</code> loaded with <code>load_gs()</code> is read-only on its data unless loaded with <code>backend_readonly = FALSE</code>. Only a flow cytometry spillover matrix can be applied to a <code>GatingSet</code>.</p>
+</div>
+</div>
 <div class="section level2">
 <h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
 </h2>
 <ul>
-<li>
-<strong>Draw and edit gates interactively.</strong> Polygon, rectangle, ellipse and quadrant gates on any pair of channels, with click-and-drag vertex editing, undo / redo, and per-gate colour and label. A gate can be fitted to the events it holds from its right-click menu.</li>
-<li>
-<strong>Population trees.</strong> Build hierarchies of populations from gate references — each population is the intersection (AND) of its gates within its parent, and a population may exclude a gate (NOT); counts and percentages update live.</li>
-<li>
-<strong>Flow and CyTOF modes.</strong> Auto-detects the instrument type from channel names. Flow uses per-channel logicle for fluorescence and arcsinh for FSC / SSC scatter, with editable W and cofactor; CyTOF channels use arcsinh (cofactor 5).</li>
-<li>
-<strong>Flow and CyTOF compensation.</strong> Inspect, edit, sweep and apply spill matrices in the shared Compensation tab. GateLabR performs the durable calculation in R, installs a revisioned full-size SCE assay atomically, preserves the original assay, and restores saved compensated assays without recomputation. Existing compensated SCE assays can be adopted directly.</li>
-<li>
-<strong>Cytobank-compatible Gating-ML 2.0 import / export.</strong> Exchange gates and population trees with Cytobank and other ISAC Gating-ML 2.0 tools. Import is done by the embedded GateLab core in the browser, not in R: it reads rectangle, range, polygon and ellipse gates, AND populations, and the Boolean NOT of a gate. A population’s excluded gate is read from the Gating-ML 2.0 schema’s <code>gating:use-as-complement="true"</code> on the gate’s reference, which GateLab now writes in its Cytobank format, and from <code>gating:complement="true"</code>, an attribute outside the schema that GateLab and GateLabR wrote before. An OR population is left out, with everything beneath it, and named in a warning, and the rest of the file is imported; so is a population that uses a gate placed beneath a population that is not its ancestor, which GateLab cannot represent within one parent. Files containing other gate types, transformations GateLab does not read, or gates whose channels cannot be matched to the loaded data are refused before import. FlowJo workspaces are read separately (next item).</li>
-<li>
-<strong>FlowJo workspace import.</strong> The gating strategy of a FlowJo workspace (<code>.wsp</code>) can be imported onto the object’s samples from the Import menu, through the same core as GateLab. After an import, a report sets the event count FlowJo recorded for each population beside GateLabR’s own, and says whether a difference arises at a population’s own gate or is inherited from one above it.</li>
-<li>
-<strong>Agent access.</strong> An AI agent (Claude Code, or anything that speaks <a href="https://modelcontextprotocol.io" class="external-link">MCP</a>) can read the gating in the open session and propose gates, which appear in the tab at once as ordinary gates with a badge saying who made them and why. <code>launchGatingApp(sce, agent = TRUE)</code> opens the tab connected to the agent’s relay; setting the relay up is described in <a href="https://github.com/david-priest/GateLab#agents-letting-an-ai-assistant-draw-gates" class="external-link">GateLab’s README</a>. Saving stays yours.</li>
-<li>
-<strong>Workspace persistence.</strong> Gates, populations, scales, active assay, compensation provenance and illustration settings are saved inside the SCE and re-loaded automatically.</li>
-<li>
-<strong>FCS export.</strong> Export gated populations as FCS files, optionally split by <code>sample_id</code>.</li>
-<li>
-<strong>Sample filter and multi-sample overlay.</strong> Filter by any <code>colData</code> column and overlay multiple samples with distinct colours.</li>
-<li>
-<strong>Colour by a <code>colData</code> column.</strong> Any factor, character or logical column with up to 254 levels (a FlowSOM or CATALYST merge level, say) appears under “Colour by”, so you can watch cluster composition change while you drag a gate. Values are fetched only when a column is chosen. Set <code>metadata(sce)$gatelab_palettes$&lt;column&gt;</code> to a named colour vector to make the app use the same colours as your figures.</li>
-<li>
-<strong>Statistics tab.</strong> Per-population, per-channel summary stats (count, % parent / total, median, mean, geometric mean, SD, CV) exportable to CSV.</li>
-<li>
-<strong>Cell-division profiler.</strong> A CFSE / CellTrace dye-dilution tab: draggable per-sample division gates on a 1-D histogram (Div0…DivN), a marker-vs-dye biplot with density contours, and per-cell division calls written back to <code>colData</code>.</li>
-<li>
-<strong>Composition preview.</strong> A Proportions tab for quick stacked-bar and boxplot previews of any <code>colData</code> composition (e.g. cluster or division proportions by condition), with per-sample averaging and faceting.</li>
-<li>
-<strong>Figure export.</strong> Strategy, Illustration and Layout tabs render publication-style panels. Strategy traces the gating path to one population or to several, with an arrow from each gate to the plot of the population it makes. Illustration includes biplot and histogram grids, stacked ridgelines, and population-by-channel median / mean expression heatmaps with per-channel, per-population or z-score scaling and three colour palettes. Layout places plots and text on a page. Figures export as SVG, PDF or PNG.</li>
+<li>Gates: rectangle, polygon, ellipse, range and quadrant gates (including curved and spider quadrants), with vertex editing, undo and redo, and a colour and label per gate. A gate can be fitted to the events it holds from its right-click menu.</li>
+<li>Population trees: a population is the intersection (AND) of its gates within its parent, and may exclude a gate (NOT). Counts and percentages update as gates move.</li>
+<li>Transforms: the instrument type is detected from the channel names. Flow cytometry uses logicle for fluorescence and arcsinh for scatter, with editable parameters. Mass cytometry uses arcsinh with cofactor 5.</li>
+<li>Compensation: spillover matrices are inspected, edited and applied in the Compensation tab, by matrix inverse for flow cytometry and by non-negative least squares for mass cytometry. On a <code>SingleCellExperiment</code> the calculation runs in R and is stored as a new assay beside the original one, and a saved compensated assay is restored without recalculation. An existing compensated assay can be used directly.</li>
+<li>Colour by a <code>colData</code> column: any factor, character or logical column with up to 254 levels (a FlowSOM cluster or a CATALYST merge level, for example) colours the events, so the composition of a gate can be followed while it is moved. A named colour vector in <code>metadata(sce)$gatelab_palettes$&lt;column&gt;</code> that names every level sets the colours.</li>
+<li>Gating-ML 2.0 import and export, in the Cytobank and the standard form. Import, done by the embedded GateLab core in the browser, reads rectangle, range, polygon and ellipse gates, AND populations and the exclusion of a gate. An excluded gate is read from the schema’s <code>gating:use-as-complement="true"</code> on the gate’s reference, which GateLab writes in its Cytobank form, and from <code>gating:complement="true"</code>, an attribute outside the schema that GateLab and GateLabR wrote before. An OR population is left out, with everything beneath it, and named in a warning, and the rest of the file is imported. A file with other gate types, transforms GateLab does not read, or channels that cannot be matched to the object is refused before import.</li>
+<li>FlowJo workspace (<code>.wsp</code>) import onto the object’s samples, with a report that sets the event count FlowJo recorded for each population beside GateLabR’s and says whether a difference arises at the population’s own gate or above it. FlowJo workspaces and BD FACSChorus experiments (<code>.cef</code>) can also be exported.</li>
+<li>FCS export of gated populations, optionally one file per <code>sample_id</code>.</li>
+<li>Statistics: count, percentage of parent and of total, median, mean, geometric mean, SD and CV per population and channel, exported as CSV.</li>
+<li>Plotting: population proportions by sample or by a <code>colData</code> column as stacked bars, boxes or points; a channel per cell as violins, boxes or ridgelines; per-sample statistics with Kruskal-Wallis, pairwise Wilcoxon and signed-rank tests; and a heatmap of populations by channels.</li>
+<li>Division: a dye-dilution profiler for CFSE or CellTrace, with division gates on a histogram per sample and the division of each cell written to <code>colData</code>.</li>
+<li>Figures: the Strategy tab traces the gating path to one or several populations, Illustration arranges biplots, histograms, ridgelines and heatmaps across samples, populations and channels, and Layout places plots, charts and text on a page. Figures export as SVG, PDF or PNG.</li>
+<li>Agents: an AI agent (Claude Code, or another <a href="https://modelcontextprotocol.io" class="external-link">MCP</a> client) can read the gating in the open tab and propose gates, which appear as ordinary gates labelled with who made them and why. <code>launchGatingApp(sce, agent = TRUE)</code> opens the tab connected to the agent’s relay, which is set up as described in <a href="https://github.com/david-priest/GateLab#agents-letting-an-ai-assistant-draw-gates" class="external-link">GateLab’s README</a>. Nothing is saved to the object until the user saves. What the agent reads (counts, histograms, medians and images of the plot) is sent to the agent’s model provider, and the object stays in the R session.</li>
+<li>Portable copy: <strong>R host ▸ Save Portable Copy…</strong> writes a self-contained <code>.gatelab</code> file with the events as FCS, which GateLab in the browser opens.</li>
 </ul>
 </div>
 <div class="section level2">
-<h2 id="how-gatelabr-compares-with-other-tools">How GateLabR compares with other tools<a class="anchor" aria-label="anchor" href="#how-gatelabr-compares-with-other-tools"></a>
+<h2 id="data-stored-in-the-object">Data stored in the object<a class="anchor" aria-label="anchor" href="#data-stored-in-the-object"></a>
 </h2>
-<p>GateLabR fills a specific gap: an <strong>interactive GUI for gating that lives natively on a <code>SingleCellExperiment</code></strong>, so it slots into a Bioconductor pipeline instead of replacing it — while keeping full R access to the same object.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_workspace</span>              <span class="co"># the workspace: gates, populations, scales and settings, with a revision</span></span>
+<span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_workspace</span><span class="op">$</span><span class="va">memberships</span>  <span class="co"># every population's membership as a packed bitset, written by "Save to SCE"</span></span>
+<span><span class="fu">colData</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_event_id</span>                <span class="co"># each event's id, which ties the memberships to their events</span></span>
+<span><span class="fu">rowData</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_transform</span>               <span class="co"># each channel's display transform, written on every save</span></span>
+<span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelabr_compensation</span>          <span class="co"># compensation profiles, assay bindings, revisions and provenance</span></span>
+<span><span class="fu">rowData</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelabr_label</span>                  <span class="co"># optional display names set in the Panel tab</span></span>
+<span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_palettes</span>               <span class="co"># optional named colour vectors, one per colData column</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind()</a></code> needs <code>gatelab_event_id</code> on both objects: give the other object the column as <code>NA</code> (<code>other$gatelab_event_id &lt;- NA_real_</code>) rather than dropping it from the saved one, and the saved events can be read again once the combined object is subset back to them. GateLabR still reads the earlier <code>metadata(sce)$gating_workspace</code> record when <code>gatelab_workspace</code> is absent.</p>
+<p>On a <code>GatingSet</code> the workspace is stored in the <code>GATELAB_WORKSPACE</code> keyword of every sample, and the populations in the object’s hierarchy.</p>
+</div>
+<div class="section level2">
+<h2 id="file-formats">File formats<a class="anchor" aria-label="anchor" href="#file-formats"></a>
+</h2>
+<ul>
+<li>
+<strong>Input:</strong> a <code>SingleCellExperiment</code> or a <code>GatingSet</code>; Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces (<code>.wsp</code>, <code>.flowjo</code>); BD FACSChorus experiments (<code>.cef</code>); GateLab gating templates and hierarchy CSV.</li>
+<li>
+<strong>Output:</strong> populations in <code>colData</code> or as <code>GatingSet</code> nodes; FCS; Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces; BD FACSChorus experiments; a portable <code>.gatelab</code> copy; statistics and event memberships as CSV; a MIFlowCyt report; figures as SVG, PDF or PNG.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="comparison-with-other-tools">Comparison with other tools<a class="anchor" aria-label="anchor" href="#comparison-with-other-tools"></a>
+</h2>
 <table class="table">
 <colgroup>
 <col width="20%">
@@ -139,254 +206,103 @@ Open the GateLab app on the object, draw gates on its samples, and read the popu
 <tbody>
 <tr>
 <td>Interface</td>
-<td>GUI (the GateLab app in a browser tab, served from R) <strong>+</strong> full R access</td>
-<td>GUI (desktop, proprietary)</td>
-<td>GUI (cloud, proprietary)</td>
+<td>The GateLab app in a browser tab, served from R, with the object available at the console</td>
+<td>Desktop application</td>
+<td>Web application</td>
 <td>R, with interactive gating helpers</td>
 </tr>
 <tr>
-<td>Data object</td>
+<td>Data</td>
 <td>
-<code>SingleCellExperiment</code> (Bioconductor-native) or <code>GatingSet</code> (flowWorkspace)</td>
+<code>SingleCellExperiment</code> or <code>GatingSet</code>
+</td>
 <td>
-<code>.wsp</code> workspace</td>
-<td>cloud workspace</td>
-<td>
-<code>GatingSet</code> (flowWorkspace)</td>
+<code>.wsp</code> workspace and FCS files</td>
+<td>Cloud experiment</td>
+<td><code>GatingSet</code></td>
 </tr>
 <tr>
-<td>Cost / licence</td>
-<td>Free, MIT, open source</td>
+<td>Licence</td>
+<td>MIT, open source</td>
 <td>Commercial</td>
 <td>Commercial</td>
-<td>Free, open source</td>
+<td>Open source</td>
 </tr>
 <tr>
-<td>Flow / CyTOF</td>
-<td>Both (auto-detected)</td>
-<td>Flow-focused</td>
-<td>Both</td>
-<td>Flow-focused</td>
-</tr>
-<tr>
-<td>Gates persist in the object</td>
-<td>Yes — in <code>metadata()</code>, or in the <code>GatingSet</code>’s hierarchy and keywords; reload restores everything</td>
-<td>Workspace files</td>
-<td>Cloud workspace</td>
+<td>Gating stored in</td>
+<td>The object’s <code>metadata()</code>, or the <code>GatingSet</code>’s hierarchy and keywords</td>
+<td>Workspace file</td>
+<td>Cloud experiment</td>
 <td>
 <code>GatingSet</code> on disk</td>
 </tr>
 <tr>
 <td>Gate exchange</td>
-<td>Gating-ML 2.0 import and export (AND populations); FlowJo <code>.wsp</code> import</td>
+<td>Gating-ML 2.0 import and export; FlowJo workspace import and export</td>
 <td>
-<code>.wsp</code> / <code>.wspt</code> workspace formats</td>
+<code>.wsp</code> / <code>.wspt</code> workspaces</td>
 <td>Gating-ML 2.0 import and export</td>
 <td>
-<code>flowWorkspace</code> / <code>CytoML</code> ecosystem</td>
+<code>flowWorkspace</code> / <code>CytoML</code>
+</td>
+</tr>
+<tr>
+<td>Populations for the next step</td>
+<td>
+<code>colData</code> columns for <code>diffcyt</code>, <code>CATALYST</code> or any SCE tool; <code>GatingSet</code> nodes for flowWorkspace, openCyto and <code>ggcyto</code>
+</td>
+<td>Gated FCS files</td>
+<td>Gated FCS files</td>
+<td>
+<code>GatingSet</code> nodes</td>
 </tr>
 <tr>
 <td>Access for AI agents</td>
-<td>An MCP server: an agent reads the gating and proposes gates in the open session</td>
-<td>No MCP server documented</td>
-<td>No MCP server documented</td>
+<td>MCP server</td>
+<td>None documented</td>
+<td>None documented</td>
 <td>Scripted in R</td>
 </tr>
-<tr>
-<td>Downstream hand-off</td>
-<td>Populations → <code>colData</code> for <code>diffcyt</code> / <code>CATALYST</code> / any SCE tool, or → <code>GatingSet</code> nodes for flowWorkspace / openCyto / <code>ggcyto</code>
-</td>
-<td>Export gated FCS</td>
-<td>Export gated FCS</td>
-<td>
-<code>GatingSet</code> → downstream</td>
-</tr>
 </tbody>
 </table>
-<p>On gate exchange: GateLabR reads and writes Cytobank-compatible Gating-ML, so supported gate geometry and AND population trees can move between GateLabR and Cytobank, and it reads the gating strategy of a FlowJo workspace (<code>.wsp</code>). A population that excludes a gate is written with the schema’s <code>gating:use-as-complement</code> in the Cytobank format and through a NOT gate in the standard format, and both are read back, as is the <code>gating:complement</code> attribute GateLab wrote before; such a population has not been shown to cross to Cytobank. OR populations are not imported.</p>
-<p>On agents: an agent reaches the open tab through a relay on your computer, an MCP server kept in GateLab’s <code>tools/agent-mcp</code>, and <code>launchGatingApp(sce, agent = TRUE)</code> opens the tab connected to it. Its gates go through the same session as yours, and nothing is saved to the object until you save. What the agent reads (counts, histograms, medians, pictures of the plot) goes to the agent’s model provider; the object stays in your R session. In October 2026 we found no MCP server documented for FlowJo or Cytobank.</p>
+<p>A population that excludes a gate is written to Gating-ML with the schema’s <code>gating:use-as-complement</code> in the Cytobank form and through a NOT gate in the standard form, and both are read back. Such a population has not been tested in Cytobank. In October 2026 we found no MCP server documented for FlowJo or Cytobank.</p>
 <p>FlowJo is a trademark of Becton, Dickinson and Company. GateLabR is an independent project and is not affiliated with or endorsed by BD or FlowJo.</p>
-</div>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
-<p>GateLabR can be used either as an installed R package or straight from a clone.</p>
-<div class="section level3">
-<h3 id="option-a--install-as-a-package-recommended">Option A — install as a package (recommended)<a class="anchor" aria-label="anchor" href="#option-a--install-as-a-package-recommended"></a>
-</h3>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("remotes")            # if needed</span></span>
-<span><span class="co"># Bioconductor dependencies are resolved automatically; if you don't already</span></span>
-<span><span class="co"># have BiocManager, install it first: install.packages("BiocManager")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"david-priest/GateLabR"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://david-priest.github.io/GateLabR">GateLabR</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="op">)</span>        <span class="co"># or launchGatingApp(my_sce)</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="option-b--clone-and-run-from-source">Option B — clone and run from source<a class="anchor" aria-label="anchor" href="#option-b--clone-and-run-from-source"></a>
-</h3>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># 1. git clone https://github.com/david-priest/GateLabR.git</span></span>
-<span><span class="co"># 2. From an R session, install dependencies once (CRAN + Bioconductor):</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"path/to/GateLabR/install_dependencies.R"</span><span class="op">)</span></span>
-<span><span class="co"># 3. Source the launcher and run (see Quick start):</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"path/to/GateLabR/launch.R"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Dependencies (installed automatically by Option A, or by <code>install_dependencies.R</code> for Option B):</p>
-<ul>
-<li>
-<strong>CRAN:</strong> <code>shiny</code>, <code>DT</code>, <code>jsonlite</code>, <code>base64enc</code>, <code>uuid</code>, <code>sp</code>, <code>gridSVG</code>, <code>png</code>, <code>ggplot2</code>
-</li>
-<li>
-<strong>Bioconductor:</strong> <code>SingleCellExperiment</code>, <code>SummarizedExperiment</code>, <code>S4Vectors</code>, <code>flowCore</code>, <code>xml2</code>
-</li>
-</ul>
-<p>R ≥ 4.2 and Bioconductor ≥ 3.16 are recommended.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
-</h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Installed package:           Or from a clone:</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://david-priest.github.io/GateLabR">GateLabR</a></span><span class="op">)</span>              <span class="co"># source("path/to/GateLabR/launch.R")</span></span>
-<span></span>
-<span><span class="co"># Option A: launch and pass an existing SCE</span></span>
-<span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="va">my_sce</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Option B: launch with no SCE — the app scans the global environment</span></span>
-<span><span class="co">#           and lets you pick from any SingleCellExperiment objects present</span></span>
-<span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>The app opens in your default browser. <code><a href="reference/launchGatingApp.html">launchGatingApp()</a></code> is the single entry point and starts the shared React interface. With shiny 1.14 or later the call returns at once and the prompt is free while the tab is open (the app is serviced while R is idle); <code><a href="reference/gatelabStop.html">gatelabStop()</a></code> stops it. A change to the object at the console while the app runs is kept: the app refuses its next save until <code>gatelabSync("my_sce")</code> hands it the console’s object. With an older shiny the call blocks until the app is stopped. The three-column layout is:</p>
-<table class="table">
-<colgroup>
-<col width="40%">
-<col width="60%">
-</colgroup>
-<thead><tr>
-<th>Panel</th>
-<th>Content</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>Left</td>
-<td>SCE samples and workspace / Gating-ML / FCS actions</td>
-</tr>
-<tr>
-<td>Centre</td>
-<td>Interactive plot (tabs: Gating | Strategy | Illustration | Layout | Plotting | Division | Statistics | Metadata | Panel | Scales | Compensation)</td>
-</tr>
-<tr>
-<td>Right</td>
-<td>Gates list, population tree, bulk-rename controls</td>
-</tr>
-</tbody>
-</table>
-<div class="section level3">
-<h3 id="typical-workflow">Typical workflow<a class="anchor" aria-label="anchor" href="#typical-workflow"></a>
-</h3>
-<ol style="list-style-type: decimal">
-<li>
-<p>Get your events into the app, either way:</p>
-<ul>
-<li>Load an existing <code>SingleCellExperiment</code> — e.g. from CATALYST <code>prepData()</code> (CyTOF) or one you’ve built from <code>flowCore</code> / your own pipeline.</li>
-</ul>
-</li>
-<li><p>Call <code>launchGatingApp(sce)</code>, or call <code><a href="reference/launchGatingApp.html">launchGatingApp()</a></code> to use the first SCE already loaded in your global environment.</p></li>
-<li><p>Draw gates on the central plot; the gate list and population tree update live.</p></li>
-<li><p>Build populations by referencing one or more gates; multiple references use AND logic.</p></li>
-<li><p>Export results for downstream work — populations as new <code>colData</code> columns on the SCE (<code>Export Population</code>, e.g. for <code>diffcyt</code>, <code>CATALYST</code>, or any SCE-aware analysis), or gated events back out as <code>.fcs</code>.</p></li>
-<li>
-<p>Press <code>Save to SCE</code>. Besides the workspace this stores which events every population holds, for every hierarchy, so the whole tree can be read in R:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/gatelabMemberships.html">gatelabHierarchy</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>                    <span class="co"># one row per population: parent, depth, path, gates, count</span></span>
-<span><span class="va">members</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gatelabMemberships.html">gatelabPopulations</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>       <span class="co"># logical matrix, events × populations</span></span>
-<span><span class="va">sce</span><span class="op">$</span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gatelabMemberships.html">gatelabLeafPopulation</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>   <span class="co"># each event's deepest population, or "ungated"</span></span></code></pre></div>
-<p>These refuse to read memberships that are behind the workspace (gates changed after the last explicit save) unless <code>allow_stale = TRUE</code>; press <code>Save to SCE</code> again to refresh them. The save also gives every event an id in <code>colData(sce)$gatelab_event_id</code>, and the memberships are read back through it, so they follow the events through a reorder or a subset. Events the saved object did not hold, such as those added by <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind()</a></code>, have no membership, and reading is refused rather than guessed. A population the tree a file is gated under has no counterpart for is not evaluated for that file: its events are <code>NA</code> in it, not <code>FALSE</code>, in the saved memberships and in an exported <code>colData</code> column alike. The save, the export and each read that returns such an <code>NA</code> warn, naming the file and the population.</p>
-</li>
-<li><p>Save the SCE (e.g. <code>saveRDS(sce, "gated.rds")</code>) — the workspace is embedded in <code>metadata()</code> and reloaded next time.</p></li>
-</ol>
-</div>
-</div>
-<div class="section level2">
-<h2 id="data-persistence">Data persistence<a class="anchor" aria-label="anchor" href="#data-persistence"></a>
-</h2>
-<p>GateLabR stores its canonical workspace and host provenance inside the SCE:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_workspace</span></span>
-<span><span class="co">#&gt; revisioned GateLab workspace JSON (gates, populations, scales and settings)</span></span>
-<span></span>
-<span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_workspace</span><span class="op">$</span><span class="va">memberships</span></span>
-<span><span class="co">#&gt; every population's membership as a packed bitset, with the hierarchy tables,</span></span>
-<span><span class="co">#&gt; written by "Save to SCE"; read with gatelabPopulations() and friends</span></span>
-<span></span>
-<span><span class="fu">colData</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_event_id</span></span>
-<span><span class="co">#&gt; each event's id, written by "Save to SCE"; it ties the stored memberships to their</span></span>
-<span><span class="co">#&gt; events. cbind() needs it on both objects: give the other object the column as NA</span></span>
-<span><span class="co">#&gt; (other$gatelab_event_id &lt;- NA_real_) rather than dropping it from the saved one,</span></span>
-<span><span class="co">#&gt; and the saved events read again once the combined object is subset back to them.</span></span>
-<span></span>
-<span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelabr_compensation</span></span>
-<span><span class="co">#&gt; compensation profiles, assay bindings, revisions and provenance</span></span>
-<span></span>
-<span><span class="fu">rowData</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelabr_label</span></span>
-<span><span class="co">#&gt; optional Panel-tab display-name overrides</span></span>
-<span></span>
-<span><span class="fu">metadata</span><span class="op">(</span><span class="va">sce</span><span class="op">)</span><span class="op">$</span><span class="va">gatelab_palettes</span></span>
-<span><span class="co">#&gt; optional: a named colour vector per colData column, used by "Colour by"</span></span></code></pre></div>
-<p>The established <code>metadata(sce)$gating_workspace</code> mirror remains available for compatibility with the previous GateLabR interface. It carries each gate’s coordinate space and transforms, and GateLabR reads it only when the canonical record above is absent.</p>
-</div>
-<div class="section level2">
-<h2 id="file-formats-supported">File formats supported<a class="anchor" aria-label="anchor" href="#file-formats-supported"></a>
-</h2>
-<ul>
-<li>
-<strong>Input:</strong> <code>SingleCellExperiment</code> assays, Cytobank Gating-ML 2.0 XML and FlowJo workspaces (<code>.wsp</code>).</li>
-<li>
-<strong>Output:</strong> FCS, Gating-ML 2.0 (Cytobank-compatible <em>or</em> standard re-importable), SCE <code>.rds</code> / <code>.qs2</code> (with embedded workspace and assays), per-population colData columns, CSV statistics, SVG / PDF / PNG figures.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="related">Related<a class="anchor" aria-label="anchor" href="#related"></a>
-</h2>
-<p><strong><a href="https://github.com/david-priest/figtracer" class="external-link">figtracer</a></strong> — a plain-text, git-tracked electronic lab notebook (ELN) for reproducible bioinformatics: it threads the figures your R / Python analysis produces into living, provenance-tracked lab notes. GateLabR gates your cells; figtracer keeps the resulting figures and analysis as a reproducible written record. Together they cover the single-cell / cytometry workflow from gating to lab notebook.</p>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>If you use GateLabR in published work, please cite the Zenodo archive:</p>
 <blockquote>
-<p>Priest, D. G. (2026). <em>GateLabR: Interactive manual gating for SingleCellExperiment objects.</em> Version 1.0.0. Zenodo. <a href="https://doi.org/10.5281/zenodo.20404387" class="external-link uri">https://doi.org/10.5281/zenodo.20404387</a></p>
+<p>Priest, D. G. <em>GateLabR: Interactive manual gating for SingleCellExperiment objects.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20404386" class="external-link uri">https://doi.org/10.5281/zenodo.20404386</a></p>
 </blockquote>
-<p>BibTeX:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co">@software{priest_gatelabr_2026,</span></span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co">@software{priest_gatelabr,</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">  author    = {Priest, David G.},</span></span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">  title     = {GateLabR: Interactive manual gating for SingleCellExperiment objects},</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">  year      = {2026},</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">  version   = {1.0.0},</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">  doi       = {10.5281/zenodo.20404387},</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">  url       = {https://github.com/david-priest/GateLabR},</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">  publisher = {Zenodo}</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
-<p>GitHub’s “Cite this repository” button (powered by <a href="CITATION.cff"><code>CITATION.cff</code></a>) renders formatted citations in several styles.</p>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">  doi       = {10.5281/zenodo.20404386},</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">  url       = {https://github.com/david-priest/GateLabR},</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">  publisher = {Zenodo}</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
+<p>The DOI 10.5281/zenodo.20404386 refers to every version of GateLabR, and each version’s record on Zenodo has a DOI of its own. GitHub’s “Cite this repository” button gives the citation from <a href="CITATION.cff"><code>CITATION.cff</code></a> in several styles.</p>
 </div>
 <div class="section level2">
-<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
+<h2 id="licence">Licence<a class="anchor" aria-label="anchor" href="#licence"></a>
 </h2>
-<p>MIT — see <a href="LICENSE.html"><code>LICENSE.md</code></a>.</p>
+<p>MIT; see <a href="LICENSE.html"><code>LICENSE.md</code></a>. The embedded GateLab application is MIT-licensed as well.</p>
 </div>
 <div class="section level2">
 <h2 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>
 </h2>
-<p>GateLabR is developed in the <a href="https://www.ifrec.osaka-u.ac.jp/" class="external-link">Wing Lab</a> at the Immunology Frontier Research Center (IFReC), Osaka University.</p>
-<p>Built on top of the Bioconductor stack (<code>SingleCellExperiment</code>, <code>SummarizedExperiment</code>, <code>flowCore</code>), the <a href="https://shiny.posit.co/" class="external-link">Shiny</a> web framework, and <a href="https://d3js.org/" class="external-link">D3.js</a> for the interactive plot.</p>
+<p>GateLabR is developed in the <a href="https://www.ifrec.osaka-u.ac.jp/" class="external-link">Wing Lab</a>, Osaka University. It is built on the Bioconductor packages <code>SingleCellExperiment</code>, <code>SummarizedExperiment</code> and <code>flowCore</code>, the <a href="https://shiny.posit.co/" class="external-link">Shiny</a> web framework, and the GateLab application, whose plots are drawn with <a href="https://d3js.org/" class="external-link">D3.js</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="issues-and-contributions">Issues and contributions<a class="anchor" aria-label="anchor" href="#issues-and-contributions"></a>
+<h2 id="related">Related<a class="anchor" aria-label="anchor" href="#related"></a>
 </h2>
-<p>If you run into a bug, or there’s a feature you’d find useful, please <a href="https://github.com/david-priest/GateLabR/issues" class="external-link">open an issue</a> or get in touch — I’m happy to take a look and would be glad to implement it.</p>
-<p><strong>A note on compensation:</strong> embedded-<code>$SPILLOVER</code> compensation has been validated on conventional fluorescence data from a BD FACSAria III / FACSymphony S6, with compensated values matching <code><a href="https://rdrr.io/pkg/flowCore/man/compensation-class.html" class="external-link">flowCore::compensate</a></code>. It has not yet been exercised on embedded matrices from other vendors’ acquisition software; the matrix is read vendor-agnostically (<code><a href="https://rdrr.io/pkg/flowCore/man/flowFrame-class.html" class="external-link">flowCore::spillover</a></code>), so if compensation looks wrong for a given file please send me its channel names and spillover keyword and I’ll take a look.</p>
+<p><a href="https://github.com/david-priest/figtracer" class="external-link">figtracer</a>, developed in the same lab, is a plain-text lab notebook kept in git that places the figures an R or Python analysis produces into lab notes with their provenance.</p>
+</div>
+<div class="section level2">
+<h2 id="issues">Issues<a class="anchor" aria-label="anchor" href="#issues"></a>
+</h2>
+<p>Bug reports and feature requests are welcome as <a href="https://github.com/david-priest/GateLabR/issues" class="external-link">GitHub issues</a>. For a compensation problem, please include the channel names and the spillover matrix of the file.</p>
 </div>
 
   </main><aside class="col-md-3"><div class="links">
