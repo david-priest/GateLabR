@@ -1,24 +1,24 @@
 {
-  "_CellInspector-DjpUE4u0.js": {
-    "file": "CellInspector-DjpUE4u0.js",
+  "_CellInspector-DTfRxC4S.js": {
+    "file": "CellInspector-DTfRxC4S.js",
     "name": "CellInspector",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
+      "_embed-Bly9r7od.js",
       "_cvwDecode-CKHzN2J_.js",
       "src/imaging/imageService.ts"
     ]
   },
-  "_LayoutTab-Dm8cYWXw.js": {
-    "file": "LayoutTab-Dm8cYWXw.js",
+  "_LayoutTab-Bl0GyF_H.js": {
+    "file": "LayoutTab-Bl0GyF_H.js",
     "name": "LayoutTab",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js"
+      "_embed-Bly9r7od.js"
     ],
     "dynamicImports": [
-      "_jspdf.es.min-BY1oRxmx.js",
-      "_jspdf.es.min-BY1oRxmx.js",
+      "_jspdf.es.min-BFE1wuKt.js",
+      "_jspdf.es.min-BFE1wuKt.js",
       "src/imaging/LayoutImageWall.tsx",
       "src/imaging/LayoutCellPanel.tsx"
     ]
@@ -27,18 +27,18 @@
     "file": "cvwDecode-CKHzN2J_.js",
     "name": "cvwDecode"
   },
-  "_embed-DE3p7Uql.js": {
-    "file": "embed-DE3p7Uql.js",
+  "_embed-Bly9r7od.js": {
+    "file": "embed-Bly9r7od.js",
     "name": "embed",
     "dynamicImports": [
       "node_modules/svg2pdf.js/dist/svg2pdf.es.min.js",
-      "_jspdf.es.min-BY1oRxmx.js",
-      "_jspdf.es.min-BY1oRxmx.js",
+      "_jspdf.es.min-BFE1wuKt.js",
+      "_jspdf.es.min-BFE1wuKt.js",
       "src/ui/CompensationTab.tsx",
       "src/ui/TitrationWorkspace.tsx",
-      "_LayoutTab-Dm8cYWXw.js",
+      "_LayoutTab-Bl0GyF_H.js",
       "src/imaging/CellHoverProbe.tsx",
-      "_CellInspector-DjpUE4u0.js",
+      "_CellInspector-DTfRxC4S.js",
       "src/imaging/CellMarker.tsx",
       "src/imaging/ImagesTab.tsx",
       "src/imaging/PlotThumbnails.tsx",
@@ -51,12 +51,12 @@
       "src/imaging/attach.ts"
     ]
   },
-  "_jspdf.es.min-BY1oRxmx.js": {
-    "file": "jspdf.es.min-BY1oRxmx.js",
+  "_jspdf.es.min-BFE1wuKt.js": {
+    "file": "jspdf.es.min-BFE1wuKt.js",
     "name": "jspdf.es.min",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js"
+      "_embed-Bly9r7od.js"
     ],
     "dynamicImports": [
       "node_modules/html2canvas/dist/html2canvas.esm.js",
@@ -68,21 +68,21 @@
     "file": "plotGeometry-CJtfGMFK.js",
     "name": "plotGeometry"
   },
-  "_spilloverEstimate-BWFwderd.js": {
-    "file": "spilloverEstimate-BWFwderd.js",
+  "_spilloverEstimate-3IV-IBor.js": {
+    "file": "spilloverEstimate-3IV-IBor.js",
     "name": "spilloverEstimate",
     "imports": [
-      "_embed-DE3p7Uql.js"
+      "_embed-Bly9r7od.js"
     ]
   },
   "node_modules/canvg/lib/index.es.js": {
-    "file": "index.es-Cz08damE.js",
+    "file": "index.es-DSUw36YR.js",
     "name": "index.es",
     "src": "node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
-      "_jspdf.es.min-BY1oRxmx.js"
+      "_embed-Bly9r7od.js",
+      "_jspdf.es.min-BFE1wuKt.js"
     ]
   },
   "node_modules/dompurify/dist/purify.es.mjs": {
@@ -98,13 +98,13 @@
     "isDynamicEntry": true
   },
   "node_modules/svg2pdf.js/dist/svg2pdf.es.min.js": {
-    "file": "svg2pdf.es.min-BlH0nP7q.js",
+    "file": "svg2pdf.es.min-Ccohxnty.js",
     "name": "svg2pdf.es.min",
     "src": "node_modules/svg2pdf.js/dist/svg2pdf.es.min.js",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
-      "_jspdf.es.min-BY1oRxmx.js"
+      "_embed-Bly9r7od.js",
+      "_jspdf.es.min-BFE1wuKt.js"
     ]
   },
   "src/embed.ts": {
@@ -113,71 +113,71 @@
     "src": "src/embed.ts",
     "isEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js"
+      "_embed-Bly9r7od.js"
     ]
   },
   "src/imaging/CellHoverProbe.tsx": {
-    "file": "CellHoverProbe-DBilnzHw.js",
+    "file": "CellHoverProbe-CEPKH9eI.js",
     "name": "CellHoverProbe",
     "src": "src/imaging/CellHoverProbe.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
+      "_embed-Bly9r7od.js",
       "_plotGeometry-CJtfGMFK.js"
     ]
   },
   "src/imaging/CellMarker.tsx": {
-    "file": "CellMarker-HBwczXvB.js",
+    "file": "CellMarker-B0V8kxM2.js",
     "name": "CellMarker",
     "src": "src/imaging/CellMarker.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
+      "_embed-Bly9r7od.js",
       "_plotGeometry-CJtfGMFK.js"
     ]
   },
   "src/imaging/ImagesTab.tsx": {
-    "file": "ImagesTab-DvZVppqv.js",
+    "file": "ImagesTab-DE1Wp9cK.js",
     "name": "ImagesTab",
     "src": "src/imaging/ImagesTab.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
-      "_CellInspector-DjpUE4u0.js",
+      "_embed-Bly9r7od.js",
+      "_CellInspector-DTfRxC4S.js",
       "_cvwDecode-CKHzN2J_.js"
     ]
   },
   "src/imaging/LayoutCellPanel.tsx": {
-    "file": "LayoutCellPanel-L3YaTBOQ.js",
+    "file": "LayoutCellPanel-DIX29zEt.js",
     "name": "LayoutCellPanel",
     "src": "src/imaging/LayoutCellPanel.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
+      "_embed-Bly9r7od.js",
       "_cvwDecode-CKHzN2J_.js",
       "src/imaging/LayoutImageWall.tsx",
-      "_LayoutTab-Dm8cYWXw.js"
+      "_LayoutTab-Bl0GyF_H.js"
     ]
   },
   "src/imaging/LayoutImageWall.tsx": {
-    "file": "LayoutImageWall-CyYhIhUV.js",
+    "file": "LayoutImageWall-BXFxOU0e.js",
     "name": "LayoutImageWall",
     "src": "src/imaging/LayoutImageWall.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
+      "_embed-Bly9r7od.js",
       "_cvwDecode-CKHzN2J_.js",
-      "_LayoutTab-Dm8cYWXw.js"
+      "_LayoutTab-Bl0GyF_H.js"
     ]
   },
   "src/imaging/PlotThumbnails.tsx": {
-    "file": "PlotThumbnails-B0wTyGH1.js",
+    "file": "PlotThumbnails-BrZUmXZT.js",
     "name": "PlotThumbnails",
     "src": "src/imaging/PlotThumbnails.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
-      "_CellInspector-DjpUE4u0.js",
+      "_embed-Bly9r7od.js",
+      "_CellInspector-DTfRxC4S.js",
       "_cvwDecode-CKHzN2J_.js",
       "_plotGeometry-CJtfGMFK.js"
     ]
@@ -198,26 +198,26 @@
     "isDynamicEntry": true
   },
   "src/ui/CompensationTab.tsx": {
-    "file": "CompensationTab-MmcpaU70.js",
+    "file": "CompensationTab-BgQtKFSJ.js",
     "name": "CompensationTab",
     "src": "src/ui/CompensationTab.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
-      "_spilloverEstimate-BWFwderd.js"
+      "_embed-Bly9r7od.js",
+      "_spilloverEstimate-3IV-IBor.js"
     ],
     "dynamicImports": [
-      "_jspdf.es.min-BY1oRxmx.js"
+      "_jspdf.es.min-BFE1wuKt.js"
     ]
   },
   "src/ui/TitrationWorkspace.tsx": {
-    "file": "TitrationWorkspace-BnzQSFu4.js",
+    "file": "TitrationWorkspace-DJjVlFBl.js",
     "name": "TitrationWorkspace",
     "src": "src/ui/TitrationWorkspace.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_embed-DE3p7Uql.js",
-      "_spilloverEstimate-BWFwderd.js"
+      "_embed-Bly9r7od.js",
+      "_spilloverEstimate-3IV-IBor.js"
     ]
   },
   "style.css": {
