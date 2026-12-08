@@ -21,9 +21,11 @@ package_readme <- function() {
 }
 
 readme_gatingml_feature <- function(readme) {
-  start <- grep("Gating-ML 2.0 import / export", readme, fixed = TRUE)
+  # The README lists its features as one-line bullets; the Gating-ML one runs to the next bullet,
+  # blank line or heading.
+  start <- grep("^- Gating-ML 2.0 import and export", readme)
   testthat::expect_length(start, 1L)
-  following <- grep("^- \\*\\*", readme)
+  following <- grep("^- |^$|^#", readme)
   end <- min(c(following[following > start], length(readme) + 1L)) - 1L
   paste(readme[start:end], collapse = " ")
 }
@@ -107,7 +109,7 @@ test_that("the README and DESCRIPTION describe populations that may exclude a ga
 
   readme <- package_readme()
   expect_false(any(grepl("Positive AND", readme, fixed = TRUE)))
-  start <- grep("^- \\*\\*Population trees\\.\\*\\*", readme)
+  start <- grep("^- Population trees:", readme)
   expect_length(start, 1L)
   expect_match(readme[[start]], "exclude a gate (NOT)", fixed = TRUE)
 
