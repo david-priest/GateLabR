@@ -1,7 +1,7 @@
-import { u as $e, r, j as t, G as ie, av as St, au as vt, aw as Rt, cI as Pt } from "./embed-DE3p7Uql.js";
-import { o as Lt, u as At, d as Et } from "./CellInspector-DjpUE4u0.js";
-import { N as It } from "./cvwDecode-CKHzN2J_.js";
-const Tt = "#7b9bc8", Dt = "rgba(47, 111, 228, 0.22)", Kt = "rgba(255, 255, 255, 0.6)", zt = "#2f6fe4";
+import { u as $e, r, j as t, G as ie, ao as St, an as vt, ap as Rt, dj as Pt } from "./embed-Bly9r7od.js";
+import { o as Lt, u as At, d as Et } from "./CellInspector-DTfRxC4S.js";
+import { N as Tt } from "./cvwDecode-CKHzN2J_.js";
+const Dt = "#7b9bc8", It = "rgba(47, 111, 228, 0.22)", Kt = "rgba(255, 255, 255, 0.6)", zt = "#2f6fe4";
 function Ft({ histogram: i, label: g, inView: a, range: w, onRange: m, width: c = 220, height: h = 40 }) {
   const { t: M } = $e(), W = r.useRef(null), [K, N] = r.useState(null), S = r.useRef(null), C = (f) => (f - i.lo) / (i.hi - i.lo) * c, v = (f) => i.lo + Math.max(0, Math.min(c, f)) / c * (i.hi - i.lo);
   r.useEffect(() => {
@@ -13,14 +13,14 @@ function Ft({ histogram: i, label: g, inView: a, range: w, onRange: m, width: c 
     if (!b) return;
     b.setTransform(d, 0, 0, d, 0, 0), b.clearRect(0, 0, c, h);
     const Y = i.counts.length, o = c / Y;
-    b.fillStyle = Tt;
+    b.fillStyle = Dt;
     for (let E = 0; E < Y; E++) {
       const z = i.peak > 0 ? i.counts[E] / i.peak * (h - 2) : 0;
       z > 0 && b.fillRect(E * o, h - z, Math.max(1, o - 0.5), z);
     }
     if (a) {
       const E = C(Math.min(a[0], a[1])), z = C(Math.max(a[0], a[1]));
-      b.fillStyle = Dt, b.fillRect(E, 0, Math.max(2, z - E), h);
+      b.fillStyle = It, b.fillRect(E, 0, Math.max(2, z - E), h);
     }
     const l = K ?? w;
     if (l) {
@@ -28,9 +28,9 @@ function Ft({ histogram: i, label: g, inView: a, range: w, onRange: m, width: c 
       b.fillStyle = Kt, b.fillRect(0, 0, E, h), b.fillRect(z, 0, c - z, h), b.strokeStyle = zt, b.lineWidth = 1, b.beginPath(), b.moveTo(E + 0.5, 0), b.lineTo(E + 0.5, h), b.moveTo(z - 0.5, 0), b.lineTo(z - 0.5, h), b.stroke();
     }
   }, [i, a, w, K, c, h]);
-  const I = (f) => f.clientX - f.currentTarget.getBoundingClientRect().left, X = (f) => {
+  const T = (f) => f.clientX - f.currentTarget.getBoundingClientRect().left, X = (f) => {
     if (f.button !== 0) return;
-    const d = I(f);
+    const d = T(f);
     S.current = [d, d], N([v(d), v(d)]);
     const b = f.currentTarget;
     if (typeof b.setPointerCapture == "function")
@@ -40,12 +40,12 @@ function Ft({ histogram: i, label: g, inView: a, range: w, onRange: m, width: c 
       }
   }, j = (f) => {
     if (!S.current) return;
-    const d = I(f);
+    const d = T(f);
     S.current = [S.current[0], d], N([v(S.current[0]), v(d)]);
   }, P = (f) => {
     const d = S.current;
     if (S.current = null, N(null), !d) return;
-    const b = I(f);
+    const b = T(f);
     if (Math.abs(b - d[0]) < 3) {
       m(null);
       return;
@@ -129,9 +129,9 @@ function Gt(i, g, a) {
   const m = Float64Array.from(w).sort();
   return { n: m.length, q1: Fe(m, 0.25), median: Fe(m, 0.5), q3: Fe(m, 0.75) };
 }
-const ve = "__class__", qe = 4, st = 2, Ut = 6, Bt = It, Ot = r.memo(function({ service: g, fileKey: a, sampleId: w, eventIndex: m, spec: c, size: h, pinned: M, onPin: W, onOpen: K, label: N, colour: S = null, picked: C = !1, onPick: v }) {
+const ve = "__class__", qe = 4, st = 2, Ut = 6, Bt = Tt, Ot = r.memo(function({ service: g, fileKey: a, sampleId: w, eventIndex: m, spec: c, size: h, pinned: M, onPin: W, onOpen: K, label: N, colour: S = null, picked: C = !1, onPick: v }) {
   var f;
-  const { t: I } = $e(), X = At(g, a, m, c, "batch"), j = ((f = X.result) == null ? void 0 : f.kind) === "image" ? X.result.image : null, P = r.useRef(null);
+  const { t: T } = $e(), X = At(g, a, m, c, "batch"), j = ((f = X.result) == null ? void 0 : f.kind) === "image" ? X.result.image : null, P = r.useRef(null);
   return r.useEffect(() => {
     if (!(j != null && j.composite) || !P.current) return;
     const d = j.cols * j.aspect, b = Math.min(h / d, h / j.rows);
@@ -172,8 +172,8 @@ const ve = "__class__", qe = 4, st = 2, Ut = 6, Bt = It, Ot = r.memo(function({ 
             className: "gl-wall-tile-pick" + (C ? " is-picked" : ""),
             role: "checkbox",
             "aria-checked": C,
-            "aria-label": I(C ? "Unpick" : "Pick"),
-            title: I(C ? "Unpick" : "Pick"),
+            "aria-label": T(C ? "Unpick" : "Pick"),
+            title: T(C ? "Unpick" : "Pick"),
             onClick: (d) => {
               d.stopPropagation(), v(m, d.shiftKey ? "range" : "toggle");
             },
@@ -200,7 +200,7 @@ function _t({
   populations: S,
   onChoosePopulation: C,
   excludedMask: v = null,
-  parentName: I = null,
+  parentName: T = null,
   onSendToLayout: X,
   classOf: j,
   classes: P,
@@ -218,7 +218,7 @@ function _t({
   r.useEffect(() => {
     Le(!1);
   }, [N]);
-  const Ue = Pe && !!v && !!I, B = Ue ? v : w, Ae = Ue ? l("{parent} without {population}", { parent: I ?? "", population: m }) : m, [Be, it] = ie("images.wallCount", 48), [ke, pe] = ie("images.range", null), le = a && F && F !== ve ? a.sample.channels.findIndex((e) => e.key === F) : -1, ct = le >= 0 && a ? a.sample.channels[le] : null, J = r.useMemo(() => a && le >= 0 ? a.sample.displayColumn(le) : null, [a, le]), [rt, ut] = ie("images.histKey", ""), xe = a ? le >= 0 ? le : Math.max(0, a.sample.channels.findIndex((e) => e.key === rt)) : -1, Q = xe >= 0 && a ? a.sample.channels[xe] : null, Oe = Q ? Q.label ?? Q.key : "", Z = r.useMemo(() => a && xe >= 0 ? a.sample.displayColumn(xe) : null, [a, xe]), L = Z && Q && ke && ke.key === Q.key ? [ke.lo, ke.hi] : null, [we, q] = r.useState(() => /* @__PURE__ */ new Set()), [re, Ee] = r.useState(""), ne = r.useRef(null);
+  const Ue = Pe && !!v && !!T, B = Ue ? v : w, Ae = Ue ? l("{parent} without {population}", { parent: T ?? "", population: m }) : m, [Be, it] = ie("images.wallCount", 48), [ke, pe] = ie("images.range", null), le = a && F && F !== ve ? a.sample.channels.findIndex((e) => e.key === F) : -1, ct = le >= 0 && a ? a.sample.channels[le] : null, J = r.useMemo(() => a && le >= 0 ? a.sample.displayColumn(le) : null, [a, le]), [rt, ut] = ie("images.histKey", ""), xe = a ? le >= 0 ? le : Math.max(0, a.sample.channels.findIndex((e) => e.key === rt)) : -1, Q = xe >= 0 && a ? a.sample.channels[xe] : null, Oe = Q ? Q.label ?? Q.key : "", Z = r.useMemo(() => a && xe >= 0 ? a.sample.displayColumn(xe) : null, [a, xe]), L = Z && Q && ke && ke.key === Q.key ? [ke.lo, ke.hi] : null, [we, q] = r.useState(() => /* @__PURE__ */ new Set()), [re, Ee] = r.useState(""), ne = r.useRef(null);
   r.useEffect(() => {
     q(/* @__PURE__ */ new Set()), ne.current = null;
   }, [a == null ? void 0 : a.id, B]);
@@ -231,27 +231,27 @@ function _t({
     if (!P || !j) return null;
     const n = j(e);
     return n === null ? null : ((s = P[n]) == null ? void 0 : s.colour) ?? null;
-  }, T = (a == null ? void 0 : a.images) ?? null, A = (c == null ? void 0 : c.display) ?? (T == null ? void 0 : T.display) ?? null, se = (c == null ? void 0 : c.exposure) ?? 1, he = (c == null ? void 0 : c.outline) ?? !1, Ce = Lt(he, T), [me, Ie] = r.useState(null);
+  }, D = (a == null ? void 0 : a.images) ?? null, A = (c == null ? void 0 : c.display) ?? (D == null ? void 0 : D.display) ?? null, se = (c == null ? void 0 : c.exposure) ?? 1, he = (c == null ? void 0 : c.outline) ?? !1, Ce = Lt(he, D), [me, Te] = r.useState(null);
   r.useEffect(() => {
-    if (!g || !a || !T || !i) return;
+    if (!g || !a || !D || !i) return;
     const e = g.knownInfo(a.id);
     if (e) {
-      Ie({ id: a.id, info: e, error: null });
+      Te({ id: a.id, info: e, error: null });
       return;
     }
     let n = !0;
     return g.info(a.id).then(
       (s) => {
-        n && Ie({ id: a.id, info: s, error: null });
+        n && Te({ id: a.id, info: s, error: null });
       },
       (s) => {
-        n && Ie({ id: a.id, info: null, error: s instanceof Error ? s.message : String(s) });
+        n && Te({ id: a.id, info: null, error: s instanceof Error ? s.message : String(s) });
       }
     ), () => {
       n = !1;
     };
-  }, [g, a, T, i]);
-  const O = me && a && me.id === a.id ? me.info : null, Xe = me && a && me.id === a.id ? me.error : null, ht = r.useMemo(() => !A || !O ? null : { display: A, scale: O.scale, exposure: se, hop: Bt, composite: !0, channels: [], ...Ce ? { outline: Ce } : {} }, [A, O, se, he, T]), { events: p, inPopulation: Te, all: Ye } = r.useMemo(() => {
+  }, [g, a, D, i]);
+  const O = me && a && me.id === a.id ? me.info : null, Xe = me && a && me.id === a.id ? me.error : null, ht = r.useMemo(() => !A || !O ? null : { display: A, scale: O.scale, exposure: se, hop: Bt, composite: !0, channels: [], ...Ce ? { outline: Ce } : {} }, [A, O, se, he, D]), { events: p, inPopulation: De, all: Ye } = r.useMemo(() => {
     if (!a || !O) return { events: new Int32Array(0), inPopulation: 0, all: new Int32Array(0) };
     const e = a.sample.fcs.nEvents, n = O.hasImage;
     let s = 0, y = 0;
@@ -278,7 +278,7 @@ function _t({
       k === null || k < 0 || k >= s.length || (s[k]++, y++);
     }
     return { counts: s, total: y };
-  }, [o, G, P, j, a, O, B]), [Qe, mt] = r.useState(""), _ = r.useMemo(() => !o || o.sizes.length === 0 ? [] : o.sizes.map((e) => ({ ...e, ...Gt(e.values, p, o.objectCount) })), [o, p]), De = (e, n) => {
+  }, [o, G, P, j, a, O, B]), [Qe, mt] = r.useState(""), _ = r.useMemo(() => !o || o.sizes.length === 0 ? [] : o.sizes.map((e) => ({ ...e, ...Gt(e.values, p, o.objectCount) })), [o, p]), Ie = (e, n) => {
     const s = ne.current;
     q((y) => {
       if (n === "replace") return /* @__PURE__ */ new Set([e]);
@@ -322,12 +322,12 @@ function _t({
     }
     const s = ze(e), y = { x0: Math.min(n.x, s.x), y0: Math.min(n.y, s.y), x1: Math.max(n.x, s.x), y1: Math.max(n.y, s.y) }, u = n.mode;
     Me(null), Ke.current = !0;
-    const k = Ut, R = [], $ = Math.max(0, Math.floor((y.x0 - k) / D)), x = Math.min(U - 1, Math.floor((y.x1 - k) / D)), H = Math.max(0, Math.floor((y.y0 - k) / D)), Nt = Math.min(Ne - 1, Math.floor((y.y1 - k) / D));
+    const k = Ut, R = [], $ = Math.max(0, Math.floor((y.x0 - k) / I)), x = Math.min(U - 1, Math.floor((y.x1 - k) / I)), H = Math.max(0, Math.floor((y.y0 - k) / I)), Nt = Math.min(Ne - 1, Math.floor((y.y1 - k) / I));
     for (let ge = H; ge <= Nt; ge++) {
-      const fe = k + ge * D;
+      const fe = k + ge * I;
       if (!(y.y1 < fe || y.y0 > fe + te))
         for (let oe = $; oe <= x; oe++) {
-          const lt = k + oe * D;
+          const lt = k + oe * I;
           if (y.x1 < lt || y.x0 > lt + te) continue;
           const nt = ge * U + oe;
           nt < p.length && R.push(p[nt]);
@@ -345,8 +345,8 @@ function _t({
     }), ne.current = R[R.length - 1]);
   }, xt = (e) => {
     Ke.current && (Ke.current = !1, e.stopPropagation(), e.preventDefault());
-  }, Ze = r.useRef(De);
-  Ze.current = De;
+  }, Ze = r.useRef(Ie);
+  Ze.current = Ie;
   const bt = r.useCallback((e, n) => Ze.current(e, n), []), de = r.useMemo(() => {
     if (we.size === 0) return [];
     const e = [];
@@ -363,9 +363,9 @@ function _t({
       s == null || s.disconnect(), e.removeEventListener("scroll", n);
     };
   }, [i]);
-  const D = te + qe, U = Math.max(1, Math.floor((ee.width + qe) / D)), Ne = Math.ceil(p.length / U), Ve = Math.max(0, Math.floor(ee.scrollTop / D) - st), et = Math.min(Ne, Math.ceil((ee.scrollTop + ee.height) / D) + st), tt = Ve * U, kt = Math.min(p.length, et * U), wt = (() => {
+  const I = te + qe, U = Math.max(1, Math.floor((ee.width + qe) / I)), Ne = Math.ceil(p.length / U), Ve = Math.max(0, Math.floor(ee.scrollTop / I) - st), et = Math.min(Ne, Math.ceil((ee.scrollTop + ee.height) / I) + st), tt = Ve * U, kt = Math.min(p.length, et * U), wt = (() => {
     if (!J || J !== Z || p.length === 0 || ee.height === 0) return null;
-    const e = Math.min(p.length - 1, Math.max(0, Math.floor(ee.scrollTop / D)) * U), n = Math.min(p.length - 1, Math.ceil((ee.scrollTop + ee.height) / D) * U - 1);
+    const e = Math.min(p.length - 1, Math.max(0, Math.floor(ee.scrollTop / I)) * U), n = Math.min(p.length - 1, Math.ceil((ee.scrollTop + ee.height) / I) * U - 1);
     return [J[p[e]], J[p[n]]];
   })(), jt = (e, n) => {
     var k;
@@ -378,7 +378,7 @@ function _t({
     if (!n.classList.contains("gl-wall-tile")) return;
     if (d && e.key === " ") {
       const y = Number(n.getAttribute("data-event"));
-      Number.isInteger(y) && (e.preventDefault(), De(y, e.shiftKey ? "range" : "toggle"));
+      Number.isInteger(y) && (e.preventDefault(), Ie(y, e.shiftKey ? "range" : "toggle"));
       return;
     }
     if (d && e.key === "Escape") {
@@ -396,7 +396,7 @@ function _t({
   const Mt = (e) => {
     !a || !A || h(a.id, { display: A.map((n) => n.slot === e ? { ...n, enabled: !n.enabled } : n), exposure: se, outline: he });
   };
-  return /* @__PURE__ */ t.jsx("section", { className: "gl-tab-panel gl-tab-fill gl-images-tab", "aria-label": l("Images"), children: !a || !T ? /* @__PURE__ */ t.jsx("div", { className: "gl-empty", children: l("No cell images are attached to the viewed file. Attach a .cvw from the Import menu.") }) : /* @__PURE__ */ t.jsxs(t.Fragment, { children: [
+  return /* @__PURE__ */ t.jsx("section", { className: "gl-tab-panel gl-tab-fill gl-images-tab", "aria-label": l("Images"), children: !a || !D ? /* @__PURE__ */ t.jsx("div", { className: "gl-empty", children: l("No cell images are attached to the viewed file. Attach a .cvw from the Import menu.") }) : /* @__PURE__ */ t.jsxs(t.Fragment, { children: [
     /* @__PURE__ */ t.jsxs("div", { className: "gl-images-toolbar", children: [
       S && S.length > 0 && C && /* @__PURE__ */ t.jsxs("label", { className: "gl-images-control", children: [
         /* @__PURE__ */ t.jsx("span", { children: l("Population") }),
@@ -410,7 +410,7 @@ function _t({
           ] }, e.id))
         ] })
       ] }),
-      v && I && /* @__PURE__ */ t.jsxs("span", { className: "gl-images-control gl-images-show", role: "group", "aria-label": l("Show"), children: [
+      v && T && /* @__PURE__ */ t.jsxs("span", { className: "gl-images-control gl-images-show", role: "group", "aria-label": l("Show"), children: [
         /* @__PURE__ */ t.jsx("button", { type: "button", className: "gl-chip", "aria-pressed": !Pe, onClick: () => Le(!1), children: l("In the population") }),
         /* @__PURE__ */ t.jsx(
           "button",
@@ -419,13 +419,13 @@ function _t({
             className: "gl-chip",
             "aria-pressed": Pe,
             onClick: () => Le(!0),
-            title: l("The cells of {parent} that this population's gate leaves out", { parent: I }),
+            title: l("The cells of {parent} that this population's gate leaves out", { parent: T }),
             children: l("Left out by its gate")
           }
         )
       ] }),
-      /* @__PURE__ */ t.jsx("span", { className: "gl-images-count", children: l(Te === 1 ? "1 cell in {population} · {shown} with images" : "{count} cells in {population} · {shown} with images", {
-        count: Te.toLocaleString(),
+      /* @__PURE__ */ t.jsx("span", { className: "gl-images-count", children: l(De === 1 ? "1 cell in {population} · {shown} with images" : "{count} cells in {population} · {shown} with images", {
+        count: De.toLocaleString(),
         population: Ae,
         shown: p.length.toLocaleString()
       }) }),
@@ -527,7 +527,7 @@ function _t({
                 populationName: Ae,
                 events: Array.from(p.subarray(0, e)),
                 imaged: p.length,
-                populationCount: Te,
+                populationCount: De,
                 sortKey: F,
                 sortLabel: F === ve ? f ?? l("Class") : n ? n.label ?? n.key : "",
                 sortDesc: ce,
@@ -633,7 +633,7 @@ function _t({
                       }),
                       display: A,
                       exposure: se,
-                      mask: T != null && T.mask ? { slot: T.mask.slot, fraction: T.mask.fraction } : null,
+                      mask: D != null && D.mask ? { slot: D.mask.slot, fraction: D.mask.fraction } : null,
                       outline: he
                     }));
                   },
@@ -830,7 +830,7 @@ function _t({
               style: { left: V.x0, top: V.y0, width: Math.max(1, V.x1 - V.x0), height: Math.max(1, V.y1 - V.y0) }
             }
           ),
-          /* @__PURE__ */ t.jsx("div", { style: { height: Ve * D } }),
+          /* @__PURE__ */ t.jsx("div", { style: { height: Ve * I } }),
           /* @__PURE__ */ t.jsx("div", { className: "gl-images-grid", style: { gridTemplateColumns: `repeat(${U}, ${te}px)`, gap: qe }, children: Array.from({ length: Math.max(0, kt - tt) }, (e, n) => {
             const s = p[tt + n];
             return /* @__PURE__ */ t.jsx(
@@ -853,7 +853,7 @@ function _t({
               s
             );
           }) }),
-          /* @__PURE__ */ t.jsx("div", { style: { height: Math.max(0, (Ne - et) * D) } })
+          /* @__PURE__ */ t.jsx("div", { style: { height: Math.max(0, (Ne - et) * I) } })
         ]
       }
     )
