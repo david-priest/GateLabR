@@ -599,6 +599,14 @@
   }
   if (output_existed) {
     output <- SummarizedExperiment::assay(sce, output_assay) + 0
+    # The new profile replaces whatever compensated the target samples before, so their events
+    # start from the source in every channel; a channel the new profile leaves out would
+    # otherwise keep the old profile's correction. Other samples keep theirs.
+    target_columns <- unlist(
+      partition$event_indices[target_positions],
+      use.names = FALSE
+    )
+    output[, target_columns] <- source[, target_columns, drop = FALSE]
   } else {
     output <- source + 0
   }
