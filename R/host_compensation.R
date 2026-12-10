@@ -657,6 +657,7 @@
     worker_count = worker_count,
     target_ids = target_ids,
     active_ids = active_ids,
+    sample_ids = .gatelabr_partition_sample_ids(partition),
     target_event_indices = target_event_indices,
     target_event_counts = target_event_counts,
     total_events = sum(as.double(target_event_counts)),
@@ -794,6 +795,7 @@
   md$gatelabr_assay_roles <- roles
   md$gatelabr_assay_revisions <- revisions
   md$gatelabr_compensation <- state
+  md <- .gatelabr_record_sample_ids(md, prepared$sample_ids)
   S4Vectors::metadata(sce) <- md
 
   list(
@@ -1047,6 +1049,7 @@
   md$gatelabr_assay_roles <- roles
   md$gatelabr_assay_revisions <- revisions
   md$gatelabr_compensation <- state
+  md <- .gatelabr_record_sample_ids(md, .gatelabr_partition_sample_ids(partition))
   S4Vectors::metadata(sce) <- md
 
   list(
