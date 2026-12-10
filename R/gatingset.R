@@ -422,9 +422,28 @@
   placed
 }
 
+# flowWorkspace adds a node of fixed indices only under a parent whose events it has computed,
+# and a gate added in this write has none yet: compute the topmost node on the way to `path`
+# that is not computed on every sample (recompute() takes its subtree with it).
+.gatelabr_gatingset_ensure_gated <- function(gs, path) {
+  if (identical(path, "root")) return(invisible(NULL))
+  samples <- flowWorkspace::sampleNames(gs)
+  parts <- strsplit(sub("^/", "", path), "/", fixed = TRUE)[[1]]
+  for (depth in seq_along(parts)) {
+    node <- paste0("/", paste(parts[seq_len(depth)], collapse = "/"))
+    gated <- vapply(samples, function(sample) isTRUE(flowWorkspace::gh_pop_is_gated(gs[[sample]], node)), logical(1))
+    if (!all(gated)) {
+      flowWorkspace::recompute(gs, node)
+      break
+    }
+  }
+  invisible(NULL)
+}
+
 # Add a node: per-sample indices, or per-sample gates (one gate when every sample's is the same).
 .gatelabr_gatingset_add <- function(gs, parent, name, gates = NULL, indices = NULL, negated = FALSE) {
   if (!is.null(indices)) {
+    .gatelabr_gatingset_ensure_gated(gs, parent)
     flowWorkspace::gs_pop_add(gs, indices, parent = parent, name = name)
     return(invisible(NULL))
   }
