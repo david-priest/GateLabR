@@ -113,13 +113,17 @@ launchReactGateLab <- function(
     # global name keeps the object, which every write reaches.
     .gatelabr_require_gatingset_support()
     gatingset <- sce
-    if (!nzchar(sce_name) || identical(sce_name, "NULL")) sce_name <- "gatelabr_gs"
+    if (!nzchar(sce_name) || identical(sce_name, "NULL")) {
+      sce_name <- .gatelabr_free_global_name("gatelabr_gs")
+    }
     assign(sce_name, gatingset, envir = .GlobalEnv)
   } else {
     if (!methods::is(sce, "SingleCellExperiment")) {
       stop("sce must be a SingleCellExperiment or a flowWorkspace GatingSet.", call. = FALSE)
     }
-    if (!nzchar(sce_name) || identical(sce_name, "NULL")) sce_name <- "gatelabr_sce"
+    if (!nzchar(sce_name) || identical(sce_name, "NULL")) {
+      sce_name <- .gatelabr_free_global_name("gatelabr_sce")
+    }
     assign(sce_name, sce, envir = .GlobalEnv)
   }
   # Say it out loud: silent writeback to a guessed name is how work goes missing.
@@ -306,6 +310,19 @@ launchReactGateLab <- function(
     else ""
   }, character(1))
   unname(c(names[classes == "sce"], names[classes == "gatingset"]))
+}
+
+# The write target for an object passed as an expression: `base` when no global binding has that
+# name, otherwise the first of `base_2`, `base_3`, ... that is free. A binding the user holds under
+# the fallback name is never replaced, since nothing in the call named it.
+.gatelabr_free_global_name <- function(base, envir = .GlobalEnv) {
+  name <- base
+  suffix <- 1L
+  while (exists(name, envir = envir, inherits = FALSE)) {
+    suffix <- suffix + 1L
+    name <- paste0(base, "_", suffix)
+  }
+  name
 }
 
 .gatelabr_react_server <- function(
