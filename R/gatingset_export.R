@@ -54,7 +54,8 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
   if (!assay %in% assay_names) stop("The SCE has no assay '", assay, "'.", call. = FALSE)
   values <- as.matrix(SummarizedExperiment::assay(sce, assay))
   storage.mode(values) <- "double"
-  if (identical(.gatelabr_assay_coordinate_space(sce, assay), "display")) {
+  display_assay <- identical(.gatelabr_assay_coordinate_space(sce, assay), "display")
+  if (display_assay) {
     cofactor <- .gatelabr_display_cofactor(sce)$cofactor
     values <- cofactor * sinh(values)
     message("Assay `", assay, "` is in arcsinh units; the GatingSet holds cofactor * sinh of it, as the app drew it.")
@@ -67,6 +68,25 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
   # The samples, as the app saw them.
   partition <- .gatelabr_sample_partition(sce, sample_column)
   labels <- partition$levels
+
+  # Each sample's events from the layer it was gated on: a sample whose saved active layer is the
+  # compensated one takes them from that assay, as the strategy plot reads them. An assay other
+  # than the saved one is taken as it stands.
+  if (identical(assay, parsed$hostedAssayId) && !display_assay) {
+    sample_of <- character(ncol(sce))
+    for (index in seq_along(labels)) sample_of[partition$event_indices[[index]]] <- labels[[index]]
+    layers <- .gatelabr_strategy_compensated_layers(sce, parsed, assay, sample_of, rep(TRUE, ncol(sce)))
+    for (layer in layers) {
+      layered <- as.matrix(SummarizedExperiment::assay(sce, layer$assay)[, layer$events, drop = FALSE])
+      storage.mode(layered) <- "double"
+      values[, layer$events] <- layered
+    }
+    if (length(layers)) {
+      moved <- unique(sample_of[unlist(lapply(layers, `[[`, "events"))])
+      message("The events of ", paste(moved, collapse = ", "), " come from the compensated layer the app gated on (assay `",
+              paste(unique(vapply(layers, `[[`, character(1), "assay")), collapse = "`, `"), "`).")
+    }
+  }
   frames <- lapply(seq_along(labels), function(index) {
     frame <- flowCore::flowFrame(t(values[, partition$event_indices[[index]], drop = FALSE]))
     marker <- pns[nzchar(pns)]
