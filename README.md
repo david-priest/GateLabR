@@ -68,7 +68,7 @@ launchGatingApp()      # gate the first SingleCellExperiment in the global envir
                        # or the first GatingSet when there is none
 ```
 
-The app opens in the default browser. Only one GateLabR app runs at a time, and launching a second stops the first. `gatelabStop()` stops it. The app writes its results back to the variable that was passed (`sce` above). An object passed as an expression rather than a variable name is written to `gatelabr_sce` or `gatelabr_gs` in the global environment, and the console names it.
+The app opens in the default browser. Only one GateLabR app runs at a time, and launching a second stops the first. `gatelabStop()` stops it. The app writes its results back to the variable that was passed (`sce` above). An object passed as an expression rather than a variable name is written to `gatelabr_sce` or `gatelabr_gs` in the global environment, or, when that name already holds something, to the first free `gatelabr_sce_2`, `gatelabr_sce_3`, … (`gatelabr_gs_2`, …), and the console names it.
 
 A change made to the object at the console while the app runs is not overwritten: the app refuses its next save until `gatelabSync()` hands it the console's object. `gatelabSync()` accepts only an object whose cells are the app's, sample by sample and in order. After a subset or a `cbind()`, stop the app and launch it again. With a shiny older than 1.14, `launchGatingApp()` blocks the prompt until the app is stopped.
 
