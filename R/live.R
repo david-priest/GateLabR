@@ -94,9 +94,12 @@
 #' in each sample, in the same order. Unique column names prove the order. CATALYST::prepData()
 #' builds an SCE without them, and a reorder within a sample then keeps the cell count, the absent
 #' names and every sample's count, so Save to SCE wrote each population onto other cells. Without
-#' names the order is proven by the event ids of the last save, else by an assay both objects hold
-#' being equal on the channels both hold: unchanged assays are the same object, and the check
-#' returns at the pointer.
+#' names the order is proven by the event ids of the last save, else by the assays both objects
+#' hold that are equal on the channels both hold: unchanged assays are the same object, and the
+#' comparison returns at the pointer. Equal assays prove the order only where they tell every
+#' cell of a sample from the others (a constant assay is equal under any reorder), or where the
+#' two objects hold the same assays and every one is equal, so that cells a reorder could swap
+#' hold the same values in everything the app could have loaded.
 #' @noRd
 .gatelabr_cells_reordered <- function(object, current, sample_column = NULL) {
   samples <- function(x) {
@@ -118,28 +121,86 @@
     return(paste0("its `", ids, "` values, written at the last save, are not in the app's order"))
   }
 
-  shared <- intersect(SummarizedExperiment::assayNames(object), SummarizedExperiment::assayNames(current))
-  for (name in shared) {
-    if (identical(
-      SummarizedExperiment::assay(object, name, withDimnames = FALSE),
-      SummarizedExperiment::assay(current, name, withDimnames = FALSE)
-    )) return(NULL)
-  }
+  object_assays <- SummarizedExperiment::assayNames(object)
+  current_assays <- SummarizedExperiment::assayNames(current)
+  shared <- intersect(object_assays, current_assays)
   rows <- if (is.null(rownames(object)) && is.null(rownames(current)) && nrow(object) == nrow(current)) {
     seq_len(nrow(current))
   } else {
     intersect(rownames(object), rownames(current))
   }
-  if (length(rows) > 0L) {
-    for (name in shared) {
-      values <- function(x) unname(as.matrix(SummarizedExperiment::assay(x, name)[rows, , drop = FALSE]))
-      if (identical(values(object), values(current))) return(NULL)
+  # The values of each shared assay that are equal in both objects: the whole assay, else the
+  # channels both hold.
+  equal <- list()
+  every_assay_whole <- TRUE
+  for (name in shared) {
+    if (identical(
+      SummarizedExperiment::assay(object, name, withDimnames = FALSE),
+      SummarizedExperiment::assay(current, name, withDimnames = FALSE)
+    )) {
+      equal[[name]] <- SummarizedExperiment::assay(current, name, withDimnames = FALSE)
+      next
     }
+    every_assay_whole <- FALSE
+    if (length(rows) == 0L) next
+    values <- function(x) unname(as.matrix(SummarizedExperiment::assay(x, name)[rows, , drop = FALSE]))
+    held <- values(current)
+    if (identical(values(object), held)) equal[[name]] <- held
+  }
+  if (length(equal) > 0L) {
+    if (every_assay_whole && length(shared) == length(object_assays) && setequal(object_assays, current_assays)) {
+      return(NULL)
+    }
+    if (.gatelabr_cells_distinct(equal, object_samples)) return(NULL)
   }
   paste0(
-    "its columns have no names, and neither saved event ids nor an assay it shares with the ",
+    "its columns have no names, and neither saved event ids nor the assays it shares with the ",
     "app's object show its cells in the app's order"
   )
+}
+
+#' Whether the cells of each sample hold values no other cell of that sample holds, across the
+#' matrices in `assays` (features by cells, one column per cell). A weighted sum of each cell's
+#' values tells most cells apart at once: distinct sums are distinct cells. Cells whose sums meet
+#' are compared value by value (as text, so a difference past 15 significant digits counts as
+#' equal, which only ever refuses).
+#' @noRd
+.gatelabr_cells_distinct <- function(assays, event_indices) {
+  matrices <- lapply(assays, function(values) {
+    values <- as.matrix(values)
+    storage.mode(values) <- "double"
+    values
+  })
+  keys <- Reduce(`+`, lapply(matrices, function(values) {
+    as.numeric(crossprod(sqrt(seq_len(nrow(values)) + 1), values))
+  }))
+  for (cells in event_indices) {
+    if (length(cells) < 2L) next
+    sample_keys <- keys[cells]
+    tied <- cells[sample_keys %in% sample_keys[duplicated(sample_keys)]]
+    if (length(tied) == 0L) next
+    rows <- do.call(rbind, lapply(matrices, function(values) values[, tied, drop = FALSE]))
+    text <- do.call(paste, c(lapply(seq_len(nrow(rows)), function(row) as.character(rows[row, ])), sep = "\r"))
+    if (anyDuplicated(text)) return(FALSE)
+  }
+  TRUE
+}
+
+#' Whether two GatingSets with the same samples and event counts hold the same events in the
+#' same order: every sample's channels and values are equal. The same GatingSet is so at once.
+#' Events a reorder could swap unnoticed hold the same values on every channel.
+#' @noRd
+.gatelabr_gatingset_same_events <- function(object, current) {
+  if (identical(object, current)) return(TRUE)
+  samples <- flowWorkspace::sampleNames(current)
+  if (!identical(flowWorkspace::sampleNames(object), samples)) return(FALSE)
+  for (sample in samples) {
+    values <- function(gs) flowCore::exprs(flowWorkspace::gh_pop_get_data(gs[[sample]]))
+    held <- values(current)
+    handed <- values(object)
+    if (!identical(colnames(handed), colnames(held)) || !identical(unname(handed), unname(held))) return(FALSE)
+  }
+  TRUE
 }
 
 #' Stop the running GateLabR app
@@ -184,10 +245,12 @@ gatelabSync <- function(sce_name = NULL) {
     if (!.gatelabr_is_gatingset(object)) {
       stop("`", sce_name, "` in the global environment is not a GatingSet.", call. = FALSE)
     }
-    # The app keeps the events it loaded; the GatingSet handed over must hold the same samples
-    # with the same event counts. Its pData, marker names and record reach the app as it asks.
+    # The app keeps the events it loaded and writes to them by position; the GatingSet handed
+    # over must hold the same samples with the same events in the same order. Its pData, marker
+    # names and record reach the app as it asks.
     current <- live$get_sce()
-    if (!identical(.gatelabr_gatingset_event_counts(object), .gatelabr_gatingset_event_counts(current))) {
+    if (!identical(.gatelabr_gatingset_event_counts(object), .gatelabr_gatingset_event_counts(current)) ||
+        !.gatelabr_gatingset_same_events(object, current)) {
       stop(
         "`", sce_name, "` holds other samples or events than the app was launched with: the ",
         "browser keeps the events it loaded. Stop the app (gatelabStop()) and relaunch on the object.",
