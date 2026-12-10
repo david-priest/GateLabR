@@ -114,6 +114,12 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
   carried$format <- "gatelab-gatingset-workspace"
   carried$hierarchy_written <- TRUE
   carried$hierarchy_revision <- as.integer(workspace$revision)
+  # The nodes this wrote, by population, as a save records them: a node added in R afterwards
+  # is then not the app's, and the next save keeps it (.gatelabr_gatingset_owned). A record
+  # written with hierarchy_written and no node map reads as GateLabR 1.6.1's, every node the app's.
+  carried$nodes <- report$nodes
+  # Each sample's gates came from the tree that sample is gated under, as the per-sample host does.
+  carried$hierarchy_contract <- .gatelabr_gatingset_hierarchy_contract_version
   .gatelabr_gatingset_store_record(gs, carried)
   message(.gatelabr_gatingset_write_report(report, "the GatingSet"))
   invisible(gs)
