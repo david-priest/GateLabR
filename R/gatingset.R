@@ -646,10 +646,13 @@
   for (path in existing) {
     here <- now(path)
     if (!here %in% live) next
-    rewritten <- rewrite(tryCatch(flowWorkspace::gh_pop_get_gate(gs[[samples[[1]]]], here), error = function(...) NULL),
-                         parent_of[[path]], live)
-    if (is.null(rewritten)) next
-    if (identical(rewritten, NA)) {
+    # Each sample's own boolean: a node may hold a different expression on each sample.
+    rewritten <- lapply(samples, function(sample) {
+      rewrite(tryCatch(flowWorkspace::gh_pop_get_gate(gs[[sample]], here), error = function(...) NULL),
+              parent_of[[path]], live)
+    })
+    if (all(vapply(rewritten, is.null, logical(1)))) next
+    if (any(vapply(rewritten, identical, logical(1), NA))) {
       if (path %in% owned) {
         broken <- c(broken, here)
       } else {
@@ -660,7 +663,9 @@
       }
       next
     }
-    for (sample in samples) flowWorkspace::gh_pop_set_gate(gs[[sample]], here, rewritten)
+    for (index in seq_along(samples)) {
+      if (!is.null(rewritten[[index]])) flowWorkspace::gh_pop_set_gate(gs[[samples[[index]]]], here, rewritten[[index]])
+    }
   }
 
   # ── top-down: a node the app holds changes only where its gate changed; a new one is added ──
