@@ -40,6 +40,8 @@ for (const file of envelopes) {
       // supplied (externalSpillover).
       samples: workspace.samples.map((sample) => ({
         sampleId: sample.sampleId,
+        fileName: sample.fileName,
+        hierarchyId: sample.hierarchyId ?? null,
         externalSpillover: sample.externalSpillover ?? null,
       })),
     };
