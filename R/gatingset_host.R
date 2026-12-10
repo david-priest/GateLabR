@@ -1123,9 +1123,13 @@
     stop("Each exported population needs a unique node name.", call. = FALSE)
   }
   for (entry in prepared) {
-    if (entry$name %in% existing) flowWorkspace::gs_pop_remove(gs, paste0("/", entry$name))
     masks <- stats::setNames(entry$masks, samples)
-    flowWorkspace::gs_pop_add(gs, masks, parent = "root", name = entry$name)
+    if (entry$name %in% existing) {
+      # Overwriting keeps what is under the node: its subtree is added back and recomputed.
+      .gatelabr_gatingset_replace(gs, paste0("/", entry$name), indices = masks)
+    } else {
+      flowWorkspace::gs_pop_add(gs, masks, parent = "root", name = entry$name)
+    }
   }
   flowWorkspace::recompute(gs)
   list(
