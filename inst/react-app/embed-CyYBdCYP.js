@@ -37761,7 +37761,7 @@ async function YP(e, t) {
   return new Blob([a], { type: "image/png" });
 }
 async function qE(e, t, n) {
-  const { svg2pdf: a } = await import("./svg2pdf.es.min-BtgjJTuD.js");
+  const { svg2pdf: a } = await import("./svg2pdf.es.min-Vgt89Xlj.js");
   cie(t), await Aie(t);
   const o = await wie(t), r = document.createElement("div");
   r.style.cssText = "position:fixed;left:-100000px;top:0;visibility:hidden", r.appendChild(t), document.body.appendChild(r);
@@ -45016,7 +45016,7 @@ async function Tce(e, t, n) {
   if (!a) return;
   const { root: o, width: r, height: i } = a;
   if (XP(o, { widthPx: r, heightPx: i }), n === "pdf") {
-    const h = r * 72 / 96, f = i * 72 / 96, { jsPDF: m } = await import("./jspdf.es.min-BgybOzKn.js").then((w) => w.j), g = new m({ orientation: h >= f ? "landscape" : "portrait", unit: "pt", format: [h, f], compress: !0 });
+    const h = r * 72 / 96, f = i * 72 / 96, { jsPDF: m } = await import("./jspdf.es.min-D4rUg5ag.js").then((w) => w.j), g = new m({ orientation: h >= f ? "landscape" : "portrait", unit: "pt", format: [h, f], compress: !0 });
     await qE(g, o, { width: h, height: f }) && g.save(`${t}.pdf`);
     return;
   }
@@ -47784,7 +47784,7 @@ function Uue(e, t, n, a, o, r) {
   const i = n.filter((s) => s.blocks.length);
   return qM(e, i.map((s) => s.label), (s, l) => Vq(s, t, i[l].blocks, a(i[l].blocks), o, r));
 }
-const que = "gatelab", Kue = "0.11.3", Hue = "MIT", Vue = "module", Jue = "GateLab — browser-based gating app for flow & mass cytometry (FCS in/out, Gating-ML 2.0). A TypeScript reimplementation reusing GateLabR's D3 engine.", Xue = { dev: "vite", build: "tsc -b --noEmit && vite build", "build:embed": "tsc -b --noEmit && vite build --config vite.embed.config.ts", preview: "vite preview", test: "vitest run", "test:watch": "vitest", "test:interop": "node tools/interop/run.mjs", headless: "node tools/headless/gatelab-headless.mjs", "test:standalone": "npm run build && node tools/validation/standalone-smoke.mjs", "test:layout-browser": "npm run build && node tools/validation/layout-browser-check.mjs" }, Yue = { fflate: "^0.8.3", jspdf: "^4.2.1", react: "^18.3.1", "react-dom": "^18.3.1", "react-moveable": "^0.56.0", "react-selecto": "^1.26.3", "svg2pdf.js": "^2.8.1" }, Que = { "@types/node": "^26.1.1", "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@vitejs/plugin-react": "^4.3.4", jsdom: "^29.1.1", typescript: "^5.6.3", vite: "^6.0.7", vitest: "^4.1.10", ws: "^8.22.0" }, Nh = {
+const que = "gatelab", Kue = "0.11.4", Hue = "MIT", Vue = "module", Jue = "GateLab — browser-based gating app for flow & mass cytometry (FCS in/out, Gating-ML 2.0). A TypeScript reimplementation reusing GateLabR's D3 engine.", Xue = { dev: "vite", build: "tsc -b --noEmit && vite build", "build:embed": "tsc -b --noEmit && vite build --config vite.embed.config.ts", preview: "vite preview", test: "vitest run", "test:watch": "vitest", "test:interop": "node tools/interop/run.mjs", headless: "node tools/headless/gatelab-headless.mjs", "test:standalone": "npm run build && node tools/validation/standalone-smoke.mjs", "test:layout-browser": "npm run build && node tools/validation/layout-browser-check.mjs" }, Yue = { fflate: "^0.8.3", jspdf: "^4.2.1", react: "^18.3.1", "react-dom": "^18.3.1", "react-moveable": "^0.56.0", "react-selecto": "^1.26.3", "svg2pdf.js": "^2.8.1" }, Que = { "@types/node": "^26.1.1", "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@vitejs/plugin-react": "^4.3.4", jsdom: "^29.1.1", typescript: "^5.6.3", vite: "^6.0.7", vitest: "^4.1.10", ws: "^8.22.0" }, Nh = {
   name: que,
   version: Kue,
   private: !0,
@@ -66609,7 +66609,7 @@ async function e1(e, t) {
 async function UH(e, t, n = 300, a = []) {
   const o = aN(e, n);
   if (!o) return;
-  const r = o.width * 72 / 96, i = o.height * 72 / 96, { jsPDF: s } = await import("./jspdf.es.min-BgybOzKn.js").then((u) => u.j), l = new s({ orientation: r >= i ? "landscape" : "portrait", unit: "pt", format: [r, i], compress: !0 });
+  const r = o.width * 72 / 96, i = o.height * 72 / 96, { jsPDF: s } = await import("./jspdf.es.min-D4rUg5ag.js").then((u) => u.j), l = new s({ orientation: r >= i ? "landscape" : "portrait", unit: "pt", format: [r, i], compress: !0 });
   if (!await qE(l, o.root, { width: r, height: i })) {
     const u = await e1(o, n);
     l.addImage(u, "PNG", 0, 0, r, i, void 0, "FAST");
@@ -79166,7 +79166,7 @@ function vG(e) {
 function z1e(e) {
   return `calc(100vw - ${e + FV}px)`;
 }
-const j2 = (e, t) => e.tab === t.tab && e.sampleId === t.sampleId && e.popId === t.popId && e.gateId === t.gateId && e.x === t.x && e.y === t.y, E2 = 200, wG = 80, G1e = O.lazy(Im("CompensationTab", async () => ({ default: (await import("./CompensationTab-tDBXKTGh.js")).CompensationTab }))), B1e = O.lazy(Im("TitrationWorkspace", async () => ({ default: (await import("./TitrationWorkspace-CwT26OOJ.js")).TitrationWorkspace }))), W1e = O.lazy(Im("LayoutTab", async () => ({ default: (await import("./LayoutTab-Dc_UI6ea.js").then((t) => t.L)).LayoutTab }))), U1e = O.lazy(Im("CellHoverProbe", async () => ({ default: (await import("./CellHoverProbe-PMOZPJlR.js")).CellHoverProbe }))), bG = O.lazy(Im("CellInspector", async () => ({ default: (await import("./CellInspector-BBmJFC2E.js").then((t) => t.C)).CellInspector }))), q1e = O.lazy(Im("CellMarker", async () => ({ default: (await import("./CellMarker-CJslEw5l.js")).CellMarker }))), K1e = O.lazy(Im("ImagesTab", async () => ({ default: (await import("./ImagesTab-AXYrf_ZW.js")).ImagesTab }))), H1e = O.lazy(Im("PlotThumbnails", async () => ({ default: (await import("./PlotThumbnails-CSubxZyB.js")).PlotThumbnails }))), Qk = ["no object", "one object", "two objects", "three or more"];
+const j2 = (e, t) => e.tab === t.tab && e.sampleId === t.sampleId && e.popId === t.popId && e.gateId === t.gateId && e.x === t.x && e.y === t.y, E2 = 200, wG = 80, G1e = O.lazy(Im("CompensationTab", async () => ({ default: (await import("./CompensationTab-BkeNXDOP.js")).CompensationTab }))), B1e = O.lazy(Im("TitrationWorkspace", async () => ({ default: (await import("./TitrationWorkspace-nyk_aFMy.js")).TitrationWorkspace }))), W1e = O.lazy(Im("LayoutTab", async () => ({ default: (await import("./LayoutTab-BdQaYsPA.js").then((t) => t.L)).LayoutTab }))), U1e = O.lazy(Im("CellHoverProbe", async () => ({ default: (await import("./CellHoverProbe-xJpeRBfN.js")).CellHoverProbe }))), bG = O.lazy(Im("CellInspector", async () => ({ default: (await import("./CellInspector-B-SwhV9x.js").then((t) => t.C)).CellInspector }))), q1e = O.lazy(Im("CellMarker", async () => ({ default: (await import("./CellMarker-CF9rqhXE.js")).CellMarker }))), K1e = O.lazy(Im("ImagesTab", async () => ({ default: (await import("./ImagesTab-AD4BFGi0.js")).ImagesTab }))), H1e = O.lazy(Im("PlotThumbnails", async () => ({ default: (await import("./PlotThumbnails-8TjMyjoN.js")).PlotThumbnails }))), Qk = ["no object", "one object", "two objects", "three or more"];
 function wF(e, t) {
   var o;
   const n = (o = tL.find(([r]) => r === t)) == null ? void 0 : o[1], a = n ? e.index(n) : void 0;
