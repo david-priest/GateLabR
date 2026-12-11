@@ -599,6 +599,14 @@
   }
   if (output_existed) {
     output <- SummarizedExperiment::assay(sce, output_assay) + 0
+    # The new profile replaces whatever compensated the target samples before, so their events
+    # start from the source in every channel; a channel the new profile leaves out would
+    # otherwise keep the old profile's correction. Other samples keep theirs.
+    target_columns <- unlist(
+      partition$event_indices[target_positions],
+      use.names = FALSE
+    )
+    output[, target_columns] <- source[, target_columns, drop = FALSE]
   } else {
     output <- source + 0
   }
@@ -649,6 +657,7 @@
     worker_count = worker_count,
     target_ids = target_ids,
     active_ids = active_ids,
+    sample_ids = .gatelabr_partition_sample_ids(partition),
     target_event_indices = target_event_indices,
     target_event_counts = target_event_counts,
     total_events = sum(as.double(target_event_counts)),
@@ -786,6 +795,7 @@
   md$gatelabr_assay_roles <- roles
   md$gatelabr_assay_revisions <- revisions
   md$gatelabr_compensation <- state
+  md <- .gatelabr_record_sample_ids(md, prepared$sample_ids)
   S4Vectors::metadata(sce) <- md
 
   list(
@@ -1039,6 +1049,7 @@
   md$gatelabr_assay_roles <- roles
   md$gatelabr_assay_revisions <- revisions
   md$gatelabr_compensation <- state
+  md <- .gatelabr_record_sample_ids(md, .gatelabr_partition_sample_ids(partition))
   S4Vectors::metadata(sce) <- md
 
   list(

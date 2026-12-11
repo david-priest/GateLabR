@@ -604,6 +604,72 @@
   as.character(value)
 }
 
+# Sample identity. The host names each sample "sample-<k>"; the browser pairs a saved sample's
+# state (its tree, logicle widths, compensation binding) with the current one by that id before
+# the label, and R's own records (compensation targets) keep the id too. An id given by position
+# moved to another sample when the columns were reordered or subset, so each sample keeps the id
+# it was first given, recorded by label in metadata(sce)$gatelabr_sample_ids at every write that
+# stores sample ids. A label seen for the first time takes the lowest id never used.
+.gatelabr_sample_ids_key <- "gatelabr_sample_ids"
+
+# The label -> id record, or, for an object saved before the record existed, the pairs its saved
+# workspace lists (ids that were positional when it was saved); character(0) when there is
+# neither, so that a new object is numbered by position as before.
+.gatelabr_recorded_sample_ids <- function(sce) {
+  valid <- function(ids) {
+    is.character(ids) && length(ids) > 0L && !is.null(names(ids)) &&
+      !anyNA(ids) && all(nzchar(ids)) && !anyDuplicated(ids) &&
+      !anyNA(names(ids)) && all(nzchar(names(ids))) && !anyDuplicated(names(ids))
+  }
+  recorded <- S4Vectors::metadata(sce)[[.gatelabr_sample_ids_key]]
+  if (valid(recorded)) return(recorded)
+  canonical <- tryCatch(.gatelabr_canonical_workspace_record(sce), error = function(...) NULL)
+  if (is.null(canonical)) return(character(0))
+  samples <- tryCatch(
+    jsonlite::fromJSON(canonical$workspace_json, simplifyVector = FALSE)$samples,
+    error = function(...) NULL
+  )
+  if (!is.list(samples) || length(samples) == 0L) return(character(0))
+  scalar <- function(value) {
+    if (is.character(value) && length(value) == 1L && !is.na(value)) value else ""
+  }
+  labels <- vapply(samples, function(sample) scalar(sample$fileName), character(1))
+  ids <- sub("^.*:", "", vapply(samples, function(sample) scalar(sample$sampleId), character(1)))
+  keep <- nzchar(labels) & nzchar(ids) & !duplicated(labels) & !duplicated(ids)
+  derived <- stats::setNames(ids[keep], labels[keep])
+  if (valid(derived)) derived else character(0)
+}
+
+.gatelabr_stable_sample_ids <- function(labels, recorded = character(0)) {
+  ids <- if (length(recorded)) unname(recorded[labels]) else rep(NA_character_, length(labels))
+  ids[duplicated(ids) & !is.na(ids)] <- NA_character_
+  used <- unique(c(unname(recorded), ids[!is.na(ids)]))
+  next_index <- 0L
+  for (position in which(is.na(ids))) {
+    while (paste0("sample-", next_index) %in% used) next_index <- next_index + 1L
+    ids[[position]] <- paste0("sample-", next_index)
+    used <- c(used, ids[[position]])
+  }
+  ids
+}
+
+.gatelabr_partition_sample_ids <- function(partition) {
+  stats::setNames(
+    vapply(partition$samples, `[[`, character(1), "id"),
+    vapply(partition$samples, `[[`, character(1), "label")
+  )
+}
+
+# The record with this partition's pairs added. Pairs for labels the object no longer holds stay,
+# so that a sample removed and later restored takes its id back and no id is given twice.
+.gatelabr_record_sample_ids <- function(md, current) {
+  recorded <- md[[.gatelabr_sample_ids_key]]
+  if (!is.character(recorded) || is.null(names(recorded))) recorded <- character(0)
+  recorded <- recorded[!names(recorded) %in% names(current) & !recorded %in% current]
+  md[[.gatelabr_sample_ids_key]] <- c(recorded, current)
+  md
+}
+
 .gatelabr_sample_partition <- function(
     sce,
     sample_column = NULL,
@@ -633,6 +699,7 @@
   }
 
   levels <- unique(sample_values)
+  sample_ids <- .gatelabr_stable_sample_ids(levels, .gatelabr_recorded_sample_ids(sce))
   level_indices <- match(sample_values, levels)
   event_indices <- unname(split(
     seq_along(sample_values),
@@ -653,7 +720,7 @@
       }
     }
     list(
-      id = paste0("sample-", level_index - 1L),
+      id = sample_ids[[level_index]],
       label = level,
       eventCount = length(rows),
       metadata = metadata,
@@ -1415,7 +1482,8 @@
     parsed = parsed,
     legacy = legacy,
     channel_ids = channel_ids,
-    absent_gates = absent_gates
+    absent_gates = absent_gates,
+    sample_ids = .gatelabr_partition_sample_ids(partition)
   )
 }
 
@@ -1561,6 +1629,7 @@
   # Keep the established R/Shiny interface usable while the React migration is
   # in progress. The canonical JSON above remains authoritative.
   md$gating_workspace <- validated$legacy
+  md <- .gatelabr_record_sample_ids(md, validated$sample_ids)
   S4Vectors::metadata(sce) <- md
   # The axes the save was drawn on stay on the object's rows, as a GatingSet keeps its transforms.
   sce <- .gatelabr_write_rowdata_transforms(sce, validated$parsed$hostedChannelTransforms)

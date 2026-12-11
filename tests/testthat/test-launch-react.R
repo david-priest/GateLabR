@@ -369,3 +369,123 @@ test_that("a stored matrix the app is not offered is warned about once per launc
   expect_length(grep("is not offered for compensation", said, fixed = TRUE), 2L)
   expect_true(GateLabR::gatelabStop())
 })
+
+# An inline launch stopped before it serves: the mocked asset lookup is the first call after the
+# write target is assigned and announced.
+inline_launch_messages <- function(object) {
+  messages <- character(0)
+  outcome <- tryCatch(
+    withCallingHandlers(
+      # identity() makes the argument an expression, with no symbol to write back to.
+      GateLabR::launchGatingApp(identity(object), launch.browser = FALSE),
+      message = function(condition) {
+        messages <<- c(messages, conditionMessage(condition))
+        invokeRestart("muffleMessage")
+      }
+    ),
+    error = function(cause) cause
+  )
+  expect_s3_class(outcome, "error")
+  expect_match(conditionMessage(outcome), "stopped before serving")
+  messages
+}
+
+local_inline_launch <- function(names, env = parent.frame()) {
+  force(env)
+  skip_if(!is.null(GateLabR:::.gatelabr_live$handle),
+          "a GateLabR app is running in this R session; a launch would stop it")
+  for (name in names) {
+    local({
+      had <- exists(name, envir = .GlobalEnv, inherits = FALSE)
+      old <- if (had) get(name, envir = .GlobalEnv, inherits = FALSE) else NULL
+      withr::defer({
+        if (had) {
+          assign(name, old, envir = .GlobalEnv)
+        } else if (exists(name, envir = .GlobalEnv, inherits = FALSE)) {
+          rm(list = name, envir = .GlobalEnv)
+        }
+      }, envir = env)
+    })
+  }
+  testthat::local_mocked_bindings(
+    .gatelabr_react_asset_dir = function() stop("stopped before serving", call. = FALSE),
+    .package = "GateLabR",
+    .env = env
+  )
+}
+
+inline_launch_sce <- function() {
+  counts <- matrix(c(1, 2, 4, 8, 3, 5, 7, 9), nrow = 2, byrow = TRUE,
+                   dimnames = list(c("CD3", "CD4"), NULL))
+  SingleCellExperiment::SingleCellExperiment(
+    assays = list(counts = counts),
+    colData = S4Vectors::DataFrame(sample_id = rep("D1", 4))
+  )
+}
+
+test_that("an inline SCE launch writes to gatelabr_sce when that name is free", {
+  skip_if_not_installed("withr")
+  local_inline_launch(c("gatelabr_sce", "gatelabr_sce_2"))
+  suppressWarnings(rm(list = c("gatelabr_sce", "gatelabr_sce_2"), envir = .GlobalEnv))
+  object <- inline_launch_sce()
+
+  messages <- inline_launch_messages(object)
+
+  expect_identical(get("gatelabr_sce", envir = .GlobalEnv, inherits = FALSE), object)
+  expect_false(exists("gatelabr_sce_2", envir = .GlobalEnv, inherits = FALSE))
+  expect_match(messages, "back to `gatelabr_sce` in your global environment", fixed = TRUE, all = FALSE)
+})
+
+test_that("an inline SCE launch leaves an existing gatelabr_sce untouched and names the free one", {
+  skip_if_not_installed("withr")
+  local_inline_launch(c("gatelabr_sce", "gatelabr_sce_2", "gatelabr_sce_3"))
+  suppressWarnings(rm(list = "gatelabr_sce_3", envir = .GlobalEnv))
+  independent <- list(kind = "independent result", value = 42)
+  taken <- list(kind = "another result", value = 43)
+  assign("gatelabr_sce", independent, envir = .GlobalEnv)
+  assign("gatelabr_sce_2", taken, envir = .GlobalEnv)
+  object <- inline_launch_sce()
+
+  messages <- inline_launch_messages(object)
+
+  expect_identical(get("gatelabr_sce", envir = .GlobalEnv, inherits = FALSE), independent)
+  expect_identical(get("gatelabr_sce_2", envir = .GlobalEnv, inherits = FALSE), taken)
+  expect_identical(get("gatelabr_sce_3", envir = .GlobalEnv, inherits = FALSE), object)
+  expect_match(messages, "back to `gatelabr_sce_3` in your global environment", fixed = TRUE, all = FALSE)
+})
+
+test_that("an inline GatingSet launch leaves an existing gatelabr_gs untouched", {
+  skip_if_not_installed("withr")
+  skip_if_not_installed("flowCore")
+  skip_if_not_installed("flowWorkspace")
+  local_inline_launch(c("gatelabr_gs", "gatelabr_gs_2"))
+  suppressWarnings(rm(list = "gatelabr_gs_2", envir = .GlobalEnv))
+  independent <- list(kind = "independent GatingSet result", value = 7)
+  assign("gatelabr_gs", independent, envir = .GlobalEnv)
+  values <- matrix(c(1, 2, 4, 8, 3, 5, 7, 9), ncol = 2, dimnames = list(NULL, c("CD3", "CD4")))
+  gs <- flowWorkspace::GatingSet(flowCore::flowSet(list(D1 = flowCore::flowFrame(values))))
+
+  messages <- inline_launch_messages(gs)
+
+  expect_identical(get("gatelabr_gs", envir = .GlobalEnv, inherits = FALSE), independent)
+  expect_true(GateLabR:::.gatelabr_is_gatingset(get("gatelabr_gs_2", envir = .GlobalEnv, inherits = FALSE)))
+  expect_match(messages, "to the GatingSet `gatelabr_gs_2`", fixed = TRUE, all = FALSE)
+})
+
+test_that("a named global SCE is still written back under its own name", {
+  skip_if_not_installed("withr")
+  local_inline_launch("inline_launch_named_sce")
+  assign("inline_launch_named_sce", inline_launch_sce(), envir = .GlobalEnv)
+  object <- get("inline_launch_named_sce", envir = .GlobalEnv)
+
+  outcome <- tryCatch(
+    suppressMessages(eval(
+      quote(GateLabR::launchGatingApp(inline_launch_named_sce, launch.browser = FALSE)),
+      envir = .GlobalEnv
+    )),
+    error = function(cause) cause
+  )
+
+  expect_s3_class(outcome, "error")
+  expect_identical(get("inline_launch_named_sce", envir = .GlobalEnv, inherits = FALSE), object)
+})

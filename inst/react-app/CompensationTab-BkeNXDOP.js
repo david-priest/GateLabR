@@ -1,5 +1,5 @@
-import { u as Oe, r as A, j as e, D as Zs, a as pr, l as fr, s as gr, z as xr, f as vr, M as Uo, q as en, b as Be, c as Ht, i as Bo, d as ss, e as _n, m as nt, g as br, n as Vo, h as Wo, k as yr, o as qo, p as jr, t as Te, v as Go, w as xe, x as Qs, y as wr, S as Nr, A as Cr, B as Sr, C as Ui, E as Bi, F as Vi, G as Le, H as Mr, I as kr, J as Er, T as Tr, K as Ar, L as Fr, N as Wi, O as Ir, P as $r, Q as qi, R as zs, U as Is, V as Gi, W as Hi, X as Rr, Y as Lr, Z as Pr, _ as Or, $ as _r, a0 as Dr } from "./embed-Bly9r7od.js";
-import { F as Us, e as Xi, c as Kr, h as zr, a as Yi, f as Ut, s as Ur, t as $s } from "./spilloverEstimate-3IV-IBor.js";
+import { u as Oe, r as A, j as e, D as Zs, a as pr, l as fr, s as gr, z as xr, f as vr, M as Uo, q as en, b as Be, c as Ht, i as Bo, d as ss, e as _n, m as nt, g as br, n as Vo, h as Wo, k as yr, o as qo, p as jr, t as Te, v as Go, w as xe, x as Qs, y as wr, S as Nr, A as Cr, B as Sr, C as Ui, E as Bi, F as Vi, G as Le, H as Mr, I as kr, J as Er, T as Tr, K as Ar, L as Fr, N as Wi, O as Ir, P as $r, Q as qi, R as zs, U as Is, V as Gi, W as Hi, X as Rr, Y as Lr, Z as Pr, _ as Or, $ as _r, a0 as Dr } from "./embed-CyYBdCYP.js";
+import { F as Us, e as Xi, c as Kr, h as zr, a as Yi, f as Ut, s as Ur, t as $s } from "./spilloverEstimate-BSBqrjl8.js";
 function bt(n) {
   const t = n.trim().normalize("NFC"), a = t.match(/^([A-Z][a-z]?)(\d{2,3})(?:Di)?(?:$|[_\s(\-])/);
   if (a)
@@ -248,8 +248,8 @@ function Ls(n, t, a, i, o, l, c = {}) {
     const g = i[$];
     if (g >= n.fcs.nEvents)
       return { ready: !1, reason: "The frozen compensation event selection is no longer valid." };
-    const U = C[g], W = v[g], G = o[$], r = l[$], le = n.rawToDisplay(d, U), J = n.rawToDisplay(p, W), ce = n.rawToDisplay(d, G), _ = n.rawToDisplay(p, r);
-    [U, W, G, r, le, J, ce, _].every(Number.isFinite) && (x.push(le), S.push(J), b.push(U), M.push(W), k.push(ce), F.push(_), P.push(G), f.push(r));
+    const U = C[g], W = v[g], G = o[$], r = l[$], le = n.rawToDisplay(d, U), ee = n.rawToDisplay(p, W), ce = n.rawToDisplay(d, G), _ = n.rawToDisplay(p, r);
+    [U, W, G, r, le, ee, ce, _].every(Number.isFinite) && (x.push(le), S.push(ee), b.push(U), M.push(W), k.push(ce), F.push(_), P.push(G), f.push(r));
   }
   const T = c.xRange ?? Yt([...x, ...k]), O = c.yRange ?? Yt([...S, ...F]), D = n.channelTicks(h, [T[0], T[1]]), R = n.channelTicks(m, [O[0], O[1]]), B = Qt(x, S, b, M, T, O), q = Qt(k, F, P, f, T, O);
   return {
@@ -1364,7 +1364,7 @@ async function Il(n, t, a, i) {
   if (o === 0) throw new Error("No compensation pairs are available to export.");
   const l = oa(t.sampleName, t.populationName);
   if (a === "pdf") {
-    const { jsPDF: d } = await import("./jspdf.es.min-BFE1wuKt.js").then((x) => x.j), p = new d({ orientation: "landscape", unit: "pt", format: "a4", compress: !0 }), C = p.internal.pageSize.getWidth(), v = p.internal.pageSize.getHeight();
+    const { jsPDF: d } = await import("./jspdf.es.min-D4rUg5ag.js").then((x) => x.j), p = new d({ orientation: "landscape", unit: "pt", format: "a4", compress: !0 }), C = p.internal.pageSize.getWidth(), v = p.internal.pageSize.getHeight();
     for (let x = 0; x < o; x++) {
       x > 0 && p.addPage("a4", "landscape");
       const S = n.slice(
@@ -1831,20 +1831,20 @@ function Jl(n) {
     const { events: G } = i[$], r = [], le = [];
     for (const ce of G)
       (W[ce] - p[g] > gt * v[g] ? r : le).push(ce);
-    const J = [];
+    const ee = [];
     for (let ce = 0; ce < a.length; ce++) {
       if (ce === g || S($, ce) < Qn) continue;
       const _ = U.values(a[ce]);
       if (!_) continue;
-      const N = (ee) => _[ee] - C[ce] >= Qn * v[ce];
+      const N = (ne) => _[ne] - C[ce] >= Qn * v[ce];
       if (le.filter(N).length >= Math.max(wo, Xl * G.length)) {
-        J.push(a[ce]);
+        ee.push(a[ce]);
         continue;
       }
-      const V = r.map((ee) => (_[ee] - p[ce]) / (W[ee] - p[g])), Q = Math.max(en(Float64Array.from(V).sort(), 0.25), 0);
-      r.filter((ee, ve) => N(ee) && V[ve] > Hl * Q).length >= Math.max(wo, Yl * r.length) && J.push(a[ce]);
+      const V = r.map((ne) => (_[ne] - p[ce]) / (W[ne] - p[g])), Q = Math.max(en(Float64Array.from(V).sort(), 0.25), 0);
+      r.filter((ne, ve) => N(ne) && V[ve] > Hl * Q).length >= Math.max(wo, Yl * r.length) && ee.push(a[ce]);
     }
-    return J;
+    return ee;
   }, F = n.map(() => null), P = /* @__PURE__ */ new Map(), f = ($, g, U, W = []) => ({ role: $, channel: g, matchedBy: U, duplicate: !1, independentChannels: [], notes: W });
   n.forEach(($, g) => {
     if (o[g]) {
@@ -2245,9 +2245,9 @@ const Xs = {
 function pc({ entry: n, files: t, onBoundaries: a, onReset: i }) {
   var N, H;
   const { t: o } = Oe(), l = n.channel, c = n.file.values(l), h = n.spec && n.spec.negative.fileId !== n.file.id ? t.find((V) => V.id === n.spec.negative.fileId) ?? null : null, m = (h == null ? void 0 : h.values(l)) ?? null, d = A.useMemo(() => {
-    var ee, ve, X;
+    var ne, ve, Z;
     if (!c) return null;
-    const V = ((ee = n.file.channels.find((L) => L.pnn === l)) == null ? void 0 : ee.range) ?? 0, Q = ((X = (ve = n.planned) == null ? void 0 : ve.split) == null ? void 0 : X.cofactor) ?? ra(Be(c), V), ie = zr([c, m], Q);
+    const V = ((ne = n.file.channels.find((L) => L.pnn === l)) == null ? void 0 : ne.range) ?? 0, Q = ((Z = (ve = n.planned) == null ? void 0 : ve.split) == null ? void 0 : Z.cofactor) ?? ra(Be(c), V), ie = zr([c, m], Q);
     return ie ? {
       scale: ie,
       counts: Yi(c, ie, Wt),
@@ -2257,49 +2257,49 @@ function pc({ entry: n, files: t, onBoundaries: a, onReset: i }) {
   }, [c, m, l, n.file, n.planned]), [p, C] = A.useState(null), v = A.useRef(null);
   if (A.useEffect(() => C(null), [n.file.id, l]), !c || !d) return /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: o("This file has no events to draw in {channel}.", { channel: l }) });
   const { scale: x, counts: S, otherCounts: b, sorted: M } = d, k = { width: re.width - re.left - re.right, height: re.height - re.top - re.bottom }, F = (V) => re.left + ($s(V, x.cofactor) - x.lo) / (x.hi - x.lo) * k.width, P = (V) => Math.max(re.left, Math.min(re.left + k.width, V)), f = (V) => {
-    const Q = v.current.getBoundingClientRect(), ie = (V - Q.left) / Q.width * re.width, ee = (P(ie) - re.left) / k.width;
-    return Ut(x.lo + ee * (x.hi - x.lo), x.cofactor);
+    const Q = v.current.getBoundingClientRect(), ie = (V - Q.left) / Q.width * re.width, ne = (P(ie) - re.left) / k.width;
+    return Ut(x.lo + ne * (x.hi - x.lo), x.cofactor);
   }, T = (V, Q) => {
-    const ie = Math.max(1, ...V), ee = k.width / V.length, ve = re.top + k.height;
-    let X = Q ? `M${re.left},${ve}` : "";
-    return V.forEach((L, te) => {
-      const ge = ve - L / ie * k.height, Fe = re.left + te * ee;
-      X += `${X === "" ? "M" : "L"}${Fe.toFixed(1)},${ge.toFixed(1)}L${(Fe + ee).toFixed(1)},${ge.toFixed(1)}`;
-    }), Q ? `${X}L${re.left + k.width},${ve}Z` : X;
+    const ie = Math.max(1, ...V), ne = k.width / V.length, ve = re.top + k.height;
+    let Z = Q ? `M${re.left},${ve}` : "";
+    return V.forEach((L, se) => {
+      const ge = ve - L / ie * k.height, Fe = re.left + se * ne;
+      Z += `${Z === "" ? "M" : "L"}${Fe.toFixed(1)},${ge.toFixed(1)}L${(Fe + ne).toFixed(1)},${ge.toFixed(1)}`;
+    }), Q ? `${Z}L${re.left + k.width},${ve}Z` : Z;
   }, O = { lo: Ut(x.lo, x.cofactor), hi: Ut(x.hi, x.cofactor) }, D = (V) => (p == null ? void 0 : p.which) === V ? p.value : n[V], R = D("negativeUpper"), B = D("positiveLower"), q = R === null ? null : D("negativeLower") ?? O.lo, $ = B === null ? null : D("positiveUpper") ?? O.hi, g = (V, Q) => {
-    const [ie, ee] = V === "negativeLower" ? [O.lo, R ?? O.hi] : V === "negativeUpper" ? [q ?? O.lo, B ?? O.hi] : V === "positiveLower" ? [R ?? O.lo, $ ?? O.hi] : [B ?? O.lo, O.hi];
-    return Math.max(ie, Math.min(ee, Q));
+    const [ie, ne] = V === "negativeLower" ? [O.lo, R ?? O.hi] : V === "negativeUpper" ? [q ?? O.lo, B ?? O.hi] : V === "positiveLower" ? [R ?? O.lo, $ ?? O.hi] : [B ?? O.lo, O.hi];
+    return Math.max(ie, Math.min(ne, Q));
   }, U = (V, Q) => {
     if (C(null), Q === (n[V] ?? (V === "negativeLower" ? O.lo : V === "positiveUpper" ? O.hi : null))) return;
-    const ie = (x.hi - x.lo) / Wt / 2, ee = $s(Q, x.cofactor), ve = V === "negativeLower" && ee <= x.lo + ie || V === "positiveUpper" && ee >= x.hi - ie;
+    const ie = (x.hi - x.lo) / Wt / 2, ne = $s(Q, x.cofactor), ve = V === "negativeLower" && ne <= x.lo + ie || V === "positiveUpper" && ne >= x.hi - ie;
     a({ [V]: ve ? void 0 : Q });
   }, W = (V, Q) => {
-    const ie = V.startsWith("negative") ? "negative" : "positive", ee = V.endsWith("Lower") ? "lower" : "upper", ve = P(F(Q)), X = (L) => {
-      const te = $s(Q, x.cofactor) + L * (x.hi - x.lo) / Wt;
-      U(V, g(V, Ut(te, x.cofactor)));
+    const ie = V.startsWith("negative") ? "negative" : "positive", ne = V.endsWith("Lower") ? "lower" : "upper", ve = P(F(Q)), Z = (L) => {
+      const se = $s(Q, x.cofactor) + L * (x.hi - x.lo) / Wt;
+      U(V, g(V, Ut(se, x.cofactor)));
     };
     return /* @__PURE__ */ e.jsxs(
       "g",
       {
-        className: `gl-comp-controls-handle is-${ie} is-${ee}`,
+        className: `gl-comp-controls-handle is-${ie} is-${ne}`,
         role: "slider",
         tabIndex: 0,
         "aria-label": o(mc[V]),
         "aria-valuenow": Math.round(Q),
         "aria-valuetext": Ln(Q),
         onKeyDown: (L) => {
-          L.key === "ArrowLeft" || L.key === "ArrowDown" ? (L.preventDefault(), X(L.shiftKey ? -5 : -1)) : (L.key === "ArrowRight" || L.key === "ArrowUp") && (L.preventDefault(), X(L.shiftKey ? 5 : 1));
+          L.key === "ArrowLeft" || L.key === "ArrowDown" ? (L.preventDefault(), Z(L.shiftKey ? -5 : -1)) : (L.key === "ArrowRight" || L.key === "ArrowUp") && (L.preventDefault(), Z(L.shiftKey ? 5 : 1));
         },
         onPointerDown: (L) => {
-          var te, ge;
-          L.preventDefault(), (ge = (te = L.currentTarget).setPointerCapture) == null || ge.call(te, L.pointerId), C({ which: V, value: Q });
+          var se, ge;
+          L.preventDefault(), (ge = (se = L.currentTarget).setPointerCapture) == null || ge.call(se, L.pointerId), C({ which: V, value: Q });
         },
         onPointerMove: (L) => {
           (p == null ? void 0 : p.which) === V && C({ which: V, value: g(V, f(L.clientX)) });
         },
         onPointerUp: (L) => {
-          var te, ge;
-          (p == null ? void 0 : p.which) === V && ((ge = (te = L.currentTarget).releasePointerCapture) == null || ge.call(te, L.pointerId), U(V, p.value));
+          var se, ge;
+          (p == null ? void 0 : p.which) === V && ((ge = (se = L.currentTarget).releasePointerCapture) == null || ge.call(se, L.pointerId), U(V, p.value));
         },
         onPointerCancel: () => C(null),
         children: [
@@ -2312,11 +2312,11 @@ function pc({ entry: n, files: t, onBoundaries: a, onReset: i }) {
   }, G = (V) => {
     let Q = 0, ie = M.length;
     for (; Q < ie; ) {
-      const ee = Q + ie >>> 1;
-      M[ee] < V ? Q = ee + 1 : ie = ee;
+      const ne = Q + ie >>> 1;
+      M[ne] < V ? Q = ne + 1 : ie = ne;
     }
     return Q;
-  }, r = D("negativeLower"), le = D("positiveUpper"), J = B === null ? 0 : (le === null ? M.length : G(le)) - G(B), ce = R === null ? ((N = n.row) == null ? void 0 : N.negativeCount) ?? 0 : G(R) - (r === null ? 0 : G(r)), _ = () => {
+  }, r = D("negativeLower"), le = D("positiveUpper"), ee = B === null ? 0 : (le === null ? M.length : G(le)) - G(B), ce = R === null ? ((N = n.row) == null ? void 0 : N.negativeCount) ?? 0 : G(R) - (r === null ? 0 : G(r)), _ = () => {
     a({ ...Xs, negativeUpper: M[Math.floor(M.length * 0.1)], positiveLower: M[Math.floor(M.length * 0.5)] });
   };
   return /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-histogram", children: [
@@ -2372,7 +2372,7 @@ function pc({ entry: n, files: t, onBoundaries: a, onReset: i }) {
       }
     ),
     /* @__PURE__ */ e.jsxs("p", { className: "gl-comp-controls-counts", children: [
-      B !== null && /* @__PURE__ */ e.jsx("span", { className: "is-positive", children: le === null ? o("Positive: {count} events at or above {value}", { count: J.toLocaleString("en-US"), value: Ln(B) }) : o("Positive: {count} events from {lower} to {upper}", { count: J.toLocaleString("en-US"), lower: Ln(B), upper: Ln(le) }) }),
+      B !== null && /* @__PURE__ */ e.jsx("span", { className: "is-positive", children: le === null ? o("Positive: {count} events at or above {value}", { count: ee.toLocaleString("en-US"), value: Ln(B) }) : o("Positive: {count} events from {lower} to {upper}", { count: ee.toLocaleString("en-US"), lower: Ln(B), upper: Ln(le) }) }),
       R !== null ? /* @__PURE__ */ e.jsx("span", { className: "is-negative", children: r === null ? o("Negative: {count} events below {value}", { count: ce.toLocaleString("en-US"), value: Ln(R) }) : o("Negative: {count} events from {lower} to {upper}", { count: ce.toLocaleString("en-US"), lower: Ln(r), upper: Ln(R) }) }) : h ? /* @__PURE__ */ e.jsx("span", { className: "is-negative", children: o("Negative: all {count} events of {file} (dashed line)", { count: ce.toLocaleString("en-US"), file: h.fileName }) }) : null
     ] }),
     /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: o("Each set of events has a lower and an upper boundary: drag one, or select it and use the arrow keys. Events outside both sets are not used.") })
@@ -2428,7 +2428,7 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
         P(!1);
       }
     }
-  }, J = R.estimate ? Math.max(0, ...R.estimate.matrix.flatMap((_, N) => _.filter((H, V) => N !== V).map(Math.abs))) : 0, ce = Object.keys(m).length > 0;
+  }, ee = R.estimate ? Math.max(0, ...R.estimate.matrix.flatMap((_, N) => _.filter((H, V) => N !== V).map(Math.abs))) : 0, ce = Object.keys(m).length > 0;
   return /* @__PURE__ */ e.jsx("div", { className: "gl-modal-backdrop", onKeyDown: (_) => {
     _.key === "Escape" && i();
   }, children: /* @__PURE__ */ e.jsxs("div", { className: "gl-modal gl-comp-controls", role: "dialog", "aria-modal": "true", "aria-labelledby": "comp-controls-title", children: [
@@ -2470,7 +2470,7 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
           /* @__PURE__ */ e.jsx("th", { children: o("Notes") })
         ] }) }),
         /* @__PURE__ */ e.jsx("tbody", { children: T.map((_) => {
-          const N = B.get(_.id) ?? null, H = m[_.id] ?? {}, V = H.role === "ignored" ? "ignored" : (N == null ? void 0 : N.role) ?? "ignored", Q = D.otherChannels.includes(_.id), ie = dc(N, R, Q, o), ee = V === "single-stain" || V === "fmo", ve = ($ == null ? void 0 : $.file.id) === _.id;
+          const N = B.get(_.id) ?? null, H = m[_.id] ?? {}, V = H.role === "ignored" ? "ignored" : (N == null ? void 0 : N.role) ?? "ignored", Q = D.otherChannels.includes(_.id), ie = dc(N, R, Q, o), ne = V === "single-stain" || V === "fmo", ve = ($ == null ? void 0 : $.file.id) === _.id;
           return /* @__PURE__ */ e.jsxs(
             "tr",
             {
@@ -2485,19 +2485,19 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
                     "aria-label": o("What {file} is", { file: _.fileName }),
                     value: V,
                     disabled: Q,
-                    onChange: (X) => U(_.id, { role: X.currentTarget.value }),
-                    children: Object.keys(ko).filter((X) => X !== "unknown" || V === "unknown").map((X) => /* @__PURE__ */ e.jsx("option", { value: X, children: o(ko[X]) }, X))
+                    onChange: (Z) => U(_.id, { role: Z.currentTarget.value }),
+                    children: Object.keys(ko).filter((Z) => Z !== "unknown" || V === "unknown").map((Z) => /* @__PURE__ */ e.jsx("option", { value: Z, children: o(ko[Z]) }, Z))
                   }
                 ) }),
-                /* @__PURE__ */ e.jsx("td", { children: ee && N ? /* @__PURE__ */ e.jsxs(
+                /* @__PURE__ */ e.jsx("td", { children: ne && N ? /* @__PURE__ */ e.jsxs(
                   "select",
                   {
                     "aria-label": o("Channel of {file}", { file: _.fileName }),
                     value: N.channel ?? "",
-                    onChange: (X) => U(_.id, { channel: X.currentTarget.value || null, ...Xs }),
+                    onChange: (Z) => U(_.id, { channel: Z.currentTarget.value || null, ...Xs }),
                     children: [
                       /* @__PURE__ */ e.jsx("option", { value: "", children: "—" }),
-                      R.channels.map((X) => /* @__PURE__ */ e.jsx("option", { value: X.pnn, children: X.pnn }, X.pnn))
+                      R.channels.map((Z) => /* @__PURE__ */ e.jsx("option", { value: Z.pnn, children: Z.pnn }, Z.pnn))
                     ]
                   }
                 ) : "" }),
@@ -2507,7 +2507,7 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
                   {
                     "aria-label": o("Particles of {file}", { file: _.fileName }),
                     value: H.kind ?? "auto",
-                    onChange: (X) => U(_.id, { kind: X.currentTarget.value }),
+                    onChange: (Z) => U(_.id, { kind: Z.currentTarget.value }),
                     children: [
                       /* @__PURE__ */ e.jsx("option", { value: "auto", children: N.planned.kindFrom === "chosen" ? o("Automatic") : N.planned.kind === "beads" ? o("Automatic: beads") : o("Automatic: cells") }),
                       /* @__PURE__ */ e.jsx("option", { value: "beads", children: o("Beads") }),
@@ -2520,7 +2520,7 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
                   {
                     "aria-label": o("Negative events of {file}", { file: _.fileName }),
                     value: H.negative ?? "auto",
-                    onChange: (X) => U(_.id, { negative: X.currentTarget.value }),
+                    onChange: (Z) => U(_.id, { negative: Z.currentTarget.value }),
                     children: [
                       /* @__PURE__ */ e.jsx("option", { value: "auto", children: H.negative !== void 0 && H.negative !== "auto" ? o("Automatic") : N.spec === null ? o("Automatic: none found") : N.spec.negative.fileId === _.id ? o("Automatic: its own") : o("Automatic: unstained") }),
                       /* @__PURE__ */ e.jsx("option", { value: "internal", children: o("Its own negative peak") }),
@@ -2532,7 +2532,7 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
                   positive: N.row.positiveCount.toLocaleString("en-US"),
                   negative: N.row.negativeCount.toLocaleString("en-US")
                 }) : N && V !== "ignored" ? _.eventCount.toLocaleString("en-US") : "" }),
-                /* @__PURE__ */ e.jsx("td", { className: "gl-comp-controls-notes", children: ie.map((X) => /* @__PURE__ */ e.jsx("div", { children: X }, X)) })
+                /* @__PURE__ */ e.jsx("td", { className: "gl-comp-controls-notes", children: ie.map((Z) => /* @__PURE__ */ e.jsx("div", { children: Z }, Z)) })
               ]
             },
             _.id
@@ -2567,7 +2567,7 @@ function fc({ workspaceFiles: n, takenNames: t, onAdd: a, onClose: i }) {
           _.map((H, V) => /* @__PURE__ */ e.jsx(
             "td",
             {
-              style: Go(H, J, N === V),
+              style: Go(H, ee, N === V),
               title: `${R.matrixChannels[N]} → ${R.matrixChannels[V]}: ${Te(H, !1, 4)}` + (N !== V && R.estimate.rows[N].uncertainty ? ` ± ${Te(R.estimate.rows[N].uncertainty[V], !1, 2)}` : ""),
               children: N === V ? "100%" : H === 0 ? "·" : `${(100 * H).toFixed(2)}%`
             },
@@ -2626,29 +2626,29 @@ function xc({
   chooseImport: x,
   controls: S
 }) {
-  const { t: b } = Oe(), M = A.useRef(null), [k, F] = A.useState(null), [P, f] = A.useState(null), [T, O] = A.useState(null), [D, R] = A.useState(null), [B, q] = A.useState(null), [$, g] = A.useState({}), [U, W] = A.useState(null), [G, r] = A.useState(!1), [le, J] = A.useState(null), ce = async (L) => {
-    J(null);
+  const { t: b } = Oe(), M = A.useRef(null), [k, F] = A.useState(null), [P, f] = A.useState(null), [T, O] = A.useState(null), [D, R] = A.useState(null), [B, q] = A.useState(null), [$, g] = A.useState({}), [U, W] = A.useState(null), [G, r] = A.useState(!1), [le, ee] = A.useState(null), ce = async (L) => {
+    ee(null);
     try {
-      J({ text: await v(L), error: !1 });
-    } catch (te) {
-      J({ text: te instanceof Error ? te.message : String(te), error: !0 });
+      ee({ text: await v(L), error: !1 });
+    } catch (se) {
+      ee({ text: se instanceof Error ? se.message : String(se), error: !0 });
     }
   }, _ = (L) => {
     var ge;
-    const te = (ge = L.currentTarget.files) == null ? void 0 : ge[0];
-    L.currentTarget.value = "", te && ce(te);
+    const se = (ge = L.currentTarget.files) == null ? void 0 : ge[0];
+    L.currentTarget.value = "", se && ce(se);
   }, N = () => void Qs(M.current, { "text/csv": [".csv", ".tsv", ".txt"] }, "Spillover matrix").then((L) => {
     L != null && L[0] && ce(L[0]);
   }), H = () => {
     if (!k) return;
-    const L = n.find(({ id: te }) => te === k.id);
+    const L = n.find(({ id: se }) => se === k.id);
     F(null), L && k.draft.trim() !== L.name && c(L, k.draft);
   }, V = async (L) => {
-    J(null);
+    ee(null);
     try {
       await h(L);
-    } catch (te) {
-      J({ text: te instanceof Error ? te.message : String(te), error: !0 });
+    } catch (se) {
+      ee({ text: se instanceof Error ? se.message : String(se), error: !0 });
     }
   }, Q = (L) => ({
     ...L,
@@ -2666,14 +2666,14 @@ function xc({
       className: "gl-comp-version-edit",
       disabled: i || !m,
       title: b(m ? "Copy this version as a new matrix, use the copy for every file and edit its coefficients beside the plots. This version stays as it is." : "The matrix of a hosted SCE is chosen in R."),
-      onClick: () => O({ row: Q(L), copy: Vi(Q(L).name, new Set(n.map(({ name: te }) => te))) })
+      onClick: () => O({ row: Q(L), copy: Vi(Q(L).name, new Set(n.map(({ name: se }) => se))) })
     },
     { label: b("Duplicate"), className: "gl-comp-version-duplicate", disabled: i, onClick: () => void V(Q(L)) },
     { label: b("Export CSV…"), className: "gl-comp-version-export", onClick: () => W(Q(L)) },
     ...C && L.canDelete ? [{ label: b("Delete…"), className: "gl-comp-version-delete", danger: !0, disabled: i, onClick: () => q(L) }] : []
-  ], ee = (L) => {
+  ], ne = (L) => {
     var ln;
-    const te = new Date(((ln = L.profile) == null ? void 0 : ln.createdAt) ?? ""), ge = Number.isNaN(te.getTime()) ? "" : ` · ${te.toLocaleString()}`, Fe = L.parentVersion === null ? b("Baseline") : L.revisionReason === "reset-to-baseline" ? b("Reset to the baseline from version {version}", { version: L.parentVersion }) : b("Edited from version {version}", { version: L.parentVersion }), be = L.filesUsing > 0 && !(L.active && L.filesUsing === t) ? ` · ${b("{used} of {files} files", { used: L.filesUsing, files: t })}` : "";
+    const se = new Date(((ln = L.profile) == null ? void 0 : ln.createdAt) ?? ""), ge = Number.isNaN(se.getTime()) ? "" : ` · ${se.toLocaleString()}`, Fe = L.parentVersion === null ? b("Baseline") : L.revisionReason === "reset-to-baseline" ? b("Reset to the baseline from version {version}", { version: L.parentVersion }) : b("Edited from version {version}", { version: L.parentVersion }), be = L.filesUsing > 0 && !(L.active && L.filesUsing === t) ? ` · ${b("{used} of {files} files", { used: L.filesUsing, files: t })}` : "";
     return `${Fe}${ge}${be}`;
   }, ve = (L) => [
     {
@@ -2694,12 +2694,12 @@ function xc({
       className: "gl-comp-lib-edit",
       disabled: i || !m || L.unusable !== null,
       title: m ? L.unusable !== null ? b("GateLab cannot store this matrix, so only its own file uses it: {reason}", { reason: L.unusable }) : b("Copy this matrix, use the copy for every file and edit its coefficients beside the plots. This matrix stays as it is.") : b("The matrix of a hosted SCE is chosen in R."),
-      onClick: () => O({ row: L, copy: Vi(L.name, new Set(n.map(({ name: te }) => te))) })
+      onClick: () => O({ row: L, copy: Vi(L.name, new Set(n.map(({ name: se }) => se))) })
     },
     { label: b("Duplicate"), className: "gl-comp-lib-duplicate", disabled: i || L.unusable !== null, onClick: () => void V(L) },
     { label: b("Export CSV…"), className: "gl-comp-lib-export", onClick: () => W(L) },
     ...L.canDelete ? [{ label: b("Delete…"), className: "gl-comp-lib-delete", danger: !0, disabled: i, onClick: () => R(L) }] : []
-  ], X = n.find(({ active: L }) => L) ?? null;
+  ], Z = n.find(({ active: L }) => L) ?? null;
   return /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-matrices", "aria-labelledby": "comp-matrices-heading", children: [
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-matrices-head", children: [
       /* @__PURE__ */ e.jsx("h3", { id: "comp-matrices-heading", children: b("Matrices") }),
@@ -2720,9 +2720,9 @@ function xc({
         {
           type: "button",
           className: "gl-mini-btn gl-comp-lib-export-active",
-          disabled: !X,
-          title: X ? b("Download {name}, the matrix in use, as a CSV table that Import CSV/TSV… reads back.", { name: X.name }) : b("No matrix is in use."),
-          onClick: () => X && W(X),
+          disabled: !Z,
+          title: Z ? b("Download {name}, the matrix in use, as a CSV table that Import CSV/TSV… reads back.", { name: Z.name }) : b("No matrix is in use."),
+          onClick: () => Z && W(Z),
           children: b("Export CSV…")
         }
       )
@@ -2748,10 +2748,10 @@ function xc({
             value: k.draft,
             autoFocus: !0,
             maxLength: 200,
-            onChange: (te) => F({ id: L.id, draft: te.currentTarget.value }),
+            onChange: (se) => F({ id: L.id, draft: se.currentTarget.value }),
             onBlur: H,
-            onKeyDown: (te) => {
-              te.key === "Enter" ? (te.preventDefault(), H()) : te.key === "Escape" && (te.preventDefault(), te.stopPropagation(), F(null));
+            onKeyDown: (se) => {
+              se.key === "Enter" ? (se.preventDefault(), H()) : se.key === "Escape" && (se.preventDefault(), se.stopPropagation(), F(null));
             }
           }
         ) : /* @__PURE__ */ e.jsxs("span", { className: "gl-comp-lib-title", children: [
@@ -2778,20 +2778,20 @@ function xc({
         }
       ),
       L.versions.length > 1 && (() => {
-        const te = $[L.id] ?? L.active, ge = `comp-versions-${L.id.replace(/[^A-Za-z0-9_-]/g, "_")}`;
+        const se = $[L.id] ?? L.active, ge = `comp-versions-${L.id.replace(/[^A-Za-z0-9_-]/g, "_")}`;
         return /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
           /* @__PURE__ */ e.jsx(
             "button",
             {
               type: "button",
               className: "gl-comp-lib-versions-toggle",
-              "aria-expanded": te,
+              "aria-expanded": se,
               "aria-controls": ge,
-              onClick: () => g((Fe) => ({ ...Fe, [L.id]: !te })),
+              onClick: () => g((Fe) => ({ ...Fe, [L.id]: !se })),
               children: b("{count} versions", { count: L.versions.length })
             }
           ),
-          te && /* @__PURE__ */ e.jsx("ol", { id: ge, className: "gl-comp-lib-versions", "aria-label": b("Versions of {name}", { name: L.name }), children: [...L.versions].reverse().map((Fe) => {
+          se && /* @__PURE__ */ e.jsx("ol", { id: ge, className: "gl-comp-lib-versions", "aria-label": b("Versions of {name}", { name: L.name }), children: [...L.versions].reverse().map((Fe) => {
             var be;
             return /* @__PURE__ */ e.jsxs(
               "li",
@@ -2801,7 +2801,7 @@ function xc({
                 children: [
                   /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-lib-text", children: [
                     /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-version-name", children: b("Version {version}", { version: Fe.version }) }),
-                    /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-meta", children: ee(Fe) })
+                    /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-meta", children: ne(Fe) })
                   ] }),
                   Fe.active && /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-active", children: b("Active") }),
                   /* @__PURE__ */ e.jsx(
@@ -2834,7 +2834,7 @@ function xc({
         revertible: a.length === 0,
         busy: i,
         onUse: async (L) => {
-          await m(L, T.copy), J(null), d == null || d(T.copy);
+          await m(L, T.copy), ee(null), d == null || d(T.copy);
         },
         onClose: () => O(null)
       }
@@ -2847,7 +2847,7 @@ function xc({
         revertible: a.length === 0,
         busy: i,
         onUse: async (L) => {
-          await l(L), J(null);
+          await l(L), ee(null);
         },
         onClose: () => f(null)
       }
@@ -2899,7 +2899,7 @@ function xc({
         takenNames: new Set(n.map(({ name: L }) => L)),
         onAdd: S.onAdd,
         onClose: (L) => {
-          r(!1), L !== void 0 && J({ text: L, error: !1 });
+          r(!1), L !== void 0 && ee({ text: L, error: !1 });
         }
       }
     ),
@@ -3804,13 +3804,13 @@ function Wc({
   onApplyRevision: G
 }) {
   var Di, Ki;
-  const { t: r } = Oe(), le = Mr("compensation"), J = n.compensatedLayerStatus(), ce = J.state === "missing" ? null : J.metadata, _ = (ce == null ? void 0 : ce.runtimeIdentity) === "profile" ? ce : null, N = (v == null ? void 0 : v.profileId) === (_ == null ? void 0 : _.profileId) ? v : null, H = !_ && n.instrument === "flow" ? n.spillover : null, V = (a == null ? void 0 : a.kind) === "flow-spillover" ? a : null, Q = A.useMemo(
+  const { t: r } = Oe(), le = Mr("compensation"), ee = n.compensatedLayerStatus(), ce = ee.state === "missing" ? null : ee.metadata, _ = (ce == null ? void 0 : ce.runtimeIdentity) === "profile" ? ce : null, N = (v == null ? void 0 : v.profileId) === (_ == null ? void 0 : _.profileId) ? v : null, H = !_ && n.instrument === "flow" ? n.spillover : null, V = (a == null ? void 0 : a.kind) === "flow-spillover" ? a : null, Q = A.useMemo(
     () => Vc(a),
     [a]
-  ), [ie, ee] = Le(
+  ), [ie, ne] = Le(
     `compensation.${q}.selectedPair`,
     null
-  ), [ve, X] = A.useState(null), [L, te] = Le(
+  ), [ve, Z] = A.useState(null), [L, se] = Le(
     `compensation.${q}.openDrawers`,
     { evidence: !1, review: !1 }
   ), [ge, Fe] = Le(
@@ -3895,7 +3895,7 @@ function Wc({
     const u = new ResizeObserver(s);
     return u.observe(At), () => u.disconnect();
   }, [At]);
-  const ne = Oa || C !== null, jn = Math.max(0, Math.floor(x)), Ka = Math.max(
+  const te = Oa || C !== null, jn = Math.max(0, Math.floor(x)), Ka = Math.max(
     0,
     Math.floor(S ?? n.fcs.nEvents)
   ), wn = h.find(
@@ -4010,7 +4010,7 @@ function Wc({
     if (!y || !ie) return !1;
     const [s, u] = ie.split(_e);
     return s !== u && y.sourceAxisKeys.includes(s) && y.receiverAxisKeys.includes(u);
-  }, [y, ie]), K = A.useMemo(() => {
+  }, [y, ie]), z = A.useMemo(() => {
     if (!y || !It) return null;
     const [s, u] = It.split(_e), j = y.sourceAxisKeys.indexOf(s), w = y.receiverAxisKeys.indexOf(u);
     return j < 0 || w < 0 || y.sourceAxisKeys[j] === y.receiverAxisKeys[w] ? null : {
@@ -4027,41 +4027,41 @@ function Wc({
     };
   }, [It, y, Me, je]);
   A.useEffect(() => {
-    if (!K) {
+    if (!z) {
       ms("");
       return;
     }
-    const s = ue[K.pairKey];
-    ms(xe((s ?? K.value) * 100, 6));
-  }, [K == null ? void 0 : K.pairKey, K == null ? void 0 : K.value, ue]);
-  const Ue = A.useMemo(() => K ? Rs(
+    const s = ue[z.pairKey];
+    ms(xe((s ?? z.value) * 100, 6));
+  }, [z == null ? void 0 : z.pairKey, z == null ? void 0 : z.value, ue]);
+  const Ue = A.useMemo(() => z ? Rs(
     n,
-    K.source.key,
-    K.receiver.key,
+    z.source.key,
+    z.receiver.key,
     {
       eventMask: Ne,
       fixedEventIndices: at,
       eligibleEventCount: Ce
     }
-  ) : null, [i, J.state, at, Ce, Ne, n, K]), qe = A.useMemo(() => {
-    if (!y || y.kind === "cytof" || J.state !== "ready")
+  ) : null, [i, ee.state, at, Ce, Ne, n, z]), qe = A.useMemo(() => {
+    if (!y || y.kind === "cytof" || ee.state !== "ready")
       return { candidateCount: 0, screenedCount: 0, evaluableCount: 0, items: [] };
     const s = [];
     for (let E = 0; E < y.matrix.length; E++)
       for (let I = 0; I < y.matrix[E].length; I++) {
-        const z = y.sourceAxisKeys[E], Y = y.receiverAxisKeys[I];
-        if (z === Y) continue;
-        const Z = y.matrix[E][I];
-        if (!Number.isFinite(Z)) continue;
-        const se = null;
-        Z === 0 && cn === "biological" || s.push({
+        const K = y.sourceAxisKeys[E], X = y.receiverAxisKeys[I];
+        if (K === X) continue;
+        const Y = y.matrix[E][I];
+        if (!Number.isFinite(Y)) continue;
+        const J = null;
+        Y === 0 && cn === "biological" || s.push({
           sourceIndex: E,
           receiverIndex: I,
-          pairKey: `${z}${_e}${Y}`,
+          pairKey: `${K}${_e}${X}`,
           source: je[E],
           receiver: Me[I],
-          coefficient: Z,
-          interaction: se,
+          coefficient: Y,
+          interaction: J,
           physicalPrior: 0
         });
       }
@@ -4079,7 +4079,7 @@ function Wc({
       );
       return I.ready ? [{ ...E, evidence: I.preview.evidence }] : [];
     }), w = Qr(
-      j.map(({ coefficient: E, physicalPrior: I, evidence: z }) => ({ coefficient: E, physicalPrior: I, evidence: z })),
+      j.map(({ coefficient: E, physicalPrior: I, evidence: K }) => ({ coefficient: E, physicalPrior: I, evidence: K })),
       y.kind,
       cn
     ).map(({ index: E, relativePriority: I }) => ({ ...j[E], relativePriority: I }));
@@ -4089,7 +4089,7 @@ function Wc({
       evaluableCount: j.length,
       items: w.slice(0, 8)
     };
-  }, [Ea, cn, J.state, y, Me, rt, Ce, Ne, n, je]), ke = A.useMemo(() => new Set(
+  }, [Ea, cn, ee.state, y, Me, rt, Ce, Ne, n, je]), ke = A.useMemo(() => new Set(
     N ? N.scientific.kind === "flow-spillover" ? N.scientific.matrix.receiverChannels : N.scientific.includedChannels : []
   ), [N]), pe = A.useMemo(() => y ? Al(
     n,
@@ -4105,7 +4105,7 @@ function Wc({
   ) : null, [
     i,
     ys,
-    J.state,
+    ee.state,
     y,
     Ce,
     Ne,
@@ -4124,20 +4124,20 @@ function Wc({
       const E = y.sourceAxisKeys[w];
       if (!(u && !ke.has(E)))
         for (let I = 0; I < y.receiverAxisKeys.length; I++) {
-          const z = y.receiverAxisKeys[I];
-          if (E === z || u && !ke.has(z)) continue;
-          const Y = (j = y.matrix[w]) == null ? void 0 : j[I];
-          if (!Number.isFinite(Y)) continue;
-          const Z = je[w], se = Me[I];
-          if (!Z || !se || pe != null && pe.ready && (!pe.dataset.channels.has(Z.key) || !pe.dataset.channels.has(se.key))) continue;
-          const ae = y.kind === "cytof" ? et(E, z) : null, fe = ae !== null && ae !== "self" && ae !== "other";
+          const K = y.receiverAxisKeys[I];
+          if (E === K || u && !ke.has(K)) continue;
+          const X = (j = y.matrix[w]) == null ? void 0 : j[I];
+          if (!Number.isFinite(X)) continue;
+          const Y = je[w], J = Me[I];
+          if (!Y || !J || pe != null && pe.ready && (!pe.dataset.channels.has(Y.key) || !pe.dataset.channels.has(J.key))) continue;
+          const ae = y.kind === "cytof" ? et(E, K) : null, fe = ae !== null && ae !== "self" && ae !== "other";
           s.push({
             sourceIndex: w,
             receiverIndex: I,
-            pairKey: `${E}${_e}${z}`,
-            source: Z,
-            receiver: se,
-            coefficient: Y,
+            pairKey: `${E}${_e}${K}`,
+            source: Y,
+            receiver: J,
+            coefficient: X,
             interaction: ae,
             physicalPrior: fe ? 1 : 0
           });
@@ -4180,7 +4180,7 @@ function Wc({
     const u = new ResizeObserver(() => Ci(s.clientWidth));
     return u.observe(s), Ci(s.clientWidth), () => u.disconnect();
   }, [Pe, be, pe == null ? void 0 : pe.ready]);
-  const Si = (y == null ? void 0 : y.receiverChannels.length) ?? 0, Cs = Si > 0 && Ni > 0 ? Math.max(120, Math.min(lt, Math.floor((Ni - 92 - 12) / Si))) : lt, Nn = Math.max(1, Math.min(10, Math.round(ga) || 6)), $t = Math.max(0.1, Math.min(1, Number(va) || 0.85)), Rt = Math.max(0.3, Math.min(3, Number(ya) || 1)), ye = A.useMemo(() => !N || !y || J.state !== "ready" ? [] : wt.flatMap((s) => {
+  const Si = (y == null ? void 0 : y.receiverChannels.length) ?? 0, Cs = Si > 0 && Ni > 0 ? Math.max(120, Math.min(lt, Math.floor((Ni - 92 - 12) / Si))) : lt, Nn = Math.max(1, Math.min(10, Math.round(ga) || 6)), $t = Math.max(0.1, Math.min(1, Number(va) || 0.85)), Rt = Math.max(0.3, Math.min(3, Number(ya) || 1)), ye = A.useMemo(() => !N || !y || ee.state !== "ready" ? [] : wt.flatMap((s) => {
     const [u, j] = s.split(_e), w = y.sourceAxisKeys.indexOf(u), E = y.receiverAxisKeys.indexOf(j);
     if (w < 0 || E < 0 || u === j || !ke.has(u) || !ke.has(j)) return [];
     const I = Rs(
@@ -4194,7 +4194,7 @@ function Wc({
       }
     );
     if (!I.ready) return [];
-    const z = qe.items.find((Y) => Y.pairKey === s);
+    const K = qe.items.find((X) => X.pairKey === s);
     return [{
       sourceIndex: w,
       receiverIndex: E,
@@ -4205,9 +4205,9 @@ function Wc({
       interaction: y.kind === "cytof" ? et(u, j) : null,
       physicalPrior: y.kind === "cytof" && et(u, j) !== "other" ? 1 : 0,
       evidence: I.preview.evidence,
-      relativePriority: (z == null ? void 0 : z.relativePriority) ?? 0
+      relativePriority: (K == null ? void 0 : K.relativePriority) ?? 0
     }];
-  }), [wt, ke, J.state, y, N, Me, qe.items, rt, Ce, Ne, n, je]), sn = ye, Mi = A.useMemo(() => {
+  }), [wt, ke, ee.state, y, N, Me, qe.items, rt, Ce, Ne, n, je]), sn = ye, Mi = A.useMemo(() => {
     if (!N) return 0.01;
     const s = [];
     for (let u = 0; u < N.scientific.matrix.matrix.length; u++) {
@@ -4253,7 +4253,7 @@ function Wc({
       return delete I[s], I;
     });
   }, dt = (s, u) => {
-    Ca((j) => u ? j.includes(s) ? j : [...j, s] : j.filter((w) => w !== s)), u ? (ee(s), it(s)) : (vn((j) => {
+    Ca((j) => u ? j.includes(s) ? j : [...j, s] : j.filter((w) => w !== s)), u ? (ne(s), it(s)) : (vn((j) => {
       if (!(s in j)) return j;
       const w = { ...j };
       return delete w[s], w;
@@ -4274,17 +4274,24 @@ function Wc({
     if (!N) return null;
     const s = N.scientific.matrix.matrix.map((u) => Array.from(u));
     for (const [u, j] of Object.entries(ue)) {
-      const [w, E] = u.split(_e), I = N.scientific.matrix.sourceChannels.indexOf(w), z = N.scientific.matrix.receiverChannels.indexOf(E);
-      I >= 0 && z >= 0 && (s[I][z] = j);
+      const [w, E] = u.split(_e), I = N.scientific.matrix.sourceChannels.indexOf(w), K = N.scientific.matrix.receiverChannels.indexOf(E);
+      I >= 0 && K >= 0 && (s[I][K] = j);
     }
     return Object.freeze(s.map((u) => Object.freeze(u)));
   }, [N, ue]), Ba = A.useMemo(
     () => Mn(n.fcs.nEvents, Ac, Ne),
     [Ne, n]
-  ), ks = A.useMemo(() => !N || N.scientific.kind !== "cytof-spillover" || !mn ? null : {
-    sourceChannels: N.scientific.matrix.sourceChannels,
-    receiverChannels: N.scientific.matrix.receiverChannels,
-    matrix: mn
+  ), ks = A.useMemo(() => {
+    if (!N || N.scientific.kind !== "cytof-spillover" || !mn) return null;
+    const { sourceChannels: s, receiverChannels: u } = N.scientific.matrix, j = N.scientific.includedChannels, w = j.map((E, I) => {
+      const K = s.indexOf(E);
+      return Object.freeze(j.map((X, Y) => {
+        if (I === Y) return 1;
+        const J = u.indexOf(X);
+        return K < 0 || J < 0 ? 0 : mn[K][J];
+      }));
+    });
+    return { sourceChannels: j, receiverChannels: j, matrix: Object.freeze(w) };
   }, [N, mn]), Fn = Ml({
     enabled: B && be === "screen",
     sample: n,
@@ -4300,7 +4307,7 @@ function Wc({
   );
   A.useEffect(() => {
     const s = Object.keys(ue).length;
-    if (!B || s === 0 || !N || N.scientific.kind !== "flow-spillover" || J.state !== "ready" || !mn || !K || !T) {
+    if (!B || s === 0 || !N || N.scientific.kind !== "flow-spillover" || ee.state !== "ready" || !mn || !z || !T) {
       Bn.current++, En({ state: "idle" });
       return;
     }
@@ -4308,12 +4315,12 @@ function Wc({
     if (u.length === 0) {
       En({
         state: "error",
-        pairKey: K.pairKey,
+        pairKey: z.pairKey,
         message: r("The selected review population contains no events.")
       });
       return;
     }
-    const j = ++Bn.current, w = K.pairKey;
+    const j = ++Bn.current, w = z.pairKey;
     En((I) => ({
       state: "updating",
       pairKey: w,
@@ -4326,33 +4333,33 @@ function Wc({
         mn
       ).then((I) => {
         if (Bn.current !== j) return;
-        const z = I.sourceChannels.indexOf(K.source.pnn), Y = I.sourceChannels.indexOf(K.receiver.pnn);
-        if (z < 0 || Y < 0)
+        const K = I.sourceChannels.indexOf(z.source.pnn), X = I.sourceChannels.indexOf(z.receiver.pnn);
+        if (K < 0 || X < 0)
           throw new Error(r("The preview result did not contain the selected flow channels."));
-        const Z = Ls(
+        const Y = Ls(
           n,
-          K.source.pnn,
-          K.receiver.pnn,
+          z.source.pnn,
+          z.receiver.pnn,
           u,
-          I.candidateColumns[z],
-          I.candidateColumns[Y],
+          I.candidateColumns[K],
+          I.candidateColumns[X],
           { totalEvents: Ce }
         );
-        if (!Z.ready) throw new Error(Z.reason);
+        if (!Y.ready) throw new Error(Y.reason);
         En({
           state: "ready",
           pairKey: w,
-          preview: Z.preview
+          preview: Y.preview
         });
       }).catch((I) => {
         if (Bn.current !== j) return;
-        const z = I instanceof Error ? I.message : String(I);
-        /cancel|supersed|stale/i.test(z) || En({ state: "error", pairKey: w, message: z });
+        const K = I instanceof Error ? I.message : String(I);
+        /cancel|supersed|stale/i.test(K) || En({ state: "error", pairKey: w, message: K });
       });
     }, 90);
     return () => window.clearTimeout(E);
   }, [
-    J.state,
+    ee.state,
     T,
     N,
     at,
@@ -4361,7 +4368,7 @@ function Wc({
     n.dataRevision,
     n.displayTransformContextKey,
     n.layerRevision,
-    K,
+    z,
     ue,
     r,
     B,
@@ -4398,12 +4405,12 @@ function Wc({
     () => (y == null ? void 0 : y.matrix.some((s) => s.some((u) => !Number.isFinite(u)))) ?? !1,
     [y]
   ), Qe = A.useMemo(
-    () => _ && J.state === "ready" ? Uc(n, _.includedPnns) : null,
-    [J.state, _, n]
+    () => _ && ee.state === "ready" ? Uc(n, _.includedPnns) : null,
+    [ee.state, _, n]
   ), Pt = A.useMemo(() => {
     const s = [...Es];
-    return J.state === "stale" && s.push(...J.reasons.map((u) => `Profile unavailable: ${Pc(u)}`)), s;
-  }, [J, Es]), Ai = _ ? (N == null ? void 0 : N.name) ?? "Installed compensation profile" : H ? V ? "SCE spillover matrix" : "Embedded FCS matrix" : "No compatible matrix", Wa = _ ? Lc(_.kind, _.method) : H ? "Flow linear inverse" : "Not configured", Ot = r(Wa), Ts = (_ == null ? void 0 : _.includedPnns.length) ?? (H == null ? void 0 : H.channels.length) ?? 0, _t = (N == null ? void 0 : N.name) ?? (_ == null ? void 0 : _.profileId) ?? Ai, Fi = Ks(_t), qa = Fi !== _t || (N == null ? void 0 : N.recordType) === "revision" ? `${Fi} · ${r("revised")}` : _t, Ga = H !== null && !Ti || _ !== null && J.state === "ready", Ii = A.useMemo(() => {
+    return ee.state === "stale" && s.push(...ee.reasons.map((u) => `Profile unavailable: ${Pc(u)}`)), s;
+  }, [ee, Es]), Ai = _ ? (N == null ? void 0 : N.name) ?? "Installed compensation profile" : H ? V ? "SCE spillover matrix" : "Embedded FCS matrix" : "No compatible matrix", Wa = _ ? Lc(_.kind, _.method) : H ? "Flow linear inverse" : "Not configured", Ot = r(Wa), Ts = (_ == null ? void 0 : _.includedPnns.length) ?? (H == null ? void 0 : H.channels.length) ?? 0, _t = (N == null ? void 0 : N.name) ?? (_ == null ? void 0 : _.profileId) ?? Ai, Fi = Ks(_t), qa = Fi !== _t || (N == null ? void 0 : N.recordType) === "revision" ? `${Fi} · ${r("revised")}` : _t, Ga = H !== null && !Ti || _ !== null && ee.state === "ready", Ii = A.useMemo(() => {
     if (!y) return 0;
     let s = 0;
     for (let u = 0; u < y.matrix.length; u++)
@@ -4413,16 +4420,16 @@ function Wc({
         Number.isFinite(w) && (s = Math.max(s, Math.abs(w)));
       }
     return s;
-  }, [y]), ut = !!((N == null ? void 0 : N.scientific.kind) === "flow-spillover" && J.state === "ready" && y && Math.max(y.sourceAxisKeys.length, y.receiverAxisKeys.length) <= Ic), Wn = A.useMemo(() => {
-    const u = [...je, ...Me].map((Z) => Z.combined), j = typeof document > "u" ? null : document.createElement("canvas").getContext("2d");
+  }, [y]), ut = !!((N == null ? void 0 : N.scientific.kind) === "flow-spillover" && ee.state === "ready" && y && Math.max(y.sourceAxisKeys.length, y.receiverAxisKeys.length) <= Ic), Wn = A.useMemo(() => {
+    const u = [...je, ...Me].map((Y) => Y.combined), j = typeof document > "u" ? null : document.createElement("canvas").getContext("2d");
     j && (j.font = `11px ${Nc}`);
-    const w = (Z) => j ? j.measureText(Z).width : Z.length * 11 * 0.55, E = u.reduce((Z, se) => Math.max(Z, w(se)), 0), I = Math.min(320, Math.max(94, Math.ceil(E) + 12)), z = Math.min(260, Math.max(82, Math.ceil(E) + 6)), Y = Math.max(88, Math.ceil(z * Math.sin(_s) + 12));
-    return { rowLabelWidth: I, columnLabelWidth: z, columnLabelHeight: Y };
+    const w = (Y) => j ? j.measureText(Y).width : Y.length * 11 * 0.55, E = u.reduce((Y, J) => Math.max(Y, w(J)), 0), I = Math.min(320, Math.max(94, Math.ceil(E) + 12)), K = Math.min(260, Math.max(82, Math.ceil(E) + 6)), X = Math.max(88, Math.ceil(K * Math.sin(_s) + 12));
+    return { rowLabelWidth: I, columnLabelWidth: K, columnLabelHeight: X };
   }, [ut, Me, je]), ht = ut ? Io.inline : Io.view, Ha = y ? (() => {
-    const s = Math.max(1, y.sourceAxisKeys.length), u = Math.max(1, y.receiverAxisKeys.length), j = Math.max(s, u), { least: w, budgeted: E, most: I, budget: z } = ht;
-    if (!xs) return Math.max(w, Math.min(E, Math.floor(z / j)));
-    const Y = (xs.width - Fo - Wn.rowLabelWidth - Wn.columnLabelWidth * Math.cos(_s)) / u, Z = (xs.height - Fo - Wn.columnLabelHeight) / s;
-    return Math.max(w, Math.min(I, Math.floor(Math.min(Y, Z))));
+    const s = Math.max(1, y.sourceAxisKeys.length), u = Math.max(1, y.receiverAxisKeys.length), j = Math.max(s, u), { least: w, budgeted: E, most: I, budget: K } = ht;
+    if (!xs) return Math.max(w, Math.min(E, Math.floor(K / j)));
+    const X = (xs.width - Fo - Wn.rowLabelWidth - Wn.columnLabelWidth * Math.cos(_s)) / u, Y = (xs.height - Fo - Wn.columnLabelHeight) / s;
+    return Math.max(w, Math.min(I, Math.floor(Math.min(X, Y))));
   })() : 13, on = y && vs !== "fit" ? Math.max(ht.least, Math.min(ht.largest, Math.round(vs))) : Ha, Xa = on >= Cc, mt = A.useMemo(() => ({
     ...Wn,
     // The last column's label leans past the matrix's right edge by its horizontal extent.
@@ -4434,7 +4441,7 @@ function Wc({
     (y == null ? void 0 : y.kind) === "flow" && nn === "physical" && jt("relevant");
   }, [nn, y == null ? void 0 : y.kind, jt]);
   const Ya = (s) => {
-    te((u) => ({ ...u, [s]: !u[s] }));
+    se((u) => ({ ...u, [s]: !u[s] }));
   }, $i = (s) => {
     var w;
     const u = ((w = An.current) == null ? void 0 : w.getBoundingClientRect().width) ?? 1100, j = Math.max(360, Math.min(900, u - 440 - 8));
@@ -4446,9 +4453,9 @@ function Wc({
     const u = s.currentTarget;
     (E = u.setPointerCapture) == null || E.call(u, s.pointerId);
     const j = (I) => {
-      var Y;
-      const z = (Y = An.current) == null ? void 0 : Y.getBoundingClientRect();
-      z && Fe($i(z.right - I.clientX));
+      var X;
+      const K = (X = An.current) == null ? void 0 : X.getBoundingClientRect();
+      K && Fe($i(K.right - I.clientX));
     }, w = () => {
       var I;
       window.removeEventListener("pointermove", j), window.removeEventListener("pointerup", w), window.removeEventListener("pointercancel", w), (I = u.releasePointerCapture) == null || I.call(u, s.pointerId);
@@ -4474,8 +4481,8 @@ function Wc({
         throw new Error(j.errors.map(({ message: I }) => I).join(" "));
       const w = /* @__PURE__ */ new Map();
       for (const { pnn: I } of bs) {
-        const z = I.trim().normalize("NFC");
-        w.set(z, (w.get(z) ?? 0) + 1);
+        const K = I.trim().normalize("NFC");
+        w.set(K, (w.get(K) ?? 0) + 1);
       }
       const E = j.value.receiverChannels.filter(
         (I) => w.get(I) === 1
@@ -4526,7 +4533,7 @@ function Wc({
       }
     );
   }, nr = async () => {
-    if (!(Ze.current || ne || !me || !(Se != null && Se.canApply) || !o)) {
+    if (!(Ze.current || te || !me || !(Se != null && Se.canApply) || !o)) {
       if (p && !We) {
         yn(
           r("Confirm that existing gate memberships will be recomputed in compensated coordinates before applying.")
@@ -4549,7 +4556,7 @@ function Wc({
       }
     }
   }, tr = async () => {
-    if (!(Ze.current || ne || !me || !(Se != null && Se.canApply) || !wn || !m || !gs)) {
+    if (!(Ze.current || te || !me || !(Se != null && Se.canApply) || !wn || !m || !gs)) {
       if (p && !We) {
         yn(
           r("Confirm that existing gate memberships will be recomputed in compensated coordinates before adopting the assay.")
@@ -4575,14 +4582,14 @@ function Wc({
     }
   }, sr = async () => {
     var w, E;
-    if (Ze.current || ne || !o) return;
+    if (Ze.current || te || !o) return;
     if (p && !We) {
       $e(!0), he(
         r("Confirm that existing gate memberships will be recomputed in compensated coordinates before starting a matrix.")
       );
       return;
     }
-    const s = n.channels.map((I, z) => ({ pnn: I.pnn, index: z })).filter(({ index: I }) => n.isFluorChannel(I) && !n.isImagingFeatureChannel(I)).map(({ pnn: I }) => I);
+    const s = n.channels.map((I, K) => ({ pnn: I.pnn, index: K })).filter(({ index: I }) => n.isFluorChannel(I) && !n.isImagingFeatureChannel(I)).map(({ pnn: I }) => I);
     if (s.length < 2) {
       $e(!0), he(r("An empty matrix needs at least two fluorescence channels."));
       return;
@@ -4590,7 +4597,7 @@ function Wc({
     const u = zs({
       sourceChannels: s,
       receiverChannels: s,
-      matrix: s.map((I, z) => s.map((Y, Z) => z === Z ? 1 : 0))
+      matrix: s.map((I, K) => s.map((X, Y) => K === Y ? 1 : 0))
     }, "flow-spillover");
     if (!u.ok) {
       $e(!0), he(u.errors.map(({ message: I }) => I).join(" "));
@@ -4599,7 +4606,7 @@ function Wc({
     const j = `${t.replace(/\.fcs$/i, "") || "Flow"} manual matrix`;
     he(null), $e(!1), Ke(null), Ze.current = !0, tn(!0), hn(j);
     try {
-      const I = ((E = (w = globalThis.crypto) == null ? void 0 : w.randomUUID) == null ? void 0 : E.call(w)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, z = await Is(
+      const I = ((E = (w = globalThis.crypto) == null ? void 0 : w.randomUUID) == null ? void 0 : E.call(w)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, K = await Is(
         {
           kind: "flow-spillover",
           method: "matrix-inverse",
@@ -4618,14 +4625,14 @@ function Wc({
           }
         }
       );
-      await o(z, Ke), un(!1), he(r("Manual matrix editing is ready: every spillover starts at zero. Select a pair and set its coefficient."));
+      await o(K, Ke), un(!1), he(r("Manual matrix editing is ready: every spillover starts at zero. Select a pair and set its coefficient."));
     } catch (I) {
       $e(!0), he(I instanceof Error ? I.message : String(I));
     } finally {
       Ze.current = !1, tn(!1);
     }
   }, ir = async () => {
-    if (!(!c || ne || Mt)) {
+    if (!(!c || te || Mt)) {
       if (p && !We) {
         $e(!0), he(
           r("Confirm that existing gate memberships will be recomputed in original coordinates before removing the matrix.")
@@ -4643,7 +4650,7 @@ function Wc({
     }
   }, or = async () => {
     var u, j, w;
-    if (Ze.current || ne || !H || !((u = Re == null ? void 0 : Re.validation) != null && u.ok) || !o) return;
+    if (Ze.current || te || !H || !((u = Re == null ? void 0 : Re.validation) != null && u.ok) || !o) return;
     if (p && !We) {
       $e(!0), he(
         r("Confirm that existing gate memberships will be recomputed in compensated coordinates before enabling matrix editing.")
@@ -4687,10 +4694,10 @@ function Wc({
         }
       );
       await o(I, Ke), un(!1);
-      const z = r(V ? "Flow matrix editing is ready. The exact hosted matrix is retained as the baseline, and Original measurements remain available." : "Flow matrix editing is ready. The exact embedded matrix is retained as the baseline, and Original measurements remain available.");
+      const K = r(V ? "Flow matrix editing is ready. The exact hosted matrix is retained as the baseline, and Original measurements remain available." : "Flow matrix editing is ready. The exact embedded matrix is retained as the baseline, and Original measurements remain available.");
       he(Re.roundedCoefficients > 0 ? r("Flow matrix editing is ready. {count} coefficients within 0.001% of 0 or 100% were set to exactly 0 or 100% to store the matrix; all others are as the file carries them. Original measurements remain available.", {
         count: Re.roundedCoefficients
-      }) : z);
+      }) : K);
     } catch (E) {
       $e(!0), he(E instanceof Error ? E.message : String(E));
     } finally {
@@ -4699,54 +4706,54 @@ function Wc({
   }, Pi = (s, u) => {
     var E, I;
     const j = je[s], w = Me[u];
-    !y || !j || !w || y.sourceAxisKeys[s] === y.receiverAxisKeys[u] || (ee(`${y.sourceAxisKeys[s]}${_e}${y.receiverAxisKeys[u]}`), (I = (E = xi.current) == null ? void 0 : E.querySelector(
+    !y || !j || !w || y.sourceAxisKeys[s] === y.receiverAxisKeys[u] || (ne(`${y.sourceAxisKeys[s]}${_e}${y.receiverAxisKeys[u]}`), (I = (E = xi.current) == null ? void 0 : E.querySelector(
       `button[data-source-index="${s}"][data-receiver-index="${u}"]`
     )) == null || I.focus());
   }, ar = (s, u, j) => {
     if (!y) return;
     const w = y.sourceAxisKeys.length, E = y.receiverAxisKeys.length;
-    let I = u, z = j;
-    const Y = (se, ae) => {
-      let fe = se + ae;
+    let I = u, K = j;
+    const X = (J, ae) => {
+      let fe = J + ae;
       for (; fe >= 0 && fe < E; ) {
         if (y.sourceAxisKeys[u] !== y.receiverAxisKeys[fe]) return fe;
         fe += ae;
       }
-      return se;
-    }, Z = (se, ae) => {
-      let fe = se + ae;
+      return J;
+    }, Y = (J, ae) => {
+      let fe = J + ae;
       for (; fe >= 0 && fe < w; ) {
         if (y.sourceAxisKeys[fe] !== y.receiverAxisKeys[j]) return fe;
         fe += ae;
       }
-      return se;
+      return J;
     };
     switch (s.key) {
       case "ArrowLeft":
-        z = Y(j, -1);
+        K = X(j, -1);
         break;
       case "ArrowRight":
-        z = Y(j, 1);
+        K = X(j, 1);
         break;
       case "ArrowUp":
-        I = Z(u, -1);
+        I = Y(u, -1);
         break;
       case "ArrowDown":
-        I = Z(u, 1);
+        I = Y(u, 1);
         break;
       case "Home": {
-        z = y.sourceAxisKeys[u] === y.receiverAxisKeys[0] ? 1 : 0;
+        K = y.sourceAxisKeys[u] === y.receiverAxisKeys[0] ? 1 : 0;
         break;
       }
       case "End": {
-        const se = E - 1;
-        z = y.sourceAxisKeys[u] === y.receiverAxisKeys[se] ? se - 1 : se;
+        const J = E - 1;
+        K = y.sourceAxisKeys[u] === y.receiverAxisKeys[J] ? J - 1 : J;
         break;
       }
       default:
         return;
     }
-    s.preventDefault(), Pi(I, z);
+    s.preventDefault(), Pi(I, K);
   }, In = (s, u) => {
     if (!N || !Number.isFinite(u)) return;
     const [j, w] = s.split(_e), E = N.scientific.matrix.sourceChannels.indexOf(j), I = N.scientific.matrix.receiverChannels.indexOf(w);
@@ -4755,10 +4762,10 @@ function Wc({
       $e(!0), he(r("CyTOF NNLS spill coefficients cannot be negative."));
       return;
     }
-    const z = N.scientific.matrix.matrix[E][I];
-    Nt((Y) => {
-      const Z = { ...Y };
-      return u === z ? delete Z[s] : Z[s] = u, Z;
+    const K = N.scientific.matrix.matrix[E][I];
+    Nt((X) => {
+      const Y = { ...X };
+      return u === K ? delete Y[s] : Y[s] = u, Y;
     }), $e(!1), he(r("Staged {source} → {receiver} at {value}%. Apply the revised matrix to recompute the assay.", {
       source: j,
       receiver: w,
@@ -4767,47 +4774,47 @@ function Wc({
   }, Oi = (s, u, j, w) => {
     const E = j[0];
     if (!E) return null;
-    const I = E.sourceChannels.indexOf(s.source.pnn), z = E.sourceChannels.indexOf(s.receiver.pnn);
-    if (I < 0 || z < 0) return null;
-    const Y = Ls(
+    const I = E.sourceChannels.indexOf(s.source.pnn), K = E.sourceChannels.indexOf(s.receiver.pnn);
+    if (I < 0 || K < 0) return null;
+    const X = Ls(
       n,
       s.source.pnn,
       s.receiver.pnn,
       w,
       E.currentColumns[I],
-      E.currentColumns[z],
+      E.currentColumns[K],
       { totalEvents: Ce }
     );
-    if (!Y.ready) return null;
-    const Z = [{
+    if (!X.ready) return null;
+    const Y = [{
       value: s.coefficient,
       isCurrent: !0,
-      preview: Y.preview
+      preview: X.preview
     }];
-    return j.forEach((se, ae) => {
-      const fe = se.sourceChannels.indexOf(s.source.pnn), pn = se.sourceChannels.indexOf(s.receiver.pnn);
+    return j.forEach((J, ae) => {
+      const fe = J.sourceChannels.indexOf(s.source.pnn), pn = J.sourceChannels.indexOf(s.receiver.pnn);
       if (fe < 0 || pn < 0) return;
       const Je = Ls(
         n,
         s.source.pnn,
         s.receiver.pnn,
         w,
-        se.candidateColumns[fe],
-        se.candidateColumns[pn],
+        J.candidateColumns[fe],
+        J.candidateColumns[pn],
         {
           totalEvents: Ce,
-          xRange: Y.preview.xRange,
-          yRange: Y.preview.yRange
+          xRange: X.preview.xRange,
+          yRange: X.preview.yRange
         }
       );
-      Je.ready && Z.push({
+      Je.ready && Y.push({
         value: u[ae],
         isCurrent: !1,
         preview: Je.preview
       });
-    }), Z.sort((se, ae) => se.value - ae.value || Number(ae.isCurrent) - Number(se.isCurrent)), { pairKey: s.pairKey, values: Object.freeze(Z) };
+    }), Y.sort((J, ae) => J.value - ae.value || Number(ae.isCurrent) - Number(J.isCurrent)), { pairKey: s.pairKey, values: Object.freeze(Y) };
   }, rr = async (s) => {
-    if (!N || !y || !O || ne || Ie || ze) return;
+    if (!N || !y || !O || te || Ie || ze) return;
     const u = ct(s.pairKey, s.coefficient);
     if (u.error) {
       De(u.error);
@@ -4828,29 +4835,29 @@ function Wc({
       const I = await O(
         N,
         j,
-        E.map((Y) => Ko(
+        E.map((X) => Ko(
           N,
           y.sourceAxisKeys[s.sourceIndex],
           y.receiverAxisKeys[s.receiverIndex],
-          Y
+          X
         )),
         void 0,
         1
       );
       if (Ye.current !== w) return;
-      const z = Oi(s, E, I, j);
-      if (!z) throw new Error(r("The fast bounds preview could not be built for this pair."));
-      Tn((Y) => ({ ...Y, [s.pairKey]: z }));
+      const K = Oi(s, E, I, j);
+      if (!K) throw new Error(r("The fast bounds preview could not be built for this pair."));
+      Tn((X) => ({ ...X, [s.pairKey]: K }));
     } catch (I) {
       if (Ye.current !== w) return;
-      const z = I instanceof Error ? I.message : String(I);
-      De(/cancel/i.test(z) ? r("Fast bounds preview cancelled.") : z);
+      const K = I instanceof Error ? I.message : String(I);
+      De(/cancel/i.test(K) ? r("Fast bounds preview cancelled.") : K);
     } finally {
       Ye.current === w && zn(null);
     }
   }, lr = async () => {
     var w;
-    if (!N || !O || sn.length === 0 || ne || Ie !== null || ze !== null) return;
+    if (!N || !O || sn.length === 0 || te || Ie !== null || ze !== null) return;
     if (Ms > 0) {
       De(r("Fix the sweep bounds for {count} flagged pairs before running.", { count: Ms }));
       return;
@@ -4866,14 +4873,14 @@ function Wc({
     }
     const u = ++Ye.current, j = sn.flatMap((E) => {
       const I = ct(E.pairKey, E.coefficient);
-      return Kc(I.lower, I.upper).map((z) => ({
+      return Kc(I.lower, I.upper).map((K) => ({
         pair: E,
-        value: z,
+        value: K,
         matrix: Ko(
           N,
           y.sourceAxisKeys[E.sourceIndex],
           y.receiverAxisKeys[E.receiverIndex],
-          z
+          K
         )
       }));
     });
@@ -4882,9 +4889,9 @@ function Wc({
       const E = await O(
         N,
         s,
-        j.map(({ matrix: z }) => z),
-        (z, Y) => {
-          Ye.current === u && Un({ completed: z, total: Y });
+        j.map(({ matrix: K }) => K),
+        (K, X) => {
+          Ye.current === u && Un({ completed: K, total: X });
         },
         cs
       );
@@ -4892,14 +4899,14 @@ function Wc({
       if (E.length !== j.length)
         throw new Error(r("The compensation worker returned an incomplete coefficient sweep."));
       const I = {};
-      for (const z of sn) {
-        const Y = j.flatMap((se, ae) => se.pair.pairKey === z.pairKey ? [ae] : []), Z = Oi(
-          z,
-          Y.map((se) => j[se].value),
-          Y.map((se) => E[se]),
+      for (const K of sn) {
+        const X = j.flatMap((J, ae) => J.pair.pairKey === K.pairKey ? [ae] : []), Y = Oi(
+          K,
+          X.map((J) => j[J].value),
+          X.map((J) => E[J]),
           s
         );
-        Z && (I[z.pairKey] = Z);
+        Y && (I[K.pairKey] = Y);
       }
       vn(I), it(((w = sn[0]) == null ? void 0 : w.pairKey) ?? null);
     } catch (E) {
@@ -4926,7 +4933,7 @@ function Wc({
           {
             type: "checkbox",
             checked: ps,
-            disabled: ne,
+            disabled: te,
             onChange: (w) => fs(w.currentTarget.checked)
           }
         ),
@@ -4946,13 +4953,13 @@ function Wc({
         name: u,
         createdAt: /* @__PURE__ */ new Date(),
         note: `Edited ${Object.keys(ue).length} compensation coefficient${Object.keys(ue).length === 1 ? "" : "s"} in GateLab.`
-      }, z = (F == null ? void 0 : F.recordType) === "baseline" && zc(mn, F.scientific.matrix.matrix) ? await Lr(N, F, I) : await Pr(
+      }, K = (F == null ? void 0 : F.recordType) === "baseline" && zc(mn, F.scientific.matrix.matrix) ? await Lr(N, F, I) : await Pr(
         N,
         _c(N, mn),
         I
       );
-      await s(z, Ke), fs(!1), Nt({}), kn({}), vn({}), Tn({}), zn(null), De(null), hs((Y) => Y + 1), ye.length > 0 && (ln("attention"), ee(ye[0].pairKey), it(ye[0].pairKey)), he(r("Applied revised matrix for {name}. Original measurements and the complete compensation revision history remain available.{flagged}", {
-        name: Ks(z.name),
+      await s(K, Ke), fs(!1), Nt({}), kn({}), vn({}), Tn({}), zn(null), De(null), hs((X) => X + 1), ye.length > 0 && (ln("attention"), ne(ye[0].pairKey), it(ye[0].pairKey)), he(r("Applied revised matrix for {name}. Original measurements and the complete compensation revision history remain available.{flagged}", {
+        name: Ks(K.name),
         flagged: ye.length > 0 ? r(
           ye.length === 1 ? " Retained {count} flagged pair for post-correction review." : " Retained {count} flagged pairs for post-correction review.",
           { count: ye.length }
@@ -4966,7 +4973,7 @@ function Wc({
   }, _i = (s) => {
     if (ye.length === 0) return;
     const u = ye.findIndex(({ pairKey: E }) => E === ie), j = u < 0 ? s > 0 ? 0 : ye.length - 1 : (u + s + ye.length) % ye.length, w = ye[j];
-    X(null), ee(w.pairKey), it(w.pairKey);
+    Z(null), ne(w.pairKey), it(w.pairKey);
   }, Dt = () => /* @__PURE__ */ e.jsx(
     "div",
     {
@@ -4984,14 +4991,14 @@ function Wc({
       children: /* @__PURE__ */ e.jsx("span", { "aria-hidden": "true" })
     }
   ), hr = (s) => {
-    X(null), ee(s), as(!0), ws.some((u) => u.pairKey === s) && (Ge.some((u) => u.pairKey === s) || (jt("all"), oi("")), ai(s));
+    Z(null), ne(s), as(!0), ws.some((u) => u.pairKey === s) && (Ge.some((u) => u.pairKey === s) || (jt("all"), oi("")), ai(s));
   }, Kt = (s, u = !1) => {
     var Ae;
-    const j = K ? Vn.has(K.pairKey) : !1, w = K ? ye.find(({ pairKey: oe }) => oe === K.pairKey) ?? null : null, E = K ? Ss(K.pairKey, K.value) : null, I = K ? ct(K.pairKey, K.value) : null, z = K ? $a[K.pairKey] : null, Y = K ? y.sourceAxisKeys[K.sourceIndex] : "", Z = K ? y.receiverAxisKeys[K.receiverIndex] : "", se = K != null && K.interaction && K.interaction !== "self" && K.interaction !== "other" ? 1 : 0, ae = K && y.kind === "cytof" ? ((Ae = Fn.result) == null ? void 0 : Ae.pairs.find((oe) => oe.source === Y && oe.receiver === Z)) ?? null : null, fe = ae ? ta(ae) : null, pn = ae ? ea(ae) : null, Je = ae && Fn.data && ks && be === "screen" ? vl(Fn.data, ks, Y, Z) : null, an = K && (Ue != null && Ue.ready) && y.kind !== "cytof" ? Vs({
-      coefficient: K.value,
-      physicalPrior: se,
+    const j = z ? Vn.has(z.pairKey) : !1, w = z ? ye.find(({ pairKey: oe }) => oe === z.pairKey) ?? null : null, E = z ? Ss(z.pairKey, z.value) : null, I = z ? ct(z.pairKey, z.value) : null, K = z ? $a[z.pairKey] : null, X = z ? y.sourceAxisKeys[z.sourceIndex] : "", Y = z ? y.receiverAxisKeys[z.receiverIndex] : "", J = z != null && z.interaction && z.interaction !== "self" && z.interaction !== "other" ? 1 : 0, ae = z && y.kind === "cytof" ? ((Ae = Fn.result) == null ? void 0 : Ae.pairs.find((oe) => oe.source === X && oe.receiver === Y)) ?? null : null, fe = ae ? ta(ae) : null, pn = ae ? ea(ae) : null, Je = ae && Fn.data && ks && be === "screen" ? vl(Fn.data, ks, X, Y) : null, an = z && (Ue != null && Ue.ready) && y.kind !== "cytof" ? Vs({
+      coefficient: z.value,
+      physicalPrior: J,
       evidence: Ue.preview.evidence
-    }, y.kind, cn) : null, fn = K ? Dc(F, Y, Z) : null, $n = (K == null ? void 0 : K.value) ?? null, qn = K ? ue[K.pairKey] : void 0, Gn = !!(K && (N == null ? void 0 : N.scientific.kind) === "flow-spillover" && T && Object.keys(ue).length > 0), pt = dn.state !== "idle" && dn.state !== "error" && dn.pairKey === (K == null ? void 0 : K.pairKey) ? dn.preview : null, Hn = pt ?? (Ue != null && Ue.ready ? Ue.preview : null), Cn = [];
+    }, y.kind, cn) : null, fn = z ? Dc(F, X, Y) : null, $n = (z == null ? void 0 : z.value) ?? null, qn = z ? ue[z.pairKey] : void 0, Gn = !!(z && (N == null ? void 0 : N.scientific.kind) === "flow-spillover" && T && Object.keys(ue).length > 0), pt = dn.state !== "idle" && dn.state !== "error" && dn.pairKey === (z == null ? void 0 : z.pairKey) ? dn.preview : null, Hn = pt ?? (Ue != null && Ue.ready ? Ue.preview : null), Cn = [];
     fn !== null && $n !== null && ((N == null ? void 0 : N.recordType) === "revision" || fn !== $n) && Cn.push({ label: r("Baseline"), value: fn }), $n !== null && Cn.push({ label: r("Installed"), value: $n }), qn !== void 0 && Cn.push({ label: r("Staged"), value: qn });
     const zt = ye.findIndex(({ pairKey: oe }) => oe === ie);
     return /* @__PURE__ */ e.jsxs("section", { className: `gl-comp-inspector${u ? " is-global" : ""}`, "aria-labelledby": "comp-selected-heading", children: [
@@ -5039,18 +5046,18 @@ function Wc({
           )
         ] })
       ] }),
-      K ? /* @__PURE__ */ e.jsxs("div", { className: `gl-comp-pair-detail${u ? " is-global" : ""}`, children: [
+      z ? /* @__PURE__ */ e.jsxs("div", { className: `gl-comp-pair-detail${u ? " is-global" : ""}`, children: [
         /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-pair-route", children: [
           /* @__PURE__ */ e.jsxs("div", { children: [
             /* @__PURE__ */ e.jsx("span", { children: r("Source channel") }),
-            /* @__PURE__ */ e.jsx("strong", { children: K.source.label }),
-            /* @__PURE__ */ e.jsx("small", { children: K.source.pnn })
+            /* @__PURE__ */ e.jsx("strong", { children: z.source.label }),
+            /* @__PURE__ */ e.jsx("small", { children: z.source.pnn })
           ] }),
           /* @__PURE__ */ e.jsx("span", { "aria-hidden": "true", children: "→" }),
           /* @__PURE__ */ e.jsxs("div", { children: [
             /* @__PURE__ */ e.jsx("span", { children: r("Receiver") }),
-            /* @__PURE__ */ e.jsx("strong", { children: K.receiver.label }),
-            /* @__PURE__ */ e.jsx("small", { children: K.receiver.pnn })
+            /* @__PURE__ */ e.jsx("strong", { children: z.receiver.label }),
+            /* @__PURE__ */ e.jsx("small", { children: z.receiver.pnn })
           ] })
         ] }),
         an && /* @__PURE__ */ e.jsxs(
@@ -5075,8 +5082,8 @@ function Wc({
             {
               type: "button",
               className: "gl-mini-btn",
-              disabled: !N || ne,
-              onClick: () => In(K.pairKey, pn),
+              disabled: !N || te,
+              onClick: () => In(z.pairKey, pn),
               children: r("Stage {value}", { value: He(pn) })
             }
           )
@@ -5086,8 +5093,8 @@ function Wc({
           {
             pair: ae,
             events: Je,
-            sourceLabel: K.source.label,
-            receiverLabel: K.receiver.label
+            sourceLabel: z.source.label,
+            receiverLabel: z.receiver.label
           }
         ),
         /* @__PURE__ */ e.jsxs("label", { className: "gl-comp-followup-toggle", children: [
@@ -5096,16 +5103,16 @@ function Wc({
             {
               type: "checkbox",
               checked: j,
-              disabled: !N || !ke.has(y.sourceAxisKeys[K.sourceIndex]) || !ke.has(y.receiverAxisKeys[K.receiverIndex]),
-              onChange: (oe) => dt(K.pairKey, oe.currentTarget.checked)
+              disabled: !N || !ke.has(y.sourceAxisKeys[z.sourceIndex]) || !ke.has(y.receiverAxisKeys[z.receiverIndex]),
+              onChange: (oe) => dt(z.pairKey, oe.currentTarget.checked)
             }
           ),
           /* @__PURE__ */ e.jsx("span", { children: r("Flag for follow-up") }),
           /* @__PURE__ */ e.jsx("small", { children: r("Add this pair to the curated Flagged queue.") })
         ] }),
-        /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-readout", title: r("Stored fraction: {value}", { value: xe(K.value, 10) }), children: [
-          /* @__PURE__ */ e.jsx("span", { children: r(ue[K.pairKey] === void 0 ? "Matrix coefficient" : "Working coefficient") }),
-          /* @__PURE__ */ e.jsx("strong", { children: Number.isFinite(ue[K.pairKey] ?? K.value) ? `${((ue[K.pairKey] ?? K.value) * 100).toFixed(1)}%` : String(ue[K.pairKey] ?? K.value) })
+        /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-readout", title: r("Stored fraction: {value}", { value: xe(z.value, 10) }), children: [
+          /* @__PURE__ */ e.jsx("span", { children: r(ue[z.pairKey] === void 0 ? "Matrix coefficient" : "Working coefficient") }),
+          /* @__PURE__ */ e.jsx("strong", { children: Number.isFinite(ue[z.pairKey] ?? z.value) ? `${((ue[z.pairKey] ?? z.value) * 100).toFixed(1)}%` : String(ue[z.pairKey] ?? z.value) })
         ] }),
         Cn.length > 0 && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-coefficient-history", "aria-label": r("Coefficient history"), children: Cn.map((oe, gn) => /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-history-step", children: [
           gn > 0 && /* @__PURE__ */ e.jsx("span", { "aria-hidden": "true", children: "→" }),
@@ -5117,7 +5124,7 @@ function Wc({
             ] })
           ] })
         ] }, `${oe.label}:${gn}`)) }),
-        N && ie === K.pairKey && !ve && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-editor", children: [
+        N && ie === z.pairKey && !ve && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-editor", children: [
           /* @__PURE__ */ e.jsxs("label", { children: [
             /* @__PURE__ */ e.jsx("span", { children: r("Coefficient (%)") }),
             /* @__PURE__ */ e.jsx(
@@ -5125,9 +5132,9 @@ function Wc({
               {
                 step: "0.1",
                 value: Ct,
-                disabled: ne,
+                disabled: te,
                 onValueChange: (oe) => {
-                  ms(oe), N.scientific.kind === "flow-spillover" && oe.trim() !== "" && Number.isFinite(Number(oe)) && In(K.pairKey, Number(oe) / 100);
+                  ms(oe), N.scientific.kind === "flow-spillover" && oe.trim() !== "" && Number.isFinite(Number(oe)) && In(z.pairKey, Number(oe) / 100);
                 }
               }
             )
@@ -5137,21 +5144,21 @@ function Wc({
             {
               type: "button",
               className: "gl-mini-btn",
-              disabled: ne || !Number.isFinite(Number(Ct)) || Ct.trim() === "",
-              onClick: () => In(K.pairKey, Number(Ct) / 100),
+              disabled: te || !Number.isFinite(Number(Ct)) || Ct.trim() === "",
+              onClick: () => In(z.pairKey, Number(Ct) / 100),
               children: r("Stage value")
             }
           ),
-          ue[K.pairKey] !== void 0 && /* @__PURE__ */ e.jsx(
+          ue[z.pairKey] !== void 0 && /* @__PURE__ */ e.jsx(
             "button",
             {
               type: "button",
               className: "gl-mini-btn",
-              disabled: ne,
+              disabled: te,
               onClick: () => {
-                In(K.pairKey, K.value), kn((oe) => {
+                In(z.pairKey, z.value), kn((oe) => {
                   const gn = { ...oe };
-                  return delete gn[K.pairKey], gn;
+                  return delete gn[z.pairKey], gn;
                 });
               },
               children: r("Reset")
@@ -5166,21 +5173,21 @@ function Wc({
               u ? r(" The gallery remains installed until Apply.") : ""
             ] })
           ] }),
-          /* @__PURE__ */ e.jsx("em", { children: qn === void 0 ? r("Working matrix") : `${(K.value * 100).toFixed(1)}% → ${(qn * 100).toFixed(1)}%` }),
-          dn.state === "updating" && dn.pairKey === K.pairKey && /* @__PURE__ */ e.jsx("span", { role: "status", children: r("Updating…") }),
-          dn.state === "error" && dn.pairKey === K.pairKey && /* @__PURE__ */ e.jsx("span", { className: "is-error", role: "alert", children: r(dn.message) })
+          /* @__PURE__ */ e.jsx("em", { children: qn === void 0 ? r("Working matrix") : `${(z.value * 100).toFixed(1)}% → ${(qn * 100).toFixed(1)}%` }),
+          dn.state === "updating" && dn.pairKey === z.pairKey && /* @__PURE__ */ e.jsx("span", { role: "status", children: r("Updating…") }),
+          dn.state === "error" && dn.pairKey === z.pairKey && /* @__PURE__ */ e.jsx("span", { className: "is-error", role: "alert", children: r(dn.message) })
         ] }),
-        K.interaction && K.interaction !== "other" && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-interaction-type", children: [
+        z.interaction && z.interaction !== "other" && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-interaction-type", children: [
           r("Physical relationship:"),
           " ",
-          /* @__PURE__ */ e.jsx("strong", { children: K.interaction })
+          /* @__PURE__ */ e.jsx("strong", { children: z.interaction })
         ] }),
         u && (Hn ? /* @__PURE__ */ e.jsx(
           Ao,
           {
             preview: Hn,
-            sourceLabel: K.source.label,
-            receiverLabel: K.receiver.label,
+            sourceLabel: z.source.label,
+            receiverLabel: z.receiver.label,
             kind: y.kind,
             densitySmoothing: Nn,
             compact: !0,
@@ -5193,8 +5200,8 @@ function Wc({
             matrixView: y,
             sourceChannels: je,
             receiverChannels: Me,
-            selectedSourceIndex: K.sourceIndex,
-            selectedReceiverIndex: K.receiverIndex,
+            selectedSourceIndex: z.sourceIndex,
+            selectedReceiverIndex: z.receiverIndex,
             stagedCoefficients: ue,
             maximumAbsoluteOffDiagonal: Ii,
             onSelect: hr
@@ -5204,8 +5211,8 @@ function Wc({
           Ao,
           {
             preview: Hn,
-            sourceLabel: K.source.label,
-            receiverLabel: K.receiver.label,
+            sourceLabel: z.source.label,
+            receiverLabel: z.receiver.label,
             kind: y.kind,
             densitySmoothing: Nn,
             compensatedTitle: r(pt ? "Candidate" : "Compensated")
@@ -5224,8 +5231,8 @@ function Wc({
                 {
                   step: "0.1",
                   value: E.lowerPercent,
-                  disabled: ne || Ie !== null || ze !== null,
-                  onValueChange: (oe) => Lt(K.pairKey, K.value, "lowerPercent", oe)
+                  disabled: te || Ie !== null || ze !== null,
+                  onValueChange: (oe) => Lt(z.pairKey, z.value, "lowerPercent", oe)
                 }
               )
             ] }),
@@ -5236,8 +5243,8 @@ function Wc({
                 {
                   step: "0.1",
                   value: E.upperPercent,
-                  disabled: ne || Ie !== null || ze !== null,
-                  onValueChange: (oe) => Lt(K.pairKey, K.value, "upperPercent", oe)
+                  disabled: te || Ie !== null || ze !== null,
+                  onValueChange: (oe) => Lt(z.pairKey, z.value, "upperPercent", oe)
                 }
               )
             ] }),
@@ -5246,9 +5253,9 @@ function Wc({
               {
                 type: "button",
                 className: "gl-mini-btn",
-                disabled: ne || Ie !== null || ze !== null || I.error !== null,
+                disabled: te || Ie !== null || ze !== null || I.error !== null,
                 onClick: () => void rr(w),
-                children: r(ze === K.pairKey ? "Previewing…" : "Preview endpoints")
+                children: r(ze === z.pairKey ? "Previewing…" : "Preview endpoints")
               }
             )
           ] }),
@@ -5256,19 +5263,19 @@ function Wc({
             preview: Math.min(Ce, Ro).toLocaleString(),
             sweep: Math.min(Ce, $o).toLocaleString()
           }) }),
-          z && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-bounds-preview", children: z.values.map((oe) => /* @__PURE__ */ e.jsx("div", { className: oe.isCurrent ? "is-current" : void 0, children: /* @__PURE__ */ e.jsx(
+          K && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-bounds-preview", children: K.values.map((oe) => /* @__PURE__ */ e.jsx("div", { className: oe.isCurrent ? "is-current" : void 0, children: /* @__PURE__ */ e.jsx(
             ns,
             {
               title: `${oe.isCurrent ? `${r("Current")} · ` : ""}${(oe.value * 100).toFixed(2)}%`,
               panel: oe.preview.compensated,
               preview: oe.preview,
-              sourceLabel: K.source.label,
-              receiverLabel: K.receiver.label,
+              sourceLabel: z.source.label,
+              receiverLabel: z.receiver.label,
               minimumSize: 145,
               maximumSize: 220,
               densitySmoothing: Nn
             }
-          ) }, `${K.pairKey}:bounds:${oe.value}:${oe.isCurrent}`)) })
+          ) }, `${z.pairKey}:bounds:${oe.value}:${oe.isCurrent}`)) })
         ] }),
         /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: r(y.coefficientNote) })
       ] }) : /* @__PURE__ */ e.jsx("div", { className: "gl-comp-inspector-empty", children: r("No coefficient selected.") })
@@ -5283,7 +5290,7 @@ function Wc({
       flagged: Vn.has(s.pairKey),
       selected: ie === s.pairKey,
       onSelect: () => {
-        X(null), ee(s.pairKey), as(!0);
+        Z(null), ne(s.pairKey), as(!0);
       },
       onFlag: (w) => dt(s.pairKey, w)
     },
@@ -5335,17 +5342,17 @@ function Wc({
             "div",
             {
               id: "comp-profile-heading",
-              className: `gl-comp-profile-pill${J.state === "ready" ? " is-ready" : " is-stale"}`,
+              className: `gl-comp-profile-pill${ee.state === "ready" ? " is-ready" : " is-stale"}`,
               role: "status",
               title: r("{source} · {method} · {count} solve channels · {status} · {assay}", {
                 source: _t,
                 method: Ot,
                 count: Ts,
-                status: r(J.state === "ready" ? "Ready" : "Unavailable"),
+                status: r(ee.state === "ready" ? "Ready" : "Unavailable"),
                 assay: r(i ? "Compensated assay active" : "Original assay active")
               }),
               children: [
-                /* @__PURE__ */ e.jsx("span", { className: `gl-comp-status-dot${J.state === "ready" ? " is-ready" : " is-stale"}`, "aria-hidden": "true" }),
+                /* @__PURE__ */ e.jsx("span", { className: `gl-comp-status-dot${ee.state === "ready" ? " is-ready" : " is-stale"}`, "aria-hidden": "true" }),
                 /* @__PURE__ */ e.jsxs("span", { className: "gl-sr-only", children: [
                   r("{kind} compensation installed. Installed compensation profile.", {
                     kind: _.kind === "cytof-spillover" ? "CyTOF" : "Flow"
@@ -5360,7 +5367,7 @@ function Wc({
                 /* @__PURE__ */ e.jsx("span", { children: r("{method} · {count} ch · {status}", {
                   method: Ot,
                   count: Ts,
-                  status: J.state === "ready" ? r("Ready") : r("Unavailable")
+                  status: ee.state === "ready" ? r("Ready") : r("Unavailable")
                 }) }),
                 /* @__PURE__ */ e.jsx("em", { children: r(i ? "Comp active" : "Original active") })
               ]
@@ -5383,7 +5390,7 @@ function Wc({
             {
               type: "button",
               className: "gl-mini-btn gl-comp-header-replace",
-              disabled: ne,
+              disabled: te,
               onClick: As,
               children: r("Replace matrix…")
             }
@@ -5395,7 +5402,7 @@ function Wc({
                 {
                   type: "checkbox",
                   checked: We,
-                  disabled: ne || Mt,
+                  disabled: te || Mt,
                   onChange: (s) => un(s.currentTarget.checked)
                 }
               ),
@@ -5406,7 +5413,7 @@ function Wc({
               {
                 type: "button",
                 className: "gl-mini-btn",
-                disabled: ne || Mt,
+                disabled: te || Mt,
                 title: r("Every file returns to the original assay. The matrix and its versions stay in the Matrices list, to be used again or deleted there."),
                 onClick: () => void ir(),
                 children: r(Mt ? "Removing…" : "Remove the matrix")
@@ -5456,7 +5463,7 @@ function Wc({
                       {
                         type: "checkbox",
                         checked: We,
-                        disabled: ne,
+                        disabled: te,
                         onChange: (s) => un(s.currentTarget.checked)
                       }
                     ),
@@ -5466,7 +5473,7 @@ function Wc({
                     count: l.length,
                     files: l.join(", ")
                   }) }),
-                  ne ? /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-flow-enable-progress", role: "status", children: [
+                  te ? /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-flow-enable-progress", role: "status", children: [
                     we ? r("Preparing editor… {percent}%", { percent: Math.round(we.fraction * 100) }) : r("Preparing editor…"),
                     /* @__PURE__ */ e.jsx(
                       "button",
@@ -5507,13 +5514,13 @@ function Wc({
                     {
                       type: "checkbox",
                       checked: We,
-                      disabled: ne,
+                      disabled: te,
                       onChange: (s) => un(s.currentTarget.checked)
                     }
                   ),
                   /* @__PURE__ */ e.jsx("span", { children: r("Recompute existing gate memberships in compensated coordinates.") })
                 ] }),
-                ne ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-flow-enable-progress", role: "status", children: r("Preparing editor…") }) : /* @__PURE__ */ e.jsx(
+                te ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-flow-enable-progress", role: "status", children: r("Preparing editor…") }) : /* @__PURE__ */ e.jsx(
                   "button",
                   {
                     type: "button",
@@ -5540,7 +5547,7 @@ function Wc({
                     {
                       type: "button",
                       className: "gl-mini-btn",
-                      disabled: ne,
+                      disabled: te,
                       onClick: () => {
                         Nt({}), kn({}), fs(!1), he(null);
                       },
@@ -5552,7 +5559,7 @@ function Wc({
                     {
                       type: "button",
                       className: "gl-btn",
-                      disabled: ne || !ps || Ie !== null || ze !== null || !o || (N == null ? void 0 : N.scientific.kind) === "cytof-spillover" && jn === 0,
+                      disabled: te || !ps || Ie !== null || ze !== null || !o || (N == null ? void 0 : N.scientific.kind) === "cytof-spillover" && jn === 0,
                       onClick: () => void ur(),
                       children: r("Apply revised matrix")
                     }
@@ -5594,7 +5601,7 @@ function Wc({
                   {
                     "aria-label": r("Compensation pair preview event count"),
                     value: String(Ft),
-                    disabled: ne,
+                    disabled: te,
                     onChange: (s) => {
                       const u = s.currentTarget.value;
                       Na(u === "all" ? "all" : Number(u));
@@ -5625,7 +5632,7 @@ function Wc({
                       {
                         "aria-label": r("Compensation Apply worker count"),
                         value: b,
-                        disabled: ne,
+                        disabled: te,
                         onChange: (s) => k(Number(s.currentTarget.value)),
                         children: Array.from({ length: M }, (s, u) => u + 1).map((s) => /* @__PURE__ */ e.jsx("option", { value: s, children: s }, s))
                       }
@@ -5755,7 +5762,7 @@ function Wc({
                 "aria-selected": be === "matrix",
                 className: be === "matrix" ? "active" : void 0,
                 onClick: () => {
-                  X(null), ln("matrix");
+                  Z(null), ln("matrix");
                 },
                 children: r("Matrix")
               }
@@ -5768,7 +5775,7 @@ function Wc({
                 "aria-selected": be === "global",
                 className: be === "global" ? "active" : void 0,
                 onClick: () => {
-                  X(null), ln("global");
+                  Z(null), ln("global");
                 },
                 children: r("Global inspector")
               }
@@ -5781,7 +5788,7 @@ function Wc({
                 "aria-selected": be === "screen",
                 className: be === "screen" ? "active" : void 0,
                 onClick: () => {
-                  X(null), ln("screen");
+                  Z(null), ln("screen");
                 },
                 children: [
                   r("Check"),
@@ -5797,7 +5804,7 @@ function Wc({
                 "aria-selected": be === "attention",
                 className: be === "attention" ? "active" : void 0,
                 onClick: () => {
-                  X(null), ln("attention");
+                  Z(null), ln("attention");
                 },
                 children: [
                   r("Flagged"),
@@ -5829,7 +5836,7 @@ function Wc({
                 {
                   type: "button",
                   className: me ? "gl-btn-ghost" : "gl-btn",
-                  disabled: ne,
+                  disabled: te,
                   onClick: As,
                   children: r(me ? "Choose another matrix…" : "Import matrix…")
                 }
@@ -5871,7 +5878,7 @@ function Wc({
                     {
                       type: "button",
                       className: "gl-mini-btn",
-                      disabled: ne,
+                      disabled: te,
                       onClick: () => bn(new Set(Se.matchedChannels)),
                       children: r("All matched")
                     }
@@ -5881,7 +5888,7 @@ function Wc({
                     {
                       type: "button",
                       className: "gl-mini-btn",
-                      disabled: ne,
+                      disabled: te,
                       title: r("Include only the matched channels that carry a marker name, leaving out those named by their isotope alone (such as 131Xe or 133Cs) or not named at all"),
                       onClick: () => bn(new Set(Se.matchedChannels.filter((s) => $r(Rc(n, s), s)))),
                       children: r("Named only")
@@ -5892,7 +5899,7 @@ function Wc({
                     {
                       type: "button",
                       className: "gl-mini-btn",
-                      disabled: ne,
+                      disabled: te,
                       onClick: () => bn(/* @__PURE__ */ new Set()),
                       children: r("None")
                     }
@@ -5907,7 +5914,7 @@ function Wc({
                     {
                       type: "checkbox",
                       checked: ot.has(s),
-                      disabled: !u || ne,
+                      disabled: !u || te,
                       onChange: (j) => er(s, j.currentTarget.checked)
                     }
                   ),
@@ -5929,7 +5936,7 @@ function Wc({
                   {
                     type: "checkbox",
                     checked: We,
-                    disabled: ne,
+                    disabled: te,
                     onChange: (s) => un(s.currentTarget.checked)
                   }
                 ),
@@ -5937,7 +5944,7 @@ function Wc({
               ] }),
               /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-apply-row", children: [
                 /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-apply-copy", children: [
-                  /* @__PURE__ */ e.jsx("span", { children: ne ? we ? r("{phase}… {percent}% ({processed} / {total} events)", {
+                  /* @__PURE__ */ e.jsx("span", { children: te ? we ? r("{phase}… {percent}% ({processed} / {total} events)", {
                     phase: r(we.phase === "cancelling" ? "Cancelling" : we.phase === "preparing" ? "Preparing" : "Applying"),
                     percent: Math.round(we.fraction * 100),
                     processed: we.processedEvents.toLocaleString(),
@@ -5948,7 +5955,7 @@ function Wc({
                     events: Ka.toLocaleString()
                   }) })
                 ] }),
-                ne ? /* @__PURE__ */ e.jsx(
+                te ? /* @__PURE__ */ e.jsx(
                   "button",
                   {
                     type: "button",
@@ -5984,7 +5991,7 @@ function Wc({
                         "select",
                         {
                           value: (wn == null ? void 0 : wn.id) ?? "",
-                          disabled: ne,
+                          disabled: te,
                           onChange: (s) => {
                             fi(s.currentTarget.value), Et(!1);
                           },
@@ -5998,7 +6005,7 @@ function Wc({
                         {
                           type: "checkbox",
                           checked: gs,
-                          disabled: ne,
+                          disabled: te,
                           onChange: (s) => Et(s.currentTarget.checked)
                         }
                       ),
@@ -6009,7 +6016,7 @@ function Wc({
                       {
                         type: "button",
                         className: "gl-btn-ghost",
-                        disabled: ne || !wn || !gs || jn === 0 || !Se.canApply || p && !We,
+                        disabled: te || !wn || !gs || jn === 0 || !Se.canApply || p && !We,
                         onClick: () => void tr(),
                         children: r("Use existing assay — no recomputation")
                       }
@@ -6024,9 +6031,9 @@ function Wc({
             /* @__PURE__ */ e.jsx("span", { children: r("{count} off-diagonal coefficients are above 100%. Review the matrix source before applying it.", {
               count: Ei.length
             }) }),
-            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn", onClick: () => te((s) => ({ ...s, review: !0 })), children: r("Review details") })
+            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn", onClick: () => se((s) => ({ ...s, review: !0 })), children: r("Review details") })
           ] }),
-          _ && J.state === "stale" && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-warning", role: "status", children: r("This profile cannot be applied to the current sample context. Open the review queue for exact reasons.") }),
+          _ && ee.state === "stale" && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-warning", role: "status", children: r("This profile cannot be applied to the current sample context. Open the review queue for exact reasons.") }),
           y && be === "matrix" ? /* @__PURE__ */ e.jsxs(
             "div",
             {
@@ -6120,7 +6127,7 @@ function Wc({
                                 children: Me.map((s, u) => /* @__PURE__ */ e.jsx(
                                   "div",
                                   {
-                                    className: (K == null ? void 0 : K.receiverIndex) === u ? "is-selected" : void 0,
+                                    className: (z == null ? void 0 : z.receiverIndex) === u ? "is-selected" : void 0,
                                     title: s.combined,
                                     children: /* @__PURE__ */ e.jsx("span", { children: s.combined })
                                   },
@@ -6139,7 +6146,7 @@ function Wc({
                                 children: je.map((s, u) => /* @__PURE__ */ e.jsx(
                                   "div",
                                   {
-                                    className: (K == null ? void 0 : K.sourceIndex) === u ? "is-selected" : void 0,
+                                    className: (z == null ? void 0 : z.sourceIndex) === u ? "is-selected" : void 0,
                                     title: s.combined,
                                     children: s.combined
                                   },
@@ -6167,20 +6174,20 @@ function Wc({
                                     className: "gl-comp-matrix-row",
                                     "aria-rowindex": u + 1,
                                     children: s.map((j, w) => {
-                                      const E = y.sourceAxisKeys[u], I = y.receiverAxisKeys[w], z = `${E}${_e}${I}`, Y = ue[z], Z = Y ?? j, se = E === I, ae = (K == null ? void 0 : K.sourceIndex) === u && K.receiverIndex === w, fe = (K == null ? void 0 : K.sourceIndex) === u, pn = (K == null ? void 0 : K.receiverIndex) === w, Je = je[u], an = Me[w], fn = y.kind === "cytof" ? et(E, I) : null, $n = Go(
-                                        Z,
+                                      const E = y.sourceAxisKeys[u], I = y.receiverAxisKeys[w], K = `${E}${_e}${I}`, X = ue[K], Y = X ?? j, J = E === I, ae = (z == null ? void 0 : z.sourceIndex) === u && z.receiverIndex === w, fe = (z == null ? void 0 : z.sourceIndex) === u, pn = (z == null ? void 0 : z.receiverIndex) === w, Je = je[u], an = Me[w], fn = y.kind === "cytof" ? et(E, I) : null, $n = Go(
+                                        Y,
                                         Ii,
-                                        se
-                                      ), qn = y.receiverAxisKeys.findIndex((Ae) => Ae !== E), Gn = ie === z, pt = ie === null && u === 0 && w === qn, Hn = Number.isFinite(Z) ? Z === 0 ? "" : (Z * 100).toFixed(1) : String(Z), Cn = fn && fn !== "other" && fn !== "self" ? ` · ${fn}` : "", zt = Fa[z] ?? Do(Z);
-                                      return ut && !se ? /* @__PURE__ */ e.jsx(
+                                        J
+                                      ), qn = y.receiverAxisKeys.findIndex((Ae) => Ae !== E), Gn = ie === K, pt = ie === null && u === 0 && w === qn, Hn = Number.isFinite(Y) ? Y === 0 ? "" : (Y * 100).toFixed(1) : String(Y), Cn = fn && fn !== "other" && fn !== "self" ? ` · ${fn}` : "", zt = Fa[K] ?? Do(Y);
+                                      return ut && !J ? /* @__PURE__ */ e.jsx(
                                         Jn,
                                         {
                                           role: "gridcell",
-                                          className: `gl-comp-cell gl-comp-cell-input${ae ? " selected" : ""}${Gn ? " is-pinned" : ""}${Y === void 0 ? "" : " is-staged"}${fe ? " is-selected-source" : ""}${pn ? " is-selected-receiver" : ""}`,
+                                          className: `gl-comp-cell gl-comp-cell-input${ae ? " selected" : ""}${Gn ? " is-pinned" : ""}${X === void 0 ? "" : " is-staged"}${fe ? " is-selected-source" : ""}${pn ? " is-selected-receiver" : ""}`,
                                           min: "0",
                                           step: "0.1",
                                           value: zt,
-                                          disabled: ne,
+                                          disabled: te,
                                           "data-source-index": u,
                                           "data-receiver-index": w,
                                           "aria-colindex": w + 1,
@@ -6188,33 +6195,33 @@ function Wc({
                                           "aria-label": r("{source} source to {receiver} receiver coefficient, percent{pending}", {
                                             source: Je.combined,
                                             receiver: an.combined,
-                                            pending: Y === void 0 ? "" : r(", pending edit")
+                                            pending: X === void 0 ? "" : r(", pending edit")
                                           }),
                                           title: r("{source} → {receiver} · type or drag vertically to edit spillover percentage{pending}", {
                                             source: Je.combined,
                                             receiver: an.combined,
-                                            pending: Y === void 0 ? "" : r(" · pending edit")
+                                            pending: X === void 0 ? "" : r(" · pending edit")
                                           }),
                                           style: $n,
-                                          onFocus: () => ee(z),
-                                          onMouseEnter: () => X(z),
-                                          onMouseLeave: () => X((Ae) => Ae === z ? null : Ae),
-                                          onClick: () => ee(z),
+                                          onFocus: () => ne(K),
+                                          onMouseEnter: () => Z(K),
+                                          onMouseLeave: () => Z((Ae) => Ae === K ? null : Ae),
+                                          onClick: () => ne(K),
                                           onValueChange: (Ae) => {
-                                            ee(z), kn((oe) => ({ ...oe, [z]: Ae })), Ae.trim() !== "" && Number.isFinite(Number(Ae)) && In(z, Number(Ae) / 100);
+                                            ne(K), kn((oe) => ({ ...oe, [K]: Ae })), Ae.trim() !== "" && Number.isFinite(Number(Ae)) && In(K, Number(Ae) / 100);
                                           },
                                           onBlur: (Ae) => {
                                             const oe = Ae.currentTarget.value;
                                             if (oe.trim() === "" || !Number.isFinite(Number(oe))) {
                                               kn((gn) => {
                                                 const zi = { ...gn };
-                                                return delete zi[z], zi;
+                                                return delete zi[K], zi;
                                               });
                                               return;
                                             }
                                             kn((gn) => ({
                                               ...gn,
-                                              [z]: Do(Number(oe) / 100)
+                                              [K]: Do(Number(oe) / 100)
                                             }));
                                           }
                                         },
@@ -6224,31 +6231,31 @@ function Wc({
                                         {
                                           type: "button",
                                           role: "gridcell",
-                                          className: `gl-comp-cell${se ? " diagonal" : ""}${ae ? " selected" : ""}${Gn ? " is-pinned" : ""}${Y === void 0 ? "" : " is-staged"}${fe ? " is-selected-source" : ""}${pn ? " is-selected-receiver" : ""}`,
-                                          disabled: se,
-                                          tabIndex: se ? -1 : ae || pt ? 0 : -1,
+                                          className: `gl-comp-cell${J ? " diagonal" : ""}${ae ? " selected" : ""}${Gn ? " is-pinned" : ""}${X === void 0 ? "" : " is-staged"}${fe ? " is-selected-source" : ""}${pn ? " is-selected-receiver" : ""}`,
+                                          disabled: J,
+                                          tabIndex: J ? -1 : ae || pt ? 0 : -1,
                                           "data-source-index": u,
                                           "data-receiver-index": w,
                                           "data-interaction": fn ?? void 0,
                                           "aria-colindex": w + 1,
-                                          "aria-pressed": se ? void 0 : Gn,
-                                          "aria-label": se ? r("{channel} diagonal: {value}", { channel: Je.combined, value: Te(Z) }) : r("{source} source to {receiver} receiver: {value}{pending}{interaction}", {
+                                          "aria-pressed": J ? void 0 : Gn,
+                                          "aria-label": J ? r("{channel} diagonal: {value}", { channel: Je.combined, value: Te(Y) }) : r("{source} source to {receiver} receiver: {value}{pending}{interaction}", {
                                             source: Je.combined,
                                             receiver: an.combined,
-                                            value: Te(Z),
-                                            pending: Y === void 0 ? "" : r(" (pending edit)"),
+                                            value: Te(Y),
+                                            pending: X === void 0 ? "" : r(" (pending edit)"),
                                             interaction: Cn
                                           }),
-                                          title: se ? `${Je.combined} · self · ${Te(Z)}` : `${Je.combined} → ${an.combined} · ${Te(Z)}${Y === void 0 ? "" : " · pending edit"}${Cn}`,
+                                          title: J ? `${Je.combined} · self · ${Te(Y)}` : `${Je.combined} → ${an.combined} · ${Te(Y)}${X === void 0 ? "" : " · pending edit"}${Cn}`,
                                           style: $n,
                                           onFocus: () => {
-                                            se || ee(z);
+                                            J || ne(K);
                                           },
                                           onMouseEnter: () => {
-                                            se || X(z);
+                                            J || Z(K);
                                           },
-                                          onMouseLeave: () => X((Ae) => Ae === z ? null : Ae),
-                                          onClick: () => ee(z),
+                                          onMouseLeave: () => Z((Ae) => Ae === K ? null : Ae),
+                                          onClick: () => ne(K),
                                           onKeyDown: (Ae) => ar(Ae, u, w),
                                           children: /* @__PURE__ */ e.jsx("span", { children: Hn })
                                         },
@@ -6268,7 +6275,7 @@ function Wc({
                 ] }),
                 js && Dt(),
                 js && Kt(() => {
-                  X(null), ee(null);
+                  Z(null), ne(null);
                 })
               ]
             }
@@ -6467,10 +6474,10 @@ function Wc({
                     populationName: (de == null ? void 0 : de.name) ?? null,
                     selected: ie ? { source: ie.split(_e)[0], receiver: ie.split(_e)[1] } : null,
                     onSelect: (s, u) => {
-                      X(null), ee(`${s}${_e}${u}`);
+                      Z(null), ne(`${s}${_e}${u}`);
                     },
                     isStaged: (s, u) => ue[`${s}${_e}${u}`] !== void 0,
-                    canStage: !!N && !ne,
+                    canStage: !!N && !te,
                     onStage: (s) => {
                       for (const u of s) In(`${u.source}${_e}${u.receiver}`, u.value);
                     },
@@ -6513,7 +6520,7 @@ function Wc({
                         {
                           type: "button",
                           className: "gl-btn",
-                          disabled: !N || !O || sn.length === 0 || Ms > 0 || ne || ze !== null,
+                          disabled: !N || !O || sn.length === 0 || Ms > 0 || te || ze !== null,
                           onClick: () => void lr(),
                           children: r("Run four-value sweeps ({count})", { count: sn.length })
                         }
@@ -6532,7 +6539,7 @@ function Wc({
                         {
                           "aria-label": r("Compensation evidence mode"),
                           value: cn,
-                          disabled: ne || Ie !== null || ze !== null,
+                          disabled: te || Ie !== null || ze !== null,
                           onChange: (s) => {
                             Sa(s.currentTarget.value), hs((u) => u + 1), vn({}), Tn({}), De(null);
                           },
@@ -6548,7 +6555,7 @@ function Wc({
                       {
                         type: "button",
                         className: "gl-mini-btn",
-                        disabled: ne || Ie !== null || ze !== null,
+                        disabled: te || Ie !== null || ze !== null,
                         onClick: () => {
                           hs((s) => s + 1), vn({}), Tn({}), De(null), $e(!1), he(
                             r(ye.length === 1 ? "Recomputed compensation suggestions for {population}. {count} flagged pair was retained." : "Recomputed compensation suggestions for {population}. {count} flagged pairs were retained.", {
@@ -6634,7 +6641,7 @@ function Wc({
                                   className: "gl-comp-sweep-pair-head",
                                   "aria-expanded": w,
                                   onClick: () => {
-                                    ee(s.pairKey), it(w ? null : s.pairKey);
+                                    ne(s.pairKey), it(w ? null : s.pairKey);
                                   },
                                   children: [
                                     /* @__PURE__ */ e.jsx("span", { className: "gl-comp-sweep-rank", children: u + 1 }),
@@ -6666,7 +6673,7 @@ function Wc({
                                     source: s.source.label,
                                     receiver: s.receiver.label
                                   }),
-                                  onChange: (z) => dt(s.pairKey, z.currentTarget.checked)
+                                  onChange: (K) => dt(s.pairKey, K.currentTarget.checked)
                                 }
                               ) })
                             ] }),
@@ -6675,26 +6682,26 @@ function Wc({
                                 /* @__PURE__ */ e.jsx("span", { children: r("Four values across") }),
                                 /* @__PURE__ */ e.jsxs("label", { children: [
                                   r("Lower (%)"),
-                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: I.lowerPercent, disabled: ne || Ie !== null || ze !== null, onValueChange: (z) => Lt(s.pairKey, s.coefficient, "lowerPercent", z) })
+                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: I.lowerPercent, disabled: te || Ie !== null || ze !== null, onValueChange: (K) => Lt(s.pairKey, s.coefficient, "lowerPercent", K) })
                                 ] }),
                                 /* @__PURE__ */ e.jsx("span", { children: r("to") }),
                                 /* @__PURE__ */ e.jsxs("label", { children: [
                                   r("Upper (%)"),
-                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: I.upperPercent, disabled: ne || Ie !== null || ze !== null, onValueChange: (z) => Lt(s.pairKey, s.coefficient, "upperPercent", z) })
+                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: I.upperPercent, disabled: te || Ie !== null || ze !== null, onValueChange: (K) => Lt(s.pairKey, s.coefficient, "upperPercent", K) })
                                 ] }),
                                 E.error && /* @__PURE__ */ e.jsx("small", { children: r(E.error) })
                               ] }),
-                              j ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-sweep-values", children: j.values.map((z) => /* @__PURE__ */ e.jsxs(
+                              j ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-sweep-values", children: j.values.map((K) => /* @__PURE__ */ e.jsxs(
                                 "div",
                                 {
-                                  className: `gl-comp-sweep-value${z.isCurrent ? " is-current" : ""}${ue[s.pairKey] === z.value ? " is-staged" : ""}`,
+                                  className: `gl-comp-sweep-value${K.isCurrent ? " is-current" : ""}${ue[s.pairKey] === K.value ? " is-staged" : ""}`,
                                   children: [
                                     /* @__PURE__ */ e.jsx(
                                       ns,
                                       {
-                                        title: `${z.isCurrent ? `${r("Current")} · ` : ""}${(z.value * 100).toFixed(2)}%`,
-                                        panel: z.preview.compensated,
-                                        preview: z.preview,
+                                        title: `${K.isCurrent ? `${r("Current")} · ` : ""}${(K.value * 100).toFixed(2)}%`,
+                                        panel: K.preview.compensated,
+                                        preview: K.preview,
                                         sourceLabel: s.source.label,
                                         receiverLabel: s.receiver.label,
                                         minimumSize: 150,
@@ -6705,16 +6712,16 @@ function Wc({
                                     /* @__PURE__ */ e.jsxs("dl", { children: [
                                       /* @__PURE__ */ e.jsxs("div", { children: [
                                         /* @__PURE__ */ e.jsx("dt", { children: r("Shift") }),
-                                        /* @__PURE__ */ e.jsx("dd", { children: r("{value} MAD", { value: xe(z.preview.evidence.normalizedNegativeShift ?? 0, 3) }) })
+                                        /* @__PURE__ */ e.jsx("dd", { children: r("{value} MAD", { value: xe(K.preview.evidence.normalizedNegativeShift ?? 0, 3) }) })
                                       ] }),
                                       /* @__PURE__ */ e.jsxs("div", { children: [
                                         /* @__PURE__ */ e.jsx("dt", { children: r("Slope") }),
-                                        /* @__PURE__ */ e.jsx("dd", { children: xe(z.preview.evidence.residualSlope ?? 0, 4) })
+                                        /* @__PURE__ */ e.jsx("dd", { children: xe(K.preview.evidence.residualSlope ?? 0, 4) })
                                       ] }),
                                       y.kind === "cytof" && /* @__PURE__ */ e.jsxs("div", { children: [
                                         /* @__PURE__ */ e.jsx("dt", { children: r("Receiver zero") }),
                                         /* @__PURE__ */ e.jsxs("dd", { children: [
-                                          (z.preview.compensated.zeroPile.receiver / Math.max(1, z.preview.eventCount) * 100).toFixed(1),
+                                          (K.preview.compensated.zeroPile.receiver / Math.max(1, K.preview.eventCount) * 100).toFixed(1),
                                           "%"
                                         ] })
                                       ] })
@@ -6724,14 +6731,14 @@ function Wc({
                                       {
                                         type: "button",
                                         className: "gl-mini-btn",
-                                        disabled: ne || z.isCurrent,
-                                        onClick: () => In(s.pairKey, z.value),
-                                        children: r(z.isCurrent ? "Installed" : ue[s.pairKey] === z.value ? "Staged" : "Use this value")
+                                        disabled: te || K.isCurrent,
+                                        onClick: () => In(s.pairKey, K.value),
+                                        children: r(K.isCurrent ? "Installed" : ue[s.pairKey] === K.value ? "Staged" : "Use this value")
                                       }
                                     )
                                   ]
                                 },
-                                `${s.pairKey}:${z.value}:${z.isCurrent}`
+                                `${s.pairKey}:${K.value}:${K.isCurrent}`
                               )) }) : /* @__PURE__ */ e.jsx("p", { children: r("Set or fast-preview the endpoints in the inspector, then run the four-value exact sweep. Panels use the same events and locked axes.") })
                             ] })
                           ] }, s.pairKey);
@@ -6758,7 +6765,7 @@ function Wc({
                               "button",
                               {
                                 type: "button",
-                                onClick: () => ee(s.pairKey),
+                                onClick: () => ne(s.pairKey),
                                 children: [
                                   /* @__PURE__ */ e.jsxs("strong", { children: [
                                     s.source.label,
@@ -6835,7 +6842,7 @@ function Wc({
                     /* @__PURE__ */ e.jsx("dt", { children: r("Applied solve") }),
                     /* @__PURE__ */ e.jsx("dd", { children: r("{count} exact $PnN channels · {status}", {
                       count: _.includedPnns.length,
-                      status: J.state
+                      status: ee.state
                     }) })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
@@ -6918,7 +6925,7 @@ function Wc({
                 profile: _.profileId,
                 method: Ot,
                 count: _.includedPnns.length,
-                status: J.state
+                status: ee.state
               }) }) : /* @__PURE__ */ e.jsx("p", { children: r("Embedded $SPILLOVER · {channels} matched channels · {warnings} coefficient warnings.", {
                 channels: H.channels.length,
                 warnings: Es.length || r("no")
@@ -6930,7 +6937,7 @@ function Wc({
                 /* @__PURE__ */ e.jsx("h4", { children: r("Matrix integrity") }),
                 Pt.length > 0 ? /* @__PURE__ */ e.jsx("ul", { children: Pt.map((s) => /* @__PURE__ */ e.jsx("li", { children: r(s) }, s)) }) : /* @__PURE__ */ e.jsx("p", { children: r("No matrix-level items currently require review.") })
               ] }),
-              J.state === "ready" && y && y.kind !== "cytof" && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-review-section", children: [
+              ee.state === "ready" && y && y.kind !== "cytof" && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-review-section", children: [
                 /* @__PURE__ */ e.jsx("h4", { children: r("Residual-evidence shortlist") }),
                 /* @__PURE__ */ e.jsx("p", { children: r("Relative ranking of {screened}{candidateSuffix} non-zero or physically plausible pairs. It combines receiver-negative population shift, robust residual slope, upper-tail departure{zeroSuffix}.{modeNote} A high rank is a prompt to inspect, not proof that a coefficient is wrong.", {
                   screened: qe.screenedCount.toLocaleString(),

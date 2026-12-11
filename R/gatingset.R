@@ -422,9 +422,28 @@
   placed
 }
 
+# flowWorkspace adds a node of fixed indices only under a parent whose events it has computed,
+# and a gate added in this write has none yet: compute the topmost node on the way to `path`
+# that is not computed on every sample (recompute() takes its subtree with it).
+.gatelabr_gatingset_ensure_gated <- function(gs, path) {
+  if (identical(path, "root")) return(invisible(NULL))
+  samples <- flowWorkspace::sampleNames(gs)
+  parts <- strsplit(sub("^/", "", path), "/", fixed = TRUE)[[1]]
+  for (depth in seq_along(parts)) {
+    node <- paste0("/", paste(parts[seq_len(depth)], collapse = "/"))
+    gated <- vapply(samples, function(sample) isTRUE(flowWorkspace::gh_pop_is_gated(gs[[sample]], node)), logical(1))
+    if (!all(gated)) {
+      flowWorkspace::recompute(gs, node)
+      break
+    }
+  }
+  invisible(NULL)
+}
+
 # Add a node: per-sample indices, or per-sample gates (one gate when every sample's is the same).
 .gatelabr_gatingset_add <- function(gs, parent, name, gates = NULL, indices = NULL, negated = FALSE) {
   if (!is.null(indices)) {
+    .gatelabr_gatingset_ensure_gated(gs, parent)
     flowWorkspace::gs_pop_add(gs, indices, parent = parent, name = name)
     return(invisible(NULL))
   }
@@ -646,10 +665,13 @@
   for (path in existing) {
     here <- now(path)
     if (!here %in% live) next
-    rewritten <- rewrite(tryCatch(flowWorkspace::gh_pop_get_gate(gs[[samples[[1]]]], here), error = function(...) NULL),
-                         parent_of[[path]], live)
-    if (is.null(rewritten)) next
-    if (identical(rewritten, NA)) {
+    # Each sample's own boolean: a node may hold a different expression on each sample.
+    rewritten <- lapply(samples, function(sample) {
+      rewrite(tryCatch(flowWorkspace::gh_pop_get_gate(gs[[sample]], here), error = function(...) NULL),
+              parent_of[[path]], live)
+    })
+    if (all(vapply(rewritten, is.null, logical(1)))) next
+    if (any(vapply(rewritten, identical, logical(1), NA))) {
       if (path %in% owned) {
         broken <- c(broken, here)
       } else {
@@ -660,7 +682,9 @@
       }
       next
     }
-    for (sample in samples) flowWorkspace::gh_pop_set_gate(gs[[sample]], here, rewritten)
+    for (index in seq_along(samples)) {
+      if (!is.null(rewritten[[index]])) flowWorkspace::gh_pop_set_gate(gs[[samples[[index]]]], here, rewritten[[index]])
+    }
   }
 
   # ── top-down: a node the app holds changes only where its gate changed; a new one is added ──
