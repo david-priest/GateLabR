@@ -560,3 +560,250 @@ test_that("compensation hashes canonicalize signed zero", {
     GateLabR:::.gatelabr_comp_float64_hex(0)
   )
 })
+
+# A replacement profile that covers fewer channels than the one before it: X and Y each spill
+# 10% into Z under XYZ; XY leaves Z out. Sample D1 is the target, D2 is not.
+replacement_compensation_profile <- function(profile_id, channels, spill) {
+  scientific <- list(
+    schema = "gatelab.compensation-profile.v1",
+    kind = "flow-spillover",
+    method = "matrix-inverse",
+    solverVersion = "r-matrix-inverse-v1",
+    solverSettings = list(
+      list(key = "conditionWarningThreshold", value = 1e8),
+      list(key = "singularTolerance", value = 1e-12)
+    ),
+    matrix = list(
+      schema = "gatelab.compensation-matrix.v1",
+      orientation = "source-rows-receiver-columns",
+      sourceChannels = channels,
+      receiverChannels = channels,
+      matrix = lapply(seq_len(nrow(spill)), function(row) {
+        unname(as.numeric(spill[row, ]))
+      })
+    ),
+    includedChannels = list()
+  )
+  matrix_hash <- GateLabR:::.gatelabr_comp_matrix_hash(
+    GateLabR:::.gatelabr_comp_matrix_record(scientific)
+  )
+  profile_hash <- GateLabR:::.gatelabr_comp_profile_hash(
+    scientific,
+    matrix_hash
+  )
+  jsonlite::toJSON(
+    list(
+      schema = "gatelab.compensation-profile-record.v1",
+      recordType = "baseline",
+      profileId = profile_id,
+      name = profile_id,
+      createdAt = "2026-01-01T00:00:00.000Z",
+      note = NULL,
+      scientific = scientific,
+      matrixHash = matrix_hash,
+      profileHash = profile_hash,
+      origin = list(
+        type = "uploaded",
+        fileName = paste0(profile_id, ".csv"),
+        format = "csv",
+        sourceColumnHeader = ""
+      ),
+      provenance = NULL,
+      baselineProfileId = profile_id,
+      baselineMatrixHash = matrix_hash,
+      baselineProfileHash = profile_hash,
+      parentProfileId = NULL,
+      revisionReason = NULL
+    ),
+    auto_unbox = TRUE,
+    digits = NA,
+    null = "null",
+    na = "null"
+  )
+}
+
+replacement_profile_xyz <- function() {
+  replacement_compensation_profile(
+    "p-xyz",
+    c("X", "Y", "Z"),
+    rbind(c(1, 0, 0.1), c(0, 1, 0.1), c(0, 0, 1))
+  )
+}
+
+replacement_profile_xy <- function() {
+  replacement_compensation_profile(
+    "p-xy",
+    c("X", "Y"),
+    rbind(c(1, 0.1), c(0.2, 1))
+  )
+}
+
+replacement_compensation_sce <- function() {
+  counts <- rbind(
+    X = c(200, 300, 50, 60),
+    Y = c(100, 120, 70, 80),
+    Z = c(100, 101, 90, 95)
+  )
+  sce <- SingleCellExperiment::SingleCellExperiment(
+    assays = list(counts = counts),
+    colData = S4Vectors::DataFrame(sample_id = c("D1", "D1", "D2", "D2")),
+    rowData = S4Vectors::DataFrame(
+      pnn = rownames(counts),
+      row.names = rownames(counts)
+    )
+  )
+  S4Vectors::metadata(sce)$instrument_type <- "flow"
+  sce
+}
+
+replacement_targets <- function(sample_id = "sample-0") {
+  list(list(
+    sampleId = sample_id,
+    sourceAssayId = "counts",
+    expectedAssayRevision = 0,
+    activeLayer = "compensated"
+  ))
+}
+
+replacement_apply <- function(sce, profile_json, sample_id = "sample-0") {
+  GateLabR:::.gatelabr_apply_host_compensation(
+    sce,
+    dataset_id = "sce-replacement",
+    profile_json = profile_json,
+    targets = replacement_targets(sample_id),
+    worker_count = 1,
+    sample_column = "sample_id"
+  )
+}
+
+replacement_output <- function(handled) {
+  SummarizedExperiment::assay(handled$sce, handled$result$output_assay_id)
+}
+
+test_that("a replacement profile with fewer channels leaves no old correction (Apply)", {
+  sce <- replacement_compensation_sce()
+  expected <- replacement_output(replacement_apply(sce, replacement_profile_xy()))
+  first <- replacement_apply(sce, replacement_profile_xyz())
+  expect_false(isTRUE(all.equal(
+    unname(replacement_output(first)["Z", 1:2]),
+    c(100, 101)
+  )))
+
+  second <- replacement_apply(first$sce, replacement_profile_xy())
+  output <- replacement_output(second)
+
+  expect_equal(unname(output["Z", 1:2]), c(100, 101))
+  expect_equal(unname(output), unname(expected))
+})
+
+test_that("a replacement profile on one sample keeps another sample's correction", {
+  sce <- replacement_compensation_sce()
+  on_d2 <- replacement_apply(sce, replacement_profile_xyz(), "sample-1")
+  d2_values <- replacement_output(on_d2)[, 3:4]
+
+  then_d1 <- replacement_apply(on_d2$sce, replacement_profile_xy(), "sample-0")
+  output <- replacement_output(then_d1)
+  expected_d1 <- replacement_output(
+    replacement_apply(sce, replacement_profile_xy(), "sample-0")
+  )[, 1:2]
+
+  expect_equal(output[, 3:4], d2_values)
+  expect_equal(unname(output[, 1:2]), unname(expected_d1))
+})
+
+test_that("a replacement profile with fewer channels leaves no old correction (background job)", {
+  skip_if_not_installed("later")
+  skip_if_not_installed("promises")
+  skip_if_not_installed("shiny")
+  sce_name <- ".gatelabr_test_replacement_job_sce"
+  on.exit(
+    if (exists(sce_name, envir = .GlobalEnv, inherits = FALSE)) {
+      rm(list = sce_name, envir = .GlobalEnv)
+    },
+    add = TRUE
+  )
+  expected <- replacement_output(
+    replacement_apply(replacement_compensation_sce(), replacement_profile_xy())
+  )
+  first <- replacement_apply(
+    replacement_compensation_sce(),
+    replacement_profile_xyz()
+  )
+
+  # The chunk solver runs in-process; the real backend sends the same call to a future.
+  submit <- function(measured, kind, solve_design, worker_count) {
+    list(
+      task = NULL,
+      promise = promises::promise_resolve(
+        GateLabR:::.gatelabr_solve_host_compensation_chunk(
+          measured,
+          kind,
+          solve_design,
+          worker_count
+        )
+      ),
+      cancel = function() invisible(NULL)
+    )
+  }
+  manager <- GateLabR:::.gatelabr_new_host_compensation_jobs(
+    submit = submit,
+    chunk_size = 1L
+  )
+  value <- first$sce
+  state <- function(next_value) {
+    if (missing(next_value)) return(value)
+    value <<- next_value
+    invisible(value)
+  }
+  messages <- list()
+  session <- new.env(parent = emptyenv())
+  session$isClosed <- function() FALSE
+  session$sendCustomMessage <- function(type, message) {
+    messages[[length(messages) + 1L]] <<- list(type = type, message = message)
+  }
+  session$registerDataObj <- function(name, data, filterFunc) {
+    paste0("/session/", name)
+  }
+  request <- list(
+    requestId = "replacement-request",
+    operation = "apply-compensation",
+    payload = list(
+      contractVersion = 1L,
+      datasetId = "sce-replacement",
+      profileJson = replacement_profile_xy(),
+      targets = replacement_targets(),
+      workerCount = 1L
+    )
+  )
+
+  expect_true(GateLabR:::.gatelabr_start_host_compensation_job(
+    manager,
+    state,
+    sce_name,
+    request,
+    "sce-replacement",
+    "sample_id",
+    session
+  ))
+  deadline <- Sys.time() + 5
+  while (!is.null(manager$active) && Sys.time() < deadline) {
+    later::run_now(0.05)
+  }
+  expect_null(manager$active)
+  responses <- Filter(
+    function(entry) identical(entry$type, "gatelabr-host-response"),
+    messages
+  )
+  expect_length(responses, 1L)
+  expect_true(
+    isTRUE(responses[[1]]$message$ok),
+    info = as.character(responses[[1]]$message$error)
+  )
+
+  output <- SummarizedExperiment::assay(
+    state(),
+    responses[[1]]$message$result$output_assay_id
+  )
+  expect_equal(unname(output["Z", 1:2]), c(100, 101))
+  expect_equal(unname(output), unname(expected))
+})
