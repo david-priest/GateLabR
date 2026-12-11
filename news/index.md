@@ -1,5 +1,52 @@
 # Changelog
 
+## GateLabR 1.6.9
+
+- The embedded GateLab core is GateLab 0.11.4 (GateLab-dev afaa410b), up
+  from 0.11.3 (bbba123d). It carries the fixes from the code review of
+  2026-12-10; the frozen validation run of 2026-12-11 passed with this
+  package’s application code (GateLab-dev 8804d233, which differs from
+  0.11.4 only in the version). From the core: FlowJo 11 import resolves
+  a Boolean operand to the population it names by UUID, and FlowJo 11
+  export takes a helper gate from its own branch on every file; Cytobank
+  tailoring keeps the gates of files whose names differ only in case;
+  the FACSChorus export writes the viewed file’s own tree; the hierarchy
+  CSV leaves out, and names, a population that combines gates with OR; a
+  Strategy plot on an abbreviated path starts a nested population’s gate
+  from its parent’s events; pooled panels draw every file’s events on
+  the reference file’s display transforms; the division chart’s “% of
+  total” divides by the file’s root population, and colouring by
+  division leaves events outside the fitted population unassigned;
+  Statistics names the file it counts after a file is removed; removing
+  a tailored file leaves a workspace that saves; an edit made during a
+  local save stays marked unsaved; the CyTOF Check view screens the
+  matrix the installed NNLS solve uses; Layout export of an Illustration
+  figure writes every panel; imported comparisons are drawn only in a
+  facet holding both groups; the agent commands keep a quadrant’s bend
+  and quadrant and build proposals from every loaded sample.
+- [`gatelabSync()`](https://david-priest.github.io/GateLabR/reference/gatelabSync.md)
+  accepts an object only when it holds the app’s events in order. A
+  GatingSet or an SCE whose rows were reordered passed before, and the
+  next save placed memberships on other events. An unnamed SCE without
+  `gatelab_event_id`, whose equal assays leave some cells of a sample
+  indistinguishable, is now refused with a message to relaunch.
+- A sample keeps its id across column reorders, recorded in
+  `metadata(sce)$gatelabr_sample_ids`, so its tailored tree, logicle
+  widths and compensation targets stay its own after reopening.
+- GatingSet writes: overwriting a node keeps its subtree; a new parent’s
+  indices are computed before a membership child is written under it;
+  renaming a shared population rewrites each sample’s own Boolean
+  formula; a save after
+  [`gatelabGatingSet()`](https://david-priest.github.io/GateLabR/reference/gatelabGatingSet.md)
+  keeps populations added in R;
+  [`gatelabGatingSet()`](https://david-priest.github.io/GateLabR/reference/gatelabGatingSet.md)
+  takes each sample’s events from the layer it was gated on, compensated
+  or not.
+- A replacement compensation profile leaves no correction from the
+  previous profile on channels it does not cover.
+- An inline launch never replaces an existing `gatelabr_sce` or
+  `gatelabr_gs`; it takes the first free fallback name.
+
 ## GateLabR 1.6.8
 
 - The embedded GateLab core is GateLab 0.11.3 (GateLab-dev bbba123d), up

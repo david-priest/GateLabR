@@ -131,7 +131,9 @@ time, and launching a second stops the first.
 stops it. The app writes its results back to the variable that was
 passed (`sce` above). An object passed as an expression rather than a
 variable name is written to `gatelabr_sce` or `gatelabr_gs` in the
-global environment, and the console names it.
+global environment, or, when that name already holds something, to the
+first free `gatelabr_sce_2`, `gatelabr_sce_3`, … (`gatelabr_gs_2`, …),
+and the console names it.
 
 A change made to the object at the console while the app runs is not
 overwritten: the app refuses its next save until

@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">GateLabR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,7 +105,7 @@ Open the GateLab app on the object, draw gates on its samples, and read the popu
 <span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="va">sce</span><span class="op">)</span>   <span class="co"># gate this object</span></span>
 <span><span class="fu"><a href="reference/launchGatingApp.html">launchGatingApp</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># gate the first SingleCellExperiment in the global environment,</span></span>
 <span>                       <span class="co"># or the first GatingSet when there is none</span></span></code></pre></div>
-<p>The app opens in the default browser. Only one GateLabR app runs at a time, and launching a second stops the first. <code><a href="reference/gatelabStop.html">gatelabStop()</a></code> stops it. The app writes its results back to the variable that was passed (<code>sce</code> above). An object passed as an expression rather than a variable name is written to <code>gatelabr_sce</code> or <code>gatelabr_gs</code> in the global environment, and the console names it.</p>
+<p>The app opens in the default browser. Only one GateLabR app runs at a time, and launching a second stops the first. <code><a href="reference/gatelabStop.html">gatelabStop()</a></code> stops it. The app writes its results back to the variable that was passed (<code>sce</code> above). An object passed as an expression rather than a variable name is written to <code>gatelabr_sce</code> or <code>gatelabr_gs</code> in the global environment, or, when that name already holds something, to the first free <code>gatelabr_sce_2</code>, <code>gatelabr_sce_3</code>, … (<code>gatelabr_gs_2</code>, …), and the console names it.</p>
 <p>A change made to the object at the console while the app runs is not overwritten: the app refuses its next save until <code><a href="reference/gatelabSync.html">gatelabSync()</a></code> hands it the console’s object. <code><a href="reference/gatelabSync.html">gatelabSync()</a></code> accepts only an object whose cells are the app’s, sample by sample and in order. After a subset or a <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind()</a></code>, stop the app and launch it again. With a shiny older than 1.14, <code><a href="reference/launchGatingApp.html">launchGatingApp()</a></code> blocks the prompt until the app is stopped.</p>
 <p>A typical session:</p>
 <ol style="list-style-type: decimal">

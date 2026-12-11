@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">GateLabR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,9 +33,19 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/david-priest/GateLabR/blob/v1.6.8/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/david-priest/GateLabR/blob/v1.6.9/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.9" id="gatelabr-169">GateLabR 1.6.9<a class="anchor" aria-label="anchor" href="#gatelabr-169"></a></h2>
+<ul><li>The embedded GateLab core is GateLab 0.11.4 (GateLab-dev afaa410b), up from 0.11.3 (bbba123d). It carries the fixes from the code review of 2026-12-10; the frozen validation run of 2026-12-11 passed with this package’s application code (GateLab-dev 8804d233, which differs from 0.11.4 only in the version). From the core: FlowJo 11 import resolves a Boolean operand to the population it names by UUID, and FlowJo 11 export takes a helper gate from its own branch on every file; Cytobank tailoring keeps the gates of files whose names differ only in case; the FACSChorus export writes the viewed file’s own tree; the hierarchy CSV leaves out, and names, a population that combines gates with OR; a Strategy plot on an abbreviated path starts a nested population’s gate from its parent’s events; pooled panels draw every file’s events on the reference file’s display transforms; the division chart’s “% of total” divides by the file’s root population, and colouring by division leaves events outside the fitted population unassigned; Statistics names the file it counts after a file is removed; removing a tailored file leaves a workspace that saves; an edit made during a local save stays marked unsaved; the CyTOF Check view screens the matrix the installed NNLS solve uses; Layout export of an Illustration figure writes every panel; imported comparisons are drawn only in a facet holding both groups; the agent commands keep a quadrant’s bend and quadrant and build proposals from every loaded sample.</li>
+<li>
+<code><a href="../reference/gatelabSync.html">gatelabSync()</a></code> accepts an object only when it holds the app’s events in order. A GatingSet or an SCE whose rows were reordered passed before, and the next save placed memberships on other events. An unnamed SCE without <code>gatelab_event_id</code>, whose equal assays leave some cells of a sample indistinguishable, is now refused with a message to relaunch.</li>
+<li>A sample keeps its id across column reorders, recorded in <code>metadata(sce)$gatelabr_sample_ids</code>, so its tailored tree, logicle widths and compensation targets stay its own after reopening.</li>
+<li>GatingSet writes: overwriting a node keeps its subtree; a new parent’s indices are computed before a membership child is written under it; renaming a shared population rewrites each sample’s own Boolean formula; a save after <code><a href="../reference/gatelabGatingSet.html">gatelabGatingSet()</a></code> keeps populations added in R; <code><a href="../reference/gatelabGatingSet.html">gatelabGatingSet()</a></code> takes each sample’s events from the layer it was gated on, compensated or not.</li>
+<li>A replacement compensation profile leaves no correction from the previous profile on channels it does not cover.</li>
+<li>An inline launch never replaces an existing <code>gatelabr_sce</code> or <code>gatelabr_gs</code>; it takes the first free fallback name.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.8" id="gatelabr-168">GateLabR 1.6.8<a class="anchor" aria-label="anchor" href="#gatelabr-168"></a></h2>
 <ul><li>The embedded GateLab core is GateLab 0.11.3 (GateLab-dev bbba123d), up from 0.11.2 (9cfd1aff). Its application code is that of GateLab-dev 6b599e87, which the frozen validation run of 2026-12-08 passed with this package. From the core: a workspace can hold several population trees, one of them current, managed from the tree’s name in the Populations header; Plotting draws line and donut charts, the change of each replicate unit from a baseline group tested against 0, p values adjusted over the whole chart by Benjamini-Hochberg, tests read from a CSV or TSV file, point shapes and block lines by a column, and event counts on stacked bars; a file gated on a compensation profile exports to Gating-ML with the profile recorded; a saved workspace records the view it was left in; FCS files of 2 GiB or more open. Gate evaluation is unchanged.</li>
