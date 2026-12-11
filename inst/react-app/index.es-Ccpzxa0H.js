@@ -1,5 +1,5 @@
-import { dx as Va, dk as il } from "./embed-Bly9r7od.js";
-import { _ as La } from "./jspdf.es.min-BFE1wuKt.js";
+import { dx as Va, dk as il } from "./embed-B3Y4rEUv.js";
+import { _ as La } from "./jspdf.es.min-BgybOzKn.js";
 var fn = {}, cn = {}, cr, vn;
 function Q() {
   if (vn) return cr;

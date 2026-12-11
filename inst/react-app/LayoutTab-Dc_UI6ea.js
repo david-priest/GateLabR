@@ -1,4 +1,4 @@
-import { u as Rt, j as g, aa as de, r as B, ab as Yg, ac as Hg, ad as af, L as ma, ae as Xg, af as Vg, ag as Gc, ah as Kg, C as os, E as $c, N as qg, ai as Ug, aj as Zg, ak as Jg, al as Qg, am as Wc, an as Yc, ao as Hc, ap as Xc, aq as Ln, ar as ka, as as ar, at as Ei, au as tv, av as _i, aw as ji, s as of, z as ss, ax as ls, ay as aa, az as Ri, aA as sf, aB as ev, aC as lf, aD as cf, f as nv, aE as el, aF as rv, aG as or, G as av, aH as Pi, aI as uf, aJ as df, aK as re, aL as ff, aM as pf, aN as br, aO as iv, aP as hf, a5 as _r, aQ as gf, aR as Vc, aS as ov, aT as vf, aU as nl, aV as cs, aW as sv, aX as lv, aY as cv, aZ as mf, a_ as jr, a$ as xf, b0 as Zi, b1 as uv, b2 as Tn, b3 as $n, b4 as Kc, b5 as xa, b6 as dv, b7 as bf, b8 as Ii, b9 as fv, ba as qc, bb as yf, bc as wf, bd as sn, be as Ea, bf as rl, bg as pv, bh as hv, bi as gv, bj as vv, bk as mv, bl as Sf, bm as Ro, bn as us, bo as ds, bp as Uc, bq as xv, br as bv, bs as yv, bt as wv, bu as Sv, bv as Zc, bw as Cv, bx as kv, by as Ev, bz as Mv, bA as Dv, bB as Tv, bC as _v, bD as jv, bE as Rv, bF as Pv, bG as Iv, bH as Cf, bI as kf, bJ as fs, bK as Jc, bL as Qc, bM as tu, bN as Nv, bO as Ov, bP as Av, bQ as Lv, bR as zv, bS as Bv, bT as Fv, bU as Gv, bV as $v, bW as Wv, bX as eu, bY as Yv, bZ as Hv, b_ as Xv, b$ as Vv, c0 as Kv, c1 as qv, c2 as ps, c3 as Po, c4 as Uv, c5 as nu, c6 as ri, c7 as Zv, c8 as Io, c9 as Dn, ca as ru, cb as No, cc as Jv, Q as au, cd as Qv, ce as tm, cf as em, cg as iu, ch as ou, ci as nm, cj as ai, ck as rm, cl as Oo, cm as am, cn as im, co as om, cp as Ef, cq as sm, cr as lm, cs as mr, ct as su, cu as cm, cv as um, cw as dm, cx as lu, cy as fm, cz as pm, cA as hm, cB as cu, cC as Ni, cD as Ao, cE as Mf, cF as uu, cG as gm, cH as du, cI as vm, cJ as Df, cK as mm, cL as xm, cM as bm, cN as ym, cO as wm, cP as Sm, cQ as Cm, cR as km, cS as fu, cT as pu, cU as hu, cV as Em, cW as Mm, cX as Dm, cY as gu, cZ as vu, c_ as Tm, c$ as Tf, d0 as mu, d1 as _m, d2 as jm, d3 as Rm, d4 as Pm, d5 as Im, d6 as Nm, d7 as Om, d8 as Am, d9 as Lm, da as zm, l as Lo, db as xu, dc as bu, dd as yu, de as Bm, df as wu, dg as Su, dh as Fm, di as Gm } from "./embed-Bly9r7od.js";
+import { u as Rt, j as g, aa as de, r as B, ab as Yg, ac as Hg, ad as af, L as ma, ae as Xg, af as Vg, ag as Gc, ah as Kg, C as os, E as $c, N as qg, ai as Ug, aj as Zg, ak as Jg, al as Qg, am as Wc, an as Yc, ao as Hc, ap as Xc, aq as Ln, ar as ka, as as ar, at as Ei, au as tv, av as _i, aw as ji, s as of, z as ss, ax as ls, ay as aa, az as Ri, aA as sf, aB as ev, aC as lf, aD as cf, f as nv, aE as el, aF as rv, aG as or, G as av, aH as Pi, aI as uf, aJ as df, aK as re, aL as ff, aM as pf, aN as br, aO as iv, aP as hf, a5 as _r, aQ as gf, aR as Vc, aS as ov, aT as vf, aU as nl, aV as cs, aW as sv, aX as lv, aY as cv, aZ as mf, a_ as jr, a$ as xf, b0 as Zi, b1 as uv, b2 as Tn, b3 as $n, b4 as Kc, b5 as xa, b6 as dv, b7 as bf, b8 as Ii, b9 as fv, ba as qc, bb as yf, bc as wf, bd as sn, be as Ea, bf as rl, bg as pv, bh as hv, bi as gv, bj as vv, bk as mv, bl as Sf, bm as Ro, bn as us, bo as ds, bp as Uc, bq as xv, br as bv, bs as yv, bt as wv, bu as Sv, bv as Zc, bw as Cv, bx as kv, by as Ev, bz as Mv, bA as Dv, bB as Tv, bC as _v, bD as jv, bE as Rv, bF as Pv, bG as Iv, bH as Cf, bI as kf, bJ as fs, bK as Jc, bL as Qc, bM as tu, bN as Nv, bO as Ov, bP as Av, bQ as Lv, bR as zv, bS as Bv, bT as Fv, bU as Gv, bV as $v, bW as Wv, bX as eu, bY as Yv, bZ as Hv, b_ as Xv, b$ as Vv, c0 as Kv, c1 as qv, c2 as ps, c3 as Po, c4 as Uv, c5 as nu, c6 as ri, c7 as Zv, c8 as Io, c9 as Dn, ca as ru, cb as No, cc as Jv, Q as au, cd as Qv, ce as tm, cf as em, cg as iu, ch as ou, ci as nm, cj as ai, ck as rm, cl as Oo, cm as am, cn as im, co as om, cp as Ef, cq as sm, cr as lm, cs as mr, ct as su, cu as cm, cv as um, cw as dm, cx as lu, cy as fm, cz as pm, cA as hm, cB as cu, cC as Ni, cD as Ao, cE as Mf, cF as uu, cG as gm, cH as du, cI as vm, cJ as Df, cK as mm, cL as xm, cM as bm, cN as ym, cO as wm, cP as Sm, cQ as Cm, cR as km, cS as fu, cT as pu, cU as hu, cV as Em, cW as Mm, cX as Dm, cY as gu, cZ as vu, c_ as Tm, c$ as Tf, d0 as mu, d1 as _m, d2 as jm, d3 as Rm, d4 as Pm, d5 as Im, d6 as Nm, d7 as Om, d8 as Am, d9 as Lm, da as zm, l as Lo, db as xu, dc as bu, dd as yu, de as Bm, df as wu, dg as Su, dh as Fm, di as Gm } from "./embed-B3Y4rEUv.js";
 const Xn = ["bold", "italic", "sup", "sub"], $m = { b: "bold", i: "italic", sup: "sup", sub: "sub" }, Wm = { bold: "b", italic: "i", sup: "sup", sub: "sub" }, Ym = 0.7, Hm = 0.2;
 function Xm(t, e) {
   return Xn.every((n) => !t[n] == !e[n]);
@@ -11703,7 +11703,7 @@ function H1(t, e, n) {
       Dd(f, T, o, n.zoom, n.dpi, l, M ?? Ln("plot", h, k));
       continue;
     }
-    const _ = T.querySelector(".gl-prop-chart");
+    const _ = Array.from(T.querySelectorAll(".gl-prop-chart")).find((j) => !j.closest(".gl-figure-grid, .gl-figure-chart"));
     if (_) {
       const j = ev(_);
       if (j) {
@@ -11775,7 +11775,7 @@ async function X1(t, e, n) {
   const s = (f) => {
     const d = f.widthMm * jd, h = f.heightMm * jd;
     return { width: d, height: h, orientation: d >= h ? "landscape" : "portrait" };
-  }, { jsPDF: l } = await import("./jspdf.es.min-BFE1wuKt.js").then((f) => f.j), c = s(t[0]), u = new l({ orientation: c.orientation, unit: "pt", format: [c.width, c.height], compress: !0 });
+  }, { jsPDF: l } = await import("./jspdf.es.min-BgybOzKn.js").then((f) => f.j), c = s(t[0]), u = new l({ orientation: c.orientation, unit: "pt", format: [c.width, c.height], compress: !0 });
   for (const [f, d] of t.entries()) {
     const { width: h, height: m, orientation: v } = s(d);
     if (f > 0 && u.addPage([h, m], v), !await sf(u, d.root, { width: h, height: m })) {
@@ -13965,7 +13965,7 @@ async function pC(t, e) {
   const i = (u) => {
     const f = u.widthMm * tf, d = u.heightMm * tf;
     return { width: f, height: d, orientation: f >= d ? "landscape" : "portrait" };
-  }, { jsPDF: o } = await import("./jspdf.es.min-BFE1wuKt.js").then((u) => u.j), s = i(a[0].pages[0]), l = new o({ orientation: s.orientation, unit: "pt", format: [s.width, s.height], compress: !0 });
+  }, { jsPDF: o } = await import("./jspdf.es.min-BgybOzKn.js").then((u) => u.j), s = i(a[0].pages[0]), l = new o({ orientation: s.orientation, unit: "pt", format: [s.width, s.height], compress: !0 });
   let c = 0;
   for (const { sheet: u, pages: f } of a)
     for (const d of f) {
@@ -14123,7 +14123,7 @@ function mC() {
     }
   );
 }
-const xC = B.lazy(Tf("LayoutImageWall", async () => ({ default: (await import("./LayoutImageWall-BXFxOU0e.js")).LayoutImageWall }))), bC = B.lazy(Tf("LayoutCellPanel", async () => ({ default: (await import("./LayoutCellPanel-DIX29zEt.js")).LayoutCellPanel }))), ki = (t) => ({
+const xC = B.lazy(Tf("LayoutImageWall", async () => ({ default: (await import("./LayoutImageWall-B5hbmkfj.js")).LayoutImageWall }))), bC = B.lazy(Tf("LayoutCellPanel", async () => ({ default: (await import("./LayoutCellPanel-Dat-s9da.js")).LayoutCellPanel }))), ki = (t) => ({
   tick: t.fontTick,
   axis_label: t.fontAxis,
   gate_label: t.fontGate,
@@ -15048,12 +15048,12 @@ function IC({
     const p = n == null ? void 0 : n();
     p && (hn.current = [p, ...hn.current].slice(0, 30), hr.current = [], fg((x) => x + 1));
   }, [t, n]);
-  const X = t.sheets.find(({ id: p }) => p === t.activeSheetId) ?? t.sheets[0], ct = (X == null ? void 0 : X.iteration) ?? Fv;
+  const H = t.sheets.find(({ id: p }) => p === t.activeSheetId) ?? t.sheets[0], ct = (H == null ? void 0 : H.iteration) ?? Fv;
   Dt === "iterate" && ct.mode === "off" && kt("item");
   const xe = B.useMemo(() => {
-    const p = X == null ? void 0 : X.items.find((D) => re(D.recipe) && D.recipe.iterated === !0), x = p && "sampleId" in p.recipe ? p.recipe.sampleId : f;
+    const p = H == null ? void 0 : H.items.find((D) => re(D.recipe) && D.recipe.iterated === !0), x = p && "sampleId" in p.recipe ? p.recipe.sampleId : f;
     return _t.find(({ id: D }) => D === x) ?? _t[0] ?? null;
-  }, [X, _t, f]), Fe = B.useMemo(
+  }, [H, _t, f]), Fe = B.useMemo(
     () => {
       var p;
       return ct.mode === "populations" ? xe ? Gv(ct, xe.tree, {
@@ -15065,12 +15065,12 @@ function IC({
   ), In = B.useCallback((p, x, D) => {
     var Wt, ei, Bc, Fc;
     const O = a.find(({ id: be }) => be === p.sampleId) ?? null, $ = _t.find(({ id: be }) => be === p.sampleId) ?? null;
-    let H = p.populationId;
+    let X = p.populationId;
     if ($) {
       const be = x && x !== p.sampleId ? (Wt = _t.find(({ id: vr }) => vr === x)) == null ? void 0 : Wt.tree.id : void 0, Ce = sn(p.populationId, $.tree, Be, be);
-      Ce.missing || (H = Ce.id);
+      Ce.missing || (X = Ce.id);
     }
-    const U = $ == null ? void 0 : $.tree.populations[H], it = va(p), Ct = x && x !== p.sampleId ? (ei = _t.find(({ id: be }) => be === x)) == null ? void 0 : ei.tree.id : void 0, lt = p.kind !== "strategy" && p.populationIds && p.populationIds.length > 1 && $ ? p.populationIds.flatMap((be) => {
+    const U = $ == null ? void 0 : $.tree.populations[X], it = va(p), Ct = x && x !== p.sampleId ? (ei = _t.find(({ id: be }) => be === x)) == null ? void 0 : ei.tree.id : void 0, lt = p.kind !== "strategy" && p.populationIds && p.populationIds.length > 1 && $ ? p.populationIds.flatMap((be) => {
       var rn;
       const Ce = sn(be, $.tree, Be, Ct), vr = Ce.missing ? void 0 : $.tree.populations[Ce.id];
       if (!vr) return [];
@@ -15082,29 +15082,29 @@ function IC({
       return Ft(eu(
         p.kind === "strategy" ? {} : p,
         { name: rn != null && rn.sampleIds ? rn.name : ni, fileName: ni, metadata: rn != null && rn.sampleIds ? rn.metadata : Yv((p.kind === "strategy" ? Ce.map((Oe) => Oe.id) : it).map((Oe) => Qe[Oe])) },
-        U ? { id: H, name: U.name } : null,
+        U ? { id: X, name: U.name } : null,
         Ce.length ? vr : void 0,
         u
       ));
     }
-    const Se = $ == null ? void 0 : $.derived.stats.event_count[H], nn = O ? (Fc = o.find((be) => be.id === s[O.id])) == null ? void 0 : Fc.name : void 0;
+    const Se = $ == null ? void 0 : $.derived.stats.event_count[X], nn = O ? (Fc = o.find((be) => be.id === s[O.id])) == null ? void 0 : Fc.name : void 0;
     return Ft(eu(
       p.kind === "strategy" ? {} : p,
       O ? { name: O.name, fileName: O.fileName ?? O.name, groupName: nn, metadata: O.metadata } : null,
-      U ? { id: H, name: U.name } : null,
+      U ? { id: X, name: U.name } : null,
       typeof Se == "number" ? Se : void 0,
       u
     ));
   }, [a, _t, h, u, Be, Qe, Fe, o, s]), ye = B.useMemo(
-    () => X ? Hv(Xv(X, Fe, In), X) : [],
-    [X, Fe, In]
+    () => H ? Hv(Xv(H, Fe, In), H) : [],
+    [H, Fe, In]
   ), qn = B.useCallback(
     (p) => Rw(p, { files: a, samples: _t, state: h, metadataById: Qe, checkedSampleIds: i, divisionProfiles: k, dataRevision: T, describePlot: In }),
     [a, _t, h, Qe, i, k, T, In]
   ), [ho, Un] = B.useState(0), [Zl, pg] = B.useState(!1), [hg, gg] = B.useState(" · "), Jl = B.useMemo(
     () => [...new Set(Object.values(u ?? {}).flatMap((p) => Object.keys(p)))].sort(),
     [u]
-  ), Ql = B.useMemo(() => Vv(l, Jl), [l, Jl]), tn = Math.min(ho, Math.max(0, ye.length - 1)), $t = ye[tn] ?? yC, go = ((Pc = X == null ? void 0 : X.titleTemplate) == null ? void 0 : Pc.trim()) || Kv(
+  ), Ql = B.useMemo(() => Vv(l, Jl), [l, Jl]), tn = Math.min(ho, Math.max(0, ye.length - 1)), $t = ye[tn] ?? yC, go = ((Pc = H == null ? void 0 : H.titleTemplate) == null ? void 0 : Pc.trim()) || Kv(
     ye.flatMap((p) => p.items).flatMap((p) => {
       var x;
       return re(p.recipe) ? [{ sampleId: ((x = va(p.recipe)) == null ? void 0 : x.join(",")) ?? p.recipe.sampleId, populationId: p.recipe.populationId, label: p.recipe.kind === "strategy" ? void 0 : p.recipe.label }] : [];
@@ -15117,14 +15117,14 @@ function IC({
   B.useEffect(() => {
     ho !== tn && Un(tn);
   }, [ho, tn]);
-  const Hr = (p) => p.split("::")[0], zt = [...new Set(P.map(Hr))], Jt = (X == null ? void 0 : X.items.filter(({ id: p }) => zt.includes(p))) ?? [], K = Jt.length === 1 ? Jt[0] : null, wn = Jt.filter((p) => re(p.recipe)), tc = (p) => xt((x) => {
+  const Hr = (p) => p.split("::")[0], zt = [...new Set(P.map(Hr))], Jt = (H == null ? void 0 : H.items.filter(({ id: p }) => zt.includes(p))) ?? [], K = Jt.length === 1 ? Jt[0] : null, wn = Jt.filter((p) => re(p.recipe)), tc = (p) => xt((x) => {
     x.style = Ao({ ...x.style, ...p });
     for (const D of x.items) {
       if (!re(D.recipe) || !D.recipe.style) continue;
       const O = { ...D.recipe.style };
       for (const U of Object.keys(p)) delete O[U];
-      const { style: $, ...H } = D.recipe;
-      D.recipe = Object.keys(O).length ? { ...H, style: O } : H;
+      const { style: $, ...X } = D.recipe;
+      D.recipe = Object.keys(O).length ? { ...X, style: O } : X;
     }
   }), ec = Jt.flatMap((p) => p.recipe.kind === "text" && !Tn(p) ? [{ fontSize: p.recipe.fontSize, bold: p.recipe.bold === !0, italic: p.recipe.italic, color: p.recipe.color, align: p.recipe.align, rich: p.recipe.rich }] : []), nc = (p) => xt((x) => {
     for (const D of x.items) {
@@ -15155,9 +15155,9 @@ function IC({
     if (!D) return "";
     const O = In(p.recipe, x);
     return O && sg(D, O.population, [O.file, O.sample]) ? "" : D;
-  }, xg = Kt && re(Kt.recipe) ? ps(go, In(Kt.recipe, Kt.templateSampleId, Kt.unitId) ?? { population: "", file: "", sample: "", x: "", y: "" }) : "", xo = Jt.some((p) => p.locked), za = new Set(((X == null ? void 0 : X.items) ?? []).filter((p) => p.locked).map((p) => p.id)), Sn = et.filter((p) => !za.has(Hr(p.dataset.itemId ?? "")) && p.dataset.itemId !== G), Vr = Sn.length > 1 && Sn.every((p) => !La(p.dataset.itemId ?? "")), oc = B.useRef(Sn);
+  }, xg = Kt && re(Kt.recipe) ? ps(go, In(Kt.recipe, Kt.templateSampleId, Kt.unitId) ?? { population: "", file: "", sample: "", x: "", y: "" }) : "", xo = Jt.some((p) => p.locked), za = new Set(((H == null ? void 0 : H.items) ?? []).filter((p) => p.locked).map((p) => p.id)), Sn = et.filter((p) => !za.has(Hr(p.dataset.itemId ?? "")) && p.dataset.itemId !== G), Vr = Sn.length > 1 && Sn.every((p) => !La(p.dataset.itemId ?? "")), oc = B.useRef(Sn);
   oc.current = Sn;
-  const Ba = B.useRef(!1), bo = af(X);
+  const Ba = B.useRef(!1), bo = af(H);
   B.useEffect(() => {
     P.length && P.some((p) => !$t.items.some((x) => x.id === p) && !bo.has(p)) && L((p) => p.filter((x) => $t.items.some((D) => D.id === x) || bo.has(x)));
   }, [$t, P]), B.useLayoutEffect(() => {
@@ -15166,11 +15166,11 @@ function IC({
   }, [$t, vt, se]), B.useLayoutEffect(() => {
     var $;
     if (!J) return;
-    const p = [...J.querySelectorAll("[data-item-id]")], x = (H, U) => H.length === U.length && H.every((it, Ct) => it === U[Ct]), D = p.filter((H) => P.includes(H.dataset.itemId ?? "")), O = p.filter((H) => !P.includes(H.dataset.itemId ?? ""));
-    ut((H) => x(H, D) ? H : D), yt((H) => x(H, O) ? H : O), ($ = at.current) == null || $.setSelectedTargets(D);
-  }, [J, P, $t, X == null ? void 0 : X.id]), B.useEffect(() => {
+    const p = [...J.querySelectorAll("[data-item-id]")], x = (X, U) => X.length === U.length && X.every((it, Ct) => it === U[Ct]), D = p.filter((X) => P.includes(X.dataset.itemId ?? "")), O = p.filter((X) => !P.includes(X.dataset.itemId ?? ""));
+    ut((X) => x(X, D) ? X : D), yt((X) => x(X, O) ? X : O), ($ = at.current) == null || $.setSelectedTargets(D);
+  }, [J, P, $t, H == null ? void 0 : H.id]), B.useEffect(() => {
     Do();
-  }, [X == null ? void 0 : X.id]);
+  }, [H == null ? void 0 : H.id]);
   const Kr = (p, x = !0) => {
     x && (hn.current = [
       mr(t),
@@ -15180,8 +15180,8 @@ function IC({
   qr.current = t;
   const bg = (p, x, D) => {
     var U;
-    const O = qr.current, $ = mr(O), H = (U = $.sheets.find(({ id: it }) => it === $.activeSheetId)) == null ? void 0 : U.items.find(({ id: it }) => it === p);
-    !H || !jn(H.recipe).scaledWhole || x < 1 || D < 1 || H.width - x <= 2 && H.height - D <= 2 || (H.x += Math.round((H.width - Math.min(H.width, x)) / 2), H.width = Math.min(H.width, x), H.height = Math.min(H.height, D), qr.current = $, e(gu(O, $)));
+    const O = qr.current, $ = mr(O), X = (U = $.sheets.find(({ id: it }) => it === $.activeSheetId)) == null ? void 0 : U.items.find(({ id: it }) => it === p);
+    !X || !jn(X.recipe).scaledWhole || x < 1 || D < 1 || X.width - x <= 2 && X.height - D <= 2 || (X.x += Math.round((X.width - Math.min(X.width, x)) / 2), X.width = Math.min(X.width, x), X.height = Math.min(X.height, D), qr.current = $, e(gu(O, $)));
   }, sc = (p) => {
     const x = mr(t);
     p(x), Kr(x);
@@ -15231,11 +15231,11 @@ function IC({
       displayMode: "pseudocolor"
     });
   }, [En, Ur] = B.useState(null), wg = B.useCallback(() => Ur(null), []), cc = (p) => {
-    const x = Dn(X, p, I);
+    const x = Dn(H, p, I);
     return { fontTick: x.fontTick, fontAxis: x.fontAxis };
   }, Sg = (p) => {
     const x = (En == null ? void 0 : En.at) ?? null;
-    if (Ur(null), !qt || !X) {
+    if (Ur(null), !qt || !H) {
       ot(w("Check an FCS file and select a population first."));
       return;
     }
@@ -15245,7 +15245,7 @@ function IC({
       { all: a.map(($) => $.id), checked: i },
       cc()
     ), O = lu(D.settings, cs(a), h, Qe, k, m, D.panel);
-    Cn.current = x, kn(D, O ? O(X, I) : { width: 320, height: 240 });
+    Cn.current = x, kn(D, O ? O(H, I) : { width: 320, height: 240 });
   }, Cg = () => {
     Cn.current = (En == null ? void 0 : En.at) ?? null, Ur(null), Dg(), Cn.current = null;
   }, uc = () => kn({ kind: "text", text: "Text", fontSize: 18 }, { width: 160, height: 32 }), kg = ({ recipe: p, frame: x }) => {
@@ -15254,12 +15254,12 @@ function IC({
     for (const D of x.items) zt.includes(D.id) && D.recipe.kind === "shape" && (D.recipe = aS(D.recipe, p));
   }), wo = Vd((p, x) => {
     if ("error" in p) return ot(p.error);
-    Cn.current = x, kn(p.recipe, T1(p.recipe, X.page));
+    Cn.current = x, kn(p.recipe, T1(p.recipe, H.page));
   }), Eg = Vd((p, x) => "error" in p ? ot(p.error) : pc(x, (D) => D.kind === "image" ? p.recipe : D)), fc = () => {
-    const p = gm(X), x = new Map(X.items.flatMap((D) => Tn(D) && p.has(D.id) ? [[D.recipe.letterFor, p.get(D.id)]] : []));
+    const p = gm(H), x = new Map(H.items.flatMap((D) => Tn(D) && p.has(D.id) ? [[D.recipe.letterFor, p.get(D.id)]] : []));
     return (D) => x.get(D.id) ?? (D.templateId ? x.get(D.templateId) : void 0);
   }, Mg = () => {
-    const p = Bd($t.items, qn, Math.max(24, Ei(X.page.marginMm)), void 0, fc());
+    const p = Bd($t.items, qn, Math.max(24, Ei(H.page.marginMm)), void 0, fc());
     if (!p) {
       ot(w("Nothing on this page draws data to write a legend from."));
       return;
@@ -15274,11 +15274,11 @@ function IC({
     p.preventDefault();
     const x = p.target.closest("[data-item-id]");
     if (x != null && x.dataset.itemId) {
-      const H = x.dataset.itemId, U = X == null ? void 0 : X.items.find(({ id: Wt }) => Wt === Hr(H));
+      const X = x.dataset.itemId, U = H == null ? void 0 : H.items.find(({ id: Wt }) => Wt === Hr(X));
       if (!U) return;
-      const it = P.includes(H);
-      it || je(ac([H]));
-      const Ct = U.group ? ((X == null ? void 0 : X.items) ?? []).filter((Wt) => Wt.group === U.group).map(({ id: Wt }) => Wt) : [U.id], lt = it && zt.length > 1 ? zt : Ct, Ft = lt.length > 1, Se = re(U.recipe), nn = [
+      const it = P.includes(X);
+      it || je(ac([X]));
+      const Ct = U.group ? ((H == null ? void 0 : H.items) ?? []).filter((Wt) => Wt.group === U.group).map(({ id: Wt }) => Wt) : [U.id], lt = it && zt.length > 1 ? zt : Ct, Ft = lt.length > 1, Se = re(U.recipe), nn = [
         { label: Ft ? w("Duplicate {n} items", { n: lt.length }) : w("Duplicate"), onClick: () => Zr(lt) },
         { label: w("Copy"), onClick: () => en.copy(lt) },
         { label: w("Cut"), onClick: () => en.cut(lt) },
@@ -15290,14 +15290,14 @@ function IC({
         { label: w("Send backward"), onClick: () => Mn(lt, "backward") },
         { label: w("Send to back"), onClick: () => Mn(lt, "back") },
         { label: U.locked ? w("Unlock") : w("Lock"), onClick: () => Xa(lt, !U.locked) },
-        ...YS(w, ((X == null ? void 0 : X.items) ?? []).filter(({ id: Wt }) => lt.includes(Wt)), (Wt) => xt((ei) => {
+        ...YS(w, ((H == null ? void 0 : H.items) ?? []).filter(({ id: Wt }) => lt.includes(Wt)), (Wt) => xt((ei) => {
           es(ei, lt, Wt);
         })),
         ...it && Xr > 1 ? [{ label: w("Group"), onClick: Ha }] : [],
         ...U.group ? [{ label: w("Ungroup"), onClick: () => xt((Wt) => cu(Wt, lt)) }] : [],
-        ...X ? [{ label: w("Panel letters"), disabled: !Io(X, lt).canAdd, onClick: () => xt((Wt) => {
+        ...H ? [{ label: w("Panel letters"), disabled: !Io(H, lt).canAdd, onClick: () => xt((Wt) => {
           pu(Wt, lt);
-        }) }, { label: w("Remove panel letters"), disabled: !Io(X, lt).canRemove, onClick: () => xt((Wt) => {
+        }) }, { label: w("Remove panel letters"), disabled: !Io(H, lt).canRemove, onClick: () => xt((Wt) => {
           hu(Wt, lt);
         }) }] : [],
         "separator",
@@ -15319,8 +15319,8 @@ function IC({
       Fa({ x: p.clientX, y: p.clientY, items: nn, label: We(U, _t) });
       return;
     }
-    const D = p.currentTarget.getBoundingClientRect(), O = { x: (p.clientX - D.left) / vt, y: (p.clientY - D.top) / vt }, $ = (H) => () => {
-      Cn.current = O, H();
+    const D = p.currentTarget.getBoundingClientRect(), O = { x: (p.clientX - D.left) / vt, y: (p.clientY - D.top) / vt }, $ = (X) => () => {
+      Cn.current = O, X();
     };
     Fa({
       x: p.clientX,
@@ -15333,15 +15333,15 @@ function IC({
         { label: w("+ Chart"), disabled: !me, onClick: () => Ur({ x: p.clientX, y: p.clientY, at: O }) },
         { label: w("+ Text"), onClick: $(uc) },
         { label: w("+ Illustration figure"), disabled: !me || !(y != null && y.figure), onClick: $(gc) },
-        OS(w, (H) => wo(H, O)),
+        OS(w, (X) => wo(X, O)),
         ...DS(w, Ga, $a),
         "separator",
         { label: w("Paste"), disabled: !en.canPaste, onClick: () => en.paste(!1) },
         { label: w("Paste in place"), disabled: !en.canPaste, onClick: () => en.paste(!0) },
         // With a selection on the page, the menu on blank paper offers what the selection's own menu does for grouping, as Illustrator's does.
         ...Xr > 1 ? [{ label: w("Group"), onClick: Ha }] : [],
-        ...Jt.some((H) => H.group) ? [{ label: w("Ungroup"), onClick: ko }] : [],
-        { label: w("Select all"), disabled: !$t.items.length, onClick: () => je($t.items.filter((H) => !za.has(H.templateId)).map(({ id: H }) => H)) }
+        ...Jt.some((X) => X.group) ? [{ label: w("Ungroup"), onClick: ko }] : [],
+        { label: w("Select all"), disabled: !$t.items.length, onClick: () => je($t.items.filter((X) => !za.has(X.templateId)).map(({ id: X }) => X)) }
       ]
     });
   }, gc = () => {
@@ -15349,15 +15349,15 @@ function IC({
       ot(w("Make a figure on the Illustration tab first."));
       return;
     }
-    X && kn({ kind: "figure", illustration: structuredClone(y), page: 0 }, dm(y, a, h, X, c));
+    H && kn({ kind: "figure", illustration: structuredClone(y), page: 0 }, dm(y, a, h, H, c));
   }, Dg = () => {
-    if (!C || !X) return;
+    if (!C || !H) return;
     const p = C(), x = lu(p, cs(a), h, Qe, k, m);
     if (!x) {
       ot(p.valueKind !== "proportion" ? w("Choose files, populations and a channel on the Plotting tab first.") : w("Choose files and populations on the Plotting tab first."));
       return;
     }
-    kn({ kind: "proportions", settings: p, textSize: "sheet" }, x(X, I));
+    kn({ kind: "proportions", settings: p, textSize: "sheet" }, x(H, I));
   }, vc = () => {
     var D;
     if (!qt || !Nn) {
@@ -15392,8 +15392,8 @@ function IC({
     let x = [];
     if (p)
       try {
-        x = vf(p, a, Oa, u, c).flatMap((H) => H.panels).flatMap(
-          (H) => H.plot.type === "chart" ? cm(H, p, y, (U) => _t.some(({ id: it }) => it === U), Oa) ?? [] : um([H], p, y, (U) => _t.find(({ id: it }) => it === U), Oa)
+        x = vf(p, a, Oa, u, c).flatMap((X) => X.panels).flatMap(
+          (X) => X.plot.type === "chart" ? cm(X, p, y, (U) => _t.some(({ id: it }) => it === U), Oa) ?? [] : um([X], p, y, (U) => _t.find(({ id: it }) => it === U), Oa)
         );
       } catch ($) {
         ot($ instanceof Error ? $.message : String($));
@@ -15401,8 +15401,8 @@ function IC({
       }
     else
       for (const $ of _t) {
-        const H = y.selectionMode === "matrix" ? ((O = y.selectedPopulationsBySample) == null ? void 0 : O[$.id]) ?? [] : y.popIds;
-        for (const U of H)
+        const X = y.selectionMode === "matrix" ? ((O = y.selectedPopulationsBySample) == null ? void 0 : O[$.id]) ?? [] : y.popIds;
+        for (const U of X)
           for (const it of y.xChannels) {
             const Ct = y.plotType === "histogram" ? "histogram" : "biplot";
             x.push({
@@ -15423,7 +15423,7 @@ function IC({
       return;
     }
     xt(($) => {
-      for (const H of df($, D)) vu($, H);
+      for (const X of df($, D)) vu($, X);
     }), ot(
       x.length > D.length ? w(
         "Added the first {count} Illustration plots; refine the selection before adding more.",
@@ -15438,29 +15438,29 @@ function IC({
       if (!D) return;
       const O = D.recipe;
       if (D.recipe = p(D.recipe), O.kind === "cellpanel" && D.recipe.kind === "cellpanel") {
-        const $ = du(O), H = du(D.recipe), U = Math.max(0.1, Math.min(D.width / Math.max(1, $.width), D.height / Math.max(1, $.height)));
-        D.width = Math.max(40, Math.round(H.width * U)), D.height = Math.max(30, Math.round(H.height * U));
+        const $ = du(O), X = du(D.recipe), U = Math.max(0.1, Math.min(D.width / Math.max(1, $.width), D.height / Math.max(1, $.height)));
+        D.width = Math.max(40, Math.round(X.width * U)), D.height = Math.max(30, Math.round(X.height * U));
       }
     });
   }, So = (p) => jt((x) => {
     if (x.kind !== "biplot" && x.kind !== "histogram") return x;
-    const D = p ? a.filter((H) => p.includes(H.id)).map((H) => H.id) : [];
+    const D = p ? a.filter((X) => p.includes(X.id)).map((X) => X.id) : [];
     if (!D.length) {
-      const { pool: H, ...U } = x;
+      const { pool: X, ...U } = x;
       return U;
     }
     const O = D.includes(x.sampleId) ? x.sampleId : D[0];
     let $ = x.populationId;
     if (O !== x.sampleId) {
-      const H = _t.find(({ id: it }) => it === x.sampleId), U = _t.find(({ id: it }) => it === O);
-      H && U && ($ = Po({ hierarchyId: H.tree.id, populationId: $ }, U.tree, Oa).id ?? U.tree.root_population_id ?? $);
+      const X = _t.find(({ id: it }) => it === x.sampleId), U = _t.find(({ id: it }) => it === O);
+      X && U && ($ = Po({ hierarchyId: X.tree.id, populationId: $ }, U.tree, Oa).id ?? U.tree.root_population_id ?? $);
     }
     return { ...x, sampleId: O, populationId: $, pool: { sampleIds: D } };
   }), _g = B.useMemo(() => {
-    var H;
+    var X;
     const p = K == null ? void 0 : K.recipe;
     if (!p || !re(p) || p.kind === "strategy" || !p.pool) return null;
-    const x = Kt != null && Kt.templateSampleId ? (H = _t.find(({ id: U }) => U === Kt.templateSampleId)) == null ? void 0 : H.tree.id : void 0, { members: D, leftOut: O } = Tr(p, _t, Be, x), $ = p.kind === "biplot" && p.yChannel && D.length > 1 ? Uv(Be, D.map((U) => U.tree.id), p.xChannel, p.yChannel).omitted.map((U) => U.name) : [];
+    const x = Kt != null && Kt.templateSampleId ? (X = _t.find(({ id: U }) => U === Kt.templateSampleId)) == null ? void 0 : X.tree.id : void 0, { members: D, leftOut: O } = Tr(p, _t, Be, x), $ = p.kind === "biplot" && p.yChannel && D.length > 1 ? Uv(Be, D.map((U) => U.tree.id), p.xChannel, p.yChannel).omitted.map((U) => U.name) : [];
     return { pooled: D.length, total: p.pool.sampleIds.length, leftOut: O, omittedGates: $ };
   }, [K, Kt, _t, Be]), mc = B.useMemo(() => {
     var U;
@@ -15476,8 +15476,8 @@ function IC({
     };
     if (p.kind === "strategy") return w("This page is {value}: a strategy is drawn for one file, {file}, not pooled.", { value: x.name, file: D(p.sampleId) });
     if (!p.pool) return w("This page is {value}: {file} alone.", { value: x.name, file: D(p.sampleId) });
-    const O = Kt.templateSampleId ? (U = _t.find(({ id: it }) => it === Kt.templateSampleId)) == null ? void 0 : U.tree.id : void 0, { members: $, leftOut: H } = Tr(p, _t, Be, O);
-    return w("This page is {value}: {n} of {m} files pooled", { value: x.name, n: $.length, m: p.pool.sampleIds.length }) + (H.length ? ` · ${w("Not pooled: {files}", { files: H.map((it) => `${it.name} (${it.reason})`).join(", ") })}` : "");
+    const O = Kt.templateSampleId ? (U = _t.find(({ id: it }) => it === Kt.templateSampleId)) == null ? void 0 : U.tree.id : void 0, { members: $, leftOut: X } = Tr(p, _t, Be, O);
+    return w("This page is {value}: {n} of {m} files pooled", { value: x.name, n: $.length, m: p.pool.sampleIds.length }) + (X.length ? ` · ${w("Not pooled: {files}", { files: X.map((it) => `${it.name} (${it.reason})`).join(", ") })}` : "");
   }, [Kt, Fe, a, _t, Be, w]), Co = (p) => {
     xt((x) => {
       x.items = x.items.filter((D) => !p.includes(D.id)), ff(x);
@@ -15485,7 +15485,7 @@ function IC({
   }, xc = (p) => {
     const x = qr.current.sheets.find(({ id: $ }) => $ === qr.current.activeSheetId);
     if (!x) return [...p];
-    const D = br(x, p), O = D.filter(($) => x.items.some((H) => H.id === $ && H.locked));
+    const D = br(x, p), O = D.filter(($) => x.items.some((X) => X.id === $ && X.locked));
     return O.length && ot(O.length === 1 ? w("1 locked item was left in place.") : w("{count} locked items were left in place.", { count: O.length })), D.filter(($) => !O.includes($));
   }, Ya = (p) => {
     const x = xc(p);
@@ -15494,29 +15494,29 @@ function IC({
     const D = [];
     return xt((O) => {
       let $ = Math.max(0, ...O.items.map((it) => it.z));
-      const H = pf(O, br(O, p)).flatMap((it) => O.items.filter((Ct) => Ct.id === it)), { copies: U } = Pi(H);
+      const X = pf(O, br(O, p)).flatMap((it) => O.items.filter((Ct) => Ct.id === it)), { copies: U } = Pi(X);
       uf(U), U.forEach((it, Ct) => {
-        const lt = H[Ct];
+        const lt = X[Ct];
         D.push(it.id);
-        const Ft = x && lt.group ? H.find((Wt) => Wt.group === lt.group && x[Wt.id]) : void 0, Se = Ft ? { x: x[Ft.id].x - Ft.x, y: x[Ft.id].y - Ft.y } : { x: 20, y: 20 }, nn = (x == null ? void 0 : x[lt.id]) ?? { x: lt.x + Se.x, y: lt.y + Se.y, width: lt.width, height: lt.height };
+        const Ft = x && lt.group ? X.find((Wt) => Wt.group === lt.group && x[Wt.id]) : void 0, Se = Ft ? { x: x[Ft.id].x - Ft.x, y: x[Ft.id].y - Ft.y } : { x: 20, y: 20 }, nn = (x == null ? void 0 : x[lt.id]) ?? { x: lt.x + Se.x, y: lt.y + Se.y, width: lt.width, height: lt.height };
         O.items.push({ ...it, ...nn, locked: !1, z: ++$ });
       });
     }), D.length && je(D), D;
-  }, en = Z1({ sheet: X, mutateActiveSheet: xt, removeItems: Co, selectMany: je, removable: xc }), bc = B.useRef(null), jg = (p, x, D) => {
-    const O = Date.now(), $ = bc.current, H = p.join(`
-`), U = !!$ && $.ids === H && O - $.at < 1e3 && $.step !== void 0 && hn.current[0] === $.step, it = mr(t), Ct = it.sheets.find(({ id: lt }) => lt === it.activeSheetId);
+  }, en = Z1({ sheet: H, mutateActiveSheet: xt, removeItems: Co, selectMany: je, removable: xc }), bc = B.useRef(null), jg = (p, x, D) => {
+    const O = Date.now(), $ = bc.current, X = p.join(`
+`), U = !!$ && $.ids === X && O - $.at < 1e3 && $.step !== void 0 && hn.current[0] === $.step, it = mr(t), Ct = it.sheets.find(({ id: lt }) => lt === it.activeSheetId);
     if (Ct) {
       const lt = br(Ct, p);
       for (const Ft of Ct.items)
         !lt.includes(Ft.id) || Ft.locked || (Ft.x += x, Ft.y += D);
     }
-    Kr(it, !U), bc.current = { ids: H, at: O, step: hn.current[0] };
+    Kr(it, !U), bc.current = { ids: X, at: O, step: hn.current[0] };
   }, Mn = (p, x) => {
     xt((D) => {
-      const O = [...D.items].sort((it, Ct) => it.z - Ct.z), $ = O.filter((it) => p.includes(it.id)), H = O.filter((it) => !p.includes(it.id));
+      const O = [...D.items].sort((it, Ct) => it.z - Ct.z), $ = O.filter((it) => p.includes(it.id)), X = O.filter((it) => !p.includes(it.id));
       let U;
-      if (x === "front") U = [...H, ...$];
-      else if (x === "back") U = [...$, ...H];
+      if (x === "front") U = [...X, ...$];
+      else if (x === "back") U = [...$, ...X];
       else {
         U = O;
         const it = U.map((Ct, lt) => lt);
@@ -15553,7 +15553,7 @@ function IC({
   }, Va = (p, x) => {
     const D = {};
     for (const $ of p) {
-      const H = $.dataset.itemId, U = $t.items.find((lt) => lt.id === H);
+      const X = $.dataset.itemId, U = $t.items.find((lt) => lt.id === X);
       if (!U) continue;
       const { id: it, ...Ct } = Fm(U, EC($));
       D[it] = Ct;
@@ -15562,17 +15562,17 @@ function IC({
     if (O.length) {
       if (x) {
         for (const $ of p) {
-          const H = $t.items.find((U) => U.id === $.dataset.itemId);
-          H && Object.assign($.style, { left: `${H.x}px`, top: `${H.y}px`, width: `${H.width}px`, height: `${H.height}px` });
+          const X = $t.items.find((U) => U.id === $.dataset.itemId);
+          X && Object.assign($.style, { left: `${X.x}px`, top: `${X.y}px`, width: `${X.width}px`, height: `${X.height}px` });
         }
         Zr(O, D);
         return;
       }
       xt(($) => {
         Gm($, D);
-        for (const H of $.items) {
-          const U = D[H.id];
-          U && Ks(H, U);
+        for (const X of $.items) {
+          const U = D[X.id];
+          U && Ks(X, U);
         }
       });
     }
@@ -15581,16 +15581,16 @@ function IC({
     const D = x.cloneNode(!0);
     D.classList.add("gl-layout-ghost"), D.classList.remove("is-selected"), D.removeAttribute("data-item-id"), D.setAttribute("aria-hidden", "true");
     const O = x.querySelectorAll("canvas");
-    return D.querySelectorAll("canvas").forEach(($, H) => {
+    return D.querySelectorAll("canvas").forEach(($, X) => {
       var it;
-      const U = O[H];
+      const U = O[X];
       U && ($.width = U.width, $.height = U.height, (it = $.getContext("2d")) == null || it.drawImage(U, 0, 0));
     }), x.parentElement.insertBefore(D, x), [D];
   }), Ka = (p) => {
     if (Array.isArray(p)) for (const x of p) x.remove();
   }, Eo = (p) => {
     for (const x of p) {
-      const D = $t.items.find((H) => H.id === x.dataset.itemId);
+      const D = $t.items.find((X) => X.id === x.dataset.itemId);
       if (!D) continue;
       Object.assign(x.style, { left: `${D.x}px`, top: `${D.y}px`, width: `${D.width}px`, height: `${D.height}px` });
       const O = x.querySelector(":scope > .gl-layout-item-body"), $ = $n(D);
@@ -15610,7 +15610,7 @@ function IC({
   }, Ua = (p, x, D, O) => {
     const $ = On.current;
     On.current = null, Ka($ == null ? void 0 : $.ghosts);
-    const H = x == null ? void 0 : x.dist, U = !H || Math.hypot(H[0] ?? 0, H[1] ?? 0) >= 3;
+    const X = x == null ? void 0 : x.dist, U = !X || Math.hypot(X[0] ?? 0, X[1] ?? 0) >= 3;
     $ != null && $.cancelled || !D || !U ? Eo(p) : O();
   }, Sc = (p) => {
     var $;
@@ -15618,8 +15618,8 @@ function IC({
     const x = ($ = p.datas) == null ? void 0 : $.companions;
     if (!(x != null && x.length)) return;
     const D = p.left - p.datas.startLeft, O = p.top - p.datas.startTop;
-    for (const { el: H, left: U, top: it } of x)
-      H.style.left = `${U + D}px`, H.style.top = `${it + O}px`;
+    for (const { el: X, left: U, top: it } of x)
+      X.style.left = `${U + D}px`, X.style.top = `${it + O}px`;
   }, Cc = (p) => {
     var D;
     const x = (D = p.datas) == null ? void 0 : D.companions;
@@ -15627,8 +15627,8 @@ function IC({
   }, Ig = (p) => {
     var $;
     p.datas.alt = !!(($ = p.inputEvent) != null && $.altKey);
-    const x = p.target, D = Vr ? oc.current.filter((H) => H !== x) : [];
-    p.datas.startLeft = parseFloat(x.style.left) || 0, p.datas.startTop = parseFloat(x.style.top) || 0, p.datas.companions = D.map((H) => ({ el: H, left: parseFloat(H.style.left) || 0, top: parseFloat(H.style.top) || 0 }));
+    const x = p.target, D = Vr ? oc.current.filter((X) => X !== x) : [];
+    p.datas.startLeft = parseFloat(x.style.left) || 0, p.datas.startTop = parseFloat(x.style.top) || 0, p.datas.companions = D.map((X) => ({ el: X, left: parseFloat(X.style.left) || 0, top: parseFloat(X.style.top) || 0 }));
     const O = Cc(p);
     qa(O, p.datas.alt ? yc(O) : void 0);
   }, kc = (p) => {
@@ -15637,8 +15637,8 @@ function IC({
     x && (p = { ...p, width: x.width, height: x.height, drag: { ...p.drag, left: x.left, top: x.top } }), p.target.style.width = `${p.width}px`, p.target.style.height = `${p.height}px`, p.target.style.left = `${p.drag.left}px`, p.target.style.top = `${p.drag.top}px`;
     const D = p.target, O = $t.items.find((Ct) => Ct.id === D.dataset.itemId), $ = D.querySelector(":scope > .gl-layout-item-body");
     if (!O || !$) return;
-    const H = Oh(O, p.width, p.height).zoom ?? 1;
-    Object.assign($.style, H === 1 && !D.dataset.zoom ? { zoom: "", width: "", height: "" } : { zoom: String(H), width: `${Math.round(p.width / H)}px`, height: `${Math.round(p.height / H)}px` });
+    const X = Oh(O, p.width, p.height).zoom ?? 1;
+    Object.assign($.style, X === 1 && !D.dataset.zoom ? { zoom: "", width: "", height: "" } : { zoom: String(X), width: `${Math.round(p.width / X)}px`, height: `${Math.round(p.height / X)}px` });
   }, Ng = (p) => {
     var O;
     const x = (O = p.inputEvent) == null ? void 0 : O.target;
@@ -15650,20 +15650,20 @@ function IC({
     }
     if (Sn.some(($) => $ === x || $.contains(x)) && (p.stop(), Sn.length > 1 && !Vr)) {
       D == null || D.dragStart(p.inputEvent);
-      const $ = p.inputEvent, H = (U) => {
+      const $ = p.inputEvent, X = (U) => {
         var it;
-        window.removeEventListener("mouseup", H), Math.hypot(U.clientX - $.clientX, U.clientY - $.clientY) < 4 && ((it = at.current) == null || it.clickTarget($, x));
+        window.removeEventListener("mouseup", X), Math.hypot(U.clientX - $.clientX, U.clientY - $.clientY) < 4 && ((it = at.current) == null || it.clickTarget($, x));
       };
-      window.addEventListener("mouseup", H);
+      window.addEventListener("mouseup", X);
     }
   }, Og = (p) => {
-    var $, H, U;
+    var $, X, U;
     const x = p.isClick || p.isDragStart, D = new Set((p.removed ?? []).map((it) => La(it.dataset.itemId ?? "")).filter(Boolean)), O = ac(
       p.selected.map((it) => it.dataset.itemId ?? "").filter((it) => it && (x || !za.has(Hr(it))))
     ).filter((it) => !D.has(La(it)));
     if (je(O), p.isDragStart && !p.isClick) {
       if (!O.filter((lt) => !za.has(Hr(lt)) && lt !== G).length) return;
-      (H = ($ = p.inputEvent) == null ? void 0 : $.preventDefault) == null || H.call($), Ba.current = !0;
+      (X = ($ = p.inputEvent) == null ? void 0 : $.preventDefault) == null || X.call($), Ba.current = !0;
       const Ct = () => {
         Ba.current = !1;
       };
@@ -15686,18 +15686,18 @@ function IC({
     }), p && ot(w("The page stopped at 2000 mm, the largest a page may be, and the content was scaled down to fit on it."));
   }, Lg = () => xt((p) => km(p, zt)), Mo = (() => {
     const p = [], x = [];
-    if (!X) return { vertical: p, horizontal: x };
-    const D = ar(X.page), O = Ei(X.page.marginMm);
-    for (const H of _i(X.page))
-      p.push(H.x, H.x + O, H.x + D.width / 2, H.x + D.width - O, H.x + D.width), x.push(H.y, H.y + O, H.y + D.height / 2, H.y + D.height - O, H.y + D.height);
-    const $ = pS(X);
+    if (!H) return { vertical: p, horizontal: x };
+    const D = ar(H.page), O = Ei(H.page.marginMm);
+    for (const X of _i(H.page))
+      p.push(X.x, X.x + O, X.x + D.width / 2, X.x + D.width - O, X.x + D.width), x.push(X.y, X.y + O, X.y + D.height / 2, X.y + D.height - O, X.y + D.height);
+    const $ = pS(H);
     return p.push(...$.vertical), x.push(...$.horizontal), { vertical: [...new Set(p)], horizontal: [...new Set(x)] };
   })(), Do = () => {
     const p = Bt.current;
-    if (!p || !X) return;
+    if (!p || !H) return;
     const x = { width: p.clientWidth - 36, height: p.clientHeight - 36 };
     if (x.width <= 0 || x.height <= 0) return;
-    const D = Math.min(x.width / X.width, x.height / X.height);
+    const D = Math.min(x.width / H.width, x.height / H.height);
     Vt(Math.max(0.1, Math.min(4, Math.floor(D * 100) / 100)));
   };
   B.useEffect(() => {
@@ -15708,10 +15708,10 @@ function IC({
       const O = D.deltaY || D.deltaX;
       if (!O) return;
       D.preventDefault();
-      const $ = Ut.current, H = Math.max(0.1, Math.min(4, Math.round($ * Math.exp(-O * 25e-4) * 100) / 100));
-      if (H === $) return;
-      Ut.current = H, Vt(H);
-      const U = p.getBoundingClientRect(), it = D.clientX - U.left, Ct = D.clientY - U.top, lt = H / $, Ft = (p.scrollLeft + it) * lt - it, Se = (p.scrollTop + Ct) * lt - Ct;
+      const $ = Ut.current, X = Math.max(0.1, Math.min(4, Math.round($ * Math.exp(-O * 25e-4) * 100) / 100));
+      if (X === $) return;
+      Ut.current = X, Vt(X);
+      const U = p.getBoundingClientRect(), it = D.clientX - U.left, Ct = D.clientY - U.top, lt = X / $, Ft = (p.scrollLeft + it) * lt - it, Se = (p.scrollTop + Ct) * lt - Ct;
       requestAnimationFrame(() => {
         p.scrollLeft = Ft, p.scrollTop = Se;
       });
@@ -15744,7 +15744,7 @@ function IC({
   }, _c = async () => {
     var O;
     const p = _e.current;
-    if (!p || !X || he) return;
+    if (!p || !H || he) return;
     pn(!0);
     const x = tn;
     let D = !1;
@@ -15753,18 +15753,18 @@ function IC({
       for (let Ct = 0; Ct < ye.length; Ct++) {
         if (ye.length > 1 && Un(Ct), await Dc() || (D = !0), !Je.current) return;
         const lt = ((O = ye[Ct]) == null ? void 0 : O.units.length) === 1 ? ye[Ct].units[0].name : void 0;
-        $.push(...Nh(p, X, { zoom: Ut.current, crop: Qt ? { paddingMm: Ne } : void 0 }).map((Ft) => lt ? { ...Ft, label: lt } : Ft));
+        $.push(...Nh(p, H, { zoom: Ut.current, crop: Qt ? { paddingMm: Ne } : void 0 }).map((Ft) => lt ? { ...Ft, label: lt } : Ft));
       }
-      const H = await X1($, X, Ie);
+      const X = await X1($, H, Ie);
       j == null || j();
-      const U = nu(X).length, it = Tc(H, D);
+      const U = nu(H).length, it = Tc(X, D);
       U ? ot([U === 1 ? w("Exported. 1 item lies outside the sheet's pages and was cut off or left out; Export has a button that adds the pages to hold it.") : w("Exported. {count} items lie outside the sheet's pages and were cut off or left out; Export has a button that adds the pages to hold them.", { count: U }), ...it].join(" ")) : it.length && ot([w("Exported."), ...it].join(" "));
     } catch ($) {
       ot($ instanceof Error ? $.message : String($));
     } finally {
       ye.length > 1 && Un(x), fn(!1);
     }
-  }, gr = X ? nu(X).length : 0, zg = iC({ canvasEl: rt, zoom: vt, setZoom: Vt, fitZoom: Do, stepZoom: To, items: $t.items, selected: zt }), Bg = cC({ workspace: t, mutate: Zn, rename: Ot, openMenu: Fa, clearSelection: () => L([]) }), Za = hC({
+  }, gr = H ? nu(H).length : 0, zg = iC({ canvasEl: rt, zoom: vt, setZoom: Vt, fitZoom: Do, stepZoom: To, items: $t.items, selected: zt }), Bg = cC({ workspace: t, mutate: Zn, rename: Ot, openMenu: Fa, clearSelection: () => L([]) }), Za = hC({
     workspace: t,
     pages: ye,
     pageIndex: tn,
@@ -15823,7 +15823,7 @@ function IC({
       return;
     }
     if (D && p.key.toLowerCase() === "a") {
-      p.preventDefault(), je(((X == null ? void 0 : X.items) ?? []).filter((it) => !it.locked && !bo.has(it.id)).map((it) => it.id));
+      p.preventDefault(), je(((H == null ? void 0 : H.items) ?? []).filter((it) => !it.locked && !bo.has(it.id)).map((it) => it.id));
       return;
     }
     const O = K1(p);
@@ -15887,14 +15887,13 @@ function IC({
   }, ti = B.useRef({ undo: Ja, redo: Qa, exporting: he });
   return ti.current = { undo: Ja, redo: Qa, exporting: he }, B.useEffect(() => {
     const p = (D) => {
-      var $, H;
       if (D.key === "Escape" && On.current) {
-        const U = On.current;
-        U.cancelled = !0, D.preventDefault(), D.stopPropagation(), wc.current(U.targets), Ka(U.ghosts), U.ghosts = void 0, kC(St.current);
+        const $ = On.current;
+        $.cancelled = !0, D.preventDefault(), D.stopPropagation(), wc.current($.targets), Ka($.ghosts), $.ghosts = void 0, kC(St.current);
         return;
       }
       const O = su(D);
-      O && ((H = ($ = D.target) == null ? void 0 : $.closest) != null && H.call($, "input, textarea, select, [contenteditable='true']") || (D.preventDefault(), D.stopPropagation(), !ti.current.exporting && (O === "undo" ? ti.current.undo() : ti.current.redo())));
+      O && (D.preventDefault(), D.stopPropagation(), !ti.current.exporting && (O === "undo" ? ti.current.undo() : ti.current.redo()));
     }, x = () => {
       const D = On.current;
       D && (Ka(D.ghosts), D.ghosts = void 0);
@@ -15902,7 +15901,7 @@ function IC({
     return window.addEventListener("keydown", p, !0), window.addEventListener("blur", x), () => {
       window.removeEventListener("keydown", p, !0), window.removeEventListener("blur", x);
     };
-  }, []), X ? /* @__PURE__ */ g.jsxs(
+  }, []), H ? /* @__PURE__ */ g.jsxs(
     "div",
     {
       className: `gl-tab-panel gl-tab-fill gl-layout-tab${gt ? " is-preview" : ""}`,
@@ -15926,7 +15925,7 @@ function IC({
                     const D = x.currentTarget.value.trim();
                     D && Zn((O) => {
                       const $ = O.sheets.find(
-                        ({ id: H }) => H === p.id
+                        ({ id: X }) => X === p.id
                       );
                       $ && ($.name = D);
                     }), Ot(null);
@@ -15962,7 +15961,7 @@ function IC({
                   onClick: () => {
                     const p = { ...Zv(
                       `Layout ${t.sheets.length + 1}`,
-                      { ...X.page }
+                      { ...H.page }
                     ), followFigureStyle: !0 };
                     Zn((x) => {
                       x.sheets.push(p), x.activeSheetId = p.id;
@@ -16014,8 +16013,8 @@ function IC({
                     children: w("+ Chart")
                   }
                 ),
-                /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: Mg, disabled: !me || !X.items.length, title: w("Add a text block under the sheet's content: a legend with a sentence group per block, in reading order, giving n, the centre and spread drawn, and the tests"), children: w("Write legend") }),
-                /* @__PURE__ */ g.jsx(i0, { ...Io(X, zt), onAdd: () => xt((p) => {
+                /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: Mg, disabled: !me || !H.items.length, title: w("Add a text block under the sheet's content: a legend with a sentence group per block, in reading order, giving n, the centre and spread drawn, and the tests"), children: w("Write legend") }),
+                /* @__PURE__ */ g.jsx(i0, { ...Io(H, zt), onAdd: () => xt((p) => {
                   pu(p, zt);
                 }), onRemove: () => xt((p) => {
                   hu(p, zt);
@@ -16040,7 +16039,7 @@ function IC({
               /* @__PURE__ */ g.jsxs("div", { className: "gl-layout-toolbar-group gl-layout-arrange", role: "group", "aria-label": w("Arrange"), children: [
                 SC.map(({ how: p, label: x, title: D }) => /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => Rg(p), disabled: !P.length || gt, title: w(D), children: w(x) }, p)),
                 CC.map(({ how: p, label: x, title: D }) => /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => Pg(p), disabled: Xr < 3 || gt, title: w(D), children: w(x) }, p)),
-                /* @__PURE__ */ g.jsx(gw, { unitCount: X ? Id(X, zt) : 0, disabled: gt, prefs: V, onSpace: (p, x) => xt((D) => cw(D, zt, Ui(p, "mm"), x)) }),
+                /* @__PURE__ */ g.jsx(gw, { unitCount: H ? Id(H, zt) : 0, disabled: gt, prefs: V, onSpace: (p, x) => xt((D) => cw(D, zt, Ui(p, "mm"), x)) }),
                 /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", "aria-pressed": z, onClick: () => F((p) => !p), title: w("Snap moves and resizes to a 10 px grid; edges and centres of other items and the page snap always"), children: w("Snap grid") }),
                 /* @__PURE__ */ g.jsx(SS, { on: Y, onToggle: () => W((p) => !p) })
               ] }),
@@ -16056,14 +16055,14 @@ function IC({
                     title: w("Copy this sheet, with its page and items, as a new sheet"),
                     onClick: () => {
                       const p = {
-                        ...X,
+                        ...H,
                         id: crypto.randomUUID(),
-                        page: { ...X.page },
-                        ...X.iteration ? { iteration: structuredClone(X.iteration) } : {},
-                        ...hS(X),
-                        name: `${X.name} copy`,
+                        page: { ...H.page },
+                        ...H.iteration ? { iteration: structuredClone(H.iteration) } : {},
+                        ...hS(H),
+                        name: `${H.name} copy`,
                         // Headings that read from a plot read the copy's plot, not the original sheet's.
-                        items: Pi(X.items).copies
+                        items: Pi(H.items).copies
                       };
                       Zn((x) => {
                         x.sheets.push(p), x.activeSheetId = p.id;
@@ -16108,7 +16107,7 @@ function IC({
                 ] }),
                 /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => Un(Math.min(ye.length - 1, tn + 1)), disabled: tn >= ye.length - 1, "aria-label": w("Next page"), title: w("Next page"), children: "▶" })
               ] }),
-              /* @__PURE__ */ g.jsx("div", { className: "gl-layout-toolbar-group", children: /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => void _c(), disabled: he || !X.items.length, title: ye.length > 1 ? w("Write every page of the iteration; the format is chosen under Export") : w("Write every page of this sheet at its page size; the format is chosen under Export"), children: he ? w("Exporting…") : w("Export {format}", { format: Ie.toUpperCase() }) }) }),
+              /* @__PURE__ */ g.jsx("div", { className: "gl-layout-toolbar-group", children: /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => void _c(), disabled: he || !H.items.length, title: ye.length > 1 ? w("Write every page of the iteration; the format is chosen under Export") : w("Write every page of this sheet at its page size; the format is chosen under Export"), children: he ? w("Exporting…") : w("Export {format}", { format: Ie.toUpperCase() }) }) }),
               /* @__PURE__ */ g.jsx("span", { className: "gl-layout-performance-note", children: w("Plots follow the Gating tab's axes and gates; edit gates there.") })
             ]
           }
@@ -16146,7 +16145,7 @@ function IC({
               /* @__PURE__ */ g.jsx(
                 c0,
                 {
-                  sheet: X,
+                  sheet: H,
                   selectedIds: zt,
                   samples: _t,
                   open: At,
@@ -16174,7 +16173,7 @@ function IC({
                 /* @__PURE__ */ g.jsx(qd, { items: Jt, onTurn: (p) => xt((x) => {
                   es(x, zt, p);
                 }) }),
-                /* @__PURE__ */ g.jsx(pw, { itemCount: Jt.filter((p) => !Tn(p)).length, unitCount: X ? Id(X, zt) : 0, prefs: V, onMatch: (p) => xt((x) => {
+                /* @__PURE__ */ g.jsx(pw, { itemCount: Jt.filter((p) => !Tn(p)).length, unitCount: H ? Id(H, zt) : 0, prefs: V, onMatch: (p) => xt((x) => {
                   ow(x, zt, p);
                 }), onGrid: ({ columns: p, gapMm: x, order: D }) => xt((O) => lw(O, zt, { columns: p, gapPx: Ui(x, "mm"), order: D })) }),
                 /* @__PURE__ */ g.jsx(Nd, { items: Jt, onReset: () => xt((p) => Pd(p, zt)) }),
@@ -16182,7 +16181,7 @@ function IC({
                 /* @__PURE__ */ g.jsx(
                   as,
                   {
-                    styles: wn.map((p) => Dn(X, p.recipe, I)),
+                    styles: wn.map((p) => Dn(H, p.recipe, I)),
                     showTitle: wn.some(vo),
                     texts: ec,
                     onChange: mo,
@@ -16196,7 +16195,7 @@ function IC({
                   /* @__PURE__ */ g.jsx(
                     is,
                     {
-                      effective: Dn(X, wn[0].recipe, I),
+                      effective: Dn(H, wn[0].recipe, I),
                       own: wn[0].recipe.style ?? {},
                       omit: rf,
                       onChange: mo
@@ -16232,7 +16231,7 @@ function IC({
                     /* @__PURE__ */ g.jsx(
                       as,
                       {
-                        styles: wn.map((p) => Dn(X, p.recipe, I)),
+                        styles: wn.map((p) => Dn(H, p.recipe, I)),
                         showTitle: wn.some(vo),
                         texts: ec,
                         onChange: mo,
@@ -16281,7 +16280,7 @@ function IC({
                         item: K,
                         prefs: V,
                         ratioLocked: jn(K.recipe).scaledWhole,
-                        origin: fs(X.page, K.x + K.width / 2, K.y + K.height / 2),
+                        origin: fs(H.page, K.x + K.width / 2, K.y + K.height / 2),
                         onCommit: (p) => xt((x) => {
                           const D = x.items.find(
                             (O) => O.id === K.id
@@ -16302,7 +16301,7 @@ function IC({
                         }
                       }
                     ),
-                    Tn(K) ? /* @__PURE__ */ g.jsx(s0, { owner: ((p) => p ? We(p, _t) : "")(X.items.find(({ id: p }) => p === K.recipe.letterFor)), style: ru(X), onChange: (p) => xt((x) => wu(x, p)) }) : K.recipe.kind === "text" ? /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
+                    Tn(K) ? /* @__PURE__ */ g.jsx(s0, { owner: ((p) => p ? We(p, _t) : "")(H.items.find(({ id: p }) => p === K.recipe.letterFor)), style: ru(H), onChange: (p) => xt((x) => wu(x, p)) }) : K.recipe.kind === "text" ? /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
                       /* @__PURE__ */ g.jsxs("label", { className: "gl-field-inline", children: [
                         w("Text"),
                         /* @__PURE__ */ g.jsx(
@@ -16331,7 +16330,7 @@ function IC({
                             }),
                             children: [
                               /* @__PURE__ */ g.jsx("option", { value: "", children: w("Nothing: plain text") }),
-                              X.items.filter((p) => p.recipe.kind !== "text").map((p) => /* @__PURE__ */ g.jsx("option", { value: p.id, children: We(p, _t) }, p.id))
+                              H.items.filter((p) => p.recipe.kind !== "text").map((p) => /* @__PURE__ */ g.jsx("option", { value: p.id, children: We(p, _t) }, p.id))
                             ]
                           }
                         )
@@ -16940,7 +16939,7 @@ function IC({
                         /* @__PURE__ */ g.jsx(
                           is,
                           {
-                            effective: Dn(X, K.recipe, I),
+                            effective: Dn(H, K.recipe, I),
                             own: K.recipe.style ?? {},
                             omit: rf,
                             onChange: (p) => jt(
@@ -16986,8 +16985,8 @@ function IC({
                 /* @__PURE__ */ g.jsxs(
                   "select",
                   {
-                    value: X.page.preset,
-                    onChange: (p) => Jn(tm(p.target.value, X.page.orientation, X.page)),
+                    value: H.page.preset,
+                    onChange: (p) => Jn(tm(p.target.value, H.page.orientation, H.page)),
                     children: [
                       Object.entries(Qv).map(([p, x]) => /* @__PURE__ */ g.jsx("option", { value: p, children: x.label }, p)),
                       /* @__PURE__ */ g.jsx("option", { value: "custom", children: w("Custom") })
@@ -17000,8 +16999,8 @@ function IC({
                 /* @__PURE__ */ g.jsxs(
                   "select",
                   {
-                    value: X.page.orientation,
-                    onChange: (p) => Jn({ ...X.page, orientation: p.target.value }),
+                    value: H.page.orientation,
+                    onChange: (p) => Jn({ ...H.page, orientation: p.target.value }),
                     children: [
                       /* @__PURE__ */ g.jsx("option", { value: "portrait", children: w("Portrait") }),
                       /* @__PURE__ */ g.jsx("option", { value: "landscape", children: w("Landscape") })
@@ -17018,10 +17017,10 @@ function IC({
                     max: 2e3,
                     step: 1,
                     "aria-label": w(p === "width" ? "Width (mm)" : "Height (mm)"),
-                    value: cf(X.page)[p === "width" ? "widthMm" : "heightMm"],
+                    value: cf(H.page)[p === "width" ? "widthMm" : "heightMm"],
                     onCommit: (x) => {
-                      const D = X.page.orientation === "landscape", O = p === "width" == !D ? "widthMm" : "heightMm";
-                      Jn({ ...X.page, preset: "custom", [O]: x });
+                      const D = H.page.orientation === "landscape", O = p === "width" == !D ? "widthMm" : "heightMm";
+                      Jn({ ...H.page, preset: "custom", [O]: x });
                     }
                   }
                 )
@@ -17032,21 +17031,21 @@ function IC({
                   de,
                   {
                     min: 0,
-                    max: em(X.page),
+                    max: em(H.page),
                     step: 1,
-                    value: X.page.marginMm,
-                    onCommit: (p) => Jn({ ...X.page, marginMm: p })
+                    value: H.page.marginMm,
+                    onCommit: (p) => Jn({ ...H.page, marginMm: p })
                   }
                 )
               ] }),
               /* @__PURE__ */ g.jsxs("div", { className: "gl-layout-dimensions", children: [
                 /* @__PURE__ */ g.jsxs("label", { children: [
                   w("Pages across"),
-                  /* @__PURE__ */ g.jsx(de, { min: 1, max: iu, step: 1, integer: !0, "aria-label": w("Pages across"), value: X.page.columns, onCommit: (p) => Jn({ ...X.page, columns: p }) })
+                  /* @__PURE__ */ g.jsx(de, { min: 1, max: iu, step: 1, integer: !0, "aria-label": w("Pages across"), value: H.page.columns, onCommit: (p) => Jn({ ...H.page, columns: p }) })
                 ] }),
                 /* @__PURE__ */ g.jsxs("label", { children: [
                   w("Pages down"),
-                  /* @__PURE__ */ g.jsx(de, { min: 1, max: iu, step: 1, integer: !0, "aria-label": w("Pages down"), value: X.page.rows, onCommit: (p) => Jn({ ...X.page, rows: p }) })
+                  /* @__PURE__ */ g.jsx(de, { min: 1, max: iu, step: 1, integer: !0, "aria-label": w("Pages down"), value: H.page.rows, onCommit: (p) => Jn({ ...H.page, rows: p }) })
                 ] })
               ] }),
               gr > 0 && /* @__PURE__ */ g.jsxs("div", { className: "gl-layout-export-warning", role: "alert", children: [
@@ -17054,14 +17053,14 @@ function IC({
                 /* @__PURE__ */ g.jsx("button", { type: "button", className: "gl-mini-btn", onClick: () => xt(Su), title: w("Add rows and columns of pages until every item is on one; no item moves"), children: w("Add pages to hold them") })
               ] }),
               /* @__PURE__ */ g.jsxs("div", { className: "gl-layout-item-actions", children: [
-                /* @__PURE__ */ g.jsx("button", { type: "button", className: "gl-mini-btn", onClick: Ag, disabled: !X.items.length, title: w("Make the page a custom size that holds every item inside the margin, as one page"), children: w("Fit page to content") }),
-                /* @__PURE__ */ g.jsx("button", { type: "button", className: "gl-mini-btn", onClick: Lg, disabled: !X.items.length, title: zt.length ? w("Scale and centre the selected items to fill the page they are on, inside its margin; items selected on several pages are each fitted to their own page") : w("Scale and centre the items on each page to fill that page inside its margin; select items to fit those alone"), children: zt.length ? w("Fit selection to page") : w("Fit content to page") }),
-                /* @__PURE__ */ g.jsx(MS, { count: ((Ac = X.guides) == null ? void 0 : Ac.length) ?? 0, onClear: () => xt(xS) })
+                /* @__PURE__ */ g.jsx("button", { type: "button", className: "gl-mini-btn", onClick: Ag, disabled: !H.items.length, title: w("Make the page a custom size that holds every item inside the margin, as one page"), children: w("Fit page to content") }),
+                /* @__PURE__ */ g.jsx("button", { type: "button", className: "gl-mini-btn", onClick: Lg, disabled: !H.items.length, title: zt.length ? w("Scale and centre the selected items to fill the page they are on, inside its margin; items selected on several pages are each fitted to their own page") : w("Scale and centre the items on each page to fill that page inside its margin; select items to fit those alone"), children: zt.length ? w("Fit selection to page") : w("Fit content to page") }),
+                /* @__PURE__ */ g.jsx(MS, { count: ((Ac = H.guides) == null ? void 0 : Ac.length) ?? 0, onClear: () => xt(xS) })
               ] })
             ] }),
             Dt === "export" && /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
               /* @__PURE__ */ g.jsx("h3", { children: w("Export") }),
-              /* @__PURE__ */ g.jsx("p", { className: "gl-hint", children: X.page.columns * X.page.rows === 1 ? w("This sheet is one page.") : w("This sheet is {count} pages: {columns} across and {rows} down.", { count: X.page.columns * X.page.rows, columns: X.page.columns, rows: X.page.rows }) }),
+              /* @__PURE__ */ g.jsx("p", { className: "gl-hint", children: H.page.columns * H.page.rows === 1 ? w("This sheet is one page.") : w("This sheet is {count} pages: {columns} across and {rows} down.", { count: H.page.columns * H.page.rows, columns: H.page.columns, rows: H.page.rows }) }),
               gr > 0 && /* @__PURE__ */ g.jsxs("div", { className: "gl-layout-export-warning", role: "alert", children: [
                 /* @__PURE__ */ g.jsx("span", { children: gr === 1 ? w("1 item lies partly or wholly outside the sheet's pages. An export writes the pages only, so it would be cut off or left out.") : w("{count} items lie partly or wholly outside the sheet's pages. An export writes the pages only, so they would be cut off or left out.", { count: gr }) }),
                 /* @__PURE__ */ g.jsx("button", { type: "button", className: "gl-mini-btn", onClick: () => xt(Su), title: w("Add rows and columns of pages until every item is on one; no item moves"), children: w("Add pages to hold them") })
@@ -17083,12 +17082,12 @@ function IC({
                     max: 1200,
                     step: 1,
                     integer: !0,
-                    value: X.page.dpi,
-                    onCommit: (p) => Jn({ ...X.page, dpi: p })
+                    value: H.page.dpi,
+                    onCommit: (p) => Jn({ ...H.page, dpi: p })
                   }
                 )
               ] }),
-              /* @__PURE__ */ g.jsx("p", { className: "gl-hint", children: w("As one image (a PNG, or a PDF page the writer cannot take as vector art), a page of this size can be drawn at {dpi} dpi at most; a higher resolution is lowered to it.", { dpi: el(ar(X.page).width, ar(X.page).height) }) }),
+              /* @__PURE__ */ g.jsx("p", { className: "gl-hint", children: w("As one image (a PNG, or a PDF page the writer cannot take as vector art), a page of this size can be drawn at {dpi} dpi at most; a higher resolution is lowered to it.", { dpi: el(ar(H.page).width, ar(H.page).height) }) }),
               /* @__PURE__ */ g.jsxs("label", { className: "gl-field-inline", children: [
                 /* @__PURE__ */ g.jsx("input", { type: "checkbox", checked: Qt, onChange: (p) => dn(p.target.checked) }),
                 w("Crop to content")
@@ -17097,7 +17096,7 @@ function IC({
                 w("Padding (mm)"),
                 /* @__PURE__ */ g.jsx(de, { min: 0, max: 50, step: 0.5, "aria-label": w("Padding (mm)"), value: Ne, onCommit: yn })
               ] }),
-              /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => void _c(), disabled: he || !X.items.length, children: w(he ? "Exporting…" : "Export sheet") }),
+              /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => void _c(), disabled: he || !H.items.length, children: w(he ? "Exporting…" : "Export sheet") }),
               /* @__PURE__ */ g.jsx("button", { className: "gl-mini-btn", type: "button", onClick: () => void Za.exportAll(), disabled: he || !Za.canExport, title: w("Write every sheet that has items: as PDF one file with each sheet's pages in sheet order; as SVG or PNG one zip with a folder per sheet"), children: Za.progress ? w("Sheet {n} of {count}", Za.progress) : w("Export all sheets") }),
               /* @__PURE__ */ g.jsx("p", { className: "gl-hint", children: w(Qt ? "The export is cut down to the items on each page plus the padding, so a figure comes out without the paper around it; a grid of pages is written as one PDF page each, or one SVG or PNG file each in a zip. The data layer is drawn at the resolution above." : "The export is the page at its physical size; a grid of pages is written as one PDF page each, or one SVG or PNG file each in a zip. The data layer is drawn at the resolution above and anything beyond the pages is cut off.") })
             ] }),
@@ -17180,7 +17179,7 @@ function IC({
                       onChange: (p) => gn({
                         ...ct,
                         // Tiles start at as many as fit the paper, so none is cut off by default.
-                        arrangement: p.target.value === "tiles" ? { kind: "tiles", ...ou(X, 24), order: "row-major", gap: 24 } : { kind: "page-per-unit" }
+                        arrangement: p.target.value === "tiles" ? { kind: "tiles", ...ou(H, 24), order: "row-major", gap: 24 } : { kind: "page-per-unit" }
                       }),
                       children: [
                         /* @__PURE__ */ g.jsx("option", { value: "page-per-unit", children: ct.mode === "populations" ? w("One page per population") : ct.mode === "metadata" ? w("One page per value") : w("One page per file") }),
@@ -17222,9 +17221,9 @@ function IC({
                     )
                   ] }),
                   (() => {
-                    const p = nm($t.items, X);
+                    const p = nm($t.items, H);
                     if (!p || ct.arrangement.kind !== "tiles") return null;
-                    const x = ou(X, ct.arrangement.gap);
+                    const x = ou(H, ct.arrangement.gap);
                     return /* @__PURE__ */ g.jsxs("p", { className: "gl-hint gl-layout-warning", role: "status", children: [
                       w("{n} of {m} items on this page reach beyond the paper; the export cuts them off. {across} across × {down} down fit.", { n: p, m: $t.items.length, across: x.columns, down: x.rows }),
                       " ",
@@ -17263,7 +17262,7 @@ function IC({
                 }, 0), pages: Math.max(1, ye.length) }) : w("{files} files → {pages} pages. Items marked “Follows the iteration” are drawn for each file; the others repeat. Text and titles may use {sample}, {file}, {group}, {n}, {N} and {meta:column}; a plot title may also use {population} and {count}.", { files: Fe.length, pages: Math.max(1, ye.length) }) })
               ] })
             ] }),
-            Dt === "style" && X && /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
+            Dt === "style" && H && /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
               /* @__PURE__ */ g.jsx("h3", { children: w("Style") }),
               /* @__PURE__ */ g.jsx("p", { className: "gl-hint", children: w("How this sheet's plots are drawn. A plot or strategy may set its own values under Items; the rest follow the sheet.") }),
               /* @__PURE__ */ g.jsxs("label", { className: "gl-field-inline", children: [
@@ -17272,7 +17271,7 @@ function IC({
                   "select",
                   {
                     "aria-label": w("Plot titles"),
-                    value: Zl ? "custom" : ((zc = ai.find((p) => p.template === (X.titleTemplate ?? ""))) == null ? void 0 : zc.id) ?? "custom",
+                    value: Zl ? "custom" : ((zc = ai.find((p) => p.template === (H.titleTemplate ?? ""))) == null ? void 0 : zc.id) ?? "custom",
                     onChange: (p) => {
                       const x = ai.find((D) => D.id === p.target.value);
                       pg(!x), xt((D) => {
@@ -17288,7 +17287,7 @@ function IC({
                 )
               ] }),
               (() => {
-                const p = X.items.filter((x) => ic(x));
+                const p = H.items.filter((x) => ic(x));
                 return p.length ? /* @__PURE__ */ g.jsxs("p", { className: "gl-hint gl-title-builder-own", children: [
                   w("{count} plots keep a title of their own, so the template does not reach them.", { count: p.length }),
                   " ",
@@ -17306,12 +17305,12 @@ function IC({
                   )
                 ] }) : null;
               })(),
-              (Zl || !ai.some((p) => p.template === (X.titleTemplate ?? ""))) && (() => {
+              (Zl || !ai.some((p) => p.template === (H.titleTemplate ?? ""))) && (() => {
                 var Ct;
-                const p = X.titleTemplate ?? "", x = rm(p), D = (x == null ? void 0 : x.tokens) ?? [], O = (x == null ? void 0 : x.separator) ?? hg, $ = (lt) => {
+                const p = H.titleTemplate ?? "", x = rm(p), D = (x == null ? void 0 : x.tokens) ?? [], O = (x == null ? void 0 : x.separator) ?? hg, $ = (lt) => {
                   var Ft;
                   return ((Ft = Ql.find((Se) => Se.token === lt)) == null ? void 0 : Ft.label) ?? lt;
-                }, H = (lt) => xt((Ft) => {
+                }, X = (lt) => xt((Ft) => {
                   Ft.titleTemplate = fu(lt, O);
                 }), U = $t.items.find((lt) => re(lt.recipe)), it = U && re(U.recipe) ? ps(p, In(U.recipe, U.templateSampleId) ?? { population: "", file: "", sample: "", x: "", y: "" }) : "";
                 return /* @__PURE__ */ g.jsxs("div", { className: "gl-title-builder", role: "group", "aria-label": w("Title builder"), children: [
@@ -17324,7 +17323,7 @@ function IC({
                         className: "gl-chip active",
                         "aria-label": w("Remove {field}", { field: $(lt) }),
                         title: w("Remove {field} from the title", { field: $(lt) }),
-                        onClick: () => H(D.filter((Se, nn) => nn !== Ft)),
+                        onClick: () => X(D.filter((Se, nn) => nn !== Ft)),
                         children: [
                           $(lt),
                           " ×"
@@ -17340,7 +17339,7 @@ function IC({
                       className: "gl-chip",
                       "aria-label": w("Add {field}", { field: lt.label }),
                       title: lt.token,
-                      onClick: () => H([...D, lt.token]),
+                      onClick: () => X([...D, lt.token]),
                       children: lt.label
                     },
                     lt.token
@@ -17383,33 +17382,33 @@ function IC({
               /* @__PURE__ */ g.jsx(
                 am,
                 {
-                  following: X.followFigureStyle === !0,
+                  following: H.followFigureStyle === !0,
                   onFollow: (p) => xt((x) => {
                     p ? x.followFigureStyle = !0 : delete x.followFigureStyle;
                   })
                 }
               ),
-              X.followFigureStyle !== !0 && /* @__PURE__ */ g.jsx(
+              H.followFigureStyle !== !0 && /* @__PURE__ */ g.jsx(
                 as,
                 {
                   styles: (() => {
-                    const p = X.items.filter((x) => re(x.recipe));
-                    return p.length ? p.map((x) => Dn(X, x.recipe, I)) : [Dn(X, null, I)];
+                    const p = H.items.filter((x) => re(x.recipe));
+                    return p.length ? p.map((x) => Dn(H, x.recipe, I)) : [Dn(H, null, I)];
                   })(),
-                  showTitle: !X.items.some((p) => re(p.recipe)) || X.items.some(vo),
+                  showTitle: !H.items.some((p) => re(p.recipe)) || H.items.some(vo),
                   onChange: tc
                 }
               ),
               /* @__PURE__ */ g.jsx(
                 is,
                 {
-                  effective: Dn(X, null, I),
-                  own: X.style ?? {},
-                  omit: X.followFigureStyle === !0 ? jC : po,
+                  effective: Dn(H, null, I),
+                  own: H.style ?? {},
+                  omit: H.followFigureStyle === !0 ? jC : po,
                   onChange: tc
                 }
               ),
-              Object.keys(X.style ?? {}).length > 0 && /* @__PURE__ */ g.jsx(
+              Object.keys(H.style ?? {}).length > 0 && /* @__PURE__ */ g.jsx(
                 "button",
                 {
                   type: "button",
@@ -17420,7 +17419,7 @@ function IC({
                   children: w("Reset to defaults")
                 }
               ),
-              /* @__PURE__ */ g.jsx(o0, { style: ru(X), onChange: (p) => xt((x) => wu(x, p)) })
+              /* @__PURE__ */ g.jsx(o0, { style: ru(H), onChange: (p) => xt((x) => wu(x, p)) })
             ] })
           ] }),
           /* @__PURE__ */ g.jsx(im, { menu: yg, onClose: () => Fa(null) }),
@@ -17428,7 +17427,7 @@ function IC({
             const x = $t.items.find((D) => D.id === p);
             return x ? qn(x) : null;
           } }),
-          !gt && Y && /* @__PURE__ */ g.jsx(wS, { scroller: rt, page: J, zoom: vt, pages: X.page, selected: Jt, onAddGuide: (p) => xt((x) => gS(x, p)) }),
+          !gt && Y && /* @__PURE__ */ g.jsx(wS, { scroller: rt, page: J, zoom: vt, pages: H.page, selected: Jt, onAddGuide: (p) => xt((x) => gS(x, p)) }),
           /* @__PURE__ */ g.jsxs(
             "div",
             {
@@ -17465,7 +17464,7 @@ function IC({
                   "div",
                   {
                     className: "gl-layout-zoom",
-                    style: { width: X.width * vt, height: X.height * vt },
+                    style: { width: H.width * vt, height: H.height * vt },
                     children: /* @__PURE__ */ g.jsxs(
                       "section",
                       {
@@ -17473,7 +17472,7 @@ function IC({
                           _e.current = p, Z(p);
                         },
                         className: "gl-layout-canvas",
-                        "aria-label": X.name,
+                        "aria-label": H.name,
                         onContextMenu: hc,
                         onContextMenuCapture: (p) => {
                           var x, D;
@@ -17481,15 +17480,15 @@ function IC({
                         },
                         ...AS(vt, wo),
                         style: {
-                          width: X.width,
-                          height: X.height,
+                          width: H.width,
+                          height: H.height,
                           transform: `scale(${vt})`,
                           "--gl-hair": `${1 / vt}px`,
                           backgroundImage: `linear-gradient(#eef2f7 ${1 / vt}px, transparent ${1 / vt}px), linear-gradient(90deg, #eef2f7 ${1 / vt}px, transparent ${1 / vt}px)`
                         },
                         children: [
-                          _i(X.page).map((p) => {
-                            const x = ar(X.page), D = Ei(X.page.marginMm);
+                          _i(H.page).map((p) => {
+                            const x = ar(H.page), D = Ei(H.page.marginMm);
                             return /* @__PURE__ */ g.jsx("div", { className: "gl-layout-page", "aria-hidden": "true", style: { left: p.x, top: p.y, width: x.width, height: x.height }, children: D > 0 && /* @__PURE__ */ g.jsx("div", { className: "gl-layout-page-margin", style: { inset: D } }) }, `${p.row}-${p.column}`);
                           }),
                           $t.items.length === 0 && /* @__PURE__ */ g.jsxs("div", { className: "gl-layout-empty", children: [
@@ -17503,11 +17502,11 @@ function IC({
                             {
                               item: Ow(p, $t.items, qn),
                               templateText: (() => {
-                                const x = X.items.find((D) => D.id === p.templateId);
+                                const x = H.items.find((D) => D.id === p.templateId);
                                 return (x == null ? void 0 : x.recipe.kind) === "text" ? x.recipe.text : void 0;
                               })(),
                               chartFiles: (() => {
-                                const x = X.items.find((D) => D.id === p.templateId);
+                                const x = H.items.find((D) => D.id === p.templateId);
                                 return (x == null ? void 0 : x.recipe.kind) === "proportions" ? x.recipe.settings.files : void 0;
                               })(),
                               selected: P.includes(p.id),
@@ -17516,7 +17515,7 @@ function IC({
                               globalScales: m,
                               dataRevision: T,
                               densityColorPower: _,
-                              style: Dn(X, p.recipe, I),
+                              style: Dn(H, p.recipe, I),
                               titleTemplate: ((x) => Qs(x) ? tl(x, qn(p)) : x)(om(ic(p, p.templateSampleId) || go, p.unitId && Fe.find((x) => x.id === p.unitId) || null, p.position.n, p.position.total)),
                               describe: In,
                               checkedSampleIds: i,
@@ -17533,10 +17532,10 @@ function IC({
                                   return;
                                 }
                                 xt(($) => {
-                                  const H = $.items.find(
+                                  const X = $.items.find(
                                     (U) => U.id === p.templateId
                                   );
-                                  (H == null ? void 0 : H.recipe.kind) === "text" && (H.recipe.text = x, O === !0 ? H.recipe.rich = !0 : O === !1 && delete H.recipe.rich, FS(H, HS(D, $n(H))));
+                                  (X == null ? void 0 : X.recipe.kind) === "text" && (X.recipe.text = x, O === !0 ? X.recipe.rich = !0 : O === !1 && delete X.recipe.rich, FS(X, HS(D, $n(X))));
                                 });
                               },
                               onTextFocus: () => {
@@ -17624,7 +17623,7 @@ function IC({
                             }
                           ),
                           !gt && Ga && /* @__PURE__ */ g.jsx(sS, { tool: Ga, zoom: vt, snap: oS(z ? rs : 0, Mo, $t.items), onDraw: kg, onCancel: () => $a(null) }),
-                          !gt && X.guides && /* @__PURE__ */ g.jsx(kS, { guides: X.guides, width: X.width, height: X.height, pages: X.page, zoom: vt, scroller: rt, onMove: (p, x) => xt((D) => vS(D, p, x)), onRemove: (p) => xt((x) => mS(x, p)) })
+                          !gt && H.guides && /* @__PURE__ */ g.jsx(kS, { guides: H.guides, width: H.width, height: H.height, pages: H.page, zoom: vt, scroller: rt, onMove: (p, x) => xt((D) => vS(D, p, x)), onRemove: (p) => xt((x) => mS(x, p)) })
                         ]
                       }
                     )
