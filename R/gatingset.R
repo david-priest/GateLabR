@@ -280,19 +280,28 @@
        counterpart = counterpart, canonical = canonical)
 }
 
+# The workspace sample an object sample is: the one whose file name is the sample's label, else
+# the one whose id is the label (`<dataset>:<label>`, as the GatingSet host names them). The file
+# name comes first: the SCE host's ids are `<dataset>:sample-<k>`, so a label of that form
+# ("sample-1") is another sample's id. NA when neither picks one sample.
+.gatelabr_workspace_sample_index <- function(entries, sample) {
+  ids <- vapply(entries, function(entry) .gatelabr_scalar_or(entry$sampleId, ""), character(1))
+  files <- vapply(entries, function(entry) .gatelabr_scalar_or(entry$fileName, ""), character(1))
+  at <- which(files == sample)
+  if (length(at) != 1L) at <- which(ids == sample | endsWith(ids, paste0(":", sample)))
+  if (length(at) == 1L) at else NA_integer_
+}
+
 # The tree each sample of the object is gated under: its workspace sample's `hierarchyId`
 # when the workspace assigns trees per file, else the first hierarchy. The workspace's samples
-# are the object's, matched by id (`<dataset>:<sample>`), by file name, then by position.
+# are the object's, matched as .gatelabr_workspace_sample_index() does, then by position.
 .gatelabr_workspace_sample_trees <- function(parsed, workspace_trees, samples) {
   entries <- if (is.list(parsed$samples)) parsed$samples else list()
   per_file <- isTRUE(parsed$gating$perFileHierarchies)
-  ids <- vapply(entries, function(entry) .gatelabr_scalar_or(entry$sampleId, ""), character(1))
-  files <- vapply(entries, function(entry) .gatelabr_scalar_or(entry$fileName, ""), character(1))
   vapply(seq_along(samples), function(index) {
     sample <- samples[[index]]
-    at <- which(endsWith(ids, paste0(":", sample)) | ids == sample)
-    if (length(at) != 1L) at <- which(files == sample)
-    if (length(at) != 1L) at <- if (index <= length(entries)) index else integer(0)
+    at <- .gatelabr_workspace_sample_index(entries, sample)
+    if (is.na(at)) at <- if (index <= length(entries)) index else integer(0)
     assigned <- if (length(at) == 1L) .gatelabr_scalar_or(entries[[at]]$hierarchyId) else NULL
     if (per_file && !is.null(assigned) && assigned %in% names(workspace_trees$trees)) assigned else workspace_trees$first
   }, character(1))
