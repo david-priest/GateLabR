@@ -164,11 +164,8 @@
   for (sample in samples) {
     fail <- function() stop("Cannot reconstruct saved compensated layer for sample '", sample,
                             "'. Save its current assay and compensation binding in GateLabR again.", call. = FALSE)
-    hits <- which(vapply(entries, function(entry) {
-      id <- .gatelabr_scalar_or(entry$sampleId, "")
-      identical(.gatelabr_scalar_or(entry$fileName, ""), sample) || identical(id, sample) || endsWith(id, paste0(":", sample))
-    }, logical(1)))
-    if (length(hits) != 1L) fail()
+    hits <- .gatelabr_workspace_sample_index(entries, sample)
+    if (is.na(hits)) fail()
     entry <- entries[[hits]]
     if (!active(entry)) next
     binding <- entry$assay$compensatedLayer
@@ -197,13 +194,13 @@
 .gatelabr_strategy_layered_samples <- function(sce, workspace, assay, sample_of, pooled) {
   space <- tryCatch(.gatelabr_assay_coordinate_space(sce, assay), error = function(...) "linear")
   if (identical(space, "display")) return(character(0))
-  active <- Filter(function(entry) isTRUE(entry$compensationOn) || identical(entry$assay$activeLayer, "compensated"),
-                   if (is.list(workspace$samples)) workspace$samples else list())
+  entries <- if (is.list(workspace$samples)) workspace$samples else list()
+  active <- function(entry) isTRUE(entry$compensationOn) || identical(entry$assay$activeLayer, "compensated")
   samples <- sort(unique(as.character(sample_of[pooled])))
-  Filter(function(sample) any(vapply(active, function(entry) {
-    id <- .gatelabr_scalar_or(entry$sampleId, "")
-    identical(.gatelabr_scalar_or(entry$fileName, ""), sample) || identical(id, sample) || endsWith(id, paste0(":", sample))
-  }, logical(1))), samples)
+  Filter(function(sample) {
+    at <- .gatelabr_workspace_sample_index(entries, sample)
+    !is.na(at) && active(entries[[at]])
+  }, samples)
 }
 
 .gatelabr_strategy_coordinates <- function(sce, gating, assay,
@@ -453,13 +450,7 @@
   trees <- .gatelabr_workspace_trees(ws)
   samples <- sort(unique(as.character(sample_of[pooled])))
   entries <- if (is.list(ws$samples)) ws$samples else list()
-  match_sample <- function(sample) {
-    hit <- which(vapply(entries, function(entry) {
-      id <- .gatelabr_scalar_or(entry$sampleId, "")
-      identical(.gatelabr_scalar_or(entry$fileName, ""), sample) || identical(id, sample) || endsWith(id, paste0(":", sample))
-    }, logical(1)))
-    if (length(hit) == 1L) hit else NA_integer_
-  }
+  match_sample <- function(sample) .gatelabr_workspace_sample_index(entries, sample)
   matched <- vapply(samples, match_sample, integer(1))
   if (isTRUE(ws$gating$perFileHierarchies) && anyNA(matched)) {
     stop("Cannot match saved sample-specific gates to: ", paste(samples[is.na(matched)], collapse = ", "),
