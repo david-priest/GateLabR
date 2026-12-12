@@ -916,10 +916,15 @@
     ))
   }
   payload <- .gatelabr_gatingset_hierarchy_payload(gs)
-  if (is.null(payload)) return(NULL)
   # The nodes the app is given, which the first write keeps in the record (store_workspace):
-  # a node among them the app's tree later lacks was deleted there; any other is kept.
+  # a node among them the app's tree later lacks was deleted there; any other is kept. An object
+  # with no node gives the app none, which is recorded too: else a node added in R before the
+  # first save would be taken for one the app was given, and removed.
   state <- .gatelabr_gatingset_state(gs)
+  if (is.null(payload)) {
+    state$received <- character(0)
+    return(NULL)
+  }
   state$received <- attr(payload, "received")
   attr(payload, "received") <- NULL
   list(
@@ -1631,13 +1636,19 @@
       describe(report$lost), "."
     ))
   }
+  if (length(report$removed)) {
+    count <- length(report$removed)
+    notes <- c(notes, paste0(
+      "Removed ", count, " node", if (count == 1L) "" else "s", " the app's tree no longer has: ",
+      paste(report$removed, collapse = ", "), "."
+    ))
+  }
   notes
 }
 
 # What the console is told after Save to GatingSet wrote the hierarchy.
 .gatelabr_gatingset_write_report <- function(report, name) {
   written <- length(report$gates) + length(report$masks) + length(report$kept)
-  count <- function(values, one, many) paste0(length(values), " ", if (length(values) == 1L) one else many)
   paste0(
     "GateLabR wrote ", written, " population", if (written == 1L) "" else "s",
     " to the hierarchy of `", name, "`: ",
@@ -1653,8 +1664,6 @@
     if (length(report$tailored)) paste0("; ", length(report$tailored), " hold", if (length(report$tailored) == 1L) "s" else "",
                                         " a gate of ", if (length(report$tailored) == 1L) "its" else "their",
                                         " own on some samples") else "",
-    if (length(report$removed)) paste0("; removed ", count(report$removed, "node", "nodes"),
-                                       " the app's tree no longer has (", paste(report$removed, collapse = ", "), ")") else "",
     ". ", paste(c(.gatelabr_gatingset_write_notes(report), "save_gs() keeps them."), collapse = " ")
   )
 }
