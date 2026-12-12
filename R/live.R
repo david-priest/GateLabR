@@ -86,8 +86,8 @@
   invisible(sce)
 }
 
-#' Why an object with the app's cell count does not hold the app's cells in the app's order, or
-#' NULL when it does.
+#' Why an object with the app's cell count does not hold the app's cells in the app's order
+#' under the app's sample labels and ids, or NULL when it does.
 #'
 #' Every write places the browser's values sample by sample on the SCE columns of each sample, in
 #' order (.gatelabr_sample_partition()). The object handed over must therefore put the same cells
@@ -102,13 +102,28 @@
 #' hold the same values in everything the app could have loaded.
 #' @noRd
 .gatelabr_cells_reordered <- function(object, current, sample_column = NULL) {
-  samples <- function(x) {
-    .gatelabr_sample_partition(x, sample_column, include_metadata = FALSE)$event_indices
-  }
-  object_samples <- tryCatch(samples(object), error = function(cause) NULL)
-  if (is.null(object_samples)) return(paste0("its samples cannot be read (", sample_column, ")"))
-  if (!identical(object_samples, samples(current))) {
+  partition <- function(x) .gatelabr_sample_partition(x, sample_column, include_metadata = FALSE)
+  object_partition <- tryCatch(partition(object), error = function(cause) NULL)
+  if (is.null(object_partition)) return(paste0("its samples cannot be read (", sample_column, ")"))
+  current_partition <- partition(current)
+  object_samples <- object_partition$event_indices
+  if (!identical(object_samples, current_partition$event_indices)) {
     return("its samples hold other cells than the app's")
+  }
+  # The browser keeps each sample's id and label from the launch, and every write matches its
+  # per-sample payloads to the object's samples by id, which R derives from the label: samples
+  # relabelled at the console (two labels swapped, one renamed) would take another sample's
+  # payload, or none.
+  labels <- function(p) vapply(p$samples, `[[`, character(1), "label")
+  ids <- function(p) vapply(p$samples, `[[`, character(1), "id")
+  if (!identical(labels(object_partition), labels(current_partition))) {
+    return(paste0(
+      "its samples are labelled ", paste(labels(object_partition), collapse = ", "),
+      " where the app's are ", paste(labels(current_partition), collapse = ", ")
+    ))
+  }
+  if (!identical(ids(object_partition), ids(current_partition))) {
+    return(paste0("its samples' ids (metadata(sce)$", .gatelabr_sample_ids_key, ") are not the app's"))
   }
 
   names <- colnames(current)
@@ -276,6 +291,16 @@ gatelabSync <- function(sce_name = NULL) {
       "`", sce_name, "` holds ", ncol(object), " cells and the app was launched with ",
       ncol(current), ": the browser keeps the cells it loaded. Stop the app (gatelabStop()) ",
       "and relaunch on the object.",
+      call. = FALSE
+    )
+  }
+  # The browser also keeps the channels it loaded, and reads every assay it is sent later (a
+  # compensated layer) by their positions: the rows must be the app's, in the app's order.
+  if (nrow(object) != nrow(current) || !identical(rownames(object), rownames(current))) {
+    stop(
+      "`", sce_name, "` holds other channels than the app was launched with, or holds them in ",
+      "another order: the browser keeps the channels it loaded and reads the values it is sent by ",
+      "their positions. Stop the app (gatelabStop()) and relaunch on the object.",
       call. = FALSE
     )
   }
