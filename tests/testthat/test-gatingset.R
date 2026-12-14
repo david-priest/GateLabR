@@ -995,6 +995,7 @@ test_that("the manifest registers one lazy resource per sample and the hierarchy
     registered[["gatelabr-gs-1-gatingsetgs-assay"]]$data, list(REQUEST_METHOD = "GET")
   )
   expect_identical(response$status, 200L)
+  expect_identical(response$headers[["Content-Encoding"]], "identity")
 })
 
 test_that("the launcher serves a GatingSet from the object, and every write reaches it in place", {
