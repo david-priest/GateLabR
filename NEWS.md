@@ -5,6 +5,7 @@
 - A sample labelled like an internal id (`sample-1`) is matched by its label, so a workspace's tailored trees and compensated layers stay on their own samples.
 - `gatelabSync()` refuses an object whose samples were relabelled or whose rows (channels) changed since launch, with a message to relaunch.
 - A launch on a local variable no longer replaces a global of the same name holding another object; the app writes to the first free `<name>_2`.
+- Each sample's assay and event indices are sent to the browser uncompressed (`Content-Encoding: identity`), as written, where httpuv had gzip-compressed them. For one sample of 3,000,000 events and 40 channels on the same machine, the assay's transfer took 0.3 s instead of 16.2 s, and the page reached its first plot in 5.3 s instead of 21.5 s. The browser receives the same bytes.
 
 # GateLabR 1.6.9
 
