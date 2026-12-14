@@ -1,6 +1,6 @@
 Package: GateLabR
 Title: Interactive Manual Gating for SingleCellExperiment Objects
-Version: 1.6.9
+Version: 1.6.10
 Authors@R:
     person("David", "Priest", email = "david.priest898@gmail.com",
            role = c("aut", "cre"),
@@ -46,6 +46,7 @@ Suggests:
     rmarkdown,
     pkgdown,
     htmltools,
+    httpuv,
     ragg,
     withr,
     DT,
