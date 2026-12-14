@@ -129,11 +129,14 @@ The app opens in the default browser. Only one GateLabR app runs at a
 time, and launching a second stops the first.
 [`gatelabStop()`](https://david-priest.github.io/GateLabR/reference/gatelabStop.md)
 stops it. The app writes its results back to the variable that was
-passed (`sce` above). An object passed as an expression rather than a
-variable name is written to `gatelabr_sce` or `gatelabr_gs` in the
-global environment, or, when that name already holds something, to the
-first free `gatelabr_sce_2`, `gatelabr_sce_3`, … (`gatelabr_gs_2`, …),
-and the console names it.
+passed (`sce` above). When the app is launched from inside a function on
+a local variable and the global environment holds another object under
+that name, the global is left as it is and the results go to the first
+free name after it (`sce_2`, `sce_3`, …), which the console names. An
+object passed as an expression rather than a variable name is written to
+`gatelabr_sce` or `gatelabr_gs` in the global environment, or, when that
+name already holds something, to the first free `gatelabr_sce_2`,
+`gatelabr_sce_3`, … (`gatelabr_gs_2`, …), and the console names it.
 
 A change made to the object at the console while the app runs is not
 overwritten: the app refuses its next save until

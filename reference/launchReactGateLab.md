@@ -65,7 +65,10 @@ launchReactGateLab(
   the caller passed as `sce`. Delegating wrappers must forward the
   user's symbol explicitly, because
   [`substitute()`](https://rdrr.io/r/base/substitute.html) would
-  otherwise resolve to the wrapper's own parameter name.
+  otherwise resolve to the wrapper's own parameter name. A global of
+  that name holding another object (a launch on a local variable of the
+  same name) is never replaced: the app writes to the first free
+  `<name>_2`, `<name>_3`, ... instead.
 
 - agent:
 

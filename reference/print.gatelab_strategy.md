@@ -57,6 +57,6 @@ file <- tempfile(fileext = ".pdf")
 grDevices::pdf(file, width = 300 / 96, height = 300 / 96)
 print(panel)
 grDevices::dev.off()
-#> agg_record_922410e90c34 
-#>                       2 
+#> agg_record_923122ea620 
+#>                      2 
 ```
