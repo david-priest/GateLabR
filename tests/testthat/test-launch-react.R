@@ -489,3 +489,55 @@ test_that("a named global SCE is still written back under its own name", {
   expect_s3_class(outcome, "error")
   expect_identical(get("inline_launch_named_sce", envir = .GlobalEnv, inherits = FALSE), object)
 })
+
+# A launch on a local variable takes the variable's name as the write target. A global of that
+# name holding another object is left as it is (second code review 2026-12-12, RPKG-5): it used
+# to be replaced by the launched object at once, before anything was saved.
+local_variable_launch_messages <- function() {
+  messages <- character(0)
+  analyse_and_gate <- function() {
+    local_launch_sce <- inline_launch_sce()
+    outcome <- tryCatch(
+      withCallingHandlers(
+        GateLabR::launchGatingApp(local_launch_sce, launch.browser = FALSE),
+        message = function(condition) {
+          messages <<- c(messages, conditionMessage(condition))
+          invokeRestart("muffleMessage")
+        }
+      ),
+      error = function(cause) cause
+    )
+    list(outcome = outcome, object = local_launch_sce)
+  }
+  result <- analyse_and_gate()
+  expect_s3_class(result$outcome, "error")
+  expect_match(conditionMessage(result$outcome), "stopped before serving")
+  c(result, list(messages = messages))
+}
+
+test_that("a launch on a local variable leaves a global of the same name holding another object untouched", {
+  skip_if_not_installed("withr")
+  local_inline_launch(c("local_launch_sce", "local_launch_sce_2"))
+  suppressWarnings(rm(list = "local_launch_sce_2", envir = .GlobalEnv))
+  independent <- list(kind = "independent result held under the same name", value = 42)
+  assign("local_launch_sce", independent, envir = .GlobalEnv)
+
+  result <- local_variable_launch_messages()
+
+  expect_identical(get("local_launch_sce", envir = .GlobalEnv, inherits = FALSE), independent)
+  expect_identical(get("local_launch_sce_2", envir = .GlobalEnv, inherits = FALSE), result$object)
+  expect_match(result$messages, "`local_launch_sce` in your global environment holds another object", fixed = TRUE, all = FALSE)
+  expect_match(result$messages, "back to `local_launch_sce_2` in your global environment", fixed = TRUE, all = FALSE)
+})
+
+test_that("a launch on a local variable with no global of its name writes to that name", {
+  skip_if_not_installed("withr")
+  local_inline_launch(c("local_launch_sce", "local_launch_sce_2"))
+  suppressWarnings(rm(list = c("local_launch_sce", "local_launch_sce_2"), envir = .GlobalEnv))
+
+  result <- local_variable_launch_messages()
+
+  expect_identical(get("local_launch_sce", envir = .GlobalEnv, inherits = FALSE), result$object)
+  expect_false(exists("local_launch_sce_2", envir = .GlobalEnv, inherits = FALSE))
+  expect_match(result$messages, "back to `local_launch_sce` in your global environment", fixed = TRUE, all = FALSE)
+})

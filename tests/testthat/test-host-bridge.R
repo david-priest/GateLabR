@@ -369,6 +369,7 @@ test_that("host manifest registers lazy per-sample assay and event resources", {
   expect_s3_class(assay_response, "httpResponse")
   expect_identical(assay_response$status, 200L)
   expect_identical(as.numeric(file.info(assay_response$content$file)$size), 16)
+  expect_identical(assay_response$headers[["Content-Encoding"]], "identity")
   unlink(assay_response$content$file)
 
   event_name <- sub("^.*/", "", manifest$resources[[1]]$eventIndexUrl)
@@ -382,6 +383,7 @@ test_that("host manifest registers lazy per-sample assay and event resources", {
     readBin(event_response$content$file, "integer", n = 2, size = 4L, endian = "little"),
     c(0L, 1L)
   )
+  expect_identical(event_response$headers[["Content-Encoding"]], "identity")
   unlink(event_response$content$file)
 })
 

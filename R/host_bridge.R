@@ -1003,8 +1003,12 @@
     status = 200L,
     content_type = "application/octet-stream",
     content = list(file = path, owned = TRUE),
+    # httpuv gzips a response for a browser that accepts gzip unless the application names the
+    # response's encoding. Compressing payloads of hundreds of megabytes took longer than sending
+    # them to a browser on the same machine; named as identity, the file is sent as written.
     headers = list(
       `Cache-Control` = "no-store",
+      `Content-Encoding` = "identity",
       `X-Content-Type-Options` = "nosniff"
     )
   )
