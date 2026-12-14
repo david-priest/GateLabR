@@ -15,6 +15,7 @@ test_that("a payload response names its encoding as identity", {
 
 test_that("httpuv sends the payload's file as written to a client that accepts gzip", {
   skip_on_cran()
+  skip_if_not_installed("httpuv")
   curl <- Sys.which("curl")
   skip_if(!nzchar(curl), "curl is not available")
 
