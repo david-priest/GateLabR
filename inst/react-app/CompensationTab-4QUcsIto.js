@@ -1,5 +1,5 @@
-import { u as Oe, r as A, j as e, D as Qs, a as mr, l as pr, s as fr, z as gr, f as xr, M as zo, q as en, b as Ve, c as Xt, i as Uo, d as is, e as Pn, m as et, g as vr, n as Bo, h as Vo, k as br, o as Wo, p as yr, t as Ae, v as qo, w as xe, x as Js, y as jr, S as wr, A as Nr, B as Cr, C as Ui, E as Bi, F as Vi, G as Le, H as Sr, I as Mr, J as kr, T as Er, K as Tr, L as Ar, N as Wi, O as Fr, P as Ir, Q as qi, R as Us, U as $s, V as Gi, W as Hi, X as $r, Y as Rr, Z as Lr, _ as Pr, $ as Or, a0 as _r } from "./embed-JVbVHVpD.js";
-import { F as Bs, e as Xi, c as Dr, h as Kr, a as Yi, f as Bt, s as zr, t as Rs } from "./spilloverEstimate-DcWS-Gub.js";
+import { u as Oe, r as A, j as e, D as Qs, a as mr, l as pr, s as fr, z as gr, f as xr, M as zo, q as en, b as Ve, c as Xt, i as Uo, d as is, e as Pn, m as et, g as vr, n as Bo, h as Vo, k as br, o as Wo, p as yr, t as Ae, v as qo, w as xe, x as Js, y as jr, S as wr, A as Nr, B as Cr, C as Ui, E as Bi, F as Vi, G as Le, H as Sr, I as Mr, J as kr, T as Er, K as Tr, L as Ar, N as Wi, O as Fr, P as Ir, Q as qi, R as Us, U as $s, V as Gi, W as Hi, X as $r, Y as Rr, Z as Lr, _ as Pr, $ as Or, a0 as _r } from "./embed-CIQTqbvT.js";
+import { F as Bs, e as Xi, c as Dr, h as Kr, a as Yi, f as Bt, s as zr, t as Rs } from "./spilloverEstimate-BuWnCLRE.js";
 function bt(n) {
   const t = n.trim().normalize("NFC"), a = t.match(/^([A-Z][a-z]?)(\d{2,3})(?:Di)?(?:$|[_\s(\-])/);
   if (a)
@@ -1368,7 +1368,7 @@ async function Fl(n, t, a, i) {
   if (o === 0) throw new Error("No compensation pairs are available to export.");
   const l = ia(t.sampleName, t.populationName);
   if (a === "pdf") {
-    const { jsPDF: p } = await import("./jspdf.es.min-CiGngnuY.js").then((f) => f.j), d = new p({ orientation: "landscape", unit: "pt", format: "a4", compress: !0 }), S = d.internal.pageSize.getWidth(), N = d.internal.pageSize.getHeight();
+    const { jsPDF: p } = await import("./jspdf.es.min-HzHM1koG.js").then((f) => f.j), d = new p({ orientation: "landscape", unit: "pt", format: "a4", compress: !0 }), S = d.internal.pageSize.getWidth(), N = d.internal.pageSize.getHeight();
     for (let f = 0; f < o; f++) {
       f > 0 && d.addPage("a4", "landscape");
       const k = n.slice(
