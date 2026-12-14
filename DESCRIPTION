@@ -46,6 +46,7 @@ Suggests:
     rmarkdown,
     pkgdown,
     htmltools,
+    httpuv,
     ragg,
     withr,
     DT,
