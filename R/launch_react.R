@@ -32,7 +32,9 @@
 #'   populations and \code{colData} are written back to. Defaults to the symbol
 #'   the caller passed as \code{sce}. Delegating wrappers must forward the user's
 #'   symbol explicitly, because \code{substitute()} would otherwise resolve to
-#'   the wrapper's own parameter name.
+#'   the wrapper's own parameter name. A global of that name holding another
+#'   object (a launch on a local variable of the same name) is never replaced:
+#'   the app writes to the first free \code{<name>_2}, \code{<name>_3}, ... instead.
 #' @param agent Open the tab connected to an agent's relay: \code{TRUE} reads the
 #'   address the relay recorded in \code{~/.gatelab/agent-relay.json}, or give the
 #'   \code{ws://} address itself. The agent then reads the gating as you see it
@@ -107,6 +109,18 @@ launchReactGateLab <- function(
     }
     sce_name <- candidates[[1]]
     sce <- get(sce_name, envir = .GlobalEnv)
+  }
+  # The symbol names the caller's variable, which need not be the global of that name: launched
+  # from inside a function on a local variable, the global may hold something else. That binding
+  # is never replaced; the app writes to the first free name after it, as for an inline launch.
+  if (nzchar(sce_name) && !identical(sce_name, "NULL") &&
+      exists(sce_name, envir = .GlobalEnv, inherits = FALSE) &&
+      !identical(.gatelabr_object_address(get(sce_name, envir = .GlobalEnv, inherits = FALSE)),
+                 .gatelabr_object_address(sce))) {
+    taken <- sce_name
+    sce_name <- .gatelabr_free_global_name(taken)
+    message("GateLabR: `", taken, "` in your global environment holds another object than the one ",
+            "launched, and is left as it is.")
   }
   if (.gatelabr_is_gatingset(sce)) {
     # A GatingSet is served from its own parts and written in place (gatingset_host.R); the

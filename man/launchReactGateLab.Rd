@@ -47,7 +47,9 @@ GateLabR session, Shiny chooses one and a message says so.
 populations and \code{colData} are written back to. Defaults to the symbol
 the caller passed as \code{sce}. Delegating wrappers must forward the user's
 symbol explicitly, because \code{substitute()} would otherwise resolve to
-the wrapper's own parameter name.}
+the wrapper's own parameter name. A global of that name holding another
+object (a launch on a local variable of the same name) is never replaced:
+the app writes to the first free \code{<name>_2}, \code{<name>_3}, ... instead.}
 
 \item{agent}{Open the tab connected to an agent's relay: \code{TRUE} reads the
 address the relay recorded in \code{~/.gatelab/agent-relay.json}, or give the
