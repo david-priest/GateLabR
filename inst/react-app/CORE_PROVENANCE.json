@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "david-priest/GateLab-dev",
-  "sourceCommit": "74dc1140d23a80c28f4440b992bbbf16f55d5f65",
+  "sourceCommit": "9bd5e24c3f2ebe788da9d66c101b176da0d6ce7d",
   "buildCommand": "npm run build:embed",
   "hostContractVersion": 1,
   "datasetContractVersion": 1,
