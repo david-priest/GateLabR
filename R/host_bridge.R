@@ -432,18 +432,23 @@
 #
 # A refusal is warned about once in `notices`, which a launch keeps for its life: the launch note
 # and every page load's manifest build this descriptor.
-.gatelabr_sce_compensation_matrix <- function(sce, channels, instrument, notices = NULL) {
+#
+# `for_file`: the matrix as a launch before 2da83ef sent it on flow data too, for
+# gatelabWriteWorkspace() to save with the workspace of a sample the app compensated with it. A
+# refusal then stops, naming `for_file`, the file being written.
+.gatelabr_sce_compensation_matrix <- function(sce, channels, instrument, notices = NULL, for_file = NULL) {
   stored <- .gatelabr_sce_spillover_matrix(sce, with_source = TRUE)
   if (is.null(stored)) return(NULL)
   source <- paste0("metadata(sce)$", stored$source)
   refuse <- function(reason) {
+    if (!is.null(for_file)) stop(source, " cannot be saved with ", for_file, ": ", reason, call. = FALSE)
     .gatelabr_warn_once(paste0(source, " is not offered for compensation: ", reason), notices)
     NULL
   }
   if (!instrument %in% c("flow", "cytof")) {
     return(refuse("set metadata(sce)$instrument_type to 'flow' or 'cytof' first."))
   }
-  if (identical(instrument, "flow")) {
+  if (identical(instrument, "flow") && is.null(for_file)) {
     return(refuse(paste0(
       "on flow data the app would install it as each sample's own matrix, which it then applies ",
       "by itself, to an assay already compensated too. It is offered on mass cytometry data only."
