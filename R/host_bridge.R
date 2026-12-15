@@ -916,6 +916,15 @@
   }
 
   display_cofactor <- .gatelabr_display_cofactor(sce)
+  # The assay each compensated output was computed from (one, or none when its applications
+  # disagree), so the app can name it beside an uncompensated drawn assay (arch-patterns H-D3).
+  applications <- .gatelabr_compensation_state(sce)$applications
+  source_of <- function(assay_name) {
+    sources <- unique(unlist(lapply(applications, function(application) {
+      if (identical(as.character(application$output_assay_id), assay_name)) as.character(application$source_assay_id)
+    })))
+    if (length(sources) == 1L && sources %in% assay_names) sources else NULL
+  }
   assays <- lapply(assay_names, function(assay_name) {
     space <- .gatelabr_assay_coordinate_space(sce, assay_name)
     assay <- list(
@@ -932,6 +941,8 @@
       assay$displayCofactor <- display_cofactor$cofactor
       assay$displayCofactorStated <- display_cofactor$stated
     }
+    source <- source_of(assay_name)
+    if (!is.null(source)) assay$sourceAssayId <- source
     assay
   })
 
