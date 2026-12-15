@@ -9,6 +9,14 @@
 # everywhere a sample is referred to, file names and data paths, without what only a hosted save
 # carries. GateLabR evaluates no gate; whether the bundle selects the stored memberships is tested
 # with GateLab's engine (tools/workspace-evaluate.ts).
+#
+# A sample bound to a compensated assay is written as GateLab recompensates it on opening: its FCS
+# file holds the source (uncompensated) values, and the workspace turns compensation on with the
+# matrix (flow: a matrix saved with the workspace and compensationOn, version 4) or the profile
+# (CyTOF: a version 3 layer bound to the profile restated with GateLab's NNLS solver identity, no
+# compensated values carried). Values GateLab's engine did not compute (R's solvers, or an assay
+# computed elsewhere) are written so too, with a warning that GateLab's own solve can move an event
+# across a gate edge.
 
 #' Write a portable GateLab workspace from an object
 #'
@@ -25,10 +33,20 @@
 #' marker that would rename a channel is left out of the file and kept as the channel's label in the
 #' workspace, and a channel that cannot be named so stops the write and is named.
 #'
-#' The values the gates were drawn on are written as they are, with compensation off in the written
-#' workspace: an assay compensated in R opens compensated. A workspace in which the app itself
-#' compensates a sample (a matrix applied in the app's Compensation tab, kept as a compensated
-#' layer) is refused, with the samples named.
+#' A sample bound to a compensated assay (an assay compensated in the app's Compensation tab, or
+#' one adopted there, such as the `gatelab_compensated` assay [gatelabReadWorkspace()] makes) is
+#' written as GateLab recompensates it when it opens the file: the FCS file holds the
+#' uncompensated values the compensation was computed from, and the workspace turns compensation
+#' on, on the layer the sample was saved on. For flow cytometry the matrix is saved with the
+#' workspace (compensation on, version 4); for mass cytometry the sample is bound to the NNLS
+#' profile, restated with GateLab's solver identity, and GateLab computes the layer on opening
+#' (the compensated values are not carried). When the compensated values did not come from
+#' GateLab's engine (R's solvers, or an assay computed outside GateLab), the file is written so
+#' too, with a warning: GateLab's solve can put an event on a gate edge on the other side of it.
+#' A sample compensated with a matrix stored in `metadata(sce)` rather than saved with the
+#' workspace is refused, with the samples named. An object whose gates were drawn on a
+#' compensated assay with no uncompensated assay bound to it is written as drawn, with
+#' compensation off.
 #'
 #' The ZIP is written with the `zip` package when it is installed, else with [utils::zip()], which
 #' needs a `zip` program on the system.
@@ -50,10 +68,10 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
     stop("x must be a SingleCellExperiment carrying a GateLab workspace.", call. = FALSE)
   }
   prepared <- .gatelabr_prepare_sce_export(x)
-  .gatelabr_refuse_app_compensation(prepared$parsed, prepared$labels)
+  compensation <- .gatelabr_compensation_for_file(x, prepared$parsed, prepared$labels, prepared$assay)
 
   naming <- .gatelabr_fcs_naming(prepared$channels)
-  parsed <- .gatelabr_workspace_for_file(prepared$parsed, prepared$labels, attr(naming, "labels"))
+  parsed <- .gatelabr_workspace_for_file(compensation$parsed, prepared$labels, attr(naming, "labels"))
 
   dir <- tempfile("gatelab-export-")
   dir.create(file.path(dir, "data"), recursive = TRUE)
@@ -76,8 +94,22 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
     format(sum(prepared$event_counts), big.mark = ","), " events and ", nrow(naming), " channels",
     if (!is.null(prepared$assay)) paste0(", from assay `", prepared$assay, "`") else "",
     if (length(attr(naming, "note"))) paste0(". ", attr(naming, "note")) else "",
+    if (length(compensation$compensated)) paste0(
+      ". Compensation is on for ", paste0("'", compensation$compensated, "'", collapse = ", "),
+      ", which GateLab recompensates on opening"
+    ) else "",
     "."
   )
+  if (length(compensation$not_gatelab)) {
+    warning(
+      "GateLabR: the compensated values of ",
+      paste0("'", names(compensation$not_gatelab), "' (", compensation$not_gatelab, ")", collapse = ", "),
+      " were not computed by GateLab's engine. The file is written with compensation on, so GateLab ",
+      "compensates these samples again with its own solver when it opens them, and an event on a ",
+      "gate edge may fall on the other side of it.",
+      call. = FALSE
+    )
+  }
   invisible(file)
 }
 
@@ -175,31 +207,164 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   )
 }
 
-# A workspace in which the app compensates a sample: a version 3 compensated layer, or
-# compensation turned on. The layer's values are the app's (or R's solver's) and are not what the
-# FCS file holds; writing them would need the bundle's assay manifest, which is GateLab's to write.
-.gatelabr_refuse_app_compensation <- function(parsed, labels) {
-  compensated <- character(0)
-  for (index in seq_along(parsed$samples)) {
-    sample <- parsed$samples[[index]]
-    on <- if (identical(as.integer(parsed$version), 3L)) {
-      is.list(sample$assay) && !is.null(sample$assay$compensatedLayer)
-    } else {
-      isTRUE(sample$compensationOn)
+# The stored workspace with each compensated sample as GateLab recompensates it on opening a file.
+# A version 3 sample bound to an application of the object (metadata(sce)$gatelabr_compensation)
+# is written from the application's source assay, which must be the assay the files are written
+# from. Flow: the workspace becomes version 4, each bound sample carrying its profile's matrix as
+# a matrix saved with the workspace (externalSpillover) and compensationOn for the samples gated
+# on it. CyTOF: version 3 is kept, each binding moved to the profile restated with GateLab's NNLS
+# solver identity. A version 2 or 4 sample compensated without a matrix saved with the workspace
+# (with the matrix of metadata(sce)) is refused. Returns the workspace, the labels of the samples
+# written compensated and, named by label, how values not computed by GateLab's engine were made.
+.gatelabr_compensation_for_file <- function(sce, parsed, labels, source_assay) {
+  samples <- parsed$samples
+  if (!identical(as.integer(parsed$version), 3L)) {
+    legacy <- vapply(samples, function(sample) {
+      isTRUE(sample$compensationOn) && is.null(sample$externalSpillover)
+    }, logical(1))
+    if (any(legacy)) {
+      stop(
+        "The app compensates ", sum(legacy), if (sum(legacy) == 1L) " sample" else " samples",
+        " in this workspace (", paste0("'", labels[legacy], "'", collapse = ", "), ") with the ",
+        "spillover matrix stored in metadata(sce), which gatelabWriteWorkspace() does not write. ",
+        "Apply the matrix in the app's Compensation tab and save, then write the object.",
+        call. = FALSE
+      )
     }
-    if (on) compensated <- c(compensated, labels[[index]])
+    on <- vapply(samples, function(sample) isTRUE(sample$compensationOn), logical(1))
+    return(list(parsed = parsed, compensated = labels[on], not_gatelab = character(0)))
   }
-  if (length(compensated)) {
-    stop(
-      "The app compensates ", length(compensated), if (length(compensated) == 1L) " sample" else " samples",
-      " in this workspace (", paste0("'", compensated, "'", collapse = ", "), "), with a matrix ",
-      "applied in its Compensation tab. gatelabWriteWorkspace() writes the values the gates were ",
-      "drawn on and does not yet write a compensated layer; save a portable copy from the GateLab ",
-      "app, or compensate the assay in R and gate it uncompensated in the app.",
-      call. = FALSE
-    )
+  bound <- which(vapply(samples, function(sample) {
+    is.list(sample$assay) && !is.null(sample$assay$compensatedLayer)
+  }, logical(1)))
+  if (!length(bound)) return(list(parsed = parsed, compensated = character(0), not_gatelab = character(0)))
+
+  state <- .gatelabr_compensation_state(sce)
+  profiles <- list()
+  not_gatelab <- character(0)
+  for (index in bound) {
+    binding <- samples[[index]]$assay$compensatedLayer
+    sample_id <- paste0("sample-", index - 1L)
+    application <- Filter(function(candidate) {
+      identical(candidate$profile_id, binding$profileId) && sample_id %in% candidate$target_sample_ids &&
+        candidate$output_assay_id %in% SummarizedExperiment::assayNames(sce)
+    }, state$applications)
+    if (length(application) != 1L) {
+      stop("The workspace binds '", labels[[index]], "' to a compensated assay that is not current in ",
+           "the object. Open it with launchGatingApp() and save, then write it.", call. = FALSE)
+    }
+    application <- application[[1]]
+    profile <- jsonlite::fromJSON(application$profile_json, simplifyVector = FALSE)
+    if (!identical(profile$profileHash, binding$profileHash)) {
+      stop("The compensation profile of '", labels[[index]], "' no longer matches its assay. Open the ",
+           "object with launchGatingApp() and save, then write it.", call. = FALSE)
+    }
+    if (!identical(application$source_assay_id, source_assay)) {
+      stop("'", labels[[index]], "' is compensated from the assay `", application$source_assay_id,
+           "`, and the files would be written from `", source_assay, "`.", call. = FALSE)
+    }
+    from_gatelab <- identical(application$execution, "adopted-existing-assay") &&
+      identical(profile$provenance$estimationSoftware$name, "GateLab")
+    if (!from_gatelab) {
+      not_gatelab[[labels[[index]]]] <- if (identical(application$execution, "adopted-existing-assay")) {
+        paste0("the assay `", application$output_assay_id, "`, computed outside GateLab")
+      } else {
+        paste0("computed in R, solver ", profile$scientific$solverVersion)
+      }
+    }
+    profiles[[index]] <- profile
   }
-  invisible(TRUE)
+  kinds <- unique(vapply(profiles[bound], function(profile) profile$scientific$kind, character(1)))
+  if (length(kinds) != 1L) {
+    stop("The workspace compensates samples with flow and mass cytometry profiles at once.", call. = FALSE)
+  }
+  active <- vapply(samples, function(sample) {
+    is.list(sample$assay) && identical(sample$assay$activeLayer, "compensated")
+  }, logical(1))
+
+  if (identical(kinds, "flow-spillover")) {
+    for (index in seq_along(samples)) {
+      sample <- samples[[index]]
+      sample$assay <- NULL
+      sample$compensationOn <- index %in% bound && active[[index]]
+      if (index %in% bound) {
+        matrix <- profiles[[index]]$scientific$matrix
+        sources <- vapply(matrix$sourceChannels, .gatelabr_json_string, character(1))
+        receivers <- vapply(matrix$receiverChannels, .gatelabr_json_string, character(1))
+        rows <- lapply(matrix$matrix, function(row) as.double(unlist(row)))
+        order <- match(sources, receivers)
+        if (length(sources) != length(receivers) || anyNA(order)) {
+          stop("The compensation matrix of '", labels[[index]], "' is not square over one set of ",
+               "channels.", call. = FALSE)
+        }
+        sample$externalSpillover <- list(
+          label = .gatelabr_json_string(profiles[[index]]$name),
+          channels = as.list(sources),
+          matrix = lapply(rows, function(row) as.list(row[order]))
+        )
+      }
+      samples[[index]] <- sample
+    }
+    parsed$samples <- samples
+    parsed$compensation <- NULL
+    features <- unique(c(vapply(parsed$requiredFeatures, .gatelabr_json_string, character(1)),
+                         "external-spillover"))
+    parsed$version <- 4L
+    parsed$requiredFeatures <- as.list(features)
+  } else {
+    restated <- list()
+    for (index in bound) {
+      profile <- profiles[[index]]
+      if (is.null(restated[[profile$profileId]])) restated[[profile$profileId]] <- .gatelabr_gatelab_nnls_profile(profile)
+      record <- restated[[profile$profileId]]
+      binding <- samples[[index]]$assay$compensatedLayer
+      binding$profileId <- record$profileId
+      binding$profileHash <- record$profileHash
+      samples[[index]]$assay$compensatedLayer <- binding
+    }
+    parsed$samples <- samples
+    replaced <- names(restated)
+    kept <- Filter(function(lineage) {
+      ids <- vapply(lineage$records, function(record) .gatelabr_json_string(record$profileId), character(1))
+      !any(ids %in% replaced)
+    }, parsed$compensation$lineages)
+    parsed$compensation$lineages <- c(kept, lapply(unname(restated), function(record) {
+      list(baselineProfileId = record$profileId, records = list(record))
+    }))
+  }
+  list(parsed = parsed, compensated = labels[intersect(bound, which(active))], not_gatelab = not_gatelab)
+}
+
+# A CyTOF NNLS profile restated as GateLab's own, so that GateLab computes its layer on opening: the
+# matrix, included channels and solver settings as they are, the solver identity GateLab's
+# (coordinate-descent-qr-v1), a new baseline record whose id is derived from its hash, and the
+# provenance an adoption added left out.
+.gatelabr_gatelab_nnls_profile <- function(profile) {
+  scientific <- profile$scientific
+  scientific$solverVersion <- "coordinate-descent-qr-v1"
+  matrix_hash <- .gatelabr_comp_matrix_hash(.gatelabr_comp_matrix_record(scientific))
+  profile_hash <- .gatelabr_comp_profile_hash(scientific, matrix_hash)
+  id <- paste0("gatelab-", substr(sub("^sha256:", "", profile_hash), 1L, 32L))
+  provenance <- profile$provenance
+  if (is.list(provenance) && identical(provenance$estimationMethod, "External precomputed assay")) {
+    provenance$estimationMethod <- NULL
+    provenance$estimationSoftware <- NULL
+    provenance$applicabilityNote <- NULL
+    if (!length(provenance)) provenance <- NULL
+  }
+  record <- profile
+  record$recordType <- "baseline"
+  record$profileId <- id
+  record$scientific <- scientific
+  record$matrixHash <- matrix_hash
+  record$profileHash <- profile_hash
+  record["provenance"] <- list(provenance)
+  record$baselineProfileId <- id
+  record$baselineMatrixHash <- matrix_hash
+  record$baselineProfileHash <- profile_hash
+  record["parentProfileId"] <- list(NULL)
+  record["revisionReason"] <- list(NULL)
+  record
 }
 
 # $PnN and $PnS for each channel, so that GateLab names it by its id: the object's own $PnN and
