@@ -75,7 +75,8 @@ Node.js, or with a core that cannot hand the values over, a compensated workspac
 with the samples named.
 
 FCS files that [gatelabWriteWorkspace()] wrote from a compensated assay (keyword
-`GATELABR_COMPENSATED_VALUES`) are read into `counts` with its role stated as compensated
+`GATELABR_COMPENSATED_VALUES`), or that GateLab exported compensated (`GATELAB_ASSAY` =
+`compensated`), are read into `counts` with its role stated as compensated
 (`metadata(sce)$gatelabr_assay_roles`), so they are not compensated again; files of which only
 some carry it, or carrying it under a workspace that turns compensation on, are refused.
 }

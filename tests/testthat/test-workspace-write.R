@@ -556,7 +556,7 @@ test_that("an object drawn on a compensated assay round-trips with counts stated
     .gatelabr_evaluator_bundle = function() tempfile(fileext = ".js"),
     .package = "GateLabR"
   ))
-  expect_true(any(grepl("`counts` is stated compensated", said)))
+  expect_true(any(grepl("compensated values \\(keyword GATELABR_COMPENSATED_VALUES\\), so `counts` is stated compensated", said)))
   # The compensated values, once, in counts, which says so and so is not compensated again.
   expect_equal(unname(SummarizedExperiment::assay(back, "counts")), unname(SummarizedExperiment::assay(sce, "compcounts")),
                tolerance = 1e-6)
@@ -581,11 +581,11 @@ test_that("compensation on over a compensated assay is refused on write, and on 
                "the workspace compensates 'D2' on opening, so GateLab would compensate them twice")
   # On read: files holding compensated values, and compensation on for some sample; or only some
   # files holding them.
-  marked <- c(D1 = TRUE, D2 = TRUE, D3 = TRUE)
+  marked <- c(D1 = "GATELABR_COMPENSATED_VALUES", D2 = "GATELABR_COMPENSATED_VALUES", D3 = "GATELABR_COMPENSATED_VALUES")
   bare <- SingleCellExperiment::SingleCellExperiment(assays = list(counts = matrix(1, 1, 1)))
   expect_error(GateLabR:::.gatelabr_mark_compensated_files(bare, marked, c(D1 = FALSE, D2 = TRUE, D3 = FALSE)),
                "the workspace compensates 'D2' again on opening, which would compensate them twice")
-  expect_error(GateLabR:::.gatelabr_mark_compensated_files(bare, c(D1 = TRUE, D2 = FALSE, D3 = TRUE), c(D1 = FALSE, D2 = FALSE, D3 = FALSE)),
+  expect_error(GateLabR:::.gatelabr_mark_compensated_files(bare, c(D1 = "GATELABR_COMPENSATED_VALUES", D2 = "", D3 = "GATELABR_COMPENSATED_VALUES"), c(D1 = FALSE, D2 = FALSE, D3 = FALSE)),
                "The FCS files of 'D1', 'D3' hold compensated values .* and those of 'D2' do not")
 })
 
