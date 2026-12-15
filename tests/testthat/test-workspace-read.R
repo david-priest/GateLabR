@@ -277,6 +277,13 @@ test_that("a compensated workspace keeps GateLab's compensated values beside the
     for (s in stored$samples[bound]) expect_identical(s$assay$compensatedLayer$profileId, profile$profileId)
     restored <- restore_in_embedded_core(sce)
     expect_null(restored$error, label = label)
+    # GateLabR's readers of the saved layers find them on the assay the workspace names.
+    expect_identical(stored$hostedAssayId, "counts", label = label)
+    layers <- GateLabR:::.gatelabr_strategy_compensated_layers(
+      sce, stored, "counts", SummarizedExperiment::colData(sce)$sample_id, rep(TRUE, ncol(sce)))
+    expect_identical(sort(unlist(lapply(layers, `[[`, "events"))),
+                     which(sample_of_event %in% (match(active, paste0("sample-", seq_along(expected$evaluation$samples) - 1L)))),
+                     label = label)
 
     # The memberships are GateLab's, on those values.
     populations <- gatelabPopulations(sce)

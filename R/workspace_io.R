@@ -674,6 +674,10 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
     stop("The workspace GateLab restated for the compensated values is not version 3 of this workspace.",
          call. = FALSE)
   }
+  # The assay the app draws, which each layer is computed from, named as a hosted save names it:
+  # GateLabR's readers of the saved layers (gatelabStrategyPlot(), gatelabGatingSet()) take a
+  # compensated layer only on the assay the workspace names.
+  restated$hostedAssayId <- "counts"
   # GateLab binds a layer to the FCS file's columns; the object's sample holds its rows.
   pnns <- .gatelabr_host_channel_pnns(sce)
   for (index in which(handed)) {
