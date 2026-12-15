@@ -506,16 +506,16 @@
   if (is.list(roles) && !is.null(roles[[source_assay]])) return(invisible(NULL))
   stored <- .gatelabr_sce_spillover_matrix(sce, with_source = TRUE)
   if (is.null(stored)) return(invisible(NULL))
-  warning(
+  note <- paste0(
     "The source assay '", source_assay, "' is taken as uncompensated from its name alone, and ",
     "metadata(sce)$", stored$source, " holds a spillover matrix: GateLabR cannot tell whether '",
     source_assay, "' was compensated with it already (CATALYST::compCytof(overwrite = TRUE) leaves ",
     "no other trace). If it was, these values are now compensated twice. State what it is with ",
     "metadata(sce)$gatelabr_assay_roles <- list(`", source_assay, "` = \"counts\") for uncompensated ",
-    "values, or \"compensated\".",
-    call. = FALSE
+    "values, or \"compensated\"."
   )
-  invisible(NULL)
+  warning(note, call. = FALSE)
+  invisible(note)
 }
 
 .gatelabr_prepare_host_compensation <- function(
@@ -557,7 +557,8 @@
          "else its name, else its values), and a spillover matrix applies to linear values. Draw ",
          "the linear assay (counts) and apply again.", call. = FALSE)
   }
-  .gatelabr_warn_unstated_source_compensation(sce, source_assay)
+  # Said in the console, and carried to the app with the result (notes, arch-patterns H-D4).
+  notes <- .gatelabr_warn_unstated_source_compensation(sce, source_assay)
   expected_revision <- .gatelabr_assay_revision(sce, source_assay)
   for (target in targets) {
     supplied_revision <- suppressWarnings(
@@ -692,7 +693,8 @@
     target_event_indices = target_event_indices,
     target_event_counts = target_event_counts,
     total_events = sum(as.double(target_event_counts)),
-    completed_events = 0
+    completed_events = 0,
+    notes = notes
   )
 }
 
@@ -829,18 +831,18 @@
   md <- .gatelabr_record_sample_ids(md, prepared$sample_ids)
   S4Vectors::metadata(sce) <- md
 
-  list(
-    sce = sce,
-    result = list(
-      application = .gatelabr_host_compensation_application_descriptor(
-        application,
-        sce,
-        dataset_id
-      ),
-      target_sample_ids = target_ids,
-      output_assay_id = output_assay
-    )
+  result <- list(
+    application = .gatelabr_host_compensation_application_descriptor(
+      application,
+      sce,
+      dataset_id
+    ),
+    target_sample_ids = target_ids,
+    output_assay_id = output_assay
   )
+  # What the app shows beside the Apply result, as plain sentences naming the evidence.
+  if (length(prepared$notes)) result$notes <- I(as.character(prepared$notes))
+  list(sce = sce, result = result)
 }
 
 .gatelabr_apply_host_compensation <- function(

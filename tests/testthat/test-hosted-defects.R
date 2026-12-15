@@ -1,0 +1,100 @@
+# The hosted defects the GateLab-side compensation inventory suspected (arch-patterns, 2026-12-15,
+# compensation-inventory.md section "Suspected defects", H-D3 to H-D5), reproduced on the R side.
+# H-D1 (the hosted open not restoring the CyTOF cofactor) and H-D2 (a binding carried across a
+# linear-to-linear assay switch) are in the app (App.tsx) and are fixed there.
+
+hosted_defect_sce <- function() {
+  raw <- rbind(A = c(10, 4, 8, 20), B = c(3, 7, 2, 12), Time = c(1, 2, 3, 4))
+  sce <- SingleCellExperiment::SingleCellExperiment(
+    assays = list(counts = raw, exprs = asinh(raw / 5)),
+    colData = S4Vectors::DataFrame(sample_id = c("one", "one", "two", "two")),
+    rowData = S4Vectors::DataFrame(pnn = rownames(raw), row.names = rownames(raw))
+  )
+  S4Vectors::metadata(sce)$instrument_type <- "cytof"
+  S4Vectors::metadata(sce)$cofactor <- 5
+  sce
+}
+
+hosted_profile <- function(spill = matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE)) {
+  scientific <- list(
+    schema = "gatelab.compensation-profile.v1", kind = "flow-spillover", method = "matrix-inverse",
+    solverVersion = "r-matrix-inverse-v1",
+    solverSettings = list(list(key = "conditionWarningThreshold", value = 1e8), list(key = "singularTolerance", value = 1e-12)),
+    matrix = list(schema = "gatelab.compensation-matrix.v1", orientation = "source-rows-receiver-columns",
+                  sourceChannels = c("A", "B"), receiverChannels = c("A", "B"),
+                  matrix = lapply(1:2, function(row) spill[row, ])),
+    includedChannels = list()
+  )
+  matrix_hash <- GateLabR:::.gatelabr_comp_matrix_hash(GateLabR:::.gatelabr_comp_matrix_record(scientific))
+  profile_hash <- GateLabR:::.gatelabr_comp_profile_hash(scientific, matrix_hash)
+  as.character(jsonlite::toJSON(list(
+    schema = "gatelab.compensation-profile-record.v1", recordType = "baseline", profileId = "hd-test",
+    name = "hosted defect test", createdAt = "2026-12-15T00:00:00.000Z", note = NULL, scientific = scientific,
+    matrixHash = matrix_hash, profileHash = profile_hash,
+    origin = list(type = "uploaded", fileName = "t.csv", format = "csv", sourceColumnHeader = ""),
+    provenance = NULL, baselineProfileId = "hd-test", baselineMatrixHash = matrix_hash,
+    baselineProfileHash = profile_hash, parentProfileId = NULL, revisionReason = NULL
+  ), auto_unbox = TRUE, digits = NA, null = "null", na = "null"))
+}
+
+hosted_apply <- function(sce, spill = matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE)) {
+  S4Vectors::metadata(sce)$instrument_type <- "flow"
+  applied <- GateLabR:::.gatelabr_apply_host_compensation(
+    sce, dataset_id = "sce-test", profile_json = hosted_profile(spill),
+    targets = list(list(sampleId = "sample-0", sourceAssayId = "counts", expectedAssayRevision = 0,
+                        activeLayer = "compensated")),
+    worker_count = 1, sample_column = "sample_id"
+  )
+  S4Vectors::metadata(applied$sce)$instrument_type <- "cytof"
+  applied
+}
+
+test_that("H-D3: after an R Apply the launch says the assay it opens on is not compensated", {
+  sce <- hosted_defect_sce()
+  applied <- hosted_apply(sce)
+  descriptor <- GateLabR:::.gatelabr_sce_dataset_descriptor(applied$sce, sample_column = "sample_id")
+  expect_identical(descriptor$defaultAssayId, "exprs")
+  note <- GateLabR:::.gatelabr_assay_note(applied$sce)
+  expect_match(note, "`exprs` is not compensated: R's compensated values are in `gatelab_compensated`")
+})
+
+test_that("H-D4: counts compensated in place with a stored matrix is compensated twice by an Apply, and said", {
+  sce <- hosted_defect_sce()
+  spill <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE, dimnames = list(c("A", "B"), c("A", "B")))
+  raw <- SummarizedExperiment::assay(sce, "counts")
+  once <- raw
+  once[c("A", "B"), ] <- t(t(raw[c("A", "B"), ]) %*% solve(spill))
+  SummarizedExperiment::assay(sce, "counts") <- once   # CATALYST::compCytof(overwrite = TRUE)
+  S4Vectors::metadata(sce)$spillover <- spill
+  # Nothing in the object says counts is compensated: GateLabR can only say it cannot tell.
+  expect_identical(GateLabR:::.gatelabr_assay_role("counts", sce), "counts")
+  expect_warning(applied <- hosted_apply(sce, unname(spill)), "cannot tell whether 'counts' was compensated with it already")
+  twice <- once
+  twice[c("A", "B"), ] <- t(t(once[c("A", "B"), ]) %*% solve(spill))
+  expect_equal(unname(SummarizedExperiment::assay(applied$sce, "gatelab_compensated")[, 1:2]), unname(twice[, 1:2]), tolerance = 1e-12)
+  # The app is told too: the warning goes with the Apply result as a note.
+  expect_length(applied$result$notes, 1L)
+  expect_match(applied$result$notes, "metadata\\(sce\\)\\$spillover holds a spillover matrix")
+  # Stated, it is refused.
+  S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "compensated")
+  expect_error(hosted_apply(sce, unname(spill)), "'counts' is already compensated")
+})
+
+test_that("an Apply with nothing to say sends no notes", {
+  expect_null(hosted_apply(hosted_defect_sce())$result$notes)
+})
+
+test_that("H-D5: an arcsinh `logcounts` is not taken for linear counts", {
+  sce <- hosted_defect_sce()
+  raw <- SummarizedExperiment::assay(sce, "counts")
+  sce <- SingleCellExperiment::SingleCellExperiment(
+    assays = list(logcounts = asinh(raw / 5), exprs = asinh(raw / 5)),
+    colData = SummarizedExperiment::colData(sce), rowData = SummarizedExperiment::rowData(sce)
+  )
+  S4Vectors::metadata(sce)$cofactor <- 5
+  expect_false(identical(GateLabR:::.gatelabr_assay_role("logcounts", sce), "counts"))
+  expect_identical(GateLabR:::.gatelabr_assay_coordinate_space(sce, "logcounts"), "display")
+  # Linear values under that name stay linear.
+  linear <- SingleCellExperiment::SingleCellExperiment(assays = list(logcounts = raw * 1000))
+  expect_identical(GateLabR:::.gatelabr_assay_coordinate_space(linear, "logcounts"), "linear")
+})
