@@ -218,10 +218,13 @@
   transformed <- any(tokens %in% c(
     "expr", "exprs", "expression", "transformed", "asinh", "logicle", "display"
   )) || grepl("exprs|expression", normalized)
-  # `normcounts`, `compcounts`: counts under a prefix are counts, linear values.
-  counts <- any(tokens %in% c("count", "counts", "raw")) ||
+  # `normcounts`, `compcounts`: counts under a prefix are counts, linear values. Not `logcounts`
+  # or another logged name: a log or arcsinh of counts is not linear, and taken for counts it would
+  # be drawn through a second transform (arch-patterns H-D5). Its space is read from its values.
+  logged <- grepl("^log", normalized) && !grepl("^logicle", normalized)
+  counts <- !logged && (any(tokens %in% c("count", "counts", "raw")) ||
     normalized %in% c("original", "uncomp", "uncompensated") ||
-    grepl("counts?$", normalized)
+    grepl("counts?$", normalized))
   compensated <- !uncompensated && (
     any(tokens %in% c("comp", "compensated")) ||
       grepl("^comp(count|counts|expr|exprs|expression)$", normalized) ||
@@ -314,10 +317,24 @@
       }
     )
   }, character(1))
+  # Compensated in R, opened on an assay that is not (arch-patterns H-D3): an Apply writes only its
+  # output assay, so a CATALYST object still opens on its uncompensated exprs.
+  outputs <- unique(vapply(.gatelabr_compensation_state(sce)$applications, function(application) {
+    as.character(application$output_assay_id)
+  }, character(1)))
+  outputs <- intersect(outputs, SummarizedExperiment::assayNames(sce))
+  opened <- descriptor$defaultAssayId
+  uncompensated <- if (length(outputs) && !identical(.gatelabr_assay_role(opened, sce), "compensated")) paste0(
+    "\n  `", opened, "` is not compensated: R's compensated values are in `",
+    paste(outputs, collapse = "`, `"), "` (from `", paste(unique(vapply(
+      .gatelabr_compensation_state(sce)$applications, function(application) as.character(application$source_assay_id),
+      character(1))), collapse = "`, `"), "`). Choose its source assay in the header to gate on them."
+  ) else ""
   paste0(
     "GateLabR offers the SCE's assays in the app's header; it opens on `",
     descriptor$defaultAssayId, "`.\n",
     paste(lines, collapse = "\n"),
+    uncompensated,
     "\n  To change what an assay is: metadata(sce)$gatelabr_assay_roles <- list(<assay> = ",
     "\"counts\" | \"transformed\" | \"compensated\" | \"other\"), and ",
     "metadata(sce)$gatelabr_assay_coordinate_spaces <- list(<assay> = \"linear\" | \"display\")."
