@@ -17,9 +17,9 @@
 
 #' Read a GateLab workspace file into R
 #'
-#' Builds a `SingleCellExperiment` (or a flowWorkspace `GatingSet`) from a standalone GateLab
-#' workspace, with the workspace stored on it so that [launchGatingApp()] opens it with its gates,
-#' populations, hierarchies, tailored gates, groups, scales and channel labels in place.
+#' Builds a `SingleCellExperiment` from a standalone GateLab workspace, with the workspace stored
+#' on it so that [launchGatingApp()] opens it with its gates, populations, hierarchies, tailored
+#' gates, groups, scales and channel labels in place.
 #'
 #' A portable workspace (GateLab's "Save Portable Copy…") carries its FCS files and needs nothing
 #' else. A linked workspace is the JSON alone: give the folder its FCS files are in as `fcs_dir`
@@ -51,13 +51,10 @@
 #' @param file Path to a `.gatelab` file.
 #' @param fcs_dir For a linked workspace, the folder holding its FCS files. Not used for a
 #'   portable workspace.
-#' @param as `"SingleCellExperiment"` (the default) or `"GatingSet"`. A `GatingSet` is built from
-#'   the `SingleCellExperiment` by [gatelabGatingSet()], which needs the memberships.
-#' @return A `SingleCellExperiment`, or a `GatingSet` when `as = "GatingSet"`.
+#' @return A `SingleCellExperiment`.
 #' @seealso [gatelabPopulations()] to read the memberships; [launchGatingApp()] to open the result.
 #' @export
-gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperiment", "GatingSet")) {
-  as <- match.arg(as)
+gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
   source <- .gatelabr_read_workspace_source(file, fcs_dir)
   on.exit(if (!is.null(source$dir)) unlink(source$dir, recursive = TRUE), add = TRUE)
 
@@ -95,18 +92,6 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperim
     )
   }
   if (length(evaluated$notes)) message(paste0("GateLab: ", evaluated$notes, collapse = "\n"))
-
-  if (identical(as, "GatingSet")) {
-    if (is.null(evaluated$memberships)) {
-      stop(
-        "A GatingSet is built from the memberships, and this workspace was read without them (",
-        evaluated$reason, "). Read it as a SingleCellExperiment, open that with ",
-        "launchGatingApp() and press \"Save to SCE\", then call gatelabGatingSet().",
-        call. = FALSE
-      )
-    }
-    return(gatelabGatingSet(sce, sample_column = "sample_id"))
-  }
   sce
 }
 

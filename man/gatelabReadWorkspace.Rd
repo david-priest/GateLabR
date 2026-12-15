@@ -4,28 +4,21 @@
 \alias{gatelabReadWorkspace}
 \title{Read a GateLab workspace file into R}
 \usage{
-gatelabReadWorkspace(
-  file,
-  fcs_dir = NULL,
-  as = c("SingleCellExperiment", "GatingSet")
-)
+gatelabReadWorkspace(file, fcs_dir = NULL)
 }
 \arguments{
 \item{file}{Path to a `.gatelab` file.}
 
 \item{fcs_dir}{For a linked workspace, the folder holding its FCS files. Not used for a
 portable workspace.}
-
-\item{as}{`"SingleCellExperiment"` (the default) or `"GatingSet"`. A `GatingSet` is built from
-the `SingleCellExperiment` by [gatelabGatingSet()], which needs the memberships.}
 }
 \value{
-A `SingleCellExperiment`, or a `GatingSet` when `as = "GatingSet"`.
+A `SingleCellExperiment`.
 }
 \description{
-Builds a `SingleCellExperiment` (or a flowWorkspace `GatingSet`) from a standalone GateLab
-workspace, with the workspace stored on it so that [launchGatingApp()] opens it with its gates,
-populations, hierarchies, tailored gates, groups, scales and channel labels in place.
+Builds a `SingleCellExperiment` from a standalone GateLab workspace, with the workspace stored
+on it so that [launchGatingApp()] opens it with its gates, populations, hierarchies, tailored
+gates, groups, scales and channel labels in place.
 }
 \details{
 A portable workspace (GateLab's "Save Portable Copy…") carries its FCS files and needs nothing
