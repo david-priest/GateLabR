@@ -52,6 +52,21 @@
   list(workspace_json = as.character(workspace_json), revision = 0L)
 }
 
+# A hosted sample's id is `<dataset id>:sample-<n>`, and the dataset id is the name the object is
+# launched under. The app pairs a saved sample with the object's by that id, then by its label, so
+# an object launched under another name than the one it was saved under still opens; but a file's
+# tailored copy of the tree, its axis ranges and a figure's selection name the sample by the old
+# id, and were left naming no sample. The saved ids are restated under the current dataset id. Each
+# is replaced as a whole JSON string, so nothing else in the workspace can match.
+.gatelabr_restate_hosted_sample_ids <- function(workspace_json, from, to) {
+  if (!is.character(from) || length(from) != 1L || is.na(from) || !nzchar(from) ||
+      identical(from, to)) {
+    return(workspace_json)
+  }
+  pattern <- paste0('"', gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", from), ":(sample-[0-9]+)\"")
+  gsub(pattern, paste0('"', to, ':\\1"'), workspace_json, perl = TRUE)
+}
+
 .gatelabr_host_workspace_envelope <- function(
     sce,
     dataset_id = "gatelabr-sce") {
@@ -61,7 +76,11 @@
 
   if (!is.null(canonical)) {
     source_format <- "gatelab-workspace"
-    workspace_json <- canonical$workspace_json
+    workspace_json <- .gatelabr_restate_hosted_sample_ids(
+      canonical$workspace_json,
+      from = if (is.list(md$gatelab_workspace)) md$gatelab_workspace$dataset_id else NULL,
+      to = dataset_id
+    )
     revision <- canonical$revision
   } else if (!is.null(legacy)) {
     source_format <- "gatelabr-legacy"
