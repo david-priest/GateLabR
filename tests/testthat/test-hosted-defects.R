@@ -72,9 +72,16 @@ test_that("H-D4: counts compensated in place with a stored matrix is compensated
   twice <- once
   twice[c("A", "B"), ] <- t(t(once[c("A", "B"), ]) %*% solve(spill))
   expect_equal(unname(SummarizedExperiment::assay(applied$sce, "gatelab_compensated")[, 1:2]), unname(twice[, 1:2]), tolerance = 1e-12)
+  # The app is told too: the warning goes with the Apply result as a note.
+  expect_length(applied$result$notes, 1L)
+  expect_match(applied$result$notes, "metadata\\(sce\\)\\$spillover holds a spillover matrix")
   # Stated, it is refused.
   S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "compensated")
   expect_error(hosted_apply(sce, unname(spill)), "'counts' is already compensated")
+})
+
+test_that("an Apply with nothing to say sends no notes", {
+  expect_null(hosted_apply(hosted_defect_sce())$result$notes)
 })
 
 test_that("H-D5: an arcsinh `logcounts` is not taken for linear counts", {
