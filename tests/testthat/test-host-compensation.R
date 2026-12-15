@@ -807,3 +807,82 @@ test_that("a replacement profile with fewer channels leaves no old correction (b
   expect_equal(unname(output["Z", 1:2]), c(100, 101))
   expect_equal(unname(output), unname(expected))
 })
+
+# Compensated exactly once: what an Apply or an adoption takes as its source (David, 2026-12-15:
+# compensation must never give uncompensated or doubly compensated values).
+robust_apply <- function(sce, source, kind = "flow-spillover") {
+  GateLabR:::.gatelabr_apply_host_compensation(
+    sce, dataset_id = "sce-test", profile_json = host_compensation_profile(kind),
+    targets = list(list(sampleId = "sample-0", sourceAssayId = source, expectedAssayRevision = 0,
+                        activeLayer = "compensated")),
+    worker_count = 1, sample_column = "sample_id"
+  )
+}
+
+test_that("Apply compensates linear values once and refuses arcsinh values", {
+  sce <- host_compensation_sce()
+  S4Vectors::metadata(sce)$instrument_type <- "flow"
+  S4Vectors::metadata(sce)$cofactor <- 5
+  SummarizedExperiment::assay(sce, "exprs") <- asinh(SummarizedExperiment::assay(sce, "counts") / 5)
+  # Arcsinh values: refused, with how GateLabR read the assay's space.
+  expect_error(robust_apply(sce, "exprs"), "the source assay 'exprs' is in display coordinates")
+  # Linear counts: compensated once, with the known matrix.
+  applied <- robust_apply(sce, "counts")
+  output <- SummarizedExperiment::assay(applied$sce, applied$result$output_assay_id)
+  spill <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE)
+  counts <- SummarizedExperiment::assay(sce, "counts")
+  expect_equal(unname(output[c("A", "B"), 1:2]), unname(t(t(counts[c("A", "B"), 1:2]) %*% solve(spill))), tolerance = 1e-12)
+  expect_identical(GateLabR:::.gatelabr_assay_role(applied$result$output_assay_id, applied$sce), "compensated")
+  expect_identical(GateLabR:::.gatelabr_assay_coordinate_space(applied$sce, applied$result$output_assay_id), "linear")
+  # Its output cannot be compensated again.
+  expect_error(robust_apply(applied$sce, applied$result$output_assay_id), "is already compensated")
+})
+
+test_that("Apply warns, naming the evidence, when a stored matrix may already have been applied", {
+  sce <- host_compensation_sce()
+  S4Vectors::metadata(sce)$instrument_type <- "flow"
+  # counts already compensated with the stored matrix (CATALYST::compCytof(overwrite = TRUE)
+  # leaves no other trace): the name says uncompensated, the stored matrix says it may not be.
+  S4Vectors::metadata(sce)$spillover <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE, dimnames = list(c("A", "B"), c("A", "B")))
+  expect_warning(robust_apply(sce, "counts"),
+                 "'counts' is taken as uncompensated from its name alone, and metadata\\(sce\\)\\$spillover holds a spillover matrix")
+  # Stated as uncompensated: silent. Stated as compensated: refused.
+  S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "counts")
+  expect_no_warning(robust_apply(sce, "counts"))
+  S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "compensated")
+  expect_error(robust_apply(sce, "counts"), "'counts' is already compensated")
+})
+
+test_that("CATALYST's compcounts beside GateLab's compensated assay: each compensated once, neither compensated again", {
+  sce <- host_compensation_sce()
+  S4Vectors::metadata(sce)$instrument_type <- "flow"
+  spill <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE)
+  compcounts <- SummarizedExperiment::assay(sce, "counts")
+  compcounts[c("A", "B"), ] <- t(t(compcounts[c("A", "B"), ]) %*% solve(spill))
+  SummarizedExperiment::assay(sce, "compcounts") <- compcounts
+  applied <- robust_apply(sce, "counts")
+  out <- applied$result$output_assay_id
+  expect_identical(out, "gatelab_compensated")
+  roles <- vapply(c("counts", "compcounts", out), GateLabR:::.gatelabr_assay_role, character(1), sce = applied$sce)
+  expect_identical(unname(roles), c("counts", "compensated", "compensated"))
+  # The same events, compensated once by either.
+  expect_equal(unname(SummarizedExperiment::assay(applied$sce, out)[, 1:2]), unname(compcounts[, 1:2]), tolerance = 1e-12)
+  expect_error(robust_apply(applied$sce, "compcounts"), "'compcounts' is already compensated")
+  expect_error(robust_apply(applied$sce, out), paste0("'", out, "' is already compensated"))
+})
+
+test_that("adoption refuses a source that is itself compensated", {
+  sce <- host_compensation_sce()
+  SummarizedExperiment::assay(sce, "compcounts") <- SummarizedExperiment::assay(sce, "counts")
+  SummarizedExperiment::assay(sce, "precomputed") <- SummarizedExperiment::assay(sce, "counts")
+  S4Vectors::metadata(sce)$gatelabr_assay_coordinate_spaces <- list(precomputed = "linear", compcounts = "linear")
+  adopt_from <- function(source) GateLabR:::.gatelabr_adopt_host_compensation(
+    sce, dataset_id = "sce-test",
+    profile_json = host_compensation_profile(solver_version = "r-external-precomputed-v1"),
+    output_assay_id = "precomputed", expected_output_assay_revision = 0,
+    targets = list(list(sampleId = "sample-0", sourceAssayId = source, expectedAssayRevision = 0,
+                        activeLayer = "compensated")),
+    sample_column = "sample_id"
+  )
+  expect_error(adopt_from("compcounts"), "the source assay 'compcounts' is itself compensated")
+})
