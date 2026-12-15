@@ -19,8 +19,14 @@ portable workspace.}
 \item{as}{`"SingleCellExperiment"` (the default) or `"GatingSet"`. A `GatingSet` is built from
 the `SingleCellExperiment` by [gatelabGatingSet()], which needs the memberships. A GatingSet
 holds one set of values per sample: from a compensated workspace, the values each sample was
-gated on (GateLab's compensated values where it was gated on them), with its workspace
-restated with compensation off.}
+gated on, with its workspace restated with compensation off. A sample gated on a flow
+compensated layer holds its uncompensated values compensated by
+`flowWorkspace::compensate()` with the matrix GateLab used, before the transforms, so
+flowWorkspace records it as compensated, as for a FlowJo import. A CyTOF NNLS layer has no
+flowWorkspace form: the sample holds GateLab's compensated values, and the keyword
+`GATELAB_COMPENSATED_VALUES` on it records the profile (kind, method, profile and matrix
+hashes). The GatingSet host refuses to compensate a GatingSet in which any sample is
+compensated or carries that keyword.}
 }
 \value{
 A `SingleCellExperiment`, or a `GatingSet` when `as = "GatingSet"`.

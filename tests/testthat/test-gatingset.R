@@ -1879,3 +1879,20 @@ test_that("a GatingSet compensated in place from the app is written so that Gate
   expect_identical(colnames(gatelabPopulations(back)), colnames(gatelabPopulations(reference)))
   expect_identical(unname(gatelabPopulations(back)), unname(gatelabPopulations(reference)))
 })
+
+test_that("a GatingSet with any sample compensated refuses another matrix, not only when the first is", {
+  # A GatingSet read from a workspace compensates only the samples gated on the compensated layer.
+  # Asking the first sample alone let an Apply compensate the second's values twice.
+  gs <- flowWorkspace::GatingSet(gvhd())
+  samples <- flowWorkspace::sampleNames(gs)
+  spill <- matrix(c(1, 0.1, 0.05, 1), nrow = 2, byrow = TRUE, dimnames = list(c("FL1-H", "FL2-H"), c("FL1-H", "FL2-H")))
+  flowWorkspace::compensate(gs[samples[[2]]], spill)
+  expect_identical(GateLabR:::.gatelabr_gatingset_compensated_samples(gs), samples[[2]])
+  expect_null(tryCatch(flowWorkspace::gh_get_compensations(gs[[1]]), error = function(...) NULL))
+  before <- flowCore::exprs(flowWorkspace::gh_pop_get_data(gs[[2]]))
+  refused <- live_apply(gs, live_apply_request(samples))$responses
+  expect_false(isTRUE(refused[[1]]$ok))
+  expect_match(refused[[1]]$error, "compensated already")
+  expect_identical(flowCore::exprs(flowWorkspace::gh_pop_get_data(gs[[2]])), before)
+  expect_equal(unname(GateLabR:::.gatelabr_gatingset_compensation_matrix(gs)$matrix[[1]]), c(1, 0.1))
+})

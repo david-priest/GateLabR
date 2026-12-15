@@ -429,9 +429,35 @@ test_that("a compensated workspace read as a GatingSet holds the values each sam
     said <- testthat::capture_messages(
       gs <- suppressWarnings(gatelabReadWorkspace(workspace_io_fixture(case$file), as = "GatingSet"))
     )
-    expect_true(any(grepl("holds GateLab's compensated values of the samples gated on them", said)), label = label)
-    expect_true(any(grepl("come from the compensated layer the app gated on", said)), label = label)
+    expect_true(any(grepl("holds the compensated values of the samples gated on them", said)), label = label)
     expect_s4_class(gs, "GatingSet")
+    held <- GateLabR:::.gatelabr_gatingset_compensated_samples(gs)
+    marked <- GateLabR:::.gatelabr_gatingset_compensated_values(gs)
+    if (identical(case$name, "spillover")) {
+      # Flow: D1 and D2, gated on the compensated layer, compensated in place by flowWorkspace with
+      # GateLab's matrix, which it records; D3 not compensated.
+      expect_true(any(grepl("flowWorkspace compensates D1, D2 with the matrix GateLab compensated them with", said)))
+      # Every gate flowWorkspace evaluates on the values it compensated selects the events GateLab
+      # stored: none is replaced by its membership.
+      expect_false(any(grepl("since the gate written selected other events", said)))
+      expect_identical(held, c("D1", "D2"))
+      expect_length(marked, 0L)
+      spill <- flowWorkspace::gh_get_compensations(gs[["D2"]])@spillover
+      expect_equal(unname(spill[c("CD3", "CD4"), c("CD3", "CD4")]), rbind(c(1, 0.12), c(0.05, 1)))
+    } else {
+      # CyTOF NNLS: GateLab's values on C1, the sample gated on them, with the keyword saying so.
+      # (The CyTOF gates go to the hierarchy as memberships, as they do from the uncompensated
+      # cytof.gatelab: a separate question.)
+      expect_true(any(grepl("come from the compensated layer the app gated on", said)))
+      expect_length(held, 0L)
+      expect_identical(marked, "C1.fcs")
+      keyword <- jsonlite::fromJSON(flowWorkspace::keyword(flowWorkspace::gs_cyto_data(gs)[["C1.fcs"]])[["GATELAB_COMPENSATED_VALUES"]])
+      expect_identical(keyword$method, "nnls")
+      expect_match(keyword$profileHash, "^sha256:")
+    }
+    # The host refuses to compensate them again.
+    expect_match(GateLabR:::.gatelabr_gatingset_compensation_refusal(gs),
+                 if (identical(case$name, "spillover")) "compensated already" else "GateLab's compensated values for C1.fcs")
     # Compensation off in the GatingSet's workspace: it holds the gated values as its data.
     stored <- jsonlite::fromJSON(GateLabR:::.gatelabr_gatingset_record(gs)$workspace_json, simplifyVector = FALSE)
     expect_identical(as.integer(stored$version), 3L, label = label)
