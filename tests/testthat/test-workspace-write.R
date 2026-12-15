@@ -194,7 +194,7 @@ test_that("what cannot be written as GateLab would read it is refused by name", 
     assays = list(counts = matrix(1, nrow = 2, ncol = 3, dimnames = list(c("FSC-A", "SSC-A"), NULL)))
   )
   expect_error(gatelabWriteWorkspace(bare, tempfile(fileext = ".gatelab")), "carries no GateLab workspace")
-  expect_error(gatelabWriteWorkspace(list(), tempfile(fileext = ".gatelab")), "SingleCellExperiment or a GatingSet")
+  expect_error(gatelabWriteWorkspace(list(), tempfile(fileext = ".gatelab")), "must be a SingleCellExperiment")
 
   # A sample the app compensates.
   sce <- reference_flow_object()
@@ -222,24 +222,4 @@ test_that("what cannot be written as GateLab would read it is refused by name", 
   expect_identical(naming$pns, c(NA_character_, NA_character_))
   expect_identical(attr(naming, "labels"), c(`FL1-A` = "CD3"))
   expect_match(attr(naming, "note"), "The marker 'CD3' was written as the channel label")
-})
-
-test_that("a GatingSet from gatelabGatingSet() is written with the linear values the app is served", {
-  testthat::skip_if_not_installed("flowWorkspace")
-  sce <- reference_flow_object()
-  gs <- suppressWarnings(suppressMessages(gatelabGatingSet(sce, sample_column = "sample_id")))
-  file <- write_bundle(gs)
-  ws <- workspace_json_of(file)
-  expect_identical(vapply(ws$samples, `[[`, character(1), "fileName"), c("D1.fcs", "D2.fcs", "D3.fcs"))
-  expect_true(all(grepl(uuid_pattern, vapply(ws$samples, `[[`, character(1), "sampleId"))))
-  dir <- unpack_bundle(file)
-  counts <- SummarizedExperiment::assay(sce, "counts")
-  for (index in 1:3) {
-    label <- c("D1", "D2", "D3")[[index]]
-    content <- fcs_content(file.path(dir, "data", paste0(index - 1L, "_", label, ".fcs")))
-    keys <- GateLabR:::.gatelabr_fcs_channel_keys(content$pnn, content$pns)
-    expect_identical(keys$key, rownames(sce), label = label)
-    cells <- SummarizedExperiment::colData(sce)$sample_id == label
-    expect_equal(content$values, unname(t(counts[, cells])), tolerance = 1e-4, label = label)
-  }
 })

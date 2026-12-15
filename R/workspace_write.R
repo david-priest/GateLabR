@@ -16,27 +16,24 @@
 #' `.gatelab` file that the GateLab app opens with the same gates, hierarchies, tailored gates,
 #' groups and scales, without the app being opened from R.
 #'
-#' The object is a `SingleCellExperiment` saved from the app ("Save to SCE", or an autosave), a
-#' `SingleCellExperiment` from [gatelabReadWorkspace()], or a `GatingSet` saved from the app
-#' ("Save to GatingSet"). Each sample becomes one FCS file holding the values the app drew: the
-#' assay the workspace was drawn from (a display assay put back to linear as the app puts it back,
-#' `cofactor * sinh(value)`), as the 32-bit floats the app received, in the object's event order;
-#' on a `GatingSet`, each channel put back to linear through its inverse transform, compensated
-#' where the object is. `colData(sce)$gatelab_event_id` and other `colData` columns are not written
-#' as channels. `$PnN` and `$PnS` are written so that GateLab names each channel by the object's
-#' channel id; a marker that would rename a channel is left out of the file and kept as the
-#' channel's label in the workspace, and a channel that cannot be named so stops the write and is
-#' named.
+#' The object is a `SingleCellExperiment` saved from the app ("Save to SCE", or an autosave) or read
+#' with [gatelabReadWorkspace()]. Each sample becomes one FCS file holding the values the app drew:
+#' the assay the workspace was drawn from (a display assay put back to linear as the app puts it
+#' back, `cofactor * sinh(value)`), as the 32-bit floats the app received, in the object's event
+#' order. `colData(sce)$gatelab_event_id` and other `colData` columns are not written as channels.
+#' `$PnN` and `$PnS` are written so that GateLab names each channel by the object's channel id; a
+#' marker that would rename a channel is left out of the file and kept as the channel's label in the
+#' workspace, and a channel that cannot be named so stops the write and is named.
 #'
-#' The values the gates were drawn on are written as they are, with compensation off in the
-#' written workspace: an assay compensated in R, or a `GatingSet` compensated in place, opens
-#' compensated. A workspace in which the app itself compensates a sample (a matrix applied in the
-#' app's Compensation tab, kept as a compensated layer) is refused, with the samples named.
+#' The values the gates were drawn on are written as they are, with compensation off in the written
+#' workspace: an assay compensated in R opens compensated. A workspace in which the app itself
+#' compensates a sample (a matrix applied in the app's Compensation tab, kept as a compensated
+#' layer) is refused, with the samples named.
 #'
 #' The ZIP is written with the `zip` package when it is installed, else with [utils::zip()], which
 #' needs a `zip` program on the system.
 #'
-#' @param x A `SingleCellExperiment` or a `GatingSet` carrying a GateLab workspace.
+#' @param x A `SingleCellExperiment` carrying a GateLab workspace.
 #' @param file Path of the `.gatelab` file to write.
 #' @param overwrite Whether to replace an existing `file`.
 #' @return `file`, invisibly.
@@ -49,13 +46,10 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   if (file.exists(file) && !isTRUE(overwrite)) {
     stop("'", file, "' exists; pass overwrite = TRUE to replace it.", call. = FALSE)
   }
-  prepared <- if (methods::is(x, "GatingSet")) {
-    .gatelabr_prepare_gatingset_export(x)
-  } else if (methods::is(x, "SingleCellExperiment")) {
-    .gatelabr_prepare_sce_export(x)
-  } else {
-    stop("x must be a SingleCellExperiment or a GatingSet carrying a GateLab workspace.", call. = FALSE)
+  if (!methods::is(x, "SingleCellExperiment")) {
+    stop("x must be a SingleCellExperiment carrying a GateLab workspace.", call. = FALSE)
   }
+  prepared <- .gatelabr_prepare_sce_export(x)
   .gatelabr_refuse_app_compensation(prepared$parsed, prepared$labels)
 
   naming <- .gatelabr_fcs_naming(prepared$channels)
@@ -179,50 +173,6 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
     event_counts = lengths(partition$event_indices),
     assay = drawn$id
   )
-}
-
-.gatelabr_prepare_gatingset_export <- function(gs) {
-  .gatelabr_require_gatingset_support()
-  record <- .gatelabr_gatingset_record(gs)
-  if (is.null(record)) {
-    stop("The GatingSet carries no GateLab workspace. Open it with launchGatingApp() and press ",
-         "\"Save to GatingSet\", then write it.", call. = FALSE)
-  }
-  parsed <- tryCatch(
-    jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE),
-    error = function(cause) stop("The GatingSet's GateLab workspace is unreadable: ",
-                                 conditionMessage(cause), call. = FALSE)
-  )
-  problem <- .gatelabr_workspace_file_problem(parsed)
-  if (!is.null(problem)) stop("The GatingSet's GateLab workspace ", problem, call. = FALSE)
-  samples <- flowWorkspace::sampleNames(gs)
-  # Paired as the app pairs them (hostedSamples): by the id a GatingSet save gives a sample,
-  # `<dataset id>:<sample name>`, else by file name, which a GatingSet from gatelabGatingSet()
-  # carries from the SCE's sample labels.
-  saved_ids <- vapply(parsed$samples, function(sample) .gatelabr_json_string(sample$sampleId), character(1))
-  saved_names <- vapply(parsed$samples, function(sample) .gatelabr_json_string(sample$fileName), character(1))
-  paired <- length(saved_ids) == length(samples) &&
-    all(endsWith(saved_ids, paste0(":", samples)) | saved_names == samples)
-  if (!paired) {
-    stop("The GatingSet's GateLab workspace was saved for the samples ", paste(saved_names, collapse = ", "),
-         " and the GatingSet holds ", paste(samples, collapse = ", "), "; open it with ",
-         "launchGatingApp() and save, then write it.", call. = FALSE)
-  }
-  found <- .gatelabr_gatingset_channels(gs)
-  channels <- data.frame(id = found$pnn, pnn = found$pnn,
-                         pns = ifelse(nzchar(found$pns), found$pns, NA_character_),
-                         stringsAsFactors = FALSE)
-  counts <- .gatelabr_gatingset_event_counts(gs)
-  values <- function(index) {
-    path <- tempfile(fileext = ".f32")
-    on.exit(unlink(path), add = TRUE)
-    # The linear values the host serves the app: each channel through its inverse transform.
-    .gatelabr_write_gatingset_assay_payload(gs, samples[[index]], channels$pnn, path)
-    served <- readBin(path, "double", size = 4L, endian = "little", n = nrow(channels) * counts[[index]])
-    matrix(served, nrow = counts[[index]], ncol = nrow(channels))
-  }
-  list(parsed = parsed, labels = samples, channels = channels, values = values,
-       event_counts = unname(counts), assay = NULL)
 }
 
 # A workspace in which the app compensates a sample: a version 3 compensated layer, or

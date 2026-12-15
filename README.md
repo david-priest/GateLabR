@@ -111,7 +111,7 @@ flowWorkspace modifies a `GatingSet` in place. A matrix applied in the app goes 
 
 `gatelabReadWorkspace("experiment.gatelab")` reads a workspace saved by the GateLab app into a `SingleCellExperiment`, and `launchGatingApp()` opens it with its gates, hierarchies, tailored gates, groups and scales. A portable workspace carries its FCS files; a linked one needs the folder they are in (`fcs_dir =`), and each file is checked against the acquisition the workspace recorded. The channels are named as GateLab names them, and a workspace naming a channel the files lack is refused by name. Which events each population holds is computed by the embedded GateLab core when Node.js is installed; otherwise open the object and press "Save to SCE". A workspace with compensation turned on is not yet read.
 
-`gatelabWriteWorkspace(sce, "experiment.gatelab")` goes the other way: it writes the workspace an object carries, with each sample's events as an FCS file, as a portable `.gatelab` file that the GateLab app opens with the same gates and selects the same events, without the app being opened from R. A `GatingSet` saved from the app or built with `gatelabGatingSet()` is written the same way. A workspace in which the app compensates a sample is not yet written.
+`gatelabWriteWorkspace(sce, "experiment.gatelab")` goes the other way: it writes the workspace an object carries, with each sample's events as an FCS file, as a portable `.gatelab` file that the GateLab app opens with the same gates and selects the same events, without the app being opened from R. A workspace in which the app compensates a sample is not yet written.
 
 ## Features
 
@@ -149,7 +149,7 @@ On a `GatingSet` the workspace is stored in the `GATELAB_WORKSPACE` keyword of e
 ## File formats
 
 - **Input:** a `SingleCellExperiment` or a `GatingSet`; GateLab workspaces (`.gatelab`, into a `SingleCellExperiment` with `gatelabReadWorkspace()`); Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces (`.wsp`, `.flowjo`); BD FACSChorus experiments (`.cef`); GateLab gating templates and hierarchy CSV.
-- **Output:** populations in `colData` or as `GatingSet` nodes; FCS; Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces; BD FACSChorus experiments; a portable `.gatelab` copy; statistics and event memberships as CSV; a MIFlowCyt report; figures as SVG, PDF or PNG.
+- **Output:** populations in `colData` or as `GatingSet` nodes; FCS; Gating-ML 2.0 (Cytobank and standard); FlowJo workspaces; BD FACSChorus experiments; a portable `.gatelab` copy, from the app or with `gatelabWriteWorkspace()`; statistics and event memberships as CSV; a MIFlowCyt report; figures as SVG, PDF or PNG.
 
 ## Comparison with other tools
 
