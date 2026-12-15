@@ -33,6 +33,16 @@
 #'   which as memberships. flowWorkspace is required.
 #' @export
 gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column = NULL, allow_stale = FALSE) {
+  .gatelabr_build_gatingset(sce, assay, hierarchy, sample_column, allow_stale)
+}
+
+# `in_place` (gatelabReadWorkspace(as = "GatingSet")): a sample gated on a flow compensated layer
+# is given its uncompensated values and compensated by flowWorkspace::compensate() with the layer's
+# matrix, before the transforms, so flowWorkspace records it as compensated, as a FlowJo import
+# is. A layer flowWorkspace cannot compute (CyTOF NNLS) is taken as GateLab's values, and the
+# sample carries the keyword .gatelabr_gatingset_compensated_values_keyword saying what they are.
+.gatelabr_build_gatingset <- function(sce, assay = NULL, hierarchy = NULL, sample_column = NULL, allow_stale = FALSE,
+                                      in_place = FALSE) {
   .gatelabr_require_gatingset_support()
   if (!methods::is(sce, "SingleCellExperiment")) {
     stop("sce must be a SingleCellExperiment saved from the app.", call. = FALSE)
@@ -54,6 +64,8 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
   if (!assay %in% assay_names) stop("The SCE has no assay '", assay, "'.", call. = FALSE)
   values <- as.matrix(SummarizedExperiment::assay(sce, assay))
   storage.mode(values) <- "double"
+  in_place_layers <- list()
+  layers <- list()
   display_assay <- identical(.gatelabr_assay_coordinate_space(sce, assay), "display")
   if (display_assay) {
     cofactor <- .gatelabr_display_assay_cofactor(sce, assay, parsed)
@@ -76,6 +88,11 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
     sample_of <- character(ncol(sce))
     for (index in seq_along(labels)) sample_of[partition$event_indices[[index]]] <- labels[[index]]
     layers <- .gatelabr_strategy_compensated_layers(sce, parsed, assay, sample_of, rep(TRUE, ncol(sce)))
+    if (in_place) {
+      flow <- vapply(layers, function(layer) identical(layer$profile$scientific$kind, "flow-spillover"), logical(1))
+      in_place_layers <- layers[flow]
+      layers <- layers[!flow]
+    }
     for (layer in layers) {
       layered <- as.matrix(SummarizedExperiment::assay(sce, layer$assay)[, layer$events, drop = FALSE])
       storage.mode(layered) <- "double"
@@ -104,6 +121,25 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
     }
   }
   flowWorkspace::pData(gs) <- pd
+
+  # Compensation in place, before the transforms, one compensate() per matrix over the samples it
+  # compensates; and the keyword on the samples that hold values flowWorkspace cannot compute.
+  if (length(in_place_layers)) {
+    pnns <- vapply(descriptors, function(channel) if (is.null(channel$pnn)) channel$id else channel$pnn, character(1))
+    matrices <- lapply(in_place_layers, function(layer) .gatelabr_profile_spillover(layer$profile, ids, pnns))
+    keys <- vapply(in_place_layers, function(layer) layer$profile$profileHash, character(1))
+    for (key in unique(keys)) {
+      chosen <- vapply(in_place_layers[keys == key], `[[`, character(1), "sample")
+      flowWorkspace::compensate(gs[chosen], matrices[[match(key, keys)]])
+    }
+    compensated <- vapply(in_place_layers, `[[`, character(1), "sample")
+    message("flowWorkspace compensates ", paste(compensated, collapse = ", "), " with the matrix GateLab ",
+            "compensated ", if (length(compensated) == 1L) "it" else "them", " with, as the app gated ",
+            if (length(compensated) == 1L) "it" else "them", " (flowWorkspace::compensate(), before the transforms).")
+  }
+  if (in_place && length(layers)) {
+    for (layer in layers) .gatelabr_gatingset_mark_compensated_values(gs, layer$sample, layer$profile)
+  }
 
   # The transforms, in one call: a second transform() call replaces the first.
   specs <- gatelabTransforms(sce)
@@ -143,6 +179,50 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
   .gatelabr_gatingset_store_record(gs, carried)
   message(.gatelabr_gatingset_write_report(report, "the GatingSet"))
   invisible(gs)
+}
+
+# A flow profile's matrix as flowWorkspace::compensate() takes it: square, sources as rows and the
+# same channels as columns, each named by the object's channel id (a profile names channels by
+# their physical names, $PnN).
+.gatelabr_profile_spillover <- function(profile, ids, pnns) {
+  matrix <- profile$scientific$matrix
+  sources <- vapply(matrix$sourceChannels, .gatelabr_json_string, character(1))
+  receivers <- vapply(matrix$receiverChannels, .gatelabr_json_string, character(1))
+  rows <- do.call(rbind, lapply(matrix$matrix, function(row) as.double(unlist(row))))
+  order <- match(sources, receivers)
+  at <- match(sources, pnns)
+  if (length(sources) != length(receivers) || anyNA(order) || anyNA(at)) {
+    stop("The compensation matrix of '", profile$name, "' does not name the object's channels as one ",
+         "square set, so flowWorkspace cannot apply it.", call. = FALSE)
+  }
+  spill <- rows[, order, drop = FALSE]
+  dimnames(spill) <- list(ids[at], ids[at])
+  spill
+}
+
+# The samples holding compensated values flowWorkspace did not compute and cannot record (a CyTOF
+# NNLS layer): a keyword on each saying what the values are, which the GatingSet host reads to
+# refuse compensating them again.
+.gatelabr_gatingset_compensated_values_keyword <- "GATELAB_COMPENSATED_VALUES"
+
+.gatelabr_gatingset_mark_compensated_values <- function(gs, sample, profile) {
+  text <- as.character(jsonlite::toJSON(list(
+    note = paste0("GateLab's compensated values, computed by its engine; flowWorkspace does not record ",
+                  "them as compensated. Do not compensate them again."),
+    kind = profile$scientific$kind, method = profile$scientific$method,
+    profileId = profile$profileId, profileHash = profile$profileHash, matrixHash = profile$matrixHash
+  ), auto_unbox = TRUE, null = "null"))
+  frame <- flowWorkspace::gs_cyto_data(gs)[[sample]]
+  flowWorkspace::cf_keyword_insert(frame, .gatelabr_gatingset_compensated_values_keyword, text)
+  invisible(gs)
+}
+
+.gatelabr_gatingset_compensated_values <- function(gs) {
+  frames <- flowWorkspace::gs_cyto_data(gs)
+  marked <- vapply(flowWorkspace::sampleNames(gs), function(sample) {
+    .gatelabr_gatingset_compensated_values_keyword %in% names(flowWorkspace::keyword(frames[[sample]]))
+  }, logical(1))
+  names(marked)[marked]
 }
 
 # The transforms the gates of a tree state, one per channel; a channel whose gates disagree is
