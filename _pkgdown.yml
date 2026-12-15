@@ -44,9 +44,11 @@ reference:
   - title: Exchanging workspaces with GateLab
     desc: >
       A workspace saved by the GateLab app, read into an object that launchGatingApp()
+      opens with the same gates, and an object's workspace written as a file the app
       opens with the same gates.
     contents:
       - gatelabReadWorkspace
+      - gatelabWriteWorkspace
   - title: Drawing a gating strategy in R
     desc: >
       The gating path to chosen populations as the Strategy tab draws it, made in R
