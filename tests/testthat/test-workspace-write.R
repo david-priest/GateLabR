@@ -196,15 +196,24 @@ test_that("what cannot be written as GateLab would read it is refused by name", 
   expect_error(gatelabWriteWorkspace(bare, tempfile(fileext = ".gatelab")), "carries no GateLab workspace")
   expect_error(gatelabWriteWorkspace(list(), tempfile(fileext = ".gatelab")), "must be a SingleCellExperiment")
 
-  # A sample the app compensates.
+  # A sample the app compensated with metadata(sce)'s matrix, which the object no longer carries.
   sce <- reference_flow_object()
+  expect_null(GateLabR:::.gatelabr_sce_spillover_matrix(sce))
   record <- S4Vectors::metadata(sce)$gatelab_workspace
   parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
   parsed$samples[[2]]$compensationOn <- TRUE
   record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
   S4Vectors::metadata(sce)$gatelab_workspace <- record
   expect_error(gatelabWriteWorkspace(sce, tempfile(fileext = ".gatelab")),
-               "The app compensates 1 sample in this workspace \\('D2'\\)")
+               "The workspace compensates 'D2' with the spillover matrix the app was sent from metadata\\(sce\\), and the object no longer carries one")
+  # One whose channels are not the object's.
+  S4Vectors::metadata(sce)$spillover <- matrix(c(1, 0.1, 0, 1), 2, dimnames = list(c("FL1-A", "FL9-A"), c("FL1-A", "FL9-A")))
+  expect_error(gatelabWriteWorkspace(sce, tempfile(fileext = ".gatelab")),
+               "metadata\\(sce\\)\\$spillover cannot be saved with the workspace: each matrix channel must identify exactly one SCE row .*FL9-A does not")
+  # The same on mass cytometry data, where the app took no matrix from metadata(sce).
+  S4Vectors::metadata(sce)$instrument_type <- "cytof"
+  expect_error(gatelabWriteWorkspace(sce, tempfile(fileext = ".gatelab")),
+               "The workspace compensates 'D2' with no matrix saved with it, on cytof data")
 
   # Raw spectral detectors beside unmixed channels: GateLab leaves the detectors out of the file.
   expect_error(
@@ -222,4 +231,169 @@ test_that("what cannot be written as GateLab would read it is refused by name", 
   expect_identical(naming$pns, c(NA_character_, NA_character_))
   expect_identical(attr(naming, "labels"), c(`FL1-A` = "CD3"))
   expect_match(attr(naming, "note"), "The marker 'CD3' was written as the channel label")
+})
+
+# ---------------------------------------------------------------------------------------------
+# Compensated objects: written uncompensated, with compensation on, for GateLab to recompensate.
+# ---------------------------------------------------------------------------------------------
+
+# A compensated fixture read with GateLab's compensated values (gatelabReadWorkspace()).
+compensated_object <- function(case, bundle) {
+  testthat::with_mocked_bindings(
+    suppressMessages(read_compensated_case(case)),
+    .gatelabr_evaluator_bundle = function() bundle,
+    .package = "GateLabR"
+  )
+}
+
+test_that("a compensated object round-trips: GateLab recompensates the written files and selects the stored memberships", {
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  for (case in compensated_workspace_cases()) {
+    label <- case$name
+    sce <- compensated_object(case, bundle)
+    stored <- jsonlite::fromJSON(S4Vectors::metadata(sce)$gatelab_workspace$workspace_json, simplifyVector = FALSE)
+    active <- vapply(stored$samples, function(s) identical(s$assay$activeLayer, "compensated"), logical(1))
+    bound <- vapply(stored$samples, function(s) !is.null(s$assay$compensatedLayer), logical(1))
+    file <- tempfile(fileext = ".gatelab")
+    expect_no_warning(expect_message(gatelabWriteWorkspace(sce, file), "which GateLab recompensates on opening"),
+                      message = NULL)
+
+    # The files hold the uncompensated values.
+    dir <- unpack_bundle(file)
+    ws <- workspace_json_of(file)
+    counts <- SummarizedExperiment::assay(sce, "counts")
+    sample_ids <- unique(SummarizedExperiment::colData(sce)$sample_id)
+    for (index in seq_along(ws$samples)) {
+      content <- fcs_content(file.path(dir, ws$samples[[index]]$dataPath))
+      cells <- SummarizedExperiment::colData(sce)$sample_id == sample_ids[[index]]
+      expect_identical(content$values, unname(t(counts[, cells])), label = paste(label, index))
+    }
+    expect_false(any(startsWith(utils::unzip(file, list = TRUE)$Name, "assays/")), label = label)
+
+    # Compensation on, as GateLab reads it.
+    if (identical(S4Vectors::metadata(sce)$instrument_type, "flow")) {
+      expect_identical(as.integer(ws$version), 4L, label = label)
+      expect_true("external-spillover" %in% unlist(ws$requiredFeatures), label = label)
+      expect_null(ws$compensation)
+      expect_identical(vapply(ws$samples, function(s) isTRUE(s$compensationOn), logical(1)), active, label = label)
+      expect_identical(vapply(ws$samples, function(s) !is.null(s$externalSpillover), logical(1)), bound, label = label)
+      for (s in ws$samples) expect_null(s$assay)
+    } else {
+      expect_identical(as.integer(ws$version), 3L, label = label)
+      for (index in which(bound)) {
+        binding <- ws$samples[[index]]$assay$compensatedLayer
+        records <- unlist(lapply(ws$compensation$lineages, `[[`, "records"), recursive = FALSE)
+        profile <- Filter(function(r) identical(r$profileId, binding$profileId), records)[[1]]
+        expect_identical(profile$scientific$solverVersion, "coordinate-descent-qr-v1", label = label)
+        expect_identical(profile$profileHash, binding$profileHash, label = label)
+        expect_identical(ws$samples[[index]]$assay$activeLayer, if (active[[index]]) "compensated" else "original")
+      }
+    }
+
+    # GateLab's engine, opening the written file: the same compensated values and memberships.
+    back <- testthat::with_mocked_bindings(
+      suppressMessages(gatelabReadWorkspace(file)),
+      .gatelabr_evaluator_bundle = function() bundle,
+      .package = "GateLabR"
+    )
+    expect_identical(unname(SummarizedExperiment::assay(back, "gatelab_compensated")),
+                     unname(SummarizedExperiment::assay(sce, "gatelab_compensated")), label = label)
+    expect_identical(gatelabPopulations(back), gatelabPopulations(sce), label = label)
+    # Every population of every hierarchy, as stored.
+    record <- function(object) S4Vectors::metadata(object)$gatelab_workspace$memberships
+    expect_identical(record(back)$populations, record(sce)$populations, label = label)
+    expect_identical(record(back)$masks, record(sce)$masks, label = label)
+  }
+})
+
+test_that("a version 2 flow object the app compensated with metadata(sce)'s matrix is written with the matrix saved, as version 4", {
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  # The object as the app saved it while GateLabR sent a flow object's metadata(sce)$spillover as
+  # every hosted sample's own matrix (development builds of 15-16 October 2026): version 2, D2 and
+  # D3 compensated with it, no matrix in the workspace. The matrix is the one the app's own version
+  # 4 file, compensated-matrix-linked.gatelab, saves for D2 and D3 over the same events, stored
+  # with its receivers in another order than its sources.
+  sce <- reference_flow_object()
+  expect_identical(GateLabR:::.gatelabr_sce_instrument(sce), "flow")
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  expect_identical(as.integer(parsed$version), 2L)
+  for (index in 2:3) parsed$samples[[index]]$compensationOn <- TRUE
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
+  S4Vectors::metadata(sce)$gatelab_workspace <- record
+  channels <- c("FL1-A", "FL2-A", "FL3-A", "FL4-A")
+  spill <- matrix(c(1, 0.12, 0.02, 0,
+                    0.05, 1, 0.15, 0.01,
+                    0, 0.08, 1, 0.2,
+                    0, 0, 0.1, 1), 4, byrow = TRUE, dimnames = list(channels, channels))
+  S4Vectors::metadata(sce)$spillover <- spill[, c(4, 1, 3, 2)]
+
+  file <- tempfile(fileext = ".gatelab")
+  expect_no_warning(expect_message(gatelabWriteWorkspace(sce, file), "Compensation is on for 'D2', 'D3'"), message = NULL)
+  ws <- workspace_json_of(file)
+  expect_identical(as.integer(ws$version), 4L)
+  expect_true("external-spillover" %in% unlist(ws$requiredFeatures))
+  expect_identical(vapply(ws$samples, function(s) isTRUE(s$compensationOn), logical(1)), c(FALSE, TRUE, TRUE))
+  for (sample in ws$samples) {
+    expect_identical(sample$externalSpillover$label, "metadata(sce)$spillover")
+    expect_identical(unlist(sample$externalSpillover$channels), channels)
+    expect_identical(do.call(rbind, lapply(sample$externalSpillover$matrix, unlist)), unname(spill))
+  }
+
+  # GateLab opening the file: the compensated values and memberships of the app's own file.
+  back <- testthat::with_mocked_bindings(
+    suppressMessages(gatelabReadWorkspace(file)),
+    .gatelabr_evaluator_bundle = function() bundle,
+    .package = "GateLabR"
+  )
+  reference <- compensated_object(compensated_workspace_cases()[[2]], bundle)
+  expect_identical(unname(SummarizedExperiment::assay(back, "gatelab_compensated")),
+                   unname(SummarizedExperiment::assay(reference, "gatelab_compensated")))
+  expect_identical(gatelabPopulations(back), gatelabPopulations(reference))
+  # Every population of every hierarchy.
+  record <- function(object) S4Vectors::metadata(object)$gatelab_workspace$memberships
+  expect_identical(record(back)$populations, record(reference)$populations)
+  expect_identical(record(back)$masks, record(reference)$masks)
+})
+
+test_that("compensated values GateLab's engine did not compute are written with a warning", {
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  case <- compensated_workspace_cases()[[1]]
+  sce <- compensated_object(case, bundle)
+  md <- S4Vectors::metadata(sce)
+  application <- md$gatelabr_compensation$applications[[1]]
+
+  # An assay computed outside GateLab and adopted in the app: the adoption names R as its software.
+  profile <- jsonlite::fromJSON(application$profile_json, simplifyVector = FALSE)
+  profile$provenance$estimationSoftware$name <- "R"
+  outside <- sce
+  md_outside <- md
+  md_outside$gatelabr_compensation$applications[[1]]$profile_json <-
+    as.character(jsonlite::toJSON(profile, auto_unbox = TRUE, null = "null", digits = NA))
+  S4Vectors::metadata(outside) <- md_outside
+  file <- tempfile(fileext = ".gatelab")
+  expect_warning(
+    suppressMessages(gatelabWriteWorkspace(outside, file)),
+    "values of 'D1' \\(the assay `gatelab_compensated`, computed outside GateLab\\), 'D2' .* not computed by GateLab's engine.*may fall on the other side"
+  )
+  expect_identical(as.integer(workspace_json_of(file)$version), 4L)
+
+  # Values R's solver computed (Apply in the R host).
+  computed <- sce
+  md_computed <- md
+  md_computed$gatelabr_compensation$applications[[1]]$execution <- "computed"
+  S4Vectors::metadata(computed) <- md_computed
+  expect_warning(suppressMessages(gatelabWriteWorkspace(computed, tempfile(fileext = ".gatelab"))),
+                 "'D1' \\(computed in R, solver r-external-precomputed-v1\\)")
+
+  # A compensated assay computed from another assay than the one the files are written from.
+  other <- sce
+  md_other <- md
+  md_other$gatelabr_compensation$applications[[1]]$source_assay_id <- "uncompensated"
+  S4Vectors::metadata(other) <- md_other
+  expect_error(suppressMessages(gatelabWriteWorkspace(other, tempfile(fileext = ".gatelab"))),
+               "'D1' is compensated from the assay `uncompensated`, and the files would be written from `counts`")
 })

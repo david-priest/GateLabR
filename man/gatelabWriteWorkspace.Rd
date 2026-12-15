@@ -31,10 +31,22 @@ order. `colData(sce)$gatelab_event_id` and other `colData` columns are not writt
 marker that would rename a channel is left out of the file and kept as the channel's label in the
 workspace, and a channel that cannot be named so stops the write and is named.
 
-The values the gates were drawn on are written as they are, with compensation off in the written
-workspace: an assay compensated in R opens compensated. A workspace in which the app itself
-compensates a sample (a matrix applied in the app's Compensation tab, kept as a compensated
-layer) is refused, with the samples named.
+A sample bound to a compensated assay (an assay compensated in the app's Compensation tab, or
+one adopted there, such as the `gatelab_compensated` assay [gatelabReadWorkspace()] makes) is
+written as GateLab recompensates it when it opens the file: the FCS file holds the
+uncompensated values the compensation was computed from, and the workspace turns compensation
+on, on the layer the sample was saved on. For flow cytometry the matrix is saved with the
+workspace (compensation on, version 4); for mass cytometry the sample is bound to the NNLS
+profile, restated with GateLab's solver identity, and GateLab computes the layer on opening
+(the compensated values are not carried). When the compensated values did not come from
+GateLab's engine (R's solvers, or an assay computed outside GateLab), the file is written so
+too, with a warning: GateLab's solve can put an event on a gate edge on the other side of it.
+A flow sample the app compensated with the matrix stored in `metadata(sce)` (which development
+builds of GateLabR sent the app on 15-16 October 2026, before 1.6.4) is written with that
+matrix saved with the workspace (compensation on, version 4); an object that no longer carries
+the matrix, or mass cytometry data, is refused, with the samples named. An object whose gates were drawn on a
+compensated assay with no uncompensated assay bound to it is written as drawn, with
+compensation off.
 
 The ZIP is written with the `zip` package when it is installed, else with [utils::zip()], which
 needs a `zip` program on the system.

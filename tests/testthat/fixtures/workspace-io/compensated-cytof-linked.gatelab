@@ -1,0 +1,348 @@
+{
+  "format": "gatelab-workspace",
+  "workspaceId": "workspace-synthetic-cytof-compensated",
+  "savedAt": "2026-11-24T00:00:00.000Z",
+  "app": "GateLab (synthetic fixture)",
+  "activeSample": 0,
+  "gating": {
+    "gates": {
+      "gate-010": {
+        "gate_id": "gate-010",
+        "name": "DNA",
+        "color": "#1f77b4",
+        "label_offset": null,
+        "gate_type": "rectangle",
+        "x_channel": "DNA1 (Ir191Di)",
+        "y_channel": "DNA1 (Ir193Di)",
+        "bounds": "closed",
+        "vertices": [
+          [
+            4.382182848065498,
+            5.0752128754452075
+          ],
+          [
+            6.684613290164265,
+            5.0752128754452075
+          ],
+          [
+            6.684613290164265,
+            7.377759298852644
+          ],
+          [
+            4.382182848065498,
+            7.377759298852644
+          ]
+        ]
+      },
+      "gate-013": {
+        "gate_id": "gate-013",
+        "name": "Nd142_low",
+        "color": "#1f77b4",
+        "label_offset": null,
+        "gate_type": "rectangle",
+        "x_channel": "CD4",
+        "y_channel": "Nd142Di",
+        "bounds": "closed",
+        "vertices": [
+          [
+            2.0947125472611012,
+            -0.881373587019543
+          ],
+          [
+            5.991470797049389,
+            -0.881373587019543
+          ],
+          [
+            5.991470797049389,
+            1.8184464592320668
+          ],
+          [
+            2.0947125472611012,
+            1.8184464592320668
+          ]
+        ]
+      }
+    },
+    "gate_order": [
+      "gate-010",
+      "gate-013"
+    ],
+    "populations": {
+      "pop-011": {
+        "population_id": "pop-011",
+        "name": "All Events",
+        "gate_refs": [],
+        "gate_logic": "and",
+        "parent_id": null,
+        "children": [
+          "pop-012",
+          "pop-014"
+        ],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-012": {
+        "population_id": "pop-012",
+        "name": "Intact",
+        "gate_refs": [
+          {
+            "gate_id": "gate-010",
+            "include": true
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-011",
+        "children": [],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-014": {
+        "population_id": "pop-014",
+        "name": "Nd142_low",
+        "gate_refs": [
+          {
+            "gate_id": "gate-013",
+            "include": true
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-011",
+        "children": [],
+        "event_count": null,
+        "percent_of_parent": null
+      }
+    },
+    "root_population_id": "pop-011",
+    "active_population_id": "pop-011",
+    "selected_gate_id": null
+  },
+  "scales": {
+    "globalScales": {}
+  },
+  "display": {
+    "xChannel": "DNA1 (Ir191Di)",
+    "yChannel": "DNA1 (Ir193Di)",
+    "mode": "pseudocolor",
+    "maxEvents": 50000,
+    "contourThreshold": 5
+  },
+  "version": 3,
+  "samples": [
+    {
+      "sampleId": "1b7e3d2f-0000-4000-8000-000000000001",
+      "fileName": "C1.fcs",
+      "dataPath": "data/0_C1.fcs",
+      "logicleW": {},
+      "scatterCofactor": {},
+      "scatterLinear": [],
+      "fluorArcsinh": [],
+      "fluorBiex": {},
+      "cytofCofactor": 5,
+      "instrumentMode": "auto",
+      "labels": {},
+      "metadata": {
+        "sample_id": "C1.fcs"
+      },
+      "identity": {
+        "$TOT": "240"
+      },
+      "assay": {
+        "schema": "gatelab.sample-assay-binding.v1",
+        "activeLayer": "compensated",
+        "compensatedLayer": {
+          "profileId": "profile-nnls-1",
+          "profileHash": "sha256:3cf716dda52c3ee4c7f6fe364ecc54e9ca0fae6d9135d50ac81c3122ff9fcb0b",
+          "matrixHash": "sha256:5b82fbbf24b2fb6d9c529ebc938d76fcff20d714ffb31d4a31e0ef2d2067709e",
+          "kind": "cytof-spillover",
+          "method": "nnls",
+          "includedPnns": [
+            "In113Di",
+            "Nd142Di",
+            "Pr141Di"
+          ],
+          "channelBindings": [
+            {
+              "pnn": "In113Di",
+              "fcsColumnIndex": 2,
+              "matrixSourceIndex": 0,
+              "matrixReceiverIndex": 0,
+              "included": true
+            },
+            {
+              "pnn": "Nd142Di",
+              "fcsColumnIndex": 4,
+              "matrixSourceIndex": 1,
+              "matrixReceiverIndex": 1,
+              "included": true
+            },
+            {
+              "pnn": "Pr141Di",
+              "fcsColumnIndex": 3,
+              "matrixSourceIndex": 2,
+              "matrixReceiverIndex": 2,
+              "included": true
+            }
+          ],
+          "transformBinding": {
+            "kind": "cytof-asinh",
+            "cofactor": 5
+          }
+        }
+      }
+    },
+    {
+      "sampleId": "1b7e3d2f-0000-4000-8000-000000000002",
+      "fileName": "C2.fcs",
+      "dataPath": "data/1_C2.fcs",
+      "logicleW": {},
+      "scatterCofactor": {},
+      "scatterLinear": [],
+      "fluorArcsinh": [],
+      "fluorBiex": {},
+      "cytofCofactor": 10,
+      "instrumentMode": "auto",
+      "labels": {},
+      "metadata": {
+        "sample_id": "C2.fcs"
+      },
+      "identity": {
+        "$TOT": "240"
+      },
+      "assay": {
+        "schema": "gatelab.sample-assay-binding.v1",
+        "activeLayer": "original",
+        "compensatedLayer": {
+          "profileId": "profile-nnls-1",
+          "profileHash": "sha256:3cf716dda52c3ee4c7f6fe364ecc54e9ca0fae6d9135d50ac81c3122ff9fcb0b",
+          "matrixHash": "sha256:5b82fbbf24b2fb6d9c529ebc938d76fcff20d714ffb31d4a31e0ef2d2067709e",
+          "kind": "cytof-spillover",
+          "method": "nnls",
+          "includedPnns": [
+            "In113Di",
+            "Nd142Di",
+            "Pr141Di"
+          ],
+          "channelBindings": [
+            {
+              "pnn": "In113Di",
+              "fcsColumnIndex": 2,
+              "matrixSourceIndex": 0,
+              "matrixReceiverIndex": 0,
+              "included": true
+            },
+            {
+              "pnn": "Nd142Di",
+              "fcsColumnIndex": 4,
+              "matrixSourceIndex": 1,
+              "matrixReceiverIndex": 1,
+              "included": true
+            },
+            {
+              "pnn": "Pr141Di",
+              "fcsColumnIndex": 3,
+              "matrixSourceIndex": 2,
+              "matrixReceiverIndex": 2,
+              "included": true
+            }
+          ],
+          "transformBinding": {
+            "kind": "cytof-asinh",
+            "cofactor": 10
+          }
+        }
+      }
+    }
+  ],
+  "compensation": {
+    "schema": "gatelab.workspace-compensation.v1",
+    "lineages": [
+      {
+        "baselineProfileId": "profile-nnls-1",
+        "records": [
+          {
+            "schema": "gatelab.compensation-profile-record.v1",
+            "recordType": "baseline",
+            "profileId": "profile-nnls-1",
+            "name": "N1 NNLS",
+            "createdAt": "2026-11-24T00:00:00.000Z",
+            "note": null,
+            "scientific": {
+              "schema": "gatelab.compensation-profile.v1",
+              "kind": "cytof-spillover",
+              "method": "nnls",
+              "solverVersion": "coordinate-descent-qr-v1",
+              "solverSettings": [
+                {
+                  "key": "adaptationVersion",
+                  "value": "identity-backed-v1"
+                },
+                {
+                  "key": "kktTolerance",
+                  "value": 1e-9
+                },
+                {
+                  "key": "maxIterations",
+                  "value": 1000
+                },
+                {
+                  "key": "tolerance",
+                  "value": 1e-10
+                }
+              ],
+              "matrix": {
+                "schema": "gatelab.compensation-matrix.v1",
+                "orientation": "source-rows-receiver-columns",
+                "sourceChannels": [
+                  "In113Di",
+                  "Nd142Di",
+                  "Pr141Di"
+                ],
+                "receiverChannels": [
+                  "In113Di",
+                  "Nd142Di",
+                  "Pr141Di"
+                ],
+                "matrix": [
+                  [
+                    1,
+                    0,
+                    0.02
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0.3,
+                    1
+                  ]
+                ]
+              },
+              "includedChannels": [
+                "In113Di",
+                "Nd142Di",
+                "Pr141Di"
+              ]
+            },
+            "matrixHash": "sha256:5b82fbbf24b2fb6d9c529ebc938d76fcff20d714ffb31d4a31e0ef2d2067709e",
+            "profileHash": "sha256:3cf716dda52c3ee4c7f6fe364ecc54e9ca0fae6d9135d50ac81c3122ff9fcb0b",
+            "origin": {
+              "type": "uploaded",
+              "fileName": "n1.csv",
+              "format": "csv",
+              "sourceColumnHeader": "channel"
+            },
+            "provenance": null,
+            "baselineProfileId": "profile-nnls-1",
+            "baselineMatrixHash": "sha256:5b82fbbf24b2fb6d9c529ebc938d76fcff20d714ffb31d4a31e0ef2d2067709e",
+            "baselineProfileHash": "sha256:3cf716dda52c3ee4c7f6fe364ecc54e9ca0fae6d9135d50ac81c3122ff9fcb0b",
+            "parentProfileId": null,
+            "revisionReason": null
+          }
+        ]
+      }
+    ]
+  }
+}

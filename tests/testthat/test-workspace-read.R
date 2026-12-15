@@ -176,11 +176,122 @@ test_that("a workspace naming a channel the files lack is refused by name", {
   expect_match(message, "CD7 (the channel labels of 'D1.fcs')", fixed = TRUE)
 })
 
-test_that("a compensated workspace is refused, naming the samples", {
+test_that("a compensated workspace is refused, naming the samples, when GateLab cannot compensate it", {
+  # No evaluator (no core that can, or no Node.js): GateLabR does not compute the values itself.
+  testthat::local_mocked_bindings(
+    .gatelabr_evaluator_bundle = function() tempfile(fileext = ".js"),
+    .package = "GateLabR"
+  )
+  expect_error(
+    gatelabReadWorkspace(workspace_io_fixture("compensated-spillover.gatelab")),
+    paste0("compensates 2 samples \\('D1.fcs', 'D2.fcs'\\).*never with a solver of its own.*",
+           "cannot evaluate a workspace outside the app.*Install Node.js")
+  )
+  expect_error(
+    gatelabReadWorkspace(workspace_io_fixture("compensated-cytof-linked.gatelab"),
+                         fcs_dir = linked_fcs_dir("cytof.gatelab")),
+    "compensates 2 samples \\('C1.fcs', 'C2.fcs'\\)"
+  )
+})
+
+test_that("a core that evaluates but hands over no compensated values is refused, naming the samples", {
+  testthat::skip_if_not(nzchar(Sys.which("node")), "node is needed to run an evaluator")
+  # The flow oracle has the compensated workspace's samples, panel and event counts, and nothing
+  # compensated: a core that predates the compensatedColumns option answers so.
+  bundle <- fake_evaluator_bundle("portable")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  expect_error(
+    gatelabReadWorkspace(workspace_io_fixture("compensated-spillover.gatelab")),
+    "compensates 2 samples \\('D1.fcs', 'D2.fcs'\\).*did not hand over the compensated values"
+  )
+})
+
+test_that("a workspace GateLab cannot compensate is refused with GateLab's reason", {
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  # D2 saved compensated, and its file carries no matrix to compensate it with.
   expect_error(
     gatelabReadWorkspace(workspace_io_fixture("compensated.gatelab")),
-    "compensates 1 sample \\('D2.fcs'\\).*does not yet read a compensated workspace"
+    "compensates 1 sample \\('D2.fcs'\\).*refused to evaluate it.*compensation could not be turned on"
   )
+})
+
+test_that("a compensated workspace keeps GateLab's compensated values beside the file's", {
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  oracle <- workspace_io_compensated_oracle()$workspaces
+  for (case in compensated_workspace_cases()) {
+    expected <- oracle[[case$name]]
+    sce <- suppressMessages(read_compensated_case(case))
+    label <- case$name
+    expect_identical(SummarizedExperiment::assayNames(sce), c("counts", "gatelab_compensated"), label = label)
+    counts <- SummarizedExperiment::assay(sce, "counts", withDimnames = FALSE)
+    compensated <- SummarizedExperiment::assay(sce, "gatelab_compensated", withDimnames = FALSE)
+    sample_of_event <- match(SummarizedExperiment::colData(sce)$sample_id, unique(SummarizedExperiment::colData(sce)$sample_id))
+    active <- character(0)
+    handed <- character(0)
+    for (index in seq_along(expected$evaluation$samples)) {
+      described <- expected$evaluation$samples[[index]]
+      events <- which(sample_of_event == index)
+      file <- described$compensatedColumns
+      if (is.null(file)) {
+        # Not compensated: the file's values in both assays.
+        expect_identical(compensated[, events], counts[, events], label = paste(label, index))
+        next
+      }
+      handed <- c(handed, paste0("sample-", index - 1L))
+      if (isTRUE(file$active)) active <- c(active, paste0("sample-", index - 1L))
+      rows <- match(vapply(file$columns, `[[`, character(1), "key"), rownames(sce))
+      values <- expected$values[[file$path]]
+      for (k in seq_along(rows)) {
+        expect_identical(compensated[rows[[k]], events], as.numeric(unlist(values[[k]])),
+                         label = paste(label, index, file$columns[[k]]$key))
+      }
+      # Only the channels the matrix compensates differ from the file's values.
+      expect_identical(compensated[-rows, events], counts[-rows, events], label = paste(label, index))
+      expect_false(identical(compensated[rows, events], counts[rows, events]), label = paste(label, index))
+    }
+
+    # The assay is adopted as an existing compensated assay, with the profile GateLab restated.
+    md <- S4Vectors::metadata(sce)
+    expect_identical(md$gatelabr_assay_roles$gatelab_compensated, "compensated", label = label)
+    applications <- md$gatelabr_compensation$applications
+    expect_length(applications, 1L)
+    application <- applications[[1]]
+    expect_identical(application$execution, "adopted-existing-assay", label = label)
+    expect_identical(application$source_assay_id, "counts")
+    expect_identical(application$output_assay_id, "gatelab_compensated")
+    expect_identical(sort(application$target_sample_ids), sort(handed), label = label)
+    expect_identical(sort(application$active_sample_ids), sort(active), label = label)
+    profile <- jsonlite::fromJSON(application$profile_json, simplifyVector = FALSE)
+    expect_identical(profile$scientific$solverVersion, "r-external-precomputed-v1", label = label)
+
+    # The stored workspace is version 3, each compensated sample bound to that profile, and opens in
+    # the embedded core against the object's samples.
+    stored <- jsonlite::fromJSON(md$gatelab_workspace$workspace_json, simplifyVector = FALSE)
+    expect_identical(as.integer(stored$version), 3L, label = label)
+    bound <- vapply(stored$samples, function(s) !is.null(s$assay$compensatedLayer), logical(1))
+    expect_identical(which(bound) - 1L, sort(match(handed, paste0("sample-", seq_along(bound) - 1L))) - 1L, label = label)
+    for (s in stored$samples[bound]) expect_identical(s$assay$compensatedLayer$profileId, profile$profileId)
+    restored <- restore_in_embedded_core(sce)
+    expect_null(restored$error, label = label)
+    # GateLabR's readers of the saved layers find them on the assay the workspace names.
+    expect_identical(stored$hostedAssayId, "counts", label = label)
+    layers <- GateLabR:::.gatelabr_strategy_compensated_layers(
+      sce, stored, "counts", SummarizedExperiment::colData(sce)$sample_id, rep(TRUE, ncol(sce)))
+    expect_identical(sort(unlist(lapply(layers, `[[`, "events"))),
+                     which(sample_of_event %in% (match(active, paste0("sample-", seq_along(expected$evaluation$samples) - 1L)))),
+                     label = label)
+
+    # The memberships are GateLab's, on those values.
+    populations <- gatelabPopulations(sce)
+    own <- oracle_own_tree_memberships(expected)
+    for (name in names(own)) {
+      expect_identical(unname(populations[, name]), own[[name]], label = paste(label, name))
+    }
+  }
 })
 
 test_that("without an evaluator the object carries the workspace and says to press Save to SCE", {
@@ -300,4 +411,89 @@ test_that("a stored workspace's sample ids are restated under the name the objec
   ))
   expect_identical(GateLabR:::.gatelabr_restate_hosted_sample_ids(json, "sce-a", "sce-a"), json)
   expect_identical(GateLabR:::.gatelabr_restate_hosted_sample_ids(json, NULL, "sce-b"), json)
+})
+
+test_that("the strategy plot and gatelabGatingSet() take the compensated values of samples gated on them", {
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  sce <- suppressMessages(gatelabReadWorkspace(workspace_io_fixture("compensated-spillover.gatelab")))
+  # The workspace names the assay the app draws, `counts`, on which D1 and D2 carry a compensated
+  # layer (`gatelab_compensated`); D3 is drawn on `counts` itself.
+  stored <- jsonlite::fromJSON(S4Vectors::metadata(sce)$gatelab_workspace$workspace_json, simplifyVector = FALSE)
+  expect_identical(stored$hostedAssayId, "counts")
+  expect_identical(vapply(stored$samples, function(s) s$assay$activeLayer, character(1)),
+                   c("compensated", "compensated", "original"))
+  sample_id <- SummarizedExperiment::colData(sce)$sample_id
+  populations <- gatelabPopulations(sce)
+  # D1's CD3_positive holds 33 events on the compensated values and 67 on the uncompensated ones
+  # (compensated-oracle.json and oracle.json).
+  expect_identical(sum(populations[sample_id == "D1", "CD3_positive"]), 33L)
+
+  # The strategy plot draws each event from the layer its sample was gated on. A named
+  # population's count on the plot comes from the stored memberships, so the check is on the
+  # coordinates the plot draws and on the gate evaluated on them. The display transforms are given
+  # as a save from the app records them, which an import has not had: the CD3 gate's own snapshot
+  # for CD3 and CD4, and scatter linear.
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  snapshot <- Filter(function(g) identical(g$name, "CD3_positive"), parsed$gating$gates)[[1]]$transforms
+  parsed$hostedChannelTransforms <- c(snapshot, list(`FSC-A` = list(kind = "identity"), `SSC-A` = list(kind = "identity")))
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
+  S4Vectors::metadata(sce)$gatelab_workspace <- record
+  gating <- GateLabR:::.gatelabr_strategy_gating(sce)
+  expect_identical(gating$assay, "counts")
+  gate <- Filter(function(g) identical(g$name, "CD3_positive"), gating$gates)[[1]]
+  ids <- vapply(GateLabR:::.gatelabr_channel_descriptors(sce), `[[`, character(1), "id")
+  in_cells <- populations[, "Cells"] > 0
+  drawn <- GateLabR:::.gatelabr_strategy_coordinates(sce, gating, "counts", sample_id)
+  # Each sample's own outline of the gate, as the plot resolves it: D3 follows the treated group's
+  # narrower copy.
+  population <- Filter(function(p) identical(p$name, "CD3_positive"), gating$populations)[[1]]
+  gate_hit <- function(coordinates) {
+    variants <- GateLabR:::.gatelabr_strategy_sample_gates(sce, gating, coordinates, sample_id, rep(TRUE, ncol(sce)))(
+      list(gate = gate, population = population$id, include = TRUE))
+    Reduce(`|`, lapply(variants, function(v) GateLabR:::.gatelabr_strategy_gate_membership(v$gate, coordinates) & v$events))
+  }
+  hit <- gate_hit(drawn)
+  for (sample in c("D1", "D2", "D3")) {
+    own <- sample_id == sample
+    layer <- if (sample == "D3") "counts" else "gatelab_compensated"
+    for (channel in c(gate$x_channel, gate$y_channel))
+      expect_equal(drawn$stored(channel)[own], unname(SummarizedExperiment::assay(sce, layer)[match(channel, ids), own]),
+                   label = paste(sample, channel))
+    expect_identical(sum(hit & in_cells & own), sum(populations[own, "CD3_positive"]), label = sample)
+  }
+  # The same gate on the uncompensated values holds 67 of D1's events: the layer is what moves it.
+  flat <- GateLabR:::.gatelabr_strategy_coordinates(sce, gating, "counts", sample_id, use_saved_layers = FALSE)
+  expect_identical(sum(gate_hit(flat) & in_cells & sample_id == "D1"), 67L)
+  # gatelabStrategyPlot() takes the saved layers on the assay the workspace names, `counts`, and
+  # says so when another assay is drawn in its place.
+  expect_no_warning(gatelabStrategyPlot(sce, "CD3_positive", samples = c("D1", "D3"), max_events = 0))
+  expect_warning(gatelabStrategyPlot(sce, "CD3_positive", samples = c("D1", "D3"), assay = "gatelab_compensated", max_events = 0),
+                 "saved compensated layers of D1 on 'counts' are not used")
+
+  # Without the drawn assay named, as an import was before the fix, gatelabGatingSet() took D1's
+  # uncompensated values (below).
+  unnamed <- sce
+  bare <- parsed
+  bare$hostedAssayId <- NULL
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(bare)
+  S4Vectors::metadata(unnamed)$gatelab_workspace <- record
+
+  # gatelabGatingSet(): each sample's events from the layer it was gated on.
+  testthat::skip_if_not_installed("flowWorkspace")
+  gs <- suppressWarnings(suppressMessages(gatelabGatingSet(sce, sample_column = "sample_id")))
+  rows <- c("CD3", "CD4", "CD8 (FL3-A)", "CD8 (FL4-A)")
+  for (sample in c("D1", "D2", "D3")) {
+    frame <- flowWorkspace::gh_pop_get_data(gs[[sample]], "root", inverse.transform = TRUE)
+    held <- t(flowCore::exprs(frame)[, match(rows, rownames(sce)), drop = FALSE])
+    gated <- SummarizedExperiment::assay(sce, if (sample == "D3") "counts" else "gatelab_compensated")
+    expect_equal(unname(held), unname(gated[rows, sample_id == sample]), tolerance = 1e-5, label = sample)
+  }
+  # Without the drawn assay named, D1's frame held its uncompensated values.
+  gs <- suppressWarnings(suppressMessages(gatelabGatingSet(unnamed, sample_column = "sample_id")))
+  frame <- flowWorkspace::gh_pop_get_data(gs[["D1"]], "root", inverse.transform = TRUE)
+  held <- t(flowCore::exprs(frame)[, match(rows, rownames(sce)), drop = FALSE])
+  expect_equal(unname(held), unname(SummarizedExperiment::assay(sce, "counts")[rows, sample_id == "D1"]), tolerance = 1e-5)
 })
