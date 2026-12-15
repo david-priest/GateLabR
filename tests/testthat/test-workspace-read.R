@@ -307,6 +307,10 @@ test_that("without an evaluator the object carries the workspace and says to pre
   expect_identical(record$reason, "autosave")
   expect_null(record$memberships)
   expect_error(gatelabPopulations(sce), "Save to SCE")
+  expect_error(
+    suppressMessages(gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"), as = "GatingSet")),
+    "A GatingSet is built from the memberships.*Save to SCE"
+  )
 })
 
 test_that("an evaluator's memberships are stored as Save to SCE stores them", {
@@ -383,6 +387,23 @@ test_that("with GateLab's own evaluator the memberships are GateLab's, event by 
   cytof <- gatelabReadWorkspace(workspace_io_fixture("cytof.gatelab"))
   expected <- oracle_own_tree_memberships(workspace_io_oracle()$workspaces$cytof)
   expect_identical(unname(gatelabPopulations(cytof)[, "Intact"]), expected$Intact)
+})
+
+test_that("a GatingSet is built from the evaluated memberships", {
+  testthat::skip_if_not_installed("flowWorkspace")
+  testthat::skip_if_not(nzchar(Sys.which("node")), "node is needed to run an evaluator")
+  bundle <- fake_evaluator_bundle("portable")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  gs <- suppressWarnings(suppressMessages(
+    gatelabReadWorkspace(workspace_io_fixture("portable.gatelab"), as = "GatingSet")
+  ))
+  expect_s4_class(gs, "GatingSet")
+  expect_identical(flowWorkspace::sampleNames(gs), c("D1", "D2", "D3"))
+  expected <- oracle_own_tree_memberships(workspace_io_oracle()$workspaces$portable)
+  populations <- gatelabPopulations(gs)
+  for (name in c("Cells", "CD3_positive", "Debris")) {
+    expect_identical(unname(populations[, name]), expected[[name]], label = name)
+  }
 })
 
 test_that("a mass cytometry workspace keeps its instrument, cofactors and display-space gates", {

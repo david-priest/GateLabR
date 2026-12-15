@@ -194,7 +194,7 @@ test_that("what cannot be written as GateLab would read it is refused by name", 
     assays = list(counts = matrix(1, nrow = 2, ncol = 3, dimnames = list(c("FSC-A", "SSC-A"), NULL)))
   )
   expect_error(gatelabWriteWorkspace(bare, tempfile(fileext = ".gatelab")), "carries no GateLab workspace")
-  expect_error(gatelabWriteWorkspace(list(), tempfile(fileext = ".gatelab")), "must be a SingleCellExperiment")
+  expect_error(gatelabWriteWorkspace(list(), tempfile(fileext = ".gatelab")), "SingleCellExperiment or a GatingSet")
 
   # A sample the app compensates.
   sce <- reference_flow_object()
@@ -336,4 +336,100 @@ test_that("compensated values GateLab's engine did not compute are written with 
   S4Vectors::metadata(other) <- md_other
   expect_error(suppressMessages(gatelabWriteWorkspace(other, tempfile(fileext = ".gatelab"))),
                "'D1' is compensated from the assay `uncompensated`, and the files would be written from `counts`")
+})
+
+test_that("a GatingSet from gatelabGatingSet() is written with the linear values the app is served", {
+  testthat::skip_if_not_installed("flowWorkspace")
+  sce <- reference_flow_object()
+  gs <- suppressWarnings(suppressMessages(gatelabGatingSet(sce, sample_column = "sample_id")))
+  file <- write_bundle(gs)
+  ws <- workspace_json_of(file)
+  expect_identical(vapply(ws$samples, `[[`, character(1), "fileName"), c("D1.fcs", "D2.fcs", "D3.fcs"))
+  expect_true(all(grepl(uuid_pattern, vapply(ws$samples, `[[`, character(1), "sampleId"))))
+  dir <- unpack_bundle(file)
+  counts <- SummarizedExperiment::assay(sce, "counts")
+  for (index in 1:3) {
+    label <- c("D1", "D2", "D3")[[index]]
+    content <- fcs_content(file.path(dir, "data", paste0(index - 1L, "_", label, ".fcs")))
+    keys <- GateLabR:::.gatelabr_fcs_channel_keys(content$pnn, content$pns)
+    expect_identical(keys$key, rownames(sce), label = label)
+    cells <- SummarizedExperiment::colData(sce)$sample_id == label
+    expect_equal(content$values, unname(t(counts[, cells])), tolerance = 1e-4, label = label)
+  }
+})
+
+test_that("a compensated workspace read as a GatingSet holds the values each sample was gated on, and writes back so", {
+  testthat::skip_if_not_installed("flowWorkspace")
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  for (case in compensated_workspace_cases()[c(1, 3)]) {
+    label <- case$name
+    sce <- suppressMessages(read_compensated_case(case))
+    said <- testthat::capture_messages(
+      gs <- suppressWarnings(gatelabReadWorkspace(workspace_io_fixture(case$file), as = "GatingSet"))
+    )
+    expect_true(any(grepl("holds GateLab's compensated values of the samples gated on them", said)), label = label)
+    expect_true(any(grepl("come from the compensated layer the app gated on", said)), label = label)
+    expect_s4_class(gs, "GatingSet")
+    # Compensation off in the GatingSet's workspace: it holds the gated values as its data.
+    stored <- jsonlite::fromJSON(GateLabR:::.gatelabr_gatingset_record(gs)$workspace_json, simplifyVector = FALSE)
+    expect_identical(as.integer(stored$version), 3L, label = label)
+    for (s in stored$samples) {
+      expect_null(s$assay$compensatedLayer)
+      expect_identical(s$assay$activeLayer, "original")
+    }
+    in_gs <- gatelabPopulations(gs)
+    expect_identical(unname(in_gs), unname(gatelabPopulations(sce)[, colnames(in_gs)]), label = label)
+
+    # Written: each sample's values as gated on, compensation off.
+    file <- tempfile(fileext = ".gatelab")
+    suppressMessages(gatelabWriteWorkspace(gs, file))
+    ws <- workspace_json_of(file)
+    dir <- unpack_bundle(file)
+    sce_stored <- jsonlite::fromJSON(S4Vectors::metadata(sce)$gatelab_workspace$workspace_json, simplifyVector = FALSE)
+    sample_ids <- unique(SummarizedExperiment::colData(sce)$sample_id)
+    for (index in seq_along(ws$samples)) {
+      expect_null(ws$samples[[index]]$assay$compensatedLayer)
+      active <- identical(sce_stored$samples[[index]]$assay$activeLayer, "compensated")
+      gated <- SummarizedExperiment::assay(sce, if (active) "gatelab_compensated" else "counts")
+      cells <- SummarizedExperiment::colData(sce)$sample_id == sample_ids[[index]]
+      content <- fcs_content(file.path(dir, ws$samples[[index]]$dataPath))
+      expect_equal(content$values, unname(t(gated[, cells])), tolerance = 1e-4, label = paste(label, index))
+    }
+
+    # GateLab's engine on the written file: the stored memberships.
+    back <- suppressMessages(gatelabReadWorkspace(file))
+    expect_identical(SummarizedExperiment::assayNames(back), "counts", label = label)
+    expect_identical(gatelabPopulations(back), gatelabPopulations(sce)[, colnames(gatelabPopulations(back))], label = label)
+  }
+})
+
+test_that("a GatingSet whose workspace binds compensated layers is written as drawn, with compensation off", {
+  # The workspace of a GatingSet compensated in place from the app binds layers; its values are
+  # compensated for every sample, and written so, with compensation off and the bound lineages
+  # left out.
+  parsed <- list(
+    version = 3L,
+    samples = list(
+      list(fileName = "D1", assay = list(schema = "gatelab.sample-assay-binding.v1", activeLayer = "compensated",
+                                         compensatedLayer = list(profileId = "p1"))),
+      list(fileName = "D2", assay = list(schema = "gatelab.sample-assay-binding.v1", activeLayer = "original",
+                                         compensatedLayer = NULL))
+    ),
+    compensation = list(lineages = list(
+      list(baselineProfileId = "p1", records = list(list(profileId = "p1"))),
+      list(baselineProfileId = "p2", records = list(list(profileId = "p2")))
+    ))
+  )
+  testthat::local_mocked_bindings(.gatelabr_gatingset_compensated = function(gs) TRUE, .package = "GateLabR")
+  result <- GateLabR:::.gatelabr_gatingset_compensation_for_file(NULL, parsed, c("D1", "D2"))
+  expect_identical(result$parsed$samples[[1]]$assay$activeLayer, "original")
+  expect_null(result$parsed$samples[[1]]$assay$compensatedLayer)
+  expect_identical(vapply(result$parsed$compensation$lineages, `[[`, character(1), "baselineProfileId"), "p2")
+  expect_match(result$note, "Compensation is off in the file for 'D1', whose values are written as the GatingSet holds them, compensated in place")
+
+  legacy <- list(version = 2L, samples = list(list(compensationOn = TRUE), list(compensationOn = FALSE)))
+  result <- GateLabR:::.gatelabr_gatingset_compensation_for_file(NULL, legacy, c("D1", "D2"))
+  expect_identical(vapply(result$parsed$samples, `[[`, logical(1), "compensationOn"), c(FALSE, FALSE))
 })
