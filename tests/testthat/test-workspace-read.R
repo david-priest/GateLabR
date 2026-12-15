@@ -105,7 +105,29 @@ test_that("a linked workspace finds its FCS files by name and recorded acquisiti
     fcs_dir = fcs_dir
   ))
   expect_identical(SummarizedExperiment::assay(linked), SummarizedExperiment::assay(portable))
-  expect_identical(SummarizedExperiment::colData(linked), SummarizedExperiment::colData(portable))
+  # A save that brings memberships gives each event an id whose offset is drawn per save
+  # (.gatelabr_event_id_offset), so that two objects never share ids: the two imports differ there
+  # by design, and agree in everything else.
+  event_id <- GateLabR:::.gatelabr_event_id_column
+  without_ids <- function(sce) {
+    cd <- SummarizedExperiment::colData(sce)
+    cd[, setdiff(colnames(cd), event_id), drop = FALSE]
+  }
+  expect_identical(without_ids(linked), without_ids(portable))
+  expect_identical(event_id %in% colnames(SummarizedExperiment::colData(linked)),
+                   event_id %in% colnames(SummarizedExperiment::colData(portable)))
+  if (event_id %in% colnames(SummarizedExperiment::colData(linked))) {
+    for (sce in list(linked, portable)) {
+      ids <- SummarizedExperiment::colData(sce)[[event_id]]
+      expect_false(anyNA(ids))
+      expect_false(anyDuplicated(ids) > 0L)
+      expect_true(all(ids %% 2 == 1))
+      expect_true(all(diff(ids) == GateLabR:::.gatelabr_event_id_stride))
+    }
+    expect_length(intersect(SummarizedExperiment::colData(linked)[[event_id]],
+                            SummarizedExperiment::colData(portable)[[event_id]]), 0L)
+    expect_identical(gatelabPopulations(linked), gatelabPopulations(portable))
+  }
   expect_identical(
     S4Vectors::metadata(linked)$gatelab_workspace$workspace_json,
     S4Vectors::metadata(portable)$gatelab_workspace$workspace_json
