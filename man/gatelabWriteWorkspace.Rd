@@ -47,6 +47,10 @@ matrix saved with the workspace (compensation on, version 4); an object that no 
 the matrix, or mass cytometry data, is refused, with the samples named. An object whose gates were drawn on a
 compensated assay with no uncompensated assay bound to it is written as drawn, with
 compensation off.
+Its FCS files then carry the keyword `GATELABR_COMPENSATED_VALUES`, so that
+[gatelabReadWorkspace()] states `counts` as compensated rather than taking the values for
+uncompensated ones. Compensation turned on over an assay that is itself compensated is refused,
+since GateLab would compensate it again on opening.
 
 The ZIP is written with the `zip` package when it is installed, else with [utils::zip()], which
 needs a `zip` program on the system.

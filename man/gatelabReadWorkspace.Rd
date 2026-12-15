@@ -57,6 +57,11 @@ the layer it was saved on, so that [launchGatingApp()] opens with the compensate
 and the original ones a switch away. The memberships are those of these values. Without
 Node.js, or with a core that cannot hand the values over, a compensated workspace is refused,
 with the samples named.
+
+FCS files that [gatelabWriteWorkspace()] wrote from a compensated assay (keyword
+`GATELABR_COMPENSATED_VALUES`) are read into `counts` with its role stated as compensated
+(`metadata(sce)$gatelabr_assay_roles`), so they are not compensated again; files of which only
+some carry it, or carrying it under a workspace that turns compensation on, are refused.
 }
 \seealso{
 [gatelabPopulations()] to read the memberships; [launchGatingApp()] to open the result.
