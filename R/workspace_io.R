@@ -12,6 +12,12 @@
 # implementation of a rule, so the import checks every channel the workspace names against the
 # object and stops by name on any it lacks. Memberships come from the embedded core's evaluator
 # when it has one and Node.js is installed, and otherwise from the app's "Save to SCE".
+#
+# A compensated workspace is read with its compensated values beside the file's: the evaluator
+# hands over the values GateLab's engine compensated each sample with (its compensatedColumns
+# option), and they become a second linear assay, adopted as GateLabR adopts an existing
+# compensated assay, under the workspace GateLab restated as version 3 for that adoption
+# (adoptedWorkspaceJson). GateLabR never computes them with its own solvers.
 
 .gatelabr_imported_dataset_id <- "sce-gatelab-workspace"
 
@@ -44,9 +50,19 @@
 #' work at once. Otherwise the object carries the workspace without memberships: open it with
 #' [launchGatingApp()] and press "Save to SCE" to store them.
 #'
-#' A workspace in which any sample is compensated is refused, with the samples named: GateLabR
-#' would have to recompute the compensation with a solver of its own, and read uncompensated the
-#' gates would select other events.
+#' A workspace that compensates samples (compensation on, a matrix saved with the workspace, or
+#' a compensation profile in a version 3 workspace) is read with the compensated values GateLab's
+#' engine computes, never with GateLabR's own solvers, whose values could put an event on a gate
+#' edge on the other side of it. They are computed by the embedded GateLab core under Node.js
+#' (or taken from a portable workspace that carries them) and stored as a second linear assay,
+#' `gatelab_compensated`, beside `counts`, in which only the channels the matrix compensates
+#' differ. The assay is registered as an existing compensated assay is adopted in the app
+#' (solver identity `r-external-precomputed-v1`), with the matrix or profile GateLab compensated
+#' each sample with, and the workspace is stored restated as version 3, each sample bound to it on
+#' the layer it was saved on, so that [launchGatingApp()] opens with the compensated values active
+#' and the original ones a switch away. The memberships are those of these values. Without
+#' Node.js, or with a core that cannot hand the values over, a compensated workspace is refused,
+#' with the samples named.
 #'
 #' @param file Path to a `.gatelab` file.
 #' @param fcs_dir For a linked workspace, the folder holding its FCS files. Not used for a
@@ -58,18 +74,40 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
   source <- .gatelabr_read_workspace_source(file, fcs_dir)
   on.exit(if (!is.null(source$dir)) unlink(source$dir, recursive = TRUE), add = TRUE)
 
-  .gatelabr_refuse_compensated_workspace(source$parsed)
+  compensated <- .gatelabr_workspace_compensated(source$parsed)
   built <- .gatelabr_workspace_sce(source)
   sce <- built$sce
   .gatelabr_check_workspace_channels(source$parsed, built$channels)
 
   dataset_id <- .gatelabr_imported_dataset_id
+  compensated_dir <- NULL
+  if (any(compensated)) {
+    compensated_dir <- tempfile("gatelab-compensated-")
+    dir.create(compensated_dir)
+    on.exit(unlink(compensated_dir, recursive = TRUE), add = TRUE)
+  }
+  evaluated <- .gatelabr_workspace_memberships(source, built, compensated_dir = compensated_dir)
+  parsed <- source$parsed
+  if (any(compensated)) {
+    if (is.null(evaluated$memberships)) {
+      .gatelabr_refuse_compensated_workspace(names(compensated)[compensated], evaluated$reason)
+    }
+    adopted <- .gatelabr_adopt_workspace_compensation(
+      sce,
+      built,
+      evaluated$result,
+      compensated,
+      compensated_dir,
+      dataset_id
+    )
+    sce <- adopted$sce
+    parsed <- adopted$parsed
+  }
   workspace_json <- .gatelabr_workspace_json_for_host(
-    source$parsed,
+    parsed,
     dataset_id = dataset_id,
     labels = built$labels
   )
-  evaluated <- .gatelabr_workspace_memberships(source, built)
   stored <- .gatelabr_store_host_workspace(
     sce,
     dataset_id = dataset_id,
@@ -563,28 +601,127 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
 # The object.
 # ---------------------------------------------------------------------------------------------
 
-.gatelabr_refuse_compensated_workspace <- function(parsed) {
-  compensated <- character(0)
-  for (sample in parsed$samples) {
-    on <- if (identical(as.integer(parsed$version), 3L)) {
+# Which samples the workspace compensates, by file name: a version 3 sample bound to a compensated
+# layer (whether or not it is the active one), or a version 2 or 4 sample with compensation on.
+.gatelabr_workspace_compensated <- function(parsed) {
+  on <- vapply(parsed$samples, function(sample) {
+    if (identical(as.integer(parsed$version), 3L)) {
       is.list(sample$assay) && !is.null(sample$assay$compensatedLayer)
     } else {
       isTRUE(sample$compensationOn)
     }
-    if (on) compensated <- c(compensated, .gatelabr_json_string(sample$fileName))
-  }
-  if (length(compensated)) {
-    stop(
-      "The workspace compensates ", length(compensated),
-      if (length(compensated) == 1L) " sample" else " samples", " (",
-      paste0("'", compensated, "'", collapse = ", "), "). GateLabR does not yet read a ",
-      "compensated workspace: it would have to compute the compensation with a solver of its own, ",
-      "and read uncompensated the gates would select other events. In GateLab, save a copy with ",
-      "compensation off to read the gates on uncompensated values, or gate in GateLab.",
-      call. = FALSE
+  }, logical(1))
+  stats::setNames(on, vapply(parsed$samples, function(sample) .gatelabr_json_string(sample$fileName), character(1)))
+}
+
+.gatelabr_refuse_compensated_workspace <- function(file_names, reason) {
+  stop(
+    "The workspace compensates ", length(file_names),
+    if (length(file_names) == 1L) " sample" else " samples", " (",
+    paste0("'", file_names, "'", collapse = ", "), "). GateLabR reads compensated values only as ",
+    "GateLab's engine computes them, never with a solver of its own, and could not have them: ",
+    reason, ". Install Node.js (https://nodejs.org) and read the workspace again, or gate it in ",
+    "GateLab.",
+    call. = FALSE
+  )
+}
+
+# The compensated values the evaluator handed over, as the assay `gatelab_compensated`, adopted as
+# an existing compensated assay under the workspace GateLab restated for that adoption, its
+# bindings moved from the FCS files' columns to the object's rows. Returns the object and the
+# restated workspace, parsed.
+.gatelabr_adopt_workspace_compensation <- function(sce, built, result, compensated, dir, dataset_id) {
+  samples <- result$samples
+  handed <- vapply(samples, function(sample) is.list(sample$compensatedColumns), logical(1))
+  missing <- compensated & !handed
+  if (any(missing) || !is.character(result$adoptedWorkspaceJson) ||
+      length(result$adoptedWorkspaceJson) != 1L) {
+    .gatelabr_refuse_compensated_workspace(
+      names(compensated)[if (any(missing)) missing else compensated],
+      "the GateLab core in use did not hand over the compensated values it gated them on (a core that predates its compensatedColumns option does not)"
     )
   }
-  invisible(TRUE)
+
+  counts <- SummarizedExperiment::assay(sce, "counts", withDimnames = FALSE)
+  values <- counts
+  ends <- cumsum(built$event_counts)
+  starts <- ends - built$event_counts + 1L
+  adopted_ids <- character(length(samples))
+  for (index in which(handed)) {
+    file <- samples[[index]]$compensatedColumns
+    label <- names(compensated)[[index]]
+    n <- built$event_counts[[index]]
+    keys <- vapply(file$columns, function(column) .gatelabr_json_string(column$key), character(1))
+    rows <- match(keys, rownames(sce))
+    path <- file.path(dir, .gatelabr_json_string(file$path))
+    size <- length(keys) * n * 4
+    if (anyNA(rows) || !identical(file$encoding, "float32-le") ||
+        !identical(file$layout, "channel-major") || !identical(as.integer(file$eventCount), n) ||
+        !file.exists(path) || !identical(as.numeric(file.size(path)), as.numeric(size))) {
+      stop("The compensated values GateLab handed over for '", label, "' do not fit its ",
+           "channels and events.", call. = FALSE)
+    }
+    read <- readBin(path, what = "numeric", size = 4L, n = length(keys) * n, endian = "little")
+    if (n > 0L) values[rows, starts[[index]]:ends[[index]]] <- matrix(read, nrow = length(keys), byrow = TRUE)
+    adopted_ids[[index]] <- .gatelabr_json_string(file$adoptedProfileId)
+  }
+  output <- "gatelab_compensated"
+  SummarizedExperiment::assay(sce, output, withDimnames = FALSE) <- values
+
+  restated <- jsonlite::fromJSON(result$adoptedWorkspaceJson, simplifyVector = FALSE)
+  if (!identical(as.integer(restated$version), 3L) ||
+      length(restated$samples) != length(samples)) {
+    stop("The workspace GateLab restated for the compensated values is not version 3 of this workspace.",
+         call. = FALSE)
+  }
+  # GateLab binds a layer to the FCS file's columns; the object's sample holds its rows.
+  pnns <- .gatelabr_host_channel_pnns(sce)
+  for (index in which(handed)) {
+    binding <- restated$samples[[index]]$assay$compensatedLayer
+    if (!is.list(binding) || !identical(.gatelabr_json_string(binding$profileId), adopted_ids[[index]])) {
+      stop("The workspace GateLab restated does not bind '", names(compensated)[[index]],
+           "' to its compensated values.", call. = FALSE)
+    }
+    binding$channelBindings <- lapply(binding$channelBindings, function(channel) {
+      row <- match(.gatelabr_json_string(channel$pnn), pnns)
+      if (is.na(row)) {
+        stop("The compensation of '", names(compensated)[[index]], "' names the channel '",
+             channel$pnn, "', which the object does not hold.", call. = FALSE)
+      }
+      channel$fcsColumnIndex <- row - 1L
+      channel
+    })
+    restated$samples[[index]]$assay$compensatedLayer <- binding
+  }
+
+  records <- unlist(lapply(restated$compensation$lineages, `[[`, "records"), recursive = FALSE)
+  record_ids <- vapply(records, function(record) .gatelabr_json_string(record$profileId), character(1))
+  for (profile_id in unique(adopted_ids[handed])) {
+    record <- records[[match(profile_id, record_ids)]]
+    members <- which(handed & adopted_ids == profile_id)
+    adoption <- .gatelabr_adopt_host_compensation(
+      sce,
+      dataset_id = dataset_id,
+      profile_json = as.character(jsonlite::toJSON(
+        record,
+        auto_unbox = TRUE,
+        null = "null",
+        na = "null",
+        digits = .gatelabr_workspace_json_digits
+      )),
+      output_assay_id = output,
+      expected_output_assay_revision = .gatelabr_assay_revision(sce, output),
+      targets = lapply(members, function(index) list(
+        sampleId = paste0("sample-", index - 1L),
+        sourceAssayId = "counts",
+        expectedAssayRevision = .gatelabr_assay_revision(sce, "counts"),
+        activeLayer = if (isTRUE(samples[[index]]$compensatedColumns$active)) "compensated" else "original"
+      )),
+      sample_column = "sample_id"
+    )
+    sce <- adoption$sce
+  }
+  list(sce = sce, parsed = restated)
 }
 
 # The SingleCellExperiment of the workspace's samples, with the channel keys GateLab gives them.
@@ -905,7 +1042,9 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
 
 # The evaluator's result for the workspace, or a reason it could not be had. `source` is what
 # .gatelabr_read_workspace_source returned.
-.gatelabr_run_workspace_evaluator <- function(source, bundle = .gatelabr_evaluator_bundle()) {
+# With `compensated_dir`, the core also hands over each sample's compensated values, written there.
+.gatelabr_run_workspace_evaluator <- function(source, bundle = .gatelabr_evaluator_bundle(),
+                                              compensated_dir = NULL) {
   if (!.gatelabr_bundle_has_evaluator(bundle)) {
     return(list(result = NULL, reason = "the embedded GateLab core cannot evaluate a workspace outside the app"))
   }
@@ -920,6 +1059,7 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
       list(name = source$parsed$samples[[index]]$fileName, path = normalizePath(source$paths[[index]]))
     })
   )
+  if (!is.null(compensated_dir)) request$compensatedDir <- normalizePath(compensated_dir, mustWork = TRUE)
   request_file <- tempfile("gatelab-evaluate-", fileext = ".json")
   result_file <- tempfile("gatelab-evaluated-", fileext = ".json")
   on.exit(unlink(c(request_file, result_file)), add = TRUE)
@@ -945,8 +1085,9 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
 # Memberships for the imported object, with the hosted sample ids the object's partition gives
 # them, or NULL and the reason. A result whose samples, event counts or channel keys are not the
 # object's stops the import: that is GateLab saying the object is not its reading of the files.
-.gatelabr_workspace_memberships <- function(source, built, bundle = .gatelabr_evaluator_bundle()) {
-  run <- .gatelabr_run_workspace_evaluator(source, bundle)
+.gatelabr_workspace_memberships <- function(source, built, bundle = .gatelabr_evaluator_bundle(),
+                                            compensated_dir = NULL) {
+  run <- .gatelabr_run_workspace_evaluator(source, bundle, compensated_dir = compensated_dir)
   if (is.null(run$result)) return(list(memberships = NULL, reason = run$reason, notes = character(0)))
   result <- run$result
   samples <- result$samples
@@ -1008,5 +1149,6 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
     population
   })
   notes <- unlist(result$notes)
-  list(memberships = memberships, reason = NULL, notes = if (is.null(notes)) character(0) else notes)
+  list(memberships = memberships, reason = NULL, notes = if (is.null(notes)) character(0) else notes,
+       result = result)
 }

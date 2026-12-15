@@ -44,9 +44,19 @@ by it and stored as "Save to SCE" stores them, so [gatelabPopulations()] and the
 work at once. Otherwise the object carries the workspace without memberships: open it with
 [launchGatingApp()] and press "Save to SCE" to store them.
 
-A workspace in which any sample is compensated is refused, with the samples named: GateLabR
-would have to recompute the compensation with a solver of its own, and read uncompensated the
-gates would select other events.
+A workspace that compensates samples (compensation on, a matrix saved with the workspace, or
+a compensation profile in a version 3 workspace) is read with the compensated values GateLab's
+engine computes, never with GateLabR's own solvers, whose values could put an event on a gate
+edge on the other side of it. They are computed by the embedded GateLab core under Node.js
+(or taken from a portable workspace that carries them) and stored as a second linear assay,
+`gatelab_compensated`, beside `counts`, in which only the channels the matrix compensates
+differ. The assay is registered as an existing compensated assay is adopted in the app
+(solver identity `r-external-precomputed-v1`), with the matrix or profile GateLab compensated
+each sample with, and the workspace is stored restated as version 3, each sample bound to it on
+the layer it was saved on, so that [launchGatingApp()] opens with the compensated values active
+and the original ones a switch away. The memberships are those of these values. Without
+Node.js, or with a core that cannot hand the values over, a compensated workspace is refused,
+with the samples named.
 }
 \seealso{
 [gatelabPopulations()] to read the memberships; [launchGatingApp()] to open the result.

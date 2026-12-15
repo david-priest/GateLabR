@@ -13,6 +13,10 @@
  * names, events from a seeded generator and fixed ids, so a run against the same GateLab checkout
  * rewrites the same contents (each ZIP entry carries the time it was written).
  *
+ * The compensated workspaces and their oracle (compensated-oracle.json) need a GateLab checkout whose
+ * evaluateWorkspaceArchive has the compensatedColumns option (GateLab-dev PR 1031); the oracle is
+ * what that evaluator returns, with the values it writes.
+ *
  * Build it against the GateLab checkout of the embedded core (inst/react-app/CORE_PROVENANCE.json),
  * then run it from the GateLabR checkout:
  *
@@ -36,6 +40,20 @@ import { openWorkspace } from "@gatelab/headless/workspace";
 import { memberships as fileMemberships, packMembership } from "@gatelab/headless/headless";
 import { coreReducer, initialCoreState, recomputeGating } from "@gatelab/store";
 import { buildHostedMemberships, gatingStateForTree, type HierarchyTree } from "@gatelab/host/hostedMemberships";
+import { evaluateWorkspaceArchive, type WorkspaceEvaluation } from "@gatelab/headless/evaluate";
+import { CompensationManager, type CompensationWorkerLike } from "@gatelab/engine/compensationManager";
+import { validateAndCanonicalizeCompensationMatrix } from "@gatelab/engine/compensationProfile";
+import { createCompensationBaselineProfile, type CompensationProfileRecord } from "@gatelab/engine/compensationProfileRecord";
+import { SAMPLE_ASSAY_BINDING_SCHEMA, WORKSPACE_COMPENSATION_SCHEMA } from "@gatelab/engine/workspaceCompensation";
+import {
+  createPortableWorkspaceV3ArchivePlan,
+  migrateWorkspaceV2ToV3,
+  packWorkspaceV3Reference,
+  writePortableWorkspaceV3Archive,
+  type WorkspaceFileV3,
+} from "@gatelab/engine/workspaceV3";
+import type { CompensationWorkerRequest, CompensationWorkerResponse } from "@gatelab/workers/compensationProtocol";
+import { createCompensationWorkerRuntime } from "@gatelab/workers/compensationWorkerRuntime";
 
 const [outDir] = process.argv.slice(2);
 if (!outDir) throw new Error("usage: workspace-fixtures.mjs <out-dir>");
@@ -432,3 +450,178 @@ function channelKeyCases() {
     };
   });
 }
+
+// ---------------------------------------------------------------------------
+// Compensated workspaces, read with the compensated values GateLab's engine computes.
+//
+// - compensated-spillover.gatelab: the flow workspace, portable, its files carrying $SPILLOVER;
+//   D1 and D2 compensated, D3 not.
+// - compensated-matrix-linked.gatelab: the flow workspace, linked to the portable bundle's files
+//   (no $SPILLOVER), D2 and D3 compensated with a matrix saved with the workspace (version 4).
+// - compensated-cytof.gatelab and compensated-cytof-linked.gatelab: the mass cytometry workspace
+//   with a second gate on a compensated channel, as version 3, both samples bound to an NNLS
+//   profile, C1 gated on it and C2 kept on its original values; portable (the compensated values
+//   carried) and linked to cytof.gatelab's files.
+// ---------------------------------------------------------------------------
+
+const SPILL_CHANNELS = ["FL1-A", "FL2-A", "FL3-A", "FL4-A"];
+const SPILL_MATRIX = [
+  [1, 0.12, 0.02, 0],
+  [0.05, 1, 0.15, 0.01],
+  [0, 0.08, 1, 0.2],
+  [0, 0, 0.1, 1],
+];
+const spillKeyword = [SPILL_CHANNELS.length, ...SPILL_CHANNELS, ...SPILL_MATRIX.flat()].join(",");
+const spillBytes = SAMPLES.map((s) => writeFcs(
+  flowEvents(s.seed, s.shift).map((col) => Float32Array.from(col)),
+  FLOW_CHANNELS.map((c) => ({ ...c, range: 262144 })),
+  { keywords: [["$FIL", s.file], ["$DATE", "24-NOV-2026"], ["$BTIM", s.btim], ["$ETIM", s.btim.replace(":00:", ":05:").replace(":10:", ":15:").replace(":20:", ":25:")], ["$SPILLOVER", spillKeyword]] },
+));
+
+/** The flow workspace over `samples`, each sample's record as the app writes it. */
+function flowWorkspaceOf(samples: Sample[]): WorkspaceFile {
+  const ws = workspace("bundle");
+  ws.samples = SAMPLES.map((s, i) => workspaceSampleRecord(
+    { id: s.id, name: s.file, sample: samples[i] },
+    i,
+    {
+      metadata: { sample_id: s.sampleId, condition: s.condition },
+      hierarchyId: i === 1 ? d2Copy.id : i === 2 ? d3Copy.id : undefined,
+      groupId: i === 2 ? "group-treated" : undefined,
+      compensationPending: false,
+    },
+  ));
+  return ws;
+}
+
+const spillSamples = spillBytes.map((bytes) => new Sample(parseFcs(bytes.slice().buffer)));
+spillSamples[0].setCompensation(true);
+spillSamples[1].setCompensation(true);
+const spillWorkspace = flowWorkspaceOf(spillSamples);
+const spillBundle = packWorkspace(spillWorkspace, Object.fromEntries(spillWorkspace.samples.map((s, i) => [s.dataPath, spillBytes[i]])));
+writeFileSync(join(outDir, "compensated-spillover.gatelab"), spillBundle);
+
+const matrixSamples = fcsBytes.map((bytes) => new Sample(parseFcs(bytes.slice().buffer)));
+for (const sample of matrixSamples.slice(1)) {
+  sample.installExternalSpillover({ channels: SPILL_CHANNELS, matrix: SPILL_MATRIX }, "M1 matrix", { replaceEmbedded: true, leftOut: [] });
+  sample.setCompensation(true);
+}
+const matrixWorkspace = flowWorkspaceOf(matrixSamples);
+const matrixLinked = packWorkspaceReference(matrixWorkspace);
+writeFileSync(join(outDir, "compensated-matrix-linked.gatelab"), matrixLinked);
+
+class RuntimeWorker implements CompensationWorkerLike {
+  onmessage: ((event: MessageEvent<CompensationWorkerResponse>) => void) | null = null;
+  onerror: ((event: ErrorEvent) => void) | null = null;
+  private readonly runtime = createCompensationWorkerRuntime({
+    emit: (response) => this.onmessage?.({ data: response } as MessageEvent<CompensationWorkerResponse>),
+  });
+  postMessage(message: CompensationWorkerRequest): void { this.runtime.dispatch(message); }
+  terminate(): void {}
+}
+
+const nnlsCanonical = validateAndCanonicalizeCompensationMatrix({
+  sourceChannels: ["In113Di", "Pr141Di", "Nd142Di"],
+  receiverChannels: ["In113Di", "Pr141Di", "Nd142Di"],
+  matrix: [[1, 0.02, 0], [0, 1, 0.3], [0, 0, 1]],
+}, "cytof-spillover");
+if (!nnlsCanonical.ok) throw new Error("NNLS matrix");
+const nnlsProfile: CompensationProfileRecord = await createCompensationBaselineProfile({
+  kind: "cytof-spillover", method: "nnls", solverVersion: "coordinate-descent-qr-v1",
+  solverSettings: { tolerance: 1e-10, kktTolerance: 1e-9, maxIterations: 1000, adaptationVersion: "identity-backed-v1" },
+  matrix: nnlsCanonical.value, includedChannels: ["In113Di", "Pr141Di", "Nd142Di"],
+}, { profileId: "profile-nnls-1", name: "N1 NNLS", createdAt: "2026-11-24T00:00:00.000Z", origin: { type: "uploaded", fileName: "n1.csv", format: "csv", sourceColumnHeader: "channel" } });
+
+const nnlsSamples = cytofBytes.map((bytes) => new Sample(parseFcs(bytes.slice().buffer)));
+nnlsSamples[1].setCytofCofactor(10);
+const manager = new CompensationManager({ workspaceKey: "fixtures", workerFactory: () => new RuntimeWorker() });
+const applied = await manager.apply({
+  profile: nnlsProfile,
+  targets: [{ sample: nnlsSamples[0], activeLayer: "compensated" }, { sample: nnlsSamples[1], activeLayer: "original" }],
+});
+manager.dispose();
+
+const low142 = gate("Nd142_low", {
+  gate_type: "rectangle", x_channel: "CD4", y_channel: "Nd142Di", bounds: "closed",
+  vertices: rect(Math.asinh(20 / 5), Math.asinh(-1), Math.asinh(1000 / 5), Math.asinh(15 / 5)),
+});
+const cLow = population("Nd142_low", [{ gate_id: low142.gate_id, include: true }], cRoot.population_id);
+const nnlsV2: WorkspaceFile = {
+  ...cytofWorkspace,
+  workspaceId: "workspace-synthetic-cytof-compensated",
+  samples: CYTOF_SAMPLES.map((s, i) => workspaceSampleRecord(
+    { id: s.id, name: s.file, sample: nnlsSamples[i] }, i, { compensationPending: false },
+  )).map((record) => ({ ...record, compensationOn: false })),
+  gating: {
+    ...cytofWorkspace.gating,
+    gates: { [dna.gate_id]: dna, [low142.gate_id]: low142 },
+    gate_order: [dna.gate_id, low142.gate_id],
+    populations: {
+      [cRoot.population_id]: { ...cRoot, children: [cDna.population_id, cLow.population_id] },
+      [cDna.population_id]: cDna,
+      [cLow.population_id]: cLow,
+    } as PopulationMap,
+  },
+};
+const nnlsWorkspace: WorkspaceFileV3 = migrateWorkspaceV2ToV3(nnlsV2);
+nnlsWorkspace.compensation = { schema: WORKSPACE_COMPENSATION_SCHEMA, lineages: [{ baselineProfileId: nnlsProfile.profileId, records: [nnlsProfile] }] };
+nnlsWorkspace.samples.forEach((sample, i) => {
+  const { runtimeIdentity: _r, ...binding } = applied.targets[i].binding as typeof applied.targets[number]["binding"] & { runtimeIdentity?: unknown };
+  sample.assay = { schema: SAMPLE_ASSAY_BINDING_SCHEMA, activeLayer: i === 0 ? "compensated" : "original", compensatedLayer: binding as never };
+});
+const nnlsPlan = await createPortableWorkspaceV3ArchivePlan(
+  nnlsWorkspace,
+  nnlsWorkspace.samples.map((s, i) => ({ dataPath: s.dataPath, fcsBytes: cytofBytes[i], sample: nnlsSamples[i] })),
+);
+const nnlsChunks: Uint8Array[] = [];
+await writePortableWorkspaceV3Archive(nnlsPlan, async (chunk) => { nnlsChunks.push(chunk.slice()); });
+const nnlsPortable = new Uint8Array(nnlsChunks.reduce((n, c) => n + c.byteLength, 0));
+nnlsChunks.reduce((offset, c) => { nnlsPortable.set(c, offset); return offset + c.byteLength; }, 0);
+writeFileSync(join(outDir, "compensated-cytof.gatelab"), nnlsPortable);
+const nnlsLinked = packWorkspaceV3Reference(nnlsWorkspace);
+writeFileSync(join(outDir, "compensated-cytof-linked.gatelab"), nnlsLinked);
+
+/** What GateLab's evaluator returns with compensatedColumns, the values written, and each file's own-tree bits. */
+async function evaluateCompensated(input: Parameters<typeof evaluateWorkspaceArchive>[0], path: string, fcs: { name: string; path: string; bytes: Uint8Array }[]) {
+  const written: Record<string, number[][]> = {};
+  const evaluation: WorkspaceEvaluation = await evaluateWorkspaceArchive(input, {
+    compensatedColumns: {
+      write: (file, bytes) => {
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        const n = bytes.byteLength / 4;
+        const values = Array.from({ length: n }, (_, i) => view.getFloat32(i * 4, true));
+        written[file] = values as unknown as number[][];
+      },
+    },
+  });
+  for (const sample of evaluation.samples) {
+    const described = sample.compensatedColumns;
+    if (!described) continue;
+    const flat = written[described.path] as unknown as number[];
+    written[described.path] = described.columns.map((_, k) => flat.slice(k * described.eventCount, (k + 1) * described.eventCount));
+  }
+  const bytes = input instanceof Uint8Array ? input : (input as { workspace: Uint8Array }).workspace;
+  const files = await openWorkspace(bytes, path, fcs);
+  return {
+    evaluation,
+    values: written,
+    samples: files.map((g) => ({
+      eventCount: g.sample.fcs.nEvents,
+      ownTree: Object.fromEntries(Object.entries(fileMemberships(g)).map(([id, mask]) => [
+        g.tree.populations[id]?.name ?? id, packMembership(mask),
+      ])),
+    })),
+  };
+}
+
+const flowFcsInputs = matrixWorkspace.samples.map((s, i) => ({ name: s.fileName, path: s.fileName, bytes: fcsBytes[i] }));
+const cytofFcsInputs = nnlsWorkspace.samples.map((s, i) => ({ name: s.fileName, path: s.fileName, bytes: cytofBytes[i] }));
+const compensatedOracle = {
+  workspaces: {
+    spillover: await evaluateCompensated(spillBundle, "compensated-spillover.gatelab", []),
+    matrixLinked: await evaluateCompensated({ workspace: matrixLinked, fcs: flowFcsInputs }, "compensated-matrix-linked.gatelab", flowFcsInputs),
+    cytof: await evaluateCompensated(nnlsPortable, "compensated-cytof.gatelab", []),
+    cytofLinked: await evaluateCompensated({ workspace: nnlsLinked, fcs: cytofFcsInputs }, "compensated-cytof-linked.gatelab", cytofFcsInputs),
+  },
+};
+writeFileSync(join(outDir, "compensated-oracle.json"), JSON.stringify(compensatedOracle));

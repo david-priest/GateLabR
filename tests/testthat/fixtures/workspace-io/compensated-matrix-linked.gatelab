@@ -1,0 +1,1080 @@
+{
+  "format": "gatelab-workspace",
+  "version": 4,
+  "workspaceId": "workspace-synthetic",
+  "savedAt": "2026-11-24T00:00:00.000Z",
+  "app": "GateLab (synthetic fixture)",
+  "samples": [
+    {
+      "sampleId": "0a6f2c1e-0000-4000-8000-000000000001",
+      "fileName": "D1.fcs",
+      "dataPath": "data/0_D1.fcs",
+      "logicleW": {},
+      "scatterCofactor": {},
+      "scatterLinear": [
+        "FSC-A",
+        "SSC-A"
+      ],
+      "fluorArcsinh": [],
+      "fluorBiex": {},
+      "cytofCofactor": 5,
+      "compensationOn": false,
+      "instrumentMode": "auto",
+      "labels": {},
+      "metadata": {
+        "sample_id": "D1",
+        "condition": "control"
+      },
+      "identity": {
+        "$TOT": "240",
+        "$DATE": "24-NOV-2026",
+        "$BTIM": "10:00:00",
+        "$ETIM": "10:05:00"
+      }
+    },
+    {
+      "sampleId": "0a6f2c1e-0000-4000-8000-000000000002",
+      "fileName": "D2.fcs",
+      "dataPath": "data/1_D2.fcs",
+      "logicleW": {},
+      "scatterCofactor": {},
+      "scatterLinear": [
+        "FSC-A",
+        "SSC-A"
+      ],
+      "fluorArcsinh": [],
+      "fluorBiex": {},
+      "cytofCofactor": 5,
+      "compensationOn": true,
+      "instrumentMode": "auto",
+      "labels": {},
+      "metadata": {
+        "sample_id": "D2",
+        "condition": "control"
+      },
+      "hierarchyId": "tree-d2",
+      "identity": {
+        "$TOT": "240",
+        "$DATE": "24-NOV-2026",
+        "$BTIM": "10:10:00",
+        "$ETIM": "10:15:00"
+      },
+      "externalSpillover": {
+        "label": "M1 matrix",
+        "channels": [
+          "FL1-A",
+          "FL2-A",
+          "FL3-A",
+          "FL4-A"
+        ],
+        "matrix": [
+          [
+            1,
+            0.12,
+            0.02,
+            0
+          ],
+          [
+            0.05,
+            1,
+            0.15,
+            0.01
+          ],
+          [
+            0,
+            0.08,
+            1,
+            0.2
+          ],
+          [
+            0,
+            0,
+            0.1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "sampleId": "0a6f2c1e-0000-4000-8000-000000000003",
+      "fileName": "D3.fcs",
+      "dataPath": "data/2_D3.fcs",
+      "logicleW": {},
+      "scatterCofactor": {},
+      "scatterLinear": [
+        "FSC-A",
+        "SSC-A"
+      ],
+      "fluorArcsinh": [],
+      "fluorBiex": {},
+      "cytofCofactor": 5,
+      "compensationOn": true,
+      "instrumentMode": "auto",
+      "labels": {},
+      "metadata": {
+        "sample_id": "D3",
+        "condition": "treated"
+      },
+      "hierarchyId": "tree-d3",
+      "groupId": "group-treated",
+      "identity": {
+        "$TOT": "240",
+        "$DATE": "24-NOV-2026",
+        "$BTIM": "10:20:00",
+        "$ETIM": "10:25:00"
+      },
+      "externalSpillover": {
+        "label": "M1 matrix",
+        "channels": [
+          "FL1-A",
+          "FL2-A",
+          "FL3-A",
+          "FL4-A"
+        ],
+        "matrix": [
+          [
+            1,
+            0.12,
+            0.02,
+            0
+          ],
+          [
+            0.05,
+            1,
+            0.15,
+            0.01
+          ],
+          [
+            0,
+            0.08,
+            1,
+            0.2
+          ],
+          [
+            0,
+            0,
+            0.1,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "activeSample": 0,
+  "gating": {
+    "gates": {
+      "gate-001": {
+        "gate_id": "gate-001",
+        "name": "Cells",
+        "color": "#1f77b4",
+        "label_offset": null,
+        "gate_type": "polygon",
+        "x_channel": "FSC-A",
+        "y_channel": "SSC-A",
+        "space": "raw",
+        "vertices": [
+          [
+            30000,
+            20000
+          ],
+          [
+            210000,
+            25000
+          ],
+          [
+            200000,
+            175000
+          ],
+          [
+            35000,
+            160000
+          ]
+        ]
+      },
+      "gate-002": {
+        "gate_id": "gate-002",
+        "name": "CD3_positive",
+        "color": "#1f77b4",
+        "label_offset": null,
+        "gate_type": "rectangle",
+        "x_channel": "CD3",
+        "y_channel": "CD4",
+        "space": "display",
+        "transforms": {
+          "CD3": {
+            "kind": "logicle",
+            "T": 262144,
+            "W": 0.8640789046738364,
+            "M": 4.5,
+            "A": 0
+          },
+          "CD4": {
+            "kind": "logicle",
+            "T": 262144,
+            "W": 0.837622205733829,
+            "M": 4.5,
+            "A": 0
+          }
+        },
+        "bounds": "closed",
+        "vertices": [
+          [
+            0.45,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0.45,
+            1
+          ]
+        ]
+      },
+      "gate-003": {
+        "gate_id": "gate-003",
+        "name": "CD4_CD8",
+        "color": "#1f77b4",
+        "label_offset": null,
+        "gate_type": "quadrant",
+        "x_channel": "CD4",
+        "y_channel": "CD8 (FL3-A)",
+        "space": "raw",
+        "center": [
+          1500,
+          1500
+        ]
+      }
+    },
+    "gate_order": [
+      "gate-001",
+      "gate-002",
+      "gate-003"
+    ],
+    "populations": {
+      "pop-004": {
+        "population_id": "pop-004",
+        "name": "All Events",
+        "gate_refs": [],
+        "gate_logic": "and",
+        "parent_id": null,
+        "children": [
+          "pop-005",
+          "pop-006"
+        ],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-005": {
+        "population_id": "pop-005",
+        "name": "Cells",
+        "gate_refs": [
+          {
+            "gate_id": "gate-001",
+            "include": true
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-004",
+        "children": [
+          "pop-007"
+        ],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-006": {
+        "population_id": "pop-006",
+        "name": "Debris",
+        "gate_refs": [
+          {
+            "gate_id": "gate-001",
+            "include": false
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-004",
+        "children": [],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-007": {
+        "population_id": "pop-007",
+        "name": "CD3_positive",
+        "gate_refs": [
+          {
+            "gate_id": "gate-002",
+            "include": true
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-005",
+        "children": [
+          "pop-008",
+          "pop-009"
+        ],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-008": {
+        "population_id": "pop-008",
+        "name": "CD4_positive",
+        "gate_refs": [
+          {
+            "gate_id": "gate-003",
+            "include": true,
+            "quadrant": 1
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-007",
+        "children": [],
+        "event_count": null,
+        "percent_of_parent": null
+      },
+      "pop-009": {
+        "population_id": "pop-009",
+        "name": "CD8_positive",
+        "gate_refs": [
+          {
+            "gate_id": "gate-003",
+            "include": true,
+            "quadrant": 3
+          }
+        ],
+        "gate_logic": "and",
+        "parent_id": "pop-007",
+        "children": [],
+        "event_count": null,
+        "percent_of_parent": null
+      }
+    },
+    "root_population_id": "pop-004",
+    "active_population_id": "pop-004",
+    "selected_gate_id": null,
+    "hierarchies": [
+      {
+        "id": "tree-main",
+        "name": "Tree"
+      },
+      {
+        "id": "tree-d2",
+        "name": "D2.fcs · Tree",
+        "owner_sample_id": "0a6f2c1e-0000-4000-8000-000000000002",
+        "structure_locked": true,
+        "source_hierarchy_id": "tree-main"
+      },
+      {
+        "id": "tree-group",
+        "name": "treated · Tree",
+        "owner_group_id": "group-treated",
+        "structure_locked": true,
+        "source_hierarchy_id": "tree-main"
+      },
+      {
+        "id": "tree-d3",
+        "name": "D3.fcs · treated · Tree",
+        "owner_sample_id": "0a6f2c1e-0000-4000-8000-000000000003",
+        "structure_locked": true,
+        "source_hierarchy_id": "tree-group"
+      }
+    ],
+    "active_hierarchy_id": "tree-main",
+    "stored_hierarchies": [
+      {
+        "id": "tree-d2",
+        "name": "D2.fcs · Tree",
+        "structure_locked": true,
+        "source_hierarchy_id": "tree-main",
+        "source_gate_ids": {
+          "tree-d2-Cells": "gate-001",
+          "tree-d2-CD3_positive": "gate-002",
+          "tree-d2-CD4_CD8": "gate-003"
+        },
+        "source_population_ids": {
+          "tree-d2-All Events": "pop-004",
+          "tree-d2-Cells": "pop-005",
+          "tree-d2-CD3_positive": "pop-007",
+          "tree-d2-CD4_positive": "pop-008",
+          "tree-d2-CD8_positive": "pop-009",
+          "tree-d2-Debris": "pop-006"
+        },
+        "gates": {
+          "tree-d2-Cells": {
+            "gate_id": "tree-d2-Cells",
+            "name": "Cells",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "polygon",
+            "x_channel": "FSC-A",
+            "y_channel": "SSC-A",
+            "space": "raw",
+            "vertices": [
+              [
+                50000,
+                20000
+              ],
+              [
+                230000,
+                25000
+              ],
+              [
+                220000,
+                175000
+              ],
+              [
+                55000,
+                160000
+              ]
+            ]
+          },
+          "tree-d2-CD3_positive": {
+            "gate_id": "tree-d2-CD3_positive",
+            "name": "CD3_positive",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "rectangle",
+            "x_channel": "CD3",
+            "y_channel": "CD4",
+            "space": "display",
+            "transforms": {
+              "CD3": {
+                "kind": "logicle",
+                "T": 262144,
+                "W": 0.8640789046738364,
+                "M": 4.5,
+                "A": 0
+              },
+              "CD4": {
+                "kind": "logicle",
+                "T": 262144,
+                "W": 0.837622205733829,
+                "M": 4.5,
+                "A": 0
+              }
+            },
+            "bounds": "closed",
+            "vertices": [
+              [
+                0.45,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0.45,
+                1
+              ]
+            ]
+          },
+          "tree-d2-CD4_CD8": {
+            "gate_id": "tree-d2-CD4_CD8",
+            "name": "CD4_CD8",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "quadrant",
+            "x_channel": "CD4",
+            "y_channel": "CD8 (FL3-A)",
+            "space": "raw",
+            "center": [
+              1500,
+              1500
+            ]
+          }
+        },
+        "gate_order": [
+          "tree-d2-Cells",
+          "tree-d2-CD3_positive",
+          "tree-d2-CD4_CD8"
+        ],
+        "populations": {
+          "tree-d2-All Events": {
+            "population_id": "tree-d2-All Events",
+            "name": "All Events",
+            "gate_refs": [],
+            "gate_logic": "and",
+            "parent_id": null,
+            "children": [
+              "tree-d2-Cells",
+              "tree-d2-Debris"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d2-Cells": {
+            "population_id": "tree-d2-Cells",
+            "name": "Cells",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d2-Cells",
+                "include": true
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d2-All Events",
+            "children": [
+              "tree-d2-CD3_positive"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d2-CD3_positive": {
+            "population_id": "tree-d2-CD3_positive",
+            "name": "CD3_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d2-CD3_positive",
+                "include": true
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d2-Cells",
+            "children": [
+              "tree-d2-CD4_positive",
+              "tree-d2-CD8_positive"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d2-CD4_positive": {
+            "population_id": "tree-d2-CD4_positive",
+            "name": "CD4_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d2-CD4_CD8",
+                "include": true,
+                "quadrant": 1
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d2-CD3_positive",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d2-CD8_positive": {
+            "population_id": "tree-d2-CD8_positive",
+            "name": "CD8_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d2-CD4_CD8",
+                "include": true,
+                "quadrant": 3
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d2-CD3_positive",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d2-Debris": {
+            "population_id": "tree-d2-Debris",
+            "name": "Debris",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d2-Cells",
+                "include": false
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d2-All Events",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          }
+        },
+        "root_population_id": "tree-d2-All Events",
+        "active_population_id": "tree-d2-All Events",
+        "owner_sample_id": "0a6f2c1e-0000-4000-8000-000000000002"
+      },
+      {
+        "id": "tree-group",
+        "name": "treated · Tree",
+        "structure_locked": true,
+        "source_hierarchy_id": "tree-main",
+        "source_gate_ids": {
+          "tree-group-Cells": "gate-001",
+          "tree-group-CD3_positive": "gate-002",
+          "tree-group-CD4_CD8": "gate-003"
+        },
+        "source_population_ids": {
+          "tree-group-All Events": "pop-004",
+          "tree-group-Cells": "pop-005",
+          "tree-group-CD3_positive": "pop-007",
+          "tree-group-CD4_positive": "pop-008",
+          "tree-group-CD8_positive": "pop-009",
+          "tree-group-Debris": "pop-006"
+        },
+        "gates": {
+          "tree-group-Cells": {
+            "gate_id": "tree-group-Cells",
+            "name": "Cells",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "polygon",
+            "x_channel": "FSC-A",
+            "y_channel": "SSC-A",
+            "space": "raw",
+            "vertices": [
+              [
+                30000,
+                20000
+              ],
+              [
+                210000,
+                25000
+              ],
+              [
+                200000,
+                175000
+              ],
+              [
+                35000,
+                160000
+              ]
+            ]
+          },
+          "tree-group-CD3_positive": {
+            "gate_id": "tree-group-CD3_positive",
+            "name": "CD3_positive",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "rectangle",
+            "x_channel": "CD3",
+            "y_channel": "CD4",
+            "space": "display",
+            "transforms": {
+              "CD3": {
+                "kind": "logicle",
+                "T": 262144,
+                "W": 0.8640789046738364,
+                "M": 4.5,
+                "A": 0
+              },
+              "CD4": {
+                "kind": "logicle",
+                "T": 262144,
+                "W": 0.837622205733829,
+                "M": 4.5,
+                "A": 0
+              }
+            },
+            "bounds": "closed",
+            "vertices": [
+              [
+                0.55,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0.55,
+                1
+              ]
+            ]
+          },
+          "tree-group-CD4_CD8": {
+            "gate_id": "tree-group-CD4_CD8",
+            "name": "CD4_CD8",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "quadrant",
+            "x_channel": "CD4",
+            "y_channel": "CD8 (FL3-A)",
+            "space": "raw",
+            "center": [
+              1500,
+              1500
+            ]
+          }
+        },
+        "gate_order": [
+          "tree-group-Cells",
+          "tree-group-CD3_positive",
+          "tree-group-CD4_CD8"
+        ],
+        "populations": {
+          "tree-group-All Events": {
+            "population_id": "tree-group-All Events",
+            "name": "All Events",
+            "gate_refs": [],
+            "gate_logic": "and",
+            "parent_id": null,
+            "children": [
+              "tree-group-Cells",
+              "tree-group-Debris"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-group-Cells": {
+            "population_id": "tree-group-Cells",
+            "name": "Cells",
+            "gate_refs": [
+              {
+                "gate_id": "tree-group-Cells",
+                "include": true
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-group-All Events",
+            "children": [
+              "tree-group-CD3_positive"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-group-CD3_positive": {
+            "population_id": "tree-group-CD3_positive",
+            "name": "CD3_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-group-CD3_positive",
+                "include": true
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-group-Cells",
+            "children": [
+              "tree-group-CD4_positive",
+              "tree-group-CD8_positive"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-group-CD4_positive": {
+            "population_id": "tree-group-CD4_positive",
+            "name": "CD4_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-group-CD4_CD8",
+                "include": true,
+                "quadrant": 1
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-group-CD3_positive",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-group-CD8_positive": {
+            "population_id": "tree-group-CD8_positive",
+            "name": "CD8_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-group-CD4_CD8",
+                "include": true,
+                "quadrant": 3
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-group-CD3_positive",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-group-Debris": {
+            "population_id": "tree-group-Debris",
+            "name": "Debris",
+            "gate_refs": [
+              {
+                "gate_id": "tree-group-Cells",
+                "include": false
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-group-All Events",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          }
+        },
+        "root_population_id": "tree-group-All Events",
+        "active_population_id": "tree-group-All Events",
+        "owner_group_id": "group-treated"
+      },
+      {
+        "id": "tree-d3",
+        "name": "D3.fcs · treated · Tree",
+        "structure_locked": true,
+        "source_hierarchy_id": "tree-group",
+        "source_gate_ids": {
+          "tree-d3-Cells": "tree-group-Cells",
+          "tree-d3-CD3_positive": "tree-group-CD3_positive",
+          "tree-d3-CD4_CD8": "tree-group-CD4_CD8"
+        },
+        "source_population_ids": {
+          "tree-d3-All Events": "tree-group-All Events",
+          "tree-d3-Cells": "tree-group-Cells",
+          "tree-d3-CD3_positive": "tree-group-CD3_positive",
+          "tree-d3-CD4_positive": "tree-group-CD4_positive",
+          "tree-d3-CD8_positive": "tree-group-CD8_positive",
+          "tree-d3-Debris": "tree-group-Debris"
+        },
+        "gates": {
+          "tree-d3-Cells": {
+            "gate_id": "tree-d3-Cells",
+            "name": "Cells",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "polygon",
+            "x_channel": "FSC-A",
+            "y_channel": "SSC-A",
+            "space": "raw",
+            "vertices": [
+              [
+                30000,
+                20000
+              ],
+              [
+                210000,
+                25000
+              ],
+              [
+                200000,
+                175000
+              ],
+              [
+                35000,
+                160000
+              ]
+            ]
+          },
+          "tree-d3-CD3_positive": {
+            "gate_id": "tree-d3-CD3_positive",
+            "name": "CD3_positive",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "rectangle",
+            "x_channel": "CD3",
+            "y_channel": "CD4",
+            "space": "display",
+            "transforms": {
+              "CD3": {
+                "kind": "logicle",
+                "T": 262144,
+                "W": 0.8640789046738364,
+                "M": 4.5,
+                "A": 0
+              },
+              "CD4": {
+                "kind": "logicle",
+                "T": 262144,
+                "W": 0.837622205733829,
+                "M": 4.5,
+                "A": 0
+              }
+            },
+            "bounds": "closed",
+            "vertices": [
+              [
+                0.55,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0.55,
+                1
+              ]
+            ]
+          },
+          "tree-d3-CD4_CD8": {
+            "gate_id": "tree-d3-CD4_CD8",
+            "name": "CD4_CD8",
+            "color": "#1f77b4",
+            "label_offset": null,
+            "gate_type": "quadrant",
+            "x_channel": "CD4",
+            "y_channel": "CD8 (FL3-A)",
+            "space": "raw",
+            "center": [
+              1500,
+              1500
+            ]
+          }
+        },
+        "gate_order": [
+          "tree-d3-Cells",
+          "tree-d3-CD3_positive",
+          "tree-d3-CD4_CD8"
+        ],
+        "populations": {
+          "tree-d3-All Events": {
+            "population_id": "tree-d3-All Events",
+            "name": "All Events",
+            "gate_refs": [],
+            "gate_logic": "and",
+            "parent_id": null,
+            "children": [
+              "tree-d3-Cells",
+              "tree-d3-Debris"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d3-Cells": {
+            "population_id": "tree-d3-Cells",
+            "name": "Cells",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d3-Cells",
+                "include": true
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d3-All Events",
+            "children": [
+              "tree-d3-CD3_positive"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d3-CD3_positive": {
+            "population_id": "tree-d3-CD3_positive",
+            "name": "CD3_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d3-CD3_positive",
+                "include": true
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d3-Cells",
+            "children": [
+              "tree-d3-CD4_positive",
+              "tree-d3-CD8_positive"
+            ],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d3-CD4_positive": {
+            "population_id": "tree-d3-CD4_positive",
+            "name": "CD4_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d3-CD4_CD8",
+                "include": true,
+                "quadrant": 1
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d3-CD3_positive",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d3-CD8_positive": {
+            "population_id": "tree-d3-CD8_positive",
+            "name": "CD8_positive",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d3-CD4_CD8",
+                "include": true,
+                "quadrant": 3
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d3-CD3_positive",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          },
+          "tree-d3-Debris": {
+            "population_id": "tree-d3-Debris",
+            "name": "Debris",
+            "gate_refs": [
+              {
+                "gate_id": "tree-d3-Cells",
+                "include": false
+              }
+            ],
+            "gate_logic": "and",
+            "parent_id": "tree-d3-All Events",
+            "children": [],
+            "event_count": null,
+            "percent_of_parent": null
+          }
+        },
+        "root_population_id": "tree-d3-All Events",
+        "active_population_id": "tree-d3-All Events",
+        "owner_sample_id": "0a6f2c1e-0000-4000-8000-000000000003"
+      }
+    ],
+    "perFileHierarchies": true,
+    "groups": [
+      {
+        "id": "group-treated",
+        "name": "treated"
+      }
+    ],
+    "perFileHierarchyCopiesInitialized": true
+  },
+  "scales": {
+    "globalScales": {
+      "FSC-A": [
+        0,
+        262144
+      ],
+      "CD3": [
+        -0.05,
+        1
+      ]
+    },
+    "lockBetweenFiles": false,
+    "perSampleGlobalScales": {
+      "0a6f2c1e-0000-4000-8000-000000000001": {
+        "SSC-A": [
+          0,
+          200000
+        ]
+      },
+      "0a6f2c1e-0000-4000-8000-000000000002": {
+        "SSC-A": [
+          0,
+          210000
+        ]
+      },
+      "0a6f2c1e-0000-4000-8000-000000000003": {
+        "SSC-A": [
+          0,
+          220000
+        ]
+      }
+    }
+  },
+  "display": {
+    "xChannel": "FSC-A",
+    "yChannel": "SSC-A",
+    "mode": "pseudocolor",
+    "maxEvents": 50000,
+    "contourThreshold": 5
+  },
+  "requiredFeatures": [
+    "external-spillover"
+  ]
+}
