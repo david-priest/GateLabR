@@ -109,7 +109,7 @@ flowWorkspace modifies a `GatingSet` in place. A matrix applied in the app goes 
 
 ### Exchanging workspaces with GateLab
 
-`gatelabReadWorkspace("experiment.gatelab")` reads a workspace saved by the GateLab app into a `SingleCellExperiment`, and `launchGatingApp()` opens it with its gates, hierarchies, tailored gates, groups and scales. A portable workspace carries its FCS files; a linked one needs the folder they are in (`fcs_dir =`), and each file is checked against the acquisition the workspace recorded. The channels are named as GateLab names them, and a workspace naming a channel the files lack is refused by name. Which events each population holds is computed by the embedded GateLab core when Node.js is installed; otherwise open the object and press "Save to SCE". A workspace with compensation turned on is not yet read.
+`gatelabReadWorkspace("experiment.gatelab")` reads a workspace saved by the GateLab app into a `SingleCellExperiment`, and `launchGatingApp()` opens it with its gates, hierarchies, tailored gates, groups and scales. A portable workspace carries its FCS files; a linked one needs the folder they are in (`fcs_dir =`), and each file is checked against the acquisition the workspace recorded. The channels are named as GateLab names them, and a workspace naming a channel the files lack is refused by name. Which events each population holds is computed by the embedded GateLab core when Node.js is installed; otherwise open the object and press "Save to SCE". A compensated workspace is read with GateLab's own compensated values, which the embedded core computes under Node.js, in a second assay, `gatelab_compensated`, beside `counts`; without Node.js it is refused.
 
 ## Features
 

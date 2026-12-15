@@ -15,15 +15,16 @@ workspace_json_of <- function(bundle) {
 
 # The FCS files the linked workspace refers to, which are the portable bundle's, byte for byte:
 # unpacked into a temporary folder under the linked workspace's file names. The repository commits
-# no FCS file (.gitignore), so they travel inside portable.gatelab.
-linked_fcs_dir <- function() {
+# no FCS file (.gitignore), so they travel inside portable.gatelab (cytof.gatelab for the linked
+# mass cytometry workspace).
+linked_fcs_dir <- function(bundle = "portable.gatelab") {
   unpacked <- tempfile("portable-")
   dir.create(unpacked)
   on.exit(unlink(unpacked, recursive = TRUE), add = TRUE)
-  utils::unzip(workspace_io_fixture("portable.gatelab"), exdir = unpacked)
+  utils::unzip(workspace_io_fixture(bundle), exdir = unpacked)
   dir <- tempfile("linked-fcs-")
   dir.create(dir)
-  for (sample in workspace_json_of(workspace_io_fixture("portable.gatelab"))$samples) {
+  for (sample in workspace_json_of(workspace_io_fixture(bundle))$samples) {
     file.copy(file.path(unpacked, sample$dataPath), file.path(dir, sample$fileName))
   }
   dir
@@ -124,4 +125,42 @@ oracle_own_tree_memberships <- function(evaluated) {
       GateLabR:::.gatelabr_decode_membership_bits(sample$ownTree[[name]], sample$eventCount)
     }))
   }), names)
+}
+
+workspace_io_compensated_oracle <- function() {
+  jsonlite::fromJSON(workspace_io_fixture("compensated-oracle.json"), simplifyVector = FALSE)
+}
+
+# The compensated workspaces, each with how to read it and its oracle's name.
+compensated_workspace_cases <- function() {
+  list(
+    list(name = "spillover", file = "compensated-spillover.gatelab", fcs = NULL),
+    list(name = "matrixLinked", file = "compensated-matrix-linked.gatelab", fcs = "portable.gatelab"),
+    list(name = "cytof", file = "compensated-cytof.gatelab", fcs = NULL),
+    list(name = "cytofLinked", file = "compensated-cytof-linked.gatelab", fcs = "cytof.gatelab")
+  )
+}
+
+read_compensated_case <- function(case) {
+  if (is.null(case$fcs)) {
+    gatelabReadWorkspace(workspace_io_fixture(case$file))
+  } else {
+    gatelabReadWorkspace(workspace_io_fixture(case$file), fcs_dir = linked_fcs_dir(case$fcs))
+  }
+}
+
+# A core bundle with the compensatedColumns option: GATELABR_EVALUATOR_BUNDLE, else the embedded
+# one when it has gained it; NULL otherwise. The option is found by running the core on the
+# compensated flow fixture.
+compensating_evaluator_bundle <- function() {
+  bundle <- real_evaluator_bundle()
+  if (is.null(bundle) || !nzchar(Sys.which("node"))) return(NULL)
+  source <- GateLabR:::.gatelabr_read_workspace_source(workspace_io_fixture("compensated-spillover.gatelab"))
+  on.exit(unlink(source$dir, recursive = TRUE), add = TRUE)
+  dir <- tempfile("compensated-probe-")
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  run <- GateLabR:::.gatelabr_run_workspace_evaluator(source, bundle, compensated_dir = dir)
+  if (is.null(run$result) || !is.character(run$result$adoptedWorkspaceJson)) return(NULL)
+  bundle
 }
