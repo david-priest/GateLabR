@@ -28,7 +28,11 @@
 #' with [gatelabReadWorkspace()]. Each sample becomes one FCS file holding the values the app drew:
 #' the assay the workspace was drawn from (a display assay put back to linear as the app puts it
 #' back, `cofactor * sinh(value)`), as the 32-bit floats the app received, in the object's event
-#' order. `colData(sce)$gatelab_event_id` and other `colData` columns are not written as channels.
+#' order. The cofactor must be the one the app drew the assay with, which the workspace records for
+#' each sample: one that differs is refused, since the gates drawn on the values would move, and one
+#' the object does not state (5 assumed) is warned about. A channel of a display assay holding values
+#' no arcsinh of a count reaches (above 30), such as a linear Time kept in the assay, is refused.
+#' `colData(sce)$gatelab_event_id` and other `colData` columns are not written as channels.
 #' `$PnN` and `$PnS` are written so that GateLab names each channel by the object's channel id; a
 #' marker that would rename a channel is left out of the file and kept as the channel's label in the
 #' workspace, and a channel that cannot be named so stops the write and is named.
@@ -201,6 +205,7 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   parsed <- validated$parsed
   partition <- .gatelabr_sample_partition(sce, sample_column)
   drawn <- .gatelabr_workspace_drawn_assay(sce, parsed)
+  if (identical(drawn$space, "display")) drawn$cofactor <- .gatelabr_display_assay_cofactor(sce, drawn$id, parsed)
   descriptors <- .gatelabr_channel_descriptors(sce)
   channels <- data.frame(
     id = vapply(descriptors, `[[`, character(1), "id"),
@@ -532,6 +537,49 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   parsed$hostedAssayId <- NULL
   parsed$hostedChannelTransforms <- NULL
   parsed
+}
+
+# The cofactor a display (arcsinh) assay is put back to linear with, cofactor * sinh(value), as the
+# app put it back when it drew the assay. Checked against what the values and the workspace say:
+# - a channel holding values above 30 is not arcsinh (the app refuses such an assay: sinh of it
+#   overflows), typically a linear channel such as Time kept in the assay, and is refused by name;
+# - the app records the cofactor it drew with as each sample's cytofCofactor (host/hostedSample.ts);
+#   one that differs from R's means the gates drawn on the values would move, and is refused;
+# - a cofactor the object does not state (5 assumed) is warned about.
+.gatelabr_display_assay_cofactor <- function(sce, assay, parsed) {
+  values <- SummarizedExperiment::assay(sce, assay)
+  largest <- apply(abs(as.matrix(values)), 1L, function(row) suppressWarnings(max(row[is.finite(row)], 0)))
+  linear <- names(largest)[largest > 30]
+  if (length(linear)) {
+    stop("The assay `", assay, "` is in arcsinh (display) units, and its channel",
+         if (length(linear) > 1L) "s " else " ", paste0("'", linear, "'", collapse = ", "),
+         " hold", if (length(linear) == 1L) "s" else "", " values up to ",
+         format(max(largest[linear]), big.mark = ",", digits = 6), ", which no arcsinh of a count ",
+         "reaches: a linear channel kept in the assay would be put back to linear twice. Write the ",
+         "object from its linear assay, or take the channel out of `", assay, "`.", call. = FALSE)
+  }
+  cofactor <- .gatelabr_display_cofactor(sce)
+  recorded <- vapply(parsed$samples, function(sample) {
+    value <- suppressWarnings(as.numeric(sample$cytofCofactor))
+    if (length(value) == 1L && is.finite(value)) value else NA_real_
+  }, numeric(1))
+  differing <- which(!is.na(recorded) & abs(recorded - cofactor$cofactor) > 1e-9 * cofactor$cofactor)
+  if (length(differing)) {
+    names_of <- vapply(parsed$samples[differing], function(sample) .gatelabr_json_string(sample$fileName), character(1))
+    stop("The assay `", assay, "` is put back to linear as cofactor * sinh(value) with cofactor ",
+         cofactor$cofactor, if (cofactor$stated) " (metadata(sce)$cofactor)" else " (assumed: the object states none)",
+         ", and the workspace records the app drew ", paste0("'", names_of, "' at ", recorded[differing], collapse = ", "),
+         ": the gates drawn on it would move. Set metadata(sce)$cofactor to the cofactor the values were ",
+         "made with.", call. = FALSE)
+  }
+  if (!cofactor$stated) {
+    warning("The assay `", assay, "` is put back to linear as cofactor * sinh(value) with cofactor 5, ",
+            "assumed: the object states none (metadata(sce)$cofactor)",
+            if (any(!is.na(recorded))) ", though the workspace records the app drew at 5 too" else
+              ", and the workspace records none",
+            ". If the values were made with another cofactor, set metadata(sce)$cofactor.", call. = FALSE)
+  }
+  cofactor$cofactor
 }
 
 # One sample as an FCS 3.1 file: float32, $PnN and $PnS as `naming` gives them, and the file's

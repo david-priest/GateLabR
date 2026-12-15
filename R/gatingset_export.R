@@ -56,7 +56,7 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
   storage.mode(values) <- "double"
   display_assay <- identical(.gatelabr_assay_coordinate_space(sce, assay), "display")
   if (display_assay) {
-    cofactor <- .gatelabr_display_cofactor(sce)$cofactor
+    cofactor <- .gatelabr_display_assay_cofactor(sce, assay, parsed)
     values <- cofactor * sinh(values)
     message("Assay `", assay, "` is in arcsinh units; the GatingSet holds cofactor * sinh of it, as the app drew it.")
   }
