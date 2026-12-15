@@ -52,6 +52,10 @@
 #' the matrix, or mass cytometry data, is refused, with the samples named. An object whose gates were drawn on a
 #' compensated assay with no uncompensated assay bound to it is written as drawn, with
 #' compensation off.
+#' Its FCS files then carry the keyword `GATELABR_COMPENSATED_VALUES`, so that
+#' [gatelabReadWorkspace()] states `counts` as compensated rather than taking the values for
+#' uncompensated ones. Compensation turned on over an assay that is itself compensated is refused,
+#' since GateLab would compensate it again on opening.
 #' A `GatingSet` holds its values compensated in place, if at all, and is written as drawn,
 #' with compensation off.
 #'
@@ -93,13 +97,20 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   json <- .gatelabr_serialise_workspace(parsed)
   writeBin(charToRaw(enc2utf8(json)), file.path(dir, "workspace.json"))
   data_paths <- vapply(parsed$samples, `[[`, character(1), "dataPath")
+  # Values of a compensated assay, written as drawn with compensation off: the files say so, so a
+  # reader does not take them for uncompensated counts (gatelabReadWorkspace() states the role).
+  keywords <- if (!is.null(prepared$assay) && identical(.gatelabr_assay_role(prepared$assay, x), "compensated")) {
+    stats::setNames(list(paste0("compensated: the assay `", prepared$assay, "`, written as drawn, ",
+                                "compensation off")), .gatelabr_compensated_values_fcs_keyword)
+  } else NULL
   for (index in seq_along(data_paths)) {
     values <- prepared$values(index)
     .gatelabr_write_sample_fcs(
       values,
       naming,
       path = file.path(dir, data_paths[[index]]),
-      file_name = parsed$samples[[index]]$fileName
+      file_name = parsed$samples[[index]]$fileName,
+      keywords = keywords
     )
   }
   .gatelabr_zip_bundle(file, dir, c("workspace.json", data_paths))
@@ -330,6 +341,18 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
 # written compensated and, named by label, how values not computed by GateLab's engine were made.
 .gatelabr_compensation_for_file <- function(sce, parsed, labels, source_assay) {
   samples <- parsed$samples
+  # Compensation on over values already compensated: GateLab would compensate them again on opening.
+  if (!is.null(source_assay) && identical(.gatelabr_assay_role(source_assay, sce), "compensated")) {
+    on <- vapply(samples, function(sample) {
+      isTRUE(sample$compensationOn) || (is.list(sample$assay) && !is.null(sample$assay$compensatedLayer))
+    }, logical(1))
+    if (any(on)) {
+      stop("The files would hold the assay `", source_assay, "`, which is compensated (its role is ",
+           "\"compensated\"), and the workspace compensates ", paste0("'", labels[on], "'", collapse = ", "),
+           " on opening, so GateLab would compensate them twice. Draw the uncompensated assay in ",
+           "the app and save, then write the object.", call. = FALSE)
+    }
+  }
   if (!identical(as.integer(parsed$version), 3L)) {
     legacy <- vapply(samples, function(sample) {
       isTRUE(sample$compensationOn) && is.null(sample$externalSpillover)
@@ -614,7 +637,7 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
 
 # One sample as an FCS 3.1 file: float32, $PnN and $PnS as `naming` gives them, and the file's
 # name as $FIL and its identifier, so the same object writes the same keywords.
-.gatelabr_write_sample_fcs <- function(values, naming, path, file_name) {
+.gatelabr_write_sample_fcs <- function(values, naming, path, file_name, keywords = NULL) {
   colnames(values) <- naming$pnn
   frame <- flowCore::flowFrame(values)
   # flowFrame() gives every parameter its name as description, which write.FCS writes as $PnS.
@@ -623,6 +646,7 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
   flowCore::parameters(frame) <- parameters
   flowCore::identifier(frame) <- file_name
   flowCore::keyword(frame)[["$FIL"]] <- file_name
+  for (key in names(keywords)) flowCore::keyword(frame)[[key]] <- keywords[[key]]
   # flowFrame() names a temporary file as FILENAME and ORIGINALGUID; neither belongs in the file.
   frame@description[c("FILENAME", "ORIGINALGUID", "transformation")] <- NULL
   flowCore::write.FCS(frame, path)

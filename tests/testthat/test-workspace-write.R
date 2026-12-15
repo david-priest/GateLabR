@@ -519,3 +519,72 @@ test_that("a GatingSet whose workspace binds compensated layers is written as dr
   result <- GateLabR:::.gatelabr_gatingset_compensation_for_file(NULL, legacy, c("D1", "D2"))
   expect_identical(vapply(result$parsed$samples, `[[`, logical(1), "compensationOn"), c(FALSE, FALSE))
 })
+
+# Compensated exactly once through a write and a read (David, 2026-12-15).
+drawn_on_compcounts <- function() {
+  sce <- reference_flow_object()
+  rows <- c("CD3", "CD4", "CD8 (FL3-A)", "CD8 (FL4-A)")
+  spill <- matrix(c(1, 0.12, 0.02, 0,
+                    0.05, 1, 0.15, 0.01,
+                    0, 0.08, 1, 0.2,
+                    0, 0, 0.1, 1), 4, byrow = TRUE)
+  compcounts <- SummarizedExperiment::assay(sce, "counts")
+  compcounts[rows, ] <- t(t(compcounts[rows, ]) %*% solve(spill))
+  SummarizedExperiment::assay(sce, "compcounts") <- compcounts
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  parsed$hostedAssayId <- "compcounts"
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
+  S4Vectors::metadata(sce)$gatelab_workspace <- record
+  sce
+}
+
+test_that("an object drawn on a compensated assay round-trips with counts stated compensated", {
+  sce <- drawn_on_compcounts()
+  expect_identical(GateLabR:::.gatelabr_assay_role("compcounts", sce), "compensated")
+  file <- tempfile(fileext = ".gatelab")
+  suppressMessages(gatelabWriteWorkspace(sce, file))
+  dir <- unpack_bundle(file)
+  ws <- workspace_json_of(file)
+  for (sample in ws$samples) {
+    expect_false(isTRUE(sample$compensationOn))
+    keyword <- flowCore::keyword(flowCore::read.FCS(file.path(dir, sample$dataPath), truncate_max_range = FALSE))
+    expect_match(keyword[["GATELABR_COMPENSATED_VALUES"]], "the assay `compcounts`, written as drawn")
+  }
+  said <- testthat::capture_messages(back <- testthat::with_mocked_bindings(
+    gatelabReadWorkspace(file),
+    .gatelabr_evaluator_bundle = function() tempfile(fileext = ".js"),
+    .package = "GateLabR"
+  ))
+  expect_true(any(grepl("`counts` is stated compensated", said)))
+  # The compensated values, once, in counts, which says so and so is not compensated again.
+  expect_equal(unname(SummarizedExperiment::assay(back, "counts")), unname(SummarizedExperiment::assay(sce, "compcounts")),
+               tolerance = 1e-6)
+  expect_identical(GateLabR:::.gatelabr_assay_role("counts", back), "compensated")
+  # An uncompensated object's files carry no such keyword, and its counts stay counts.
+  plain <- tempfile(fileext = ".gatelab")
+  suppressMessages(gatelabWriteWorkspace(reference_flow_object(), plain))
+  keyword <- flowCore::keyword(flowCore::read.FCS(file.path(unpack_bundle(plain), workspace_json_of(plain)$samples[[1]]$dataPath),
+                                                  truncate_max_range = FALSE))
+  expect_null(keyword[["GATELABR_COMPENSATED_VALUES"]])
+})
+
+test_that("compensation on over a compensated assay is refused on write, and on read", {
+  sce <- drawn_on_compcounts()
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  parsed$samples[[2]]$compensationOn <- TRUE
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
+  S4Vectors::metadata(sce)$gatelab_workspace <- record
+  S4Vectors::metadata(sce)$spillover <- diag(2)
+  expect_error(gatelabWriteWorkspace(sce, tempfile(fileext = ".gatelab")),
+               "the workspace compensates 'D2' on opening, so GateLab would compensate them twice")
+  # On read: files holding compensated values, and compensation on for some sample; or only some
+  # files holding them.
+  marked <- c(D1 = TRUE, D2 = TRUE, D3 = TRUE)
+  bare <- SingleCellExperiment::SingleCellExperiment(assays = list(counts = matrix(1, 1, 1)))
+  expect_error(GateLabR:::.gatelabr_mark_compensated_files(bare, marked, c(D1 = FALSE, D2 = TRUE, D3 = FALSE)),
+               "the workspace compensates 'D2' again on opening, which would compensate them twice")
+  expect_error(GateLabR:::.gatelabr_mark_compensated_files(bare, c(D1 = TRUE, D2 = FALSE, D3 = TRUE), c(D1 = FALSE, D2 = FALSE, D3 = FALSE)),
+               "The FCS files of 'D1', 'D3' hold compensated values .* and those of 'D2' do not")
+})
