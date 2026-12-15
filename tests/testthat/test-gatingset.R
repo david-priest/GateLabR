@@ -1780,3 +1780,119 @@ test_that("a rectangle on the object's own biexponential comes back with the bou
     expect_identical(as.logical(flowWorkspace::gh_pop_get_indices(fresh[[index]], "/pos")), masks[[index]])
   }
 })
+
+test_that("a GatingSet compensated in place from the app is written so that GateLab selects what its own compensation selects", {
+  # The app is not launched (no browser in the tests); each step goes through the launch's own
+  # server and host handler (.gatelabr_react_server), and only the app's messages are built here:
+  # the Apply it sends and the workspace it saves.
+  bundle <- compensating_evaluator_bundle()
+  testthat::skip_if(is.null(bundle), "no GateLab core with the compensatedColumns option (set GATELABR_EVALUATOR_BUNDLE)")
+  testthat::local_mocked_bindings(.gatelabr_evaluator_bundle = function() bundle, .package = "GateLabR")
+  channels <- c("FL1-A", "FL2-A", "FL3-A", "FL4-A")
+  spill <- matrix(c(1, 0.12, 0.02, 0,
+                    0.05, 1, 0.15, 0.01,
+                    0, 0.08, 1, 0.2,
+                    0, 0, 0.1, 1), 4, byrow = TRUE, dimnames = list(channels, channels))
+
+  # GateLab's own compensation of the same files with the same matrix, for every sample: the
+  # reference workspace with compensation on and the matrix saved with it, opened by GateLab's engine.
+  sce <- reference_flow_object()
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  for (index in seq_along(parsed$samples)) parsed$samples[[index]]$compensationOn <- TRUE
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
+  S4Vectors::metadata(sce)$gatelab_workspace <- record
+  S4Vectors::metadata(sce)$spillover <- spill
+  own <- tempfile(fileext = ".gatelab")
+  suppressMessages(gatelabWriteWorkspace(sce, own))
+  reference <- suppressMessages(gatelabReadWorkspace(own))
+  expect_true("gatelab_compensated" %in% SummarizedExperiment::assayNames(reference))
+
+  # The GatingSet a user launches: the same files, uncompensated and untransformed.
+  dir <- linked_fcs_dir("portable.gatelab")
+  files <- sort(list.files(dir, pattern = "\\.fcs$", full.names = TRUE))
+  frames <- flowCore::read.flowSet(files, truncate_max_range = FALSE)
+  flowCore::sampleNames(frames) <- sub("\\.fcs$", "", basename(files))
+  samples <- flowCore::sampleNames(frames)
+  expect_identical(samples, c("D1", "D2", "D3"))
+  gs <- flowWorkspace::GatingSet(frames)
+  expect_null(GateLabR:::.gatelabr_gatingset_compensation_refusal(gs))
+
+  # The app's Apply: the matrix as a profile of R's matrix inverse, the solver the app asks of a
+  # host, every sample on the compensated layer. flowWorkspace compensates the object in place.
+  profile_json <- gatingset_compensation_profile(channels = channels, spill = unname(spill))
+  applied <- live_apply(gs, live_apply_request(samples, profile_json))$responses
+  expect_length(applied, 1L)
+  expect_true(isTRUE(applied[[1]]$ok), info = as.character(applied[[1]]$error))
+  expect_true(GateLabR:::.gatelabr_gatingset_compensated(gs))
+  for (index in seq_along(samples)) {
+    expect_equal(flowCore::exprs(flowWorkspace::gh_pop_get_data(gs[[index]]))[, channels],
+                 flowCore::exprs(flowCore::compensate(frames[[index]], spill))[, channels], tolerance = 1e-6)
+  }
+
+  # The app's save: the workspace GateLab restated for these samples, each bound to the profile the
+  # Apply sent, on the assay the host now serves, with its gates on the GatingSet's channel ids (the
+  # app keys a hosted channel by its id, host/hostedSample.ts, appKey).
+  ws <- jsonlite::fromJSON(S4Vectors::metadata(reference)$gatelab_workspace$workspace_json, simplifyVector = FALSE)
+  profile <- jsonlite::fromJSON(profile_json, simplifyVector = FALSE)
+  for (index in seq_along(ws$samples)) {
+    expect_identical(ws$samples[[index]]$assay$activeLayer, "compensated")
+    layer <- ws$samples[[index]]$assay$compensatedLayer
+    layer$profileId <- profile$profileId
+    layer$profileHash <- profile$profileHash
+    layer$matrixHash <- profile$matrixHash
+    ws$samples[[index]]$assay$compensatedLayer <- layer
+  }
+  ws$compensation$lineages <- list(list(baselineProfileId = profile$profileId, records = list(profile)))
+  ws$hostedAssayId <- "compensated"
+  json <- GateLabR:::.gatelabr_serialise_workspace(ws)
+  ids <- GateLabR:::.gatelabr_gatingset_channels(gs)$pnn
+  renamed <- rownames(reference) != ids
+  expect_identical(rownames(reference)[renamed], c("CD3", "CD4", "CD8 (FL3-A)", "CD8 (FL4-A)"))
+  for (index in which(renamed)) {
+    json <- gsub(paste0("\"", rownames(reference)[[index]], "\""), paste0("\"", ids[[index]], "\""), json, fixed = TRUE)
+  }
+  save <- write_request(json, reason = "autosave")
+  save$requestId <- "live-save-1"
+  saved <- live_apply(gs, save)$responses
+  expect_length(saved, 1L)
+  expect_true(isTRUE(saved[[1]]$ok), info = as.character(saved[[1]]$error))
+  expect_identical(GateLabR:::.gatelabr_gatingset_record(gs)$workspace_json, json)
+
+  # Written: the values the GatingSet holds, compensated in place, with compensation off.
+  file <- tempfile(fileext = ".gatelab")
+  expect_message(gatelabWriteWorkspace(gs, file),
+                 "Compensation is off in the file for 'D1', 'D2', 'D3', whose values are written as the GatingSet holds them, compensated in place")
+  written <- workspace_json_of(file)
+  expect_identical(as.integer(written$version), 3L)
+  for (sample in written$samples) {
+    expect_null(sample$assay$compensatedLayer)
+    expect_identical(sample$assay$activeLayer, "original")
+  }
+
+  # GateLab's engine on the written file: the values and memberships of its own compensation.
+  back <- suppressMessages(gatelabReadWorkspace(file))
+  expect_identical(SummarizedExperiment::assayNames(back), "counts")
+  expect_identical(rownames(back), ids)
+  expect_equal(unname(SummarizedExperiment::assay(back, "counts")),
+               unname(SummarizedExperiment::assay(reference, "gatelab_compensated")), tolerance = 1e-6)
+  expect_identical(colnames(gatelabPopulations(back)), colnames(gatelabPopulations(reference)))
+  expect_identical(unname(gatelabPopulations(back)), unname(gatelabPopulations(reference)))
+})
+
+test_that("a GatingSet with any sample compensated refuses another matrix, not only when the first is", {
+  # A GatingSet read from a workspace compensates only the samples gated on the compensated layer.
+  # Asking the first sample alone let an Apply compensate the second's values twice.
+  gs <- flowWorkspace::GatingSet(gvhd())
+  samples <- flowWorkspace::sampleNames(gs)
+  spill <- matrix(c(1, 0.1, 0.05, 1), nrow = 2, byrow = TRUE, dimnames = list(c("FL1-H", "FL2-H"), c("FL1-H", "FL2-H")))
+  flowWorkspace::compensate(gs[samples[[2]]], spill)
+  expect_identical(GateLabR:::.gatelabr_gatingset_compensated_samples(gs), samples[[2]])
+  expect_null(tryCatch(flowWorkspace::gh_get_compensations(gs[[1]]), error = function(...) NULL))
+  before <- flowCore::exprs(flowWorkspace::gh_pop_get_data(gs[[2]]))
+  refused <- live_apply(gs, live_apply_request(samples))$responses
+  expect_false(isTRUE(refused[[1]]$ok))
+  expect_match(refused[[1]]$error, "compensated already")
+  expect_identical(flowCore::exprs(flowWorkspace::gh_pop_get_data(gs[[2]])), before)
+  expect_equal(unname(GateLabR:::.gatelabr_gatingset_compensation_matrix(gs)$matrix[[1]]), c(1, 0.1))
+})

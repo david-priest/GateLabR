@@ -7,7 +7,7 @@
 gatelabWriteWorkspace(x, file, overwrite = FALSE)
 }
 \arguments{
-\item{x}{A `SingleCellExperiment` carrying a GateLab workspace.}
+\item{x}{A `SingleCellExperiment` or a `GatingSet` carrying a GateLab workspace.}
 
 \item{file}{Path of the `.gatelab` file to write.}
 
@@ -22,14 +22,17 @@ Writes the GateLab workspace an object carries, with its events as FCS files, as
 groups and scales, without the app being opened from R.
 }
 \details{
-The object is a `SingleCellExperiment` saved from the app ("Save to SCE", or an autosave) or read
-with [gatelabReadWorkspace()]. Each sample becomes one FCS file holding the values the app drew:
-the assay the workspace was drawn from (a display assay put back to linear as the app puts it
-back, `cofactor * sinh(value)`), as the 32-bit floats the app received, in the object's event
-order. `colData(sce)$gatelab_event_id` and other `colData` columns are not written as channels.
-`$PnN` and `$PnS` are written so that GateLab names each channel by the object's channel id; a
-marker that would rename a channel is left out of the file and kept as the channel's label in the
-workspace, and a channel that cannot be named so stops the write and is named.
+The object is a `SingleCellExperiment` saved from the app ("Save to SCE", or an autosave), a
+`SingleCellExperiment` from [gatelabReadWorkspace()], or a `GatingSet` saved from the app
+("Save to GatingSet"). Each sample becomes one FCS file holding the values the app drew: the
+assay the workspace was drawn from (a display assay put back to linear as the app puts it back,
+`cofactor * sinh(value)`), as the 32-bit floats the app received, in the object's event order;
+on a `GatingSet`, each channel put back to linear through its inverse transform, compensated
+where the object is. `colData(sce)$gatelab_event_id` and other `colData` columns are not written
+as channels. `$PnN` and `$PnS` are written so that GateLab names each channel by the object's
+channel id; a marker that would rename a channel is left out of the file and kept as the
+channel's label in the workspace, and a channel that cannot be named so stops the write and is
+named.
 
 A sample bound to a compensated assay (an assay compensated in the app's Compensation tab, or
 one adopted there, such as the `gatelab_compensated` assay [gatelabReadWorkspace()] makes) is
@@ -51,6 +54,8 @@ Its FCS files then carry the keyword `GATELABR_COMPENSATED_VALUES`, so that
 [gatelabReadWorkspace()] states `counts` as compensated rather than taking the values for
 uncompensated ones. Compensation turned on over an assay that is itself compensated is refused,
 since GateLab would compensate it again on opening.
+A `GatingSet` holds its values compensated in place, if at all, and is written as drawn,
+with compensation off.
 
 The ZIP is written with the `zip` package when it is installed, else with [utils::zip()], which
 needs a `zip` program on the system.
