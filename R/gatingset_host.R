@@ -1258,7 +1258,7 @@
   marked <- .gatelabr_gatingset_compensated_values(gs)
   if (length(marked)) {
     return(paste0(
-      "The GatingSet holds GateLab's compensated values for ", paste(marked, collapse = ", "),
+      "The GatingSet holds compensated values for ", paste(marked, collapse = ", "),
       " (keyword ", .gatelabr_gatingset_compensated_values_keyword, "), which flowWorkspace does not ",
       "record as compensated; compensating them again would compensate them twice."
     ))
