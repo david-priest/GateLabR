@@ -46,8 +46,10 @@
 #' (the compensated values are not carried). When the compensated values did not come from
 #' GateLab's engine (R's solvers, or an assay computed outside GateLab), the file is written so
 #' too, with a warning: GateLab's solve can put an event on a gate edge on the other side of it.
-#' A sample compensated with a matrix stored in `metadata(sce)` rather than saved with the
-#' workspace is refused, with the samples named. An object whose gates were drawn on a
+#' A flow sample the app compensated with the matrix stored in `metadata(sce)` (which development
+#' builds of GateLabR sent the app on 15-16 October 2026, before 1.6.4) is written with that
+#' matrix saved with the workspace (compensation on, version 4); an object that no longer carries
+#' the matrix, or mass cytometry data, is refused, with the samples named. An object whose gates were drawn on a
 #' compensated assay with no uncompensated assay bound to it is written as drawn, with
 #' compensation off.
 #' A `GatingSet` holds its values compensated in place, if at all, and is written as drawn,
@@ -129,10 +131,19 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
 # The assay the app draws for a stored workspace (App.tsx, src/host/hostedSample.ts): the one the
 # workspace names when it can be drawn, else the linear assay (the role-counts one, else the
 # default when linear, else any linear one).
+# What a launch would offer in the Compensation tab does not bear on the file, so the descriptor's
+# notices about metadata(sce)'s matrix are not repeated here.
 .gatelabr_workspace_drawn_assay <- function(sce, parsed) {
-  descriptor <- .gatelabr_sce_dataset_descriptor(
-    sce,
-    sample_partition = .gatelabr_sample_partition(sce, NULL, include_metadata = FALSE)
+  descriptor <- withCallingHandlers(
+    .gatelabr_sce_dataset_descriptor(
+      sce,
+      sample_partition = .gatelabr_sample_partition(sce, NULL, include_metadata = FALSE)
+    ),
+    warning = function(w) {
+      if (grepl("is not offered for compensation: ", conditionMessage(w), fixed = TRUE)) {
+        invokeRestart("muffleWarning")
+      }
+    }
   )
   assays <- descriptor$assays
   ids <- vapply(assays, `[[`, character(1), "id")
@@ -315,7 +326,7 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
 # a matrix saved with the workspace (externalSpillover) and compensationOn for the samples gated
 # on it. CyTOF: version 3 is kept, each binding moved to the profile restated with GateLab's NNLS
 # solver identity. A version 2 or 4 sample compensated without a matrix saved with the workspace
-# (with the matrix of metadata(sce)) is refused. Returns the workspace, the labels of the samples
+# (with the matrix of metadata(sce)) has that matrix saved with it. Returns the workspace, the labels of the samples
 # written compensated and, named by label, how values not computed by GateLab's engine were made.
 .gatelabr_compensation_for_file <- function(sce, parsed, labels, source_assay) {
   samples <- parsed$samples
@@ -323,16 +334,8 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
     legacy <- vapply(samples, function(sample) {
       isTRUE(sample$compensationOn) && is.null(sample$externalSpillover)
     }, logical(1))
-    if (any(legacy)) {
-      stop(
-        "The app compensates ", sum(legacy), if (sum(legacy) == 1L) " sample" else " samples",
-        " in this workspace (", paste0("'", labels[legacy], "'", collapse = ", "), ") with the ",
-        "spillover matrix stored in metadata(sce), which gatelabWriteWorkspace() does not write. ",
-        "Apply the matrix in the app's Compensation tab and save, then write the object.",
-        call. = FALSE
-      )
-    }
-    on <- vapply(samples, function(sample) isTRUE(sample$compensationOn), logical(1))
+    if (any(legacy)) parsed <- .gatelabr_metadata_spillover_for_file(sce, parsed, labels, legacy)
+    on <- vapply(parsed$samples, function(sample) isTRUE(sample$compensationOn), logical(1))
     return(list(parsed = parsed, compensated = labels[on], not_gatelab = character(0)))
   }
   bound <- which(vapply(samples, function(sample) {
@@ -434,6 +437,53 @@ gatelabWriteWorkspace <- function(x, file, overwrite = FALSE) {
     }))
   }
   list(parsed = parsed, compensated = labels[intersect(bound, which(active))], not_gatelab = not_gatelab)
+}
+
+# A version 2 or 4 flow workspace whose samples the app compensated with no matrix saved with the
+# workspace: the matrix was metadata(sce)'s, which a launch before 2da83ef sent the app on flow
+# data (the descriptor's compensationMatrix), and the app installed as every hosted sample's own
+# spillover (host/hostedSample.ts), resolved to physical channel names as
+# .gatelabr_sce_compensation_matrix() resolves it. Written as each sample's matrix saved with the
+# workspace, with compensationOn as saved: version 4, as the app writes a workspace whose samples
+# carry one. No such matrix in the object, or one on data other than flow, is refused.
+.gatelabr_metadata_spillover_for_file <- function(sce, parsed, labels, legacy) {
+  named <- paste0("'", labels[legacy], "'", collapse = ", ")
+  instrument <- .gatelabr_sce_instrument(sce)
+  if (!identical(instrument, "flow")) {
+    stop("The workspace compensates ", named, " with no matrix saved with it, on ",
+         if (is.null(instrument) || !nzchar(instrument)) "data whose instrument is not set" else paste(instrument, "data"),
+         ": the app takes such a matrix from metadata(sce) on flow data only. Apply the matrix in the ",
+         "app's Compensation tab and save, then write the object.", call. = FALSE)
+  }
+  matrix <- .gatelabr_sce_compensation_matrix(sce, .gatelabr_channel_descriptors(sce), "flow",
+                                               for_file = "the workspace")
+  if (is.null(matrix)) {
+    stop("The workspace compensates ", named, " with the spillover matrix the app was sent from ",
+         "metadata(sce), and the object no longer carries one (metadata(sce)$spillover). Put the ",
+         "matrix back, or apply it in the app's Compensation tab and save, then write the object.",
+         call. = FALSE)
+  }
+  sources <- as.character(matrix$sourceChannels)
+  receivers <- as.character(matrix$receiverChannels)
+  order <- match(sources, receivers)
+  if (length(sources) != length(receivers) || anyNA(order)) {
+    stop(matrix$name, " is not square over one set of channels, so the app did not compensate ",
+         named, " with it.", call. = FALSE)
+  }
+  spillover <- list(
+    label = matrix$name,
+    channels = as.list(sources),
+    matrix = lapply(matrix$matrix, function(row) as.list(as.double(row)[order]))
+  )
+  parsed$samples <- lapply(parsed$samples, function(sample) {
+    if (is.null(sample$externalSpillover)) sample$externalSpillover <- spillover
+    sample
+  })
+  features <- unique(c(vapply(parsed$requiredFeatures, .gatelabr_json_string, character(1)),
+                       "external-spillover"))
+  parsed$version <- 4L
+  parsed$requiredFeatures <- as.list(features)
+  parsed
 }
 
 # A CyTOF NNLS profile restated as GateLab's own, so that GateLab computes its layer on opening: the

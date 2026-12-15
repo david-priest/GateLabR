@@ -44,8 +44,10 @@ profile, restated with GateLab's solver identity, and GateLab computes the layer
 (the compensated values are not carried). When the compensated values did not come from
 GateLab's engine (R's solvers, or an assay computed outside GateLab), the file is written so
 too, with a warning: GateLab's solve can put an event on a gate edge on the other side of it.
-A sample compensated with a matrix stored in `metadata(sce)` rather than saved with the
-workspace is refused, with the samples named. An object whose gates were drawn on a
+A flow sample the app compensated with the matrix stored in `metadata(sce)` (which development
+builds of GateLabR sent the app on 15-16 October 2026, before 1.6.4) is written with that
+matrix saved with the workspace (compensation on, version 4); an object that no longer carries
+the matrix, or mass cytometry data, is refused, with the samples named. An object whose gates were drawn on a
 compensated assay with no uncompensated assay bound to it is written as drawn, with
 compensation off.
 A `GatingSet` holds its values compensated in place, if at all, and is written as drawn,
