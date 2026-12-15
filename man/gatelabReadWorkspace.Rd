@@ -4,21 +4,37 @@
 \alias{gatelabReadWorkspace}
 \title{Read a GateLab workspace file into R}
 \usage{
-gatelabReadWorkspace(file, fcs_dir = NULL)
+gatelabReadWorkspace(
+  file,
+  fcs_dir = NULL,
+  as = c("SingleCellExperiment", "GatingSet")
+)
 }
 \arguments{
 \item{file}{Path to a `.gatelab` file.}
 
 \item{fcs_dir}{For a linked workspace, the folder holding its FCS files. Not used for a
 portable workspace.}
+
+\item{as}{`"SingleCellExperiment"` (the default) or `"GatingSet"`. A `GatingSet` is built from
+the `SingleCellExperiment` by [gatelabGatingSet()], which needs the memberships. A GatingSet
+holds one set of values per sample: from a compensated workspace, the values each sample was
+gated on, with its workspace restated with compensation off. A sample gated on a flow
+compensated layer holds its uncompensated values compensated by
+`flowWorkspace::compensate()` with the matrix GateLab used, before the transforms, so
+flowWorkspace records it as compensated, as for a FlowJo import. A CyTOF NNLS layer has no
+flowWorkspace form: the sample holds GateLab's compensated values, and the keyword
+`GATELAB_COMPENSATED_VALUES` on it records the profile (kind, method, profile and matrix
+hashes). The GatingSet host refuses to compensate a GatingSet in which any sample is
+compensated or carries that keyword.}
 }
 \value{
-A `SingleCellExperiment`.
+A `SingleCellExperiment`, or a `GatingSet` when `as = "GatingSet"`.
 }
 \description{
-Builds a `SingleCellExperiment` from a standalone GateLab workspace, with the workspace stored
-on it so that [launchGatingApp()] opens it with its gates, populations, hierarchies, tailored
-gates, groups, scales and channel labels in place.
+Builds a `SingleCellExperiment` (or a flowWorkspace `GatingSet`) from a standalone GateLab
+workspace, with the workspace stored on it so that [launchGatingApp()] opens it with its gates,
+populations, hierarchies, tailored gates, groups, scales and channel labels in place.
 }
 \details{
 A portable workspace (GateLab's "Save Portable Copy…") carries its FCS files and needs nothing

@@ -23,9 +23,9 @@
 
 #' Read a GateLab workspace file into R
 #'
-#' Builds a `SingleCellExperiment` from a standalone GateLab workspace, with the workspace stored
-#' on it so that [launchGatingApp()] opens it with its gates, populations, hierarchies, tailored
-#' gates, groups, scales and channel labels in place.
+#' Builds a `SingleCellExperiment` (or a flowWorkspace `GatingSet`) from a standalone GateLab
+#' workspace, with the workspace stored on it so that [launchGatingApp()] opens it with its gates,
+#' populations, hierarchies, tailored gates, groups, scales and channel labels in place.
 #'
 #' A portable workspace (GateLab's "Save Portable Copy…") carries its FCS files and needs nothing
 #' else. A linked workspace is the JSON alone: give the folder its FCS files are in as `fcs_dir`
@@ -67,10 +67,22 @@
 #' @param file Path to a `.gatelab` file.
 #' @param fcs_dir For a linked workspace, the folder holding its FCS files. Not used for a
 #'   portable workspace.
-#' @return A `SingleCellExperiment`.
+#' @param as `"SingleCellExperiment"` (the default) or `"GatingSet"`. A `GatingSet` is built from
+#'   the `SingleCellExperiment` by [gatelabGatingSet()], which needs the memberships. A GatingSet
+#'   holds one set of values per sample: from a compensated workspace, the values each sample was
+#'   gated on, with its workspace restated with compensation off. A sample gated on a flow
+#'   compensated layer holds its uncompensated values compensated by
+#'   `flowWorkspace::compensate()` with the matrix GateLab used, before the transforms, so
+#'   flowWorkspace records it as compensated, as for a FlowJo import. A CyTOF NNLS layer has no
+#'   flowWorkspace form: the sample holds GateLab's compensated values, and the keyword
+#'   `GATELAB_COMPENSATED_VALUES` on it records the profile (kind, method, profile and matrix
+#'   hashes). The GatingSet host refuses to compensate a GatingSet in which any sample is
+#'   compensated or carries that keyword.
+#' @return A `SingleCellExperiment`, or a `GatingSet` when `as = "GatingSet"`.
 #' @seealso [gatelabPopulations()] to read the memberships; [launchGatingApp()] to open the result.
 #' @export
-gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
+gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperiment", "GatingSet")) {
+  as <- match.arg(as)
   source <- .gatelabr_read_workspace_source(file, fcs_dir)
   on.exit(if (!is.null(source$dir)) unlink(source$dir, recursive = TRUE), add = TRUE)
 
@@ -130,6 +142,20 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
     )
   }
   if (length(evaluated$notes)) message(paste0("GateLab: ", evaluated$notes, collapse = "\n"))
+
+  if (identical(as, "GatingSet")) {
+    if (is.null(evaluated$memberships)) {
+      stop(
+        "A GatingSet is built from the memberships, and this workspace was read without them (",
+        evaluated$reason, "). Read it as a SingleCellExperiment, open that with ",
+        "launchGatingApp() and press \"Save to SCE\", then call gatelabGatingSet().",
+        call. = FALSE
+      )
+    }
+    gs <- .gatelabr_build_gatingset(sce, sample_column = "sample_id", in_place = TRUE)
+    if (any(compensated)) gs <- .gatelabr_gatingset_without_compensation(gs, names(compensated)[compensated])
+    return(gs)
+  }
   sce
 }
 
@@ -726,6 +752,28 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL) {
     sce <- adoption$sce
   }
   list(sce = sce, parsed = restated)
+}
+
+# A GatingSet built from a compensated import holds, for each sample, the values it was gated on:
+# compensated in place by flowWorkspace with the layer's matrix (flow), or GateLab's compensated
+# values marked with a keyword (CyTOF NNLS). It has no assay to bind a layer to, so its workspace
+# is restated with compensation off, as it is drawn.
+.gatelabr_gatingset_without_compensation <- function(gs, file_names) {
+  record <- .gatelabr_gatingset_record(gs)
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  record$workspace_json <- .gatelabr_serialise_workspace(.gatelabr_workspace_without_compensation(parsed)$parsed)
+  .gatelabr_gatingset_store_record(gs, record)
+  marked <- .gatelabr_gatingset_compensated_values(gs)
+  message(
+    "GateLabR: the GatingSet holds the compensated values of the samples gated on them (",
+    paste0("'", file_names, "'", collapse = ", "), " were compensated), and its workspace has ",
+    "compensation off.",
+    if (length(marked)) paste0(
+      " ", paste(marked, collapse = ", "), " hold GateLab's NNLS values, which flowWorkspace cannot ",
+      "compute or record; keyword ", .gatelabr_gatingset_compensated_values_keyword, " says what they are."
+    ) else ""
+  )
+  gs
 }
 
 # The SingleCellExperiment of the workspace's samples, with the channel keys GateLab gives them.
