@@ -588,3 +588,56 @@ test_that("compensation on over a compensated assay is refused on write, and on 
   expect_error(GateLabR:::.gatelabr_mark_compensated_files(bare, c(D1 = TRUE, D2 = FALSE, D3 = TRUE), c(D1 = FALSE, D2 = FALSE, D3 = FALSE)),
                "The FCS files of 'D1', 'D3' hold compensated values .* and those of 'D2' do not")
 })
+
+# Transformed once, put back once (David, 2026-12-15: "same goes for the transformation, e.g.
+# arcsinh 5 of cytof data").
+drawn_on_exprs <- function(cofactor = 5) {
+  sce <- reference_flow_object()
+  counts <- SummarizedExperiment::assay(sce, "counts")
+  SummarizedExperiment::assay(sce, "exprs") <- GateLabR:::.gatelabr_float32(asinh(counts / cofactor)) |>
+    matrix(nrow = nrow(counts), dimnames = dimnames(counts))
+  S4Vectors::metadata(sce)$cofactor <- cofactor
+  S4Vectors::metadata(sce)$gatelabr_assay_coordinate_spaces <- list(counts = "linear", exprs = "display")
+  record <- S4Vectors::metadata(sce)$gatelab_workspace
+  parsed <- jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE)
+  parsed$hostedAssayId <- "exprs"
+  for (index in seq_along(parsed$samples)) parsed$samples[[index]]$cytofCofactor <- cofactor
+  record$workspace_json <- GateLabR:::.gatelabr_serialise_workspace(parsed)
+  S4Vectors::metadata(sce)$gatelab_workspace <- record
+  sce
+}
+
+test_that("a display assay is put back to linear once, at the cofactor the app drew it with", {
+  # The cofactor the app recorded is R's: the values go back to the counts they were made from.
+  sce <- drawn_on_exprs(5)
+  file <- tempfile(fileext = ".gatelab")
+  expect_no_warning(suppressMessages(gatelabWriteWorkspace(sce, file)))
+  dir <- unpack_bundle(file)
+  ws <- workspace_json_of(file)
+  counts <- SummarizedExperiment::assay(sce, "counts")
+  cells <- SummarizedExperiment::colData(sce)$sample_id == "D1"
+  expect_equal(fcs_content(file.path(dir, ws$samples[[1]]$dataPath))$values, unname(t(counts[, cells])), tolerance = 1e-5)
+
+  # R's cofactor no longer the one the app drew with: the gates would move, so refused.
+  moved <- sce
+  S4Vectors::metadata(moved)$cofactor <- 6
+  expect_error(gatelabWriteWorkspace(moved, tempfile(fileext = ".gatelab")),
+               "with cofactor 6 \\(metadata\\(sce\\)\\$cofactor\\), and the workspace records the app drew 'D1' at 5")
+  testthat::skip_if_not_installed("flowWorkspace")
+  expect_error(suppressMessages(gatelabGatingSet(moved, sample_column = "sample_id")), "the gates drawn on it would move")
+
+  # No cofactor stated: 5 is assumed, and said.
+  assumed <- sce
+  S4Vectors::metadata(assumed)$cofactor <- NULL
+  expect_warning(suppressMessages(gatelabWriteWorkspace(assumed, tempfile(fileext = ".gatelab"))),
+                 "with cofactor 5, assumed: the object states none")
+})
+
+test_that("a linear channel kept in a display assay is refused, not put back to linear twice", {
+  sce <- drawn_on_exprs(5)
+  exprs <- SummarizedExperiment::assay(sce, "exprs")
+  exprs["FSC-A", ] <- SummarizedExperiment::assay(sce, "counts")["FSC-A", ]
+  SummarizedExperiment::assay(sce, "exprs") <- exprs
+  expect_error(gatelabWriteWorkspace(sce, tempfile(fileext = ".gatelab")),
+               "its channel 'FSC-A' holds values up to .* which no arcsinh of a count reaches")
+})

@@ -28,11 +28,15 @@ The object is a `SingleCellExperiment` saved from the app ("Save to SCE", or an 
 assay the workspace was drawn from (a display assay put back to linear as the app puts it back,
 `cofactor * sinh(value)`), as the 32-bit floats the app received, in the object's event order;
 on a `GatingSet`, each channel put back to linear through its inverse transform, compensated
-where the object is. `colData(sce)$gatelab_event_id` and other `colData` columns are not written
-as channels. `$PnN` and `$PnS` are written so that GateLab names each channel by the object's
-channel id; a marker that would rename a channel is left out of the file and kept as the
-channel's label in the workspace, and a channel that cannot be named so stops the write and is
-named.
+where the object is. The cofactor must be the one the app drew the assay with, which the
+workspace records for each sample: one that differs is refused, since the gates drawn on the
+values would move, and one the object does not state (5 assumed) is warned about. A channel of
+a display assay holding values no arcsinh of a count reaches (above 30), such as a linear Time
+kept in the assay, is refused. `colData(sce)$gatelab_event_id` and other `colData` columns are
+not written as channels. `$PnN` and `$PnS` are written so that GateLab names each channel by the
+object's channel id; a marker that would rename a channel is left out of the file and kept as
+the channel's label in the workspace, and a channel that cannot be named so stops the write and
+is named.
 
 A sample bound to a compensated assay (an assay compensated in the app's Compensation tab, or
 one adopted there, such as the `gatelab_compensated` assay [gatelabReadWorkspace()] makes) is
