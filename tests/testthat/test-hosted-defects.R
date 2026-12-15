@@ -56,6 +56,11 @@ test_that("H-D3: after an R Apply the launch says the assay it opens on is not c
   expect_identical(descriptor$defaultAssayId, "exprs")
   note <- GateLabR:::.gatelabr_assay_note(applied$sce)
   expect_match(note, "`exprs` is not compensated: R's compensated values are in `gatelab_compensated`")
+  # The descriptor names the compensated assay's source, for the app's header (GateLab-dev #1057).
+  assays <- stats::setNames(descriptor$assays, vapply(descriptor$assays, `[[`, character(1), "id"))
+  expect_identical(assays$gatelab_compensated$sourceAssayId, "counts")
+  expect_null(assays$exprs$sourceAssayId)
+  expect_null(assays$counts$sourceAssayId)
 })
 
 test_that("H-D4: counts compensated in place with a stored matrix is compensated twice by an Apply, and said", {
