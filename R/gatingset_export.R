@@ -29,6 +29,10 @@
 #' @param sample_column The colData column that defines samples, as for
 #'   \code{\link{launchGatingApp}}.
 #' @param allow_stale Write memberships whose workspace revision is behind the stored workspace.
+#' A sample saved on a compensated layer holds that layer's values, which flowWorkspace does not
+#' record as compensated: it carries the keyword \code{GATELAB_COMPENSATED_VALUES} saying what they
+#' are, and the GatingSet host refuses to compensate it again.
+#'
 #' @return A \code{GatingSet}, invisibly; a message says which populations went as gates and
 #'   which as memberships. flowWorkspace is required.
 #' @export
@@ -39,8 +43,9 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
 # `in_place` (gatelabReadWorkspace(as = "GatingSet")): a sample gated on a flow compensated layer
 # is given its uncompensated values and compensated by flowWorkspace::compensate() with the layer's
 # matrix, before the transforms, so flowWorkspace records it as compensated, as a FlowJo import
-# is. A layer flowWorkspace cannot compute (CyTOF NNLS) is taken as GateLab's values, and the
-# sample carries the keyword .gatelabr_gatingset_compensated_values_keyword saying what they are.
+# is. A layer flowWorkspace cannot compute (CyTOF NNLS) is taken as GateLab's values. Without
+# `in_place` every layer is taken as its values. Either way a sample holding compensated values
+# flowWorkspace did not compute carries the keyword .gatelabr_gatingset_compensated_values_keyword.
 .gatelabr_build_gatingset <- function(sce, assay = NULL, hierarchy = NULL, sample_column = NULL, allow_stale = FALSE,
                                       in_place = FALSE) {
   .gatelabr_require_gatingset_support()
@@ -137,9 +142,9 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
             "compensated ", if (length(compensated) == 1L) "it" else "them", " with, as the app gated ",
             if (length(compensated) == 1L) "it" else "them", " (flowWorkspace::compensate(), before the transforms).")
   }
-  if (in_place && length(layers)) {
-    for (layer in layers) .gatelabr_gatingset_mark_compensated_values(gs, layer$sample, layer$profile)
-  }
+  # Compensated values put in as data, whichever path: flowWorkspace does not record them, so the
+  # keyword is what stops the GatingSet host compensating them again.
+  for (layer in layers) .gatelabr_gatingset_mark_compensated_values(gs, layer$sample, layer$profile, layer$assay)
 
   # The transforms, in one call: a second transform() call replaces the first.
   specs <- gatelabTransforms(sce)
@@ -205,10 +210,12 @@ gatelabGatingSet <- function(sce, assay = NULL, hierarchy = NULL, sample_column 
 # refuse compensating them again.
 .gatelabr_gatingset_compensated_values_keyword <- "GATELAB_COMPENSATED_VALUES"
 
-.gatelabr_gatingset_mark_compensated_values <- function(gs, sample, profile) {
+.gatelabr_gatingset_mark_compensated_values <- function(gs, sample, profile, assay) {
   text <- as.character(jsonlite::toJSON(list(
-    note = paste0("GateLab's compensated values, computed by its engine; flowWorkspace does not record ",
-                  "them as compensated. Do not compensate them again."),
+    note = paste0("Compensated values, from the assay `", assay, "` of the object this GatingSet was ",
+                  "built from; flowWorkspace does not record them as compensated. Do not compensate ",
+                  "them again."),
+    assay = assay,
     kind = profile$scientific$kind, method = profile$scientific$method,
     profileId = profile$profileId, profileHash = profile$profileHash, matrixHash = profile$matrixHash
   ), auto_unbox = TRUE, null = "null"))

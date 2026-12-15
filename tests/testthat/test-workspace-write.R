@@ -457,7 +457,7 @@ test_that("a compensated workspace read as a GatingSet holds the values each sam
     }
     # The host refuses to compensate them again.
     expect_match(GateLabR:::.gatelabr_gatingset_compensation_refusal(gs),
-                 if (identical(case$name, "spillover")) "compensated already" else "GateLab's compensated values for C1.fcs")
+                 if (identical(case$name, "spillover")) "compensated already" else "holds compensated values for C1.fcs")
     # Compensation off in the GatingSet's workspace: it holds the gated values as its data.
     stored <- jsonlite::fromJSON(GateLabR:::.gatelabr_gatingset_record(gs)$workspace_json, simplifyVector = FALSE)
     expect_identical(as.integer(stored$version), 3L, label = label)
