@@ -65,7 +65,8 @@
 #' with the samples named.
 #'
 #' FCS files that [gatelabWriteWorkspace()] wrote from a compensated assay (keyword
-#' `GATELABR_COMPENSATED_VALUES`) are read into `counts` with its role stated as compensated
+#' `GATELABR_COMPENSATED_VALUES`), or that GateLab exported compensated (`GATELAB_ASSAY` =
+#' `compensated`), are read into `counts` with its role stated as compensated
 #' (`metadata(sce)$gatelabr_assay_roles`), so they are not compensated again; files of which only
 #' some carry it, or carrying it under a workspace that turns compensation on, are refused.
 #'
@@ -169,31 +170,44 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperim
 # are compensated, written as drawn with compensation off.
 .gatelabr_compensated_values_fcs_keyword <- "GATELABR_COMPENSATED_VALUES"
 
-# Files holding compensated values (the keyword above) are read into `counts` with its role stated
-# as compensated, so nothing compensates them again. Some files compensated and others not cannot
-# be one assay, and compensation turned on over compensated values would compensate them twice:
-# both are refused, with the files named.
+# What an FCS file's keywords say of its values: the keyword gatelabWriteWorkspace() writes, or
+# GATELAB_ASSAY=compensated, which GateLab's own Compensated export writes. "" when neither.
+.gatelabr_fcs_compensated_evidence <- function(keywords) {
+  if (!is.null(keywords[[.gatelabr_compensated_values_fcs_keyword]])) return(.gatelabr_compensated_values_fcs_keyword)
+  assay <- keywords[["GATELAB_ASSAY"]]
+  if (is.character(assay) && length(assay) == 1L && identical(tolower(trimws(assay)), "compensated")) {
+    return("GATELAB_ASSAY=compensated")
+  }
+  ""
+}
+
+# Files holding compensated values (either keyword above) are read into `counts` with its role
+# stated as compensated, so nothing compensates them again. Some files compensated and others not
+# cannot be one assay, and compensation turned on over compensated values would compensate them
+# twice: both are refused, with the files and the keywords named. `marked` gives each file's
+# evidence, "" for none.
 .gatelabr_mark_compensated_files <- function(sce, marked, compensated) {
-  if (!any(marked)) return(sce)
+  found <- nzchar(marked)
+  if (!any(found)) return(sce)
   named <- function(which) paste0("'", which, "'", collapse = ", ")
-  if (!all(marked)) {
-    stop("The FCS files of ", named(names(marked)[marked]), " hold compensated values (keyword ",
-         .gatelabr_compensated_values_fcs_keyword, ") and those of ", named(names(marked)[!marked]),
+  evidence <- paste0("keyword ", paste(unique(marked[found]), collapse = ", "))
+  if (!all(found)) {
+    stop("The FCS files of ", named(names(marked)[found]), " hold compensated values (", evidence,
+         ") and those of ", named(names(marked)[!found]),
          " do not; one assay cannot hold both. Read them as separate workspaces.", call. = FALSE)
   }
   if (any(compensated)) {
-    stop("The FCS files hold compensated values (keyword ", .gatelabr_compensated_values_fcs_keyword,
-         "), and the workspace compensates ", named(names(compensated)[compensated]), " again on ",
-         "opening, which would compensate them twice. Turn compensation off for them in GateLab ",
-         "and save, or write the object again from its uncompensated assay.", call. = FALSE)
+    stop("The FCS files hold compensated values (", evidence, "), and the workspace compensates ",
+         named(names(compensated)[compensated]), " again on opening, which would compensate them ",
+         "twice. Turn compensation off for them in GateLab and save, or write the object again from ",
+         "its uncompensated assay.", call. = FALSE)
   }
   md <- S4Vectors::metadata(sce)
   roles <- if (is.list(md$gatelabr_assay_roles)) md$gatelabr_assay_roles else list()
   roles$counts <- "compensated"
   md$gatelabr_assay_roles <- roles
   S4Vectors::metadata(sce) <- md
-  message("GateLabR: the FCS files hold compensated values (keyword ", .gatelabr_compensated_values_fcs_keyword,
-          ", written by gatelabWriteWorkspace() from a compensated assay), so `counts` is stated ",
+  message("GateLabR: the FCS files hold compensated values (", evidence, "), so `counts` is stated ",
           "compensated (metadata(sce)$gatelabr_assay_roles) and is not compensated again.")
   sce
 }
@@ -841,7 +855,7 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperim
     channels <- .gatelabr_fcs_channel_keys(pnn, pns, feature)
     values <- flowCore::exprs(frame)[, channels$index, drop = FALSE]
     list(channels = channels, values = values, instrument = attr(channels, "instrument"),
-         compensated_values = !is.null(keywords[[.gatelabr_compensated_values_fcs_keyword]]))
+         compensated_values = .gatelabr_fcs_compensated_evidence(keywords))
   })
 
   # One object holds one set of channels: every file must give the same keys in the same order.
@@ -933,7 +947,7 @@ gatelabReadWorkspace <- function(file, fcs_dir = NULL, as = c("SingleCellExperim
     labels = labels,
     event_counts = event_counts,
     instrument = instruments[[1]],
-    compensated_values = stats::setNames(vapply(reads, `[[`, logical(1), "compensated_values"), file_names)
+    compensated_values = stats::setNames(vapply(reads, `[[`, character(1), "compensated_values"), file_names)
   )
 }
 
