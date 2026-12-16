@@ -83,8 +83,11 @@ test_that("H-D3: a launch on samples the stored workspace opens on their compens
   sce <- applied$sce
   SummarizedExperiment::assay(sce, "exprs") <- NULL   # opens on counts, a linear assay
   expect_identical(GateLabR:::.gatelabr_sce_dataset_descriptor(sce, sample_column = "sample_id")$defaultAssayId, "counts")
-  # No workspace stored: the app opens on counts, uncompensated.
-  expect_match(GateLabR:::.gatelabr_assay_note(sce), "`counts` is not compensated", fixed = TRUE)
+  # No workspace stored: the app opens on counts, uncompensated, and R's output assay is the way to
+  # its compensated values (choosing counts, its source, would change nothing).
+  expect_match(GateLabR:::.gatelabr_assay_note(sce), paste0(
+    "`counts` is not compensated: R's compensated values are in `gatelab_compensated` (from `counts`). ",
+    "Choose `gatelab_compensated` in the header to gate on them."), fixed = TRUE)
 
   # Every sample saved on its compensated layer: the app restores it, so counts is not what is gated.
   note <- GateLabR:::.gatelabr_assay_note(store_layered_workspace(sce, list(one = "compensated", two = "compensated")))

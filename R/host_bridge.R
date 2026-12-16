@@ -350,7 +350,13 @@
       ". ", where, "."
     )
   } else {
-    paste0("\n  `", opened, "` is not compensated: ", where, ". Choose its source assay in the header to gate on them.")
+    # Opened on the assay R compensated from, with no layer on it, the compensated values are drawn
+    # by choosing R's output assay; otherwise from its source assay.
+    paste0("\n  `", opened, "` is not compensated: ", where, ". ", if (opened %in% sources) {
+      paste0("Choose `", outputs[[1]], "` in the header to gate on them.")
+    } else {
+      "Choose its source assay in the header to gate on them."
+    })
   }
   paste0(
     "GateLabR offers the SCE's assays in the app's header; it opens on `",
