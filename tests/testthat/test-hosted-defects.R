@@ -63,6 +63,57 @@ test_that("H-D3: after an R Apply the launch says the assay it opens on is not c
   expect_null(assays$counts$sourceAssayId)
 })
 
+# A version 3 workspace stored in the object, as "Save to SCE" or gatelabReadWorkspace() stores it,
+# with each sample on its compensated layer or its original values.
+store_layered_workspace <- function(sce, layers, hosted_assay = "counts") {
+  samples <- lapply(names(layers), function(name) list(name = name, assay = list(
+    schema = "gatelab.sample-assay-binding.v1", activeLayer = layers[[name]],
+    compensatedLayer = list(profileId = "hd-test", kind = "flow-spillover", method = "matrix-inverse")
+  )))
+  S4Vectors::metadata(sce)$gatelab_workspace <- list(
+    format = "gatelab-sce-workspace", version = 1L, revision = 1L,
+    workspace_json = as.character(jsonlite::toJSON(list(version = 3L, hostedAssayId = hosted_assay, samples = samples),
+                                                   auto_unbox = TRUE))
+  )
+  sce
+}
+
+test_that("H-D3: a launch on samples the stored workspace opens on their compensated layer says so", {
+  applied <- hosted_apply(hosted_defect_sce())
+  sce <- applied$sce
+  SummarizedExperiment::assay(sce, "exprs") <- NULL   # opens on counts, a linear assay
+  expect_identical(GateLabR:::.gatelabr_sce_dataset_descriptor(sce, sample_column = "sample_id")$defaultAssayId, "counts")
+  # No workspace stored: the app opens on counts, uncompensated, and R's output assay is the way to
+  # its compensated values (choosing counts, its source, would change nothing).
+  expect_match(GateLabR:::.gatelabr_assay_note(sce), paste0(
+    "`counts` is not compensated: R's compensated values are in `gatelab_compensated` (from `counts`). ",
+    "Choose `gatelab_compensated` in the header to gate on them."), fixed = TRUE)
+
+  # Every sample saved on its compensated layer: the app restores it, so counts is not what is gated.
+  note <- GateLabR:::.gatelabr_assay_note(store_layered_workspace(sce, list(one = "compensated", two = "compensated")))
+  expect_no_match(note, "is not compensated", fixed = TRUE)
+  expect_match(note, paste0("`counts` opens with its compensated layer active for every sample, as the workspace ",
+                            "stored in the object was saved. R's compensated values are in `gatelab_compensated` ",
+                            "(from `counts`)."), fixed = TRUE)
+
+  # Some: the note names which samples are gated on which values.
+  note <- GateLabR:::.gatelabr_assay_note(store_layered_workspace(sce, list(one = "compensated", two = "original")))
+  expect_match(note, paste0("`counts` opens with its compensated layer active for `one`, as the workspace stored ",
+                            "in the object was saved; `two` opens on the uncompensated values of `counts`."), fixed = TRUE)
+
+  # None: as without a workspace.
+  note <- GateLabR:::.gatelabr_assay_note(store_layered_workspace(sce, list(one = "original", two = "original")))
+  expect_match(note, "`counts` is not compensated", fixed = TRUE)
+
+  # Saved from another assay, or opened on an assay drawn as stored: the app installs no layer.
+  note <- GateLabR:::.gatelabr_assay_note(store_layered_workspace(sce, list(one = "compensated", two = "compensated"),
+                                                                  hosted_assay = "gatelab_compensated"))
+  expect_match(note, "`counts` is not compensated", fixed = TRUE)
+  note <- GateLabR:::.gatelabr_assay_note(store_layered_workspace(applied$sce, list(one = "compensated", two = "compensated"),
+                                                                  hosted_assay = "exprs"))
+  expect_match(note, "`exprs` is not compensated", fixed = TRUE)
+})
+
 test_that("H-D4: counts compensated in place with a stored matrix is compensated twice by an Apply, and said", {
   sce <- hosted_defect_sce()
   spill <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE, dimnames = list(c("A", "B"), c("A", "B")))
