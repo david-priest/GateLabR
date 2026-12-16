@@ -324,12 +324,34 @@
   }, character(1)))
   outputs <- intersect(outputs, SummarizedExperiment::assayNames(sce))
   opened <- descriptor$defaultAssayId
-  uncompensated <- if (length(outputs) && !identical(.gatelabr_assay_role(opened, sce), "compensated")) paste0(
-    "\n  `", opened, "` is not compensated: R's compensated values are in `",
-    paste(outputs, collapse = "`, `"), "` (from `", paste(unique(vapply(
-      .gatelabr_compensation_state(sce)$applications, function(application) as.character(application$source_assay_id),
-      character(1))), collapse = "`, `"), "`). Choose its source assay in the header to gate on them."
-  ) else ""
+  sources <- unique(vapply(.gatelabr_compensation_state(sce)$applications, function(application) {
+    as.character(application$source_assay_id)
+  }, character(1)))
+  where <- paste0("R's compensated values are in `", paste(outputs, collapse = "`, `"), "` (from `",
+                  paste(sources, collapse = "`, `"), "`)")
+  # A workspace stored in the object can open samples on their compensated layer, and then the
+  # assay opened is not what they are gated on.
+  opened_space <- unlist(lapply(descriptor$assays, function(assay) {
+    if (identical(assay$id, opened)) assay$coordinateSpace
+  }))
+  labels <- vapply(descriptor$samples, function(sample) as.character(sample$label)[1], character(1))
+  layers <- if (length(outputs)) .gatelabr_stored_layer_samples(sce, opened, opened_space, labels) else NULL
+  uncompensated <- if (!length(outputs) || identical(.gatelabr_assay_role(opened, sce), "compensated")) {
+    ""
+  } else if (length(layers$compensated)) {
+    paste0(
+      "\n  `", opened, "` opens with its compensated layer active for ",
+      if (length(layers$original)) .gatelabr_sample_list(layers$compensated) else "every sample",
+      ", as the workspace stored in the object was saved",
+      if (length(layers$original)) paste0(
+        "; ", .gatelabr_sample_list(layers$original), " ", if (length(layers$original) == 1L) "opens" else "open",
+        " on the uncompensated values of `", opened, "`"
+      ) else "",
+      ". ", where, "."
+    )
+  } else {
+    paste0("\n  `", opened, "` is not compensated: ", where, ". Choose its source assay in the header to gate on them.")
+  }
   paste0(
     "GateLabR offers the SCE's assays in the app's header; it opens on `",
     descriptor$defaultAssayId, "`.\n",
@@ -339,6 +361,39 @@
     "\"counts\" | \"transformed\" | \"compensated\" | \"other\"), and ",
     "metadata(sce)$gatelabr_assay_coordinate_spaces <- list(<assay> = \"linear\" | \"display\")."
   )
+}
+
+# The samples a launch opens on their compensated layer, and the others, by name: a version 3
+# workspace stored in the object (by "Save to SCE", or by gatelabReadWorkspace()) binds each sample to
+# its compensated layer or to its original values, and the app restores that layer when the assay it
+# draws is linear and is the one the workspace was drawn from (GateLab's prepareHostedRestore). The
+# workspace's samples are the object's in its order, so they are named by the object's labels, as the
+# app names them. NULL when no stored workspace says so.
+.gatelabr_stored_layer_samples <- function(sce, opened, opened_space, labels) {
+  if (!identical(opened_space, "linear")) return(NULL)
+  record <- tryCatch(.gatelabr_canonical_workspace_record(sce), error = function(...) NULL)
+  if (is.null(record)) return(NULL)
+  workspace <- tryCatch(jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE),
+                        error = function(...) NULL)
+  if (!is.list(workspace) || !identical(suppressWarnings(as.integer(workspace$version)), 3L)) return(NULL)
+  if (!is.null(workspace$hostedAssayId) && !identical(workspace$hostedAssayId, opened)) return(NULL)
+  samples <- workspace$samples
+  if (!is.list(samples) || !length(samples)) return(NULL)
+  names <- if (length(labels) == length(samples)) labels else vapply(seq_along(samples), function(i) {
+    name <- samples[[i]]$fileName
+    if (is.character(name) && length(name) == 1L && nzchar(name)) name else paste0("sample ", i)
+  }, character(1))
+  compensated <- vapply(samples, function(sample) {
+    is.list(sample$assay) && is.list(sample$assay$compensatedLayer) &&
+      identical(sample$assay$activeLayer, "compensated")
+  }, logical(1))
+  list(compensated = names[compensated], original = names[!compensated])
+}
+
+# Up to five sample names in backticks, then how many more.
+.gatelabr_sample_list <- function(names) {
+  shown <- paste0("`", utils::head(names, 5L), "`", collapse = ", ")
+  if (length(names) > 5L) paste0(shown, " and ", length(names) - 5L, " more") else shown
 }
 
 # Describe any pre-compensation GateLabR inferred, so the assumption is stated

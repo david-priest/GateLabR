@@ -1,7 +1,7 @@
 # GateLabR (development version)
 
 - An assay named as a log of counts (`logcounts`) is no longer taken for linear counts by its name; its space is read from its values, so an arcsinh `logcounts` is not drawn through a second arcsinh.
-- After an Apply in R, the launch says when the assay the app opens on (a CATALYST object's `exprs`) is not compensated, and where R's compensated values are.
+- After an Apply in R, the launch says when the assay the app opens on (a CATALYST object's `exprs`) is not compensated, and where R's compensated values are. When the workspace stored in the object opens samples on their compensated layer (after "Save to SCE", or from `gatelabReadWorkspace()`), it names those samples instead, as the app restores them.
 - Compensation Apply refuses a source assay in arcsinh (display) coordinates: a spillover matrix applies to linear values, and the output was recorded as linear. When the source is taken as uncompensated from its name alone and `metadata(sce)` stores a spillover matrix, Apply warns that GateLabR cannot tell whether the matrix was applied already (`CATALYST::compCytof(overwrite = TRUE)` leaves no other trace), and says how to state it in `metadata(sce)$gatelabr_assay_roles`.
 - Adopting an existing assay as compensated refuses a source assay that is itself compensated, which a written file would hold with compensation on and GateLab would compensate again.
 
