@@ -334,8 +334,12 @@
 # The matrix flowWorkspace applied, in the form the app's descriptor states one: rows the source
 # channels, columns the receivers. NULL when none was applied. The launch note names it; the
 # descriptor does not carry it (below).
+# The first compensated sample's matrix: a GatingSet read from a workspace compensates only the
+# samples gated on the compensated layer.
 .gatelabr_gatingset_compensation_matrix <- function(gs) {
-  compensation <- tryCatch(flowWorkspace::gh_get_compensations(gs[[1]]), error = function(...) NULL)
+  compensated <- .gatelabr_gatingset_compensated_samples(gs)
+  if (!length(compensated)) return(NULL)
+  compensation <- tryCatch(flowWorkspace::gh_get_compensations(gs[[compensated[[1]]]]), error = function(...) NULL)
   if (is.null(compensation)) return(NULL)
   spillover <- compensation@spillover
   if (!is.matrix(spillover) || nrow(spillover) == 0L || is.null(colnames(spillover))) return(NULL)
@@ -350,8 +354,19 @@
   )
 }
 
+# Compensated when any sample is: a GatingSet read from a workspace compensates only the samples
+# gated on the compensated layer, and asking the first sample alone let an Apply compensate the
+# others' values twice.
+.gatelabr_gatingset_compensated_samples <- function(gs) {
+  samples <- flowWorkspace::sampleNames(gs)
+  held <- vapply(samples, function(sample) {
+    !is.null(tryCatch(flowWorkspace::gh_get_compensations(gs[[sample]]), error = function(...) NULL))
+  }, logical(1))
+  samples[held]
+}
+
 .gatelabr_gatingset_compensated <- function(gs) {
-  !is.null(tryCatch(flowWorkspace::gh_get_compensations(gs[[1]]), error = function(...) NULL))
+  length(.gatelabr_gatingset_compensated_samples(gs)) > 0L
 }
 
 # What the launch says of the object's compensation.
@@ -1238,6 +1253,14 @@
     return(paste0(
       "The GatingSet is compensated already, and flowWorkspace cannot uncompensate it; the ",
       "values the app is served carry its matrix already."
+    ))
+  }
+  marked <- .gatelabr_gatingset_compensated_values(gs)
+  if (length(marked)) {
+    return(paste0(
+      "The GatingSet holds compensated values for ", paste(marked, collapse = ", "),
+      " (keyword ", .gatelabr_gatingset_compensated_values_keyword, "), which flowWorkspace does not ",
+      "record as compensated; compensating them again would compensate them twice."
     ))
   }
   if (length(flowWorkspace::gh_get_transformations(gs[[1]])) > 0L) {

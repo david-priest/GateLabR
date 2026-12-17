@@ -497,6 +497,27 @@
   )
 }
 
+# A source assay GateLabR takes as uncompensated by its name alone, in an object that stores a
+# spillover matrix: CATALYST::compCytof(overwrite = TRUE) compensates `counts` in place and leaves
+# no other trace, so the name cannot say whether the matrix was applied. Said with the evidence,
+# and with how to state it; silent once the role is stated in metadata(sce)$gatelabr_assay_roles.
+.gatelabr_warn_unstated_source_compensation <- function(sce, source_assay) {
+  roles <- S4Vectors::metadata(sce)$gatelabr_assay_roles
+  if (is.list(roles) && !is.null(roles[[source_assay]])) return(invisible(NULL))
+  stored <- .gatelabr_sce_spillover_matrix(sce, with_source = TRUE)
+  if (is.null(stored)) return(invisible(NULL))
+  note <- paste0(
+    "The source assay '", source_assay, "' is taken as uncompensated from its name alone, and ",
+    "metadata(sce)$", stored$source, " holds a spillover matrix: GateLabR cannot tell whether '",
+    source_assay, "' was compensated with it already (CATALYST::compCytof(overwrite = TRUE) leaves ",
+    "no other trace). If it was, these values are now compensated twice. State what it is with ",
+    "metadata(sce)$gatelabr_assay_roles <- list(`", source_assay, "` = \"counts\") for uncompensated ",
+    "values, or \"compensated\"."
+  )
+  warning(note, call. = FALSE)
+  invisible(note)
+}
+
 .gatelabr_prepare_host_compensation <- function(
     sce,
     dataset_id,
@@ -527,6 +548,17 @@
          "(its role is \"compensated\"), and applying a matrix to it would compensate it twice. ",
          "Draw the uncompensated assay and apply again.", call. = FALSE)
   }
+  # A spillover matrix applies to linear values: one applied to arcsinh values gives neither
+  # compensated nor arcsinh values, and the output would be recorded as linear.
+  source_space <- .gatelabr_assay_coordinate_space(sce, source_assay)
+  if (!identical(source_space, "linear")) {
+    stop("Compensation Apply refused: the source assay '", source_assay, "' is in ", source_space,
+         " coordinates (as GateLabR reads it from metadata(sce)$gatelabr_assay_coordinate_spaces, ",
+         "else its name, else its values), and a spillover matrix applies to linear values. Draw ",
+         "the linear assay (counts) and apply again.", call. = FALSE)
+  }
+  # Said in the console, and carried to the app with the result (notes, arch-patterns H-D4).
+  notes <- .gatelabr_warn_unstated_source_compensation(sce, source_assay)
   expected_revision <- .gatelabr_assay_revision(sce, source_assay)
   for (target in targets) {
     supplied_revision <- suppressWarnings(
@@ -661,7 +693,8 @@
     target_event_indices = target_event_indices,
     target_event_counts = target_event_counts,
     total_events = sum(as.double(target_event_counts)),
-    completed_events = 0
+    completed_events = 0,
+    notes = notes
   )
 }
 
@@ -798,18 +831,18 @@
   md <- .gatelabr_record_sample_ids(md, prepared$sample_ids)
   S4Vectors::metadata(sce) <- md
 
-  list(
-    sce = sce,
-    result = list(
-      application = .gatelabr_host_compensation_application_descriptor(
-        application,
-        sce,
-        dataset_id
-      ),
-      target_sample_ids = target_ids,
-      output_assay_id = output_assay
-    )
+  result <- list(
+    application = .gatelabr_host_compensation_application_descriptor(
+      application,
+      sce,
+      dataset_id
+    ),
+    target_sample_ids = target_ids,
+    output_assay_id = output_assay
   )
+  # What the app shows beside the Apply result, as plain sentences naming the evidence.
+  if (length(prepared$notes)) result$notes <- I(as.character(prepared$notes))
+  list(sce = sce, result = result)
 }
 
 .gatelabr_apply_host_compensation <- function(
@@ -910,6 +943,13 @@
     "linear"
   )) {
     stop("The source assay must use linear coordinates.", call. = FALSE)
+  }
+  # The source is what the compensated values were computed from, and what a written file holds
+  # with compensation on: an already compensated source would be compensated twice on opening.
+  if (identical(.gatelabr_assay_role(source_assay, sce), "compensated")) {
+    stop("Assay adoption refused: the source assay '", source_assay, "' is itself compensated (its ",
+         "role is \"compensated\"), so it cannot be the uncompensated values '", output_assay_id,
+         "' was compensated from. Choose the uncompensated assay as the source.", call. = FALSE)
   }
   source_revision <- .gatelabr_assay_revision(sce, source_assay)
   for (target in targets) {
