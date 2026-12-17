@@ -52,6 +52,21 @@
   list(workspace_json = as.character(workspace_json), revision = 0L)
 }
 
+# A hosted sample's id is `<dataset id>:sample-<n>`, and the dataset id is the name the object is
+# launched under. The app pairs a saved sample with the object's by that id, then by its label, so
+# an object launched under another name than the one it was saved under still opens; but a file's
+# tailored copy of the tree, its axis ranges and a figure's selection name the sample by the old
+# id, and were left naming no sample. The saved ids are restated under the current dataset id. Each
+# is replaced as a whole JSON string, so nothing else in the workspace can match.
+.gatelabr_restate_hosted_sample_ids <- function(workspace_json, from, to) {
+  if (!is.character(from) || length(from) != 1L || is.na(from) || !nzchar(from) ||
+      identical(from, to)) {
+    return(workspace_json)
+  }
+  pattern <- paste0('"', gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", from), ":(sample-[0-9]+)\"")
+  gsub(pattern, paste0('"', to, ':\\1"'), workspace_json, perl = TRUE)
+}
+
 .gatelabr_host_workspace_envelope <- function(
     sce,
     dataset_id = "gatelabr-sce") {
@@ -61,7 +76,11 @@
 
   if (!is.null(canonical)) {
     source_format <- "gatelab-workspace"
-    workspace_json <- canonical$workspace_json
+    workspace_json <- .gatelabr_restate_hosted_sample_ids(
+      canonical$workspace_json,
+      from = if (is.list(md$gatelab_workspace)) md$gatelab_workspace$dataset_id else NULL,
+      to = dataset_id
+    )
     revision <- canonical$revision
   } else if (!is.null(legacy)) {
     source_format <- "gatelabr-legacy"
@@ -218,10 +237,13 @@
   transformed <- any(tokens %in% c(
     "expr", "exprs", "expression", "transformed", "asinh", "logicle", "display"
   )) || grepl("exprs|expression", normalized)
-  # `normcounts`, `compcounts`: counts under a prefix are counts, linear values.
-  counts <- any(tokens %in% c("count", "counts", "raw")) ||
+  # `normcounts`, `compcounts`: counts under a prefix are counts, linear values. Not `logcounts`
+  # or another logged name: a log or arcsinh of counts is not linear, and taken for counts it would
+  # be drawn through a second transform (arch-patterns H-D5). Its space is read from its values.
+  logged <- grepl("^log", normalized) && !grepl("^logicle", normalized)
+  counts <- !logged && (any(tokens %in% c("count", "counts", "raw")) ||
     normalized %in% c("original", "uncomp", "uncompensated") ||
-    grepl("counts?$", normalized)
+    grepl("counts?$", normalized))
   compensated <- !uncompensated && (
     any(tokens %in% c("comp", "compensated")) ||
       grepl("^comp(count|counts|expr|exprs|expression)$", normalized) ||
@@ -314,14 +336,89 @@
       }
     )
   }, character(1))
+  # Compensated in R, opened on an assay that is not (arch-patterns H-D3): an Apply writes only its
+  # output assay, so a CATALYST object still opens on its uncompensated exprs.
+  outputs <- unique(vapply(.gatelabr_compensation_state(sce)$applications, function(application) {
+    as.character(application$output_assay_id)
+  }, character(1)))
+  outputs <- intersect(outputs, SummarizedExperiment::assayNames(sce))
+  opened <- descriptor$defaultAssayId
+  sources <- unique(vapply(.gatelabr_compensation_state(sce)$applications, function(application) {
+    as.character(application$source_assay_id)
+  }, character(1)))
+  where <- paste0("R's compensated values are in `", paste(outputs, collapse = "`, `"), "` (from `",
+                  paste(sources, collapse = "`, `"), "`)")
+  # A workspace stored in the object can open samples on their compensated layer, and then the
+  # assay opened is not what they are gated on.
+  opened_space <- unlist(lapply(descriptor$assays, function(assay) {
+    if (identical(assay$id, opened)) assay$coordinateSpace
+  }))
+  labels <- vapply(descriptor$samples, function(sample) as.character(sample$label)[1], character(1))
+  layers <- if (length(outputs)) .gatelabr_stored_layer_samples(sce, opened, opened_space, labels) else NULL
+  uncompensated <- if (!length(outputs) || identical(.gatelabr_assay_role(opened, sce), "compensated")) {
+    ""
+  } else if (length(layers$compensated)) {
+    paste0(
+      "\n  `", opened, "` opens with its compensated layer active for ",
+      if (length(layers$original)) .gatelabr_sample_list(layers$compensated) else "every sample",
+      ", as the workspace stored in the object was saved",
+      if (length(layers$original)) paste0(
+        "; ", .gatelabr_sample_list(layers$original), " ", if (length(layers$original) == 1L) "opens" else "open",
+        " on the uncompensated values of `", opened, "`"
+      ) else "",
+      ". ", where, "."
+    )
+  } else {
+    # Opened on the assay R compensated from, with no layer on it, the compensated values are drawn
+    # by choosing R's output assay; otherwise from its source assay.
+    paste0("\n  `", opened, "` is not compensated: ", where, ". ", if (opened %in% sources) {
+      paste0("Choose `", outputs[[1]], "` in the header to gate on them.")
+    } else {
+      "Choose its source assay in the header to gate on them."
+    })
+  }
   paste0(
     "GateLabR offers the SCE's assays in the app's header; it opens on `",
     descriptor$defaultAssayId, "`.\n",
     paste(lines, collapse = "\n"),
+    uncompensated,
     "\n  To change what an assay is: metadata(sce)$gatelabr_assay_roles <- list(<assay> = ",
     "\"counts\" | \"transformed\" | \"compensated\" | \"other\"), and ",
     "metadata(sce)$gatelabr_assay_coordinate_spaces <- list(<assay> = \"linear\" | \"display\")."
   )
+}
+
+# The samples a launch opens on their compensated layer, and the others, by name: a version 3
+# workspace stored in the object (by "Save to SCE", or by gatelabReadWorkspace()) binds each sample to
+# its compensated layer or to its original values, and the app restores that layer when the assay it
+# draws is linear and is the one the workspace was drawn from (GateLab's prepareHostedRestore). The
+# workspace's samples are the object's in its order, so they are named by the object's labels, as the
+# app names them. NULL when no stored workspace says so.
+.gatelabr_stored_layer_samples <- function(sce, opened, opened_space, labels) {
+  if (!identical(opened_space, "linear")) return(NULL)
+  record <- tryCatch(.gatelabr_canonical_workspace_record(sce), error = function(...) NULL)
+  if (is.null(record)) return(NULL)
+  workspace <- tryCatch(jsonlite::fromJSON(record$workspace_json, simplifyVector = FALSE),
+                        error = function(...) NULL)
+  if (!is.list(workspace) || !identical(suppressWarnings(as.integer(workspace$version)), 3L)) return(NULL)
+  if (!is.null(workspace$hostedAssayId) && !identical(workspace$hostedAssayId, opened)) return(NULL)
+  samples <- workspace$samples
+  if (!is.list(samples) || !length(samples)) return(NULL)
+  names <- if (length(labels) == length(samples)) labels else vapply(seq_along(samples), function(i) {
+    name <- samples[[i]]$fileName
+    if (is.character(name) && length(name) == 1L && nzchar(name)) name else paste0("sample ", i)
+  }, character(1))
+  compensated <- vapply(samples, function(sample) {
+    is.list(sample$assay) && is.list(sample$assay$compensatedLayer) &&
+      identical(sample$assay$activeLayer, "compensated")
+  }, logical(1))
+  list(compensated = names[compensated], original = names[!compensated])
+}
+
+# Up to five sample names in backticks, then how many more.
+.gatelabr_sample_list <- function(names) {
+  shown <- paste0("`", utils::head(names, 5L), "`", collapse = ", ")
+  if (length(names) > 5L) paste0(shown, " and ", length(names) - 5L, " more") else shown
 }
 
 # Describe any pre-compensation GateLabR inferred, so the assumption is stated
@@ -413,18 +510,23 @@
 #
 # A refusal is warned about once in `notices`, which a launch keeps for its life: the launch note
 # and every page load's manifest build this descriptor.
-.gatelabr_sce_compensation_matrix <- function(sce, channels, instrument, notices = NULL) {
+#
+# `for_file`: the matrix as a launch before 2da83ef sent it on flow data too, for
+# gatelabWriteWorkspace() to save with the workspace of a sample the app compensated with it. A
+# refusal then stops, naming `for_file`, the file being written.
+.gatelabr_sce_compensation_matrix <- function(sce, channels, instrument, notices = NULL, for_file = NULL) {
   stored <- .gatelabr_sce_spillover_matrix(sce, with_source = TRUE)
   if (is.null(stored)) return(NULL)
   source <- paste0("metadata(sce)$", stored$source)
   refuse <- function(reason) {
+    if (!is.null(for_file)) stop(source, " cannot be saved with ", for_file, ": ", reason, call. = FALSE)
     .gatelabr_warn_once(paste0(source, " is not offered for compensation: ", reason), notices)
     NULL
   }
   if (!instrument %in% c("flow", "cytof")) {
     return(refuse("set metadata(sce)$instrument_type to 'flow' or 'cytof' first."))
   }
-  if (identical(instrument, "flow")) {
+  if (identical(instrument, "flow") && is.null(for_file)) {
     return(refuse(paste0(
       "on flow data the app would install it as each sample's own matrix, which it then applies ",
       "by itself, to an assay already compensated too. It is offered on mass cytometry data only."
@@ -899,6 +1001,15 @@
   }
 
   display_cofactor <- .gatelabr_display_cofactor(sce)
+  # The assay each compensated output was computed from (one, or none when its applications
+  # disagree), so the app can name it beside an uncompensated drawn assay (arch-patterns H-D3).
+  applications <- .gatelabr_compensation_state(sce)$applications
+  source_of <- function(assay_name) {
+    sources <- unique(unlist(lapply(applications, function(application) {
+      if (identical(as.character(application$output_assay_id), assay_name)) as.character(application$source_assay_id)
+    })))
+    if (length(sources) == 1L && sources %in% assay_names) sources else NULL
+  }
   assays <- lapply(assay_names, function(assay_name) {
     space <- .gatelabr_assay_coordinate_space(sce, assay_name)
     assay <- list(
@@ -915,6 +1026,8 @@
       assay$displayCofactor <- display_cofactor$cofactor
       assay$displayCofactorStated <- display_cofactor$stated
     }
+    source <- source_of(assay_name)
+    if (!is.null(source)) assay$sourceAssayId <- source
     assay
   })
 

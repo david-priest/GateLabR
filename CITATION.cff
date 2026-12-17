@@ -11,8 +11,8 @@ authors:
 repository-code: "https://github.com/david-priest/GateLabR"
 url: "https://github.com/david-priest/GateLabR"
 license: MIT
-version: 1.6.10
-date-released: "2026-12-14"
+version: 1.6.11
+date-released: "2026-12-17"
 doi: "10.5281/zenodo.20404386"
 identifiers:
   - type: doi

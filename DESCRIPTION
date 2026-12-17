@@ -1,6 +1,6 @@
 Package: GateLabR
 Title: Interactive Manual Gating for SingleCellExperiment Objects
-Version: 1.6.10
+Version: 1.6.11
 Authors@R:
     person("David", "Priest", email = "david.priest898@gmail.com",
            role = c("aut", "cre"),
@@ -56,7 +56,8 @@ Suggests:
     png,
     sp,
     uuid,
-    xml2
+    xml2,
+    zip
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 RoxygenNote: 7.3.3

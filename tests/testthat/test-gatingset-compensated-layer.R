@@ -153,3 +153,15 @@ test_that("each sample's GatingSet frame holds the layer it was gated on", {
   # D2's compensated CD4.
   expect_equal(cd4("D2"), forward(c(0, 0, 0, 25, 45, 70)), tolerance = 1e-6)
 })
+
+test_that("a sample given its compensated layer's values says so, and is not compensated again", {
+  # flowWorkspace does not record values put in as data as compensated, so an Apply on the
+  # GatingSet host would compensate D2 twice; the keyword is what stops it.
+  sce <- layered_compensated_fixture()$sce
+  gs <- suppressMessages(GateLabR::gatelabGatingSet(sce))
+  expect_identical(GateLabR:::.gatelabr_gatingset_compensated_values(gs), "D2")
+  keyword <- jsonlite::fromJSON(flowWorkspace::keyword(flowWorkspace::gs_cyto_data(gs)[["D2"]])[["GATELAB_COMPENSATED_VALUES"]])
+  expect_match(keyword$note, "Do not compensate them again")
+  expect_false(GateLabR:::.gatelabr_gatingset_compensated(gs))
+  expect_match(GateLabR:::.gatelabr_gatingset_compensation_refusal(gs), "compensated values for D2")
+})

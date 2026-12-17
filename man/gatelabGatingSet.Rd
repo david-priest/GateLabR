@@ -24,7 +24,10 @@ cofactor the app used, as the app does.}
 \item{sample_column}{The colData column that defines samples, as for
 \code{\link{launchGatingApp}}.}
 
-\item{allow_stale}{Write memberships whose workspace revision is behind the stored workspace.}
+\item{allow_stale}{Write memberships whose workspace revision is behind the stored workspace.
+A sample saved on a compensated layer holds that layer's values, which flowWorkspace does not
+record as compensated: it carries the keyword \code{GATELAB_COMPENSATED_VALUES} saying what they
+are, and the GatingSet host refuses to compensate it again.}
 }
 \value{
 A \code{GatingSet}, invisibly; a message says which populations went as gates and

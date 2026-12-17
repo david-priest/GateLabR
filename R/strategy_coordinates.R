@@ -183,7 +183,7 @@
     if (!identical(profile$profileHash, binding$profileHash) || !identical(profile$matrixHash, binding$matrixHash) ||
         !identical(.gatelabr_assay_coordinate_space(sce, application$output_assay_id), "linear")) fail()
     layers[[length(layers) + 1L]] <- list(assay = application$output_assay_id,
-      events = which(as.character(sample_of) %in% sample & pooled))
+      events = which(as.character(sample_of) %in% sample & pooled), sample = sample, profile = profile)
   }
   layers
 }

@@ -1,71 +1,11 @@
 import "./cvwDecode-CKHzN2J_.js";
-const W = "BD_IMAGEWALL_SETTINGS", D = {
-  2: "#bdbdbd",
-  3: "#ffff40",
-  4: "#80ffff",
-  5: "#00ff00",
-  6: "#ffbe32",
-  7: "#ff0000"
-};
-function G(e) {
-  const t = Math.max(0, Math.floor(e)) & 16777215, n = t & 255, r = t >> 8 & 255, o = t >> 16 & 255;
-  return `#${[n, r, o].map((s) => s.toString(16).padStart(2, "0")).join("")}`;
-}
-const S = (e, t) => typeof e == "number" && Number.isFinite(e) ? e : t;
-function k(e, t = {}) {
-  const n = /* @__PURE__ */ new Map(), r = t[W];
-  if (r)
-    try {
-      const s = JSON.parse(r), a = Array.isArray(s == null ? void 0 : s.ChannelSettings) ? s.ChannelSettings : [];
-      for (const f of a) {
-        if (typeof (f == null ? void 0 : f.ChannelNumber) != "number") continue;
-        const u = Math.min(Math.max(S(f.Threshold, 0), 0), 1), h = Math.min(Math.max(S(f.Saturation, 0.8), 0), 1);
-        n.set(f.ChannelNumber, {
-          enabled: f.Enabled === !0,
-          colour: typeof f.Color == "number" ? G(f.Color) : void 0,
-          threshold: u,
-          saturation: h > u ? h : Math.min(1, u + 0.05),
-          gamma: Math.min(Math.max(S(f.Gamma, 1), 0.1), 10),
-          smoothing: Math.min(Math.max(Math.round(S(f.Smoothing, 1)), 0), 8)
-        });
-      }
-    } catch {
-    }
-  return [...e.keys()].sort((s, a) => s - a).map((s) => {
-    const a = n.get(s);
-    return {
-      slot: s,
-      name: e.get(s) ?? `Channel ${s}`,
-      enabled: a ? a.enabled === !0 : !0,
-      colour: (a == null ? void 0 : a.colour) ?? D[s] ?? "#ffffff",
-      threshold: (a == null ? void 0 : a.threshold) ?? 0,
-      saturation: (a == null ? void 0 : a.saturation) ?? 0.8,
-      gamma: (a == null ? void 0 : a.gamma) ?? 1,
-      smoothing: (a == null ? void 0 : a.smoothing) ?? 1
-    };
-  });
-}
-const j = "BDFIRESETTINGS";
-function L(e) {
-  var n;
-  const t = e[j];
-  if (!t) return null;
-  try {
-    const r = JSON.parse(t), o = Array.isArray((n = r == null ? void 0 : r.ImagingMaskSettings) == null ? void 0 : n.MaskConfiguration) ? r.ImagingMaskSettings.MaskConfiguration[0] : null;
-    if (!o || typeof o.InputChannelId != "number" || typeof o.Threshold != "number") return null;
-    const s = o.Threshold / 65535;
-    return !(s > 0) || s >= 1 ? null : { slot: o.InputChannelId, fraction: s };
-  } catch {
-    return null;
-  }
-}
-function _(e) {
+function k(e) {
   return e.kind === "file" ? e.file.size : e.size;
 }
 async function M(e, t, n) {
   if (!Number.isInteger(t) || t < 0 || !Number.isInteger(n) || n < 0)
     throw new RangeError(`readRange: bad range ${t}+${n}`);
-  const r = _(e);
+  const r = k(e);
   if (t + n > r)
     throw new RangeError(
       `readRange: ${t}+${n} is beyond the end of the file (${r} bytes); the file is truncated`
@@ -78,15 +18,15 @@ async function M(e, t, n) {
     return o;
   }
 }
-const V = "CHORWAVE", N = 128, z = 24, O = 2, T = (e, t) => {
+const W = "CHORWAVE", N = 128, D = 24, O = 2, T = (e, t) => {
   const n = e.getBigUint64(t, !0);
   if (n > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error(`cvw: offset at 0x${t.toString(16)} is not representable`);
   return Number(n);
 };
-function Y(e, t) {
+function G(e, t) {
   if (e.byteLength < N) throw new Error("cvw: the file is shorter than its header");
   const n = new DataView(e);
-  if (String.fromCharCode(...new Uint8Array(e, 0, 8)) !== V) throw new Error("cvw: not a FACSChorus waveform file (no CHORWAVE magic)");
+  if (String.fromCharCode(...new Uint8Array(e, 0, 8)) !== W) throw new Error("cvw: not a FACSChorus waveform file (no CHORWAVE magic)");
   const o = n.getUint32(8, !0);
   if (o !== O) throw new Error(`cvw: unsupported version ${o}; GateLab reads version ${O}`);
   const s = {
@@ -95,7 +35,7 @@ function Y(e, t) {
     indexOffset: T(n, 64),
     dataOffset: T(n, 72),
     metadataOffset: T(n, 80)
-  }, a = s.indexOffset + s.eventCount * z;
+  }, a = s.indexOffset + s.eventCount * D;
   if (s.dataOffset < N || s.indexOffset < s.dataOffset || s.metadataOffset < a)
     throw new Error("cvw: the header's offsets are out of order");
   if (t !== void 0 && s.metadataOffset >= t)
@@ -106,7 +46,7 @@ const U = (e, t) => {
   if (!Array.isArray(e) || e.some((n) => typeof n != "number")) throw new Error(`cvw: ${t} is not a list of numbers`);
   return Float64Array.from(e);
 };
-function H(e) {
+function j(e) {
   const t = typeof e == "string" ? e : new TextDecoder("utf-8").decode(e), n = t.indexOf("{");
   if (n < 0) throw new Error("cvw: no metadata document at the end of the file");
   let r;
@@ -148,9 +88,69 @@ function H(e) {
     lasers: u
   };
 }
-async function J(e) {
-  const t = _(e), n = Y(await M(e, 0, Math.min(N, t)), t), r = H(await M(e, n.metadataOffset, t - n.metadataOffset));
+async function V(e) {
+  const t = k(e), n = G(await M(e, 0, Math.min(N, t)), t), r = j(await M(e, n.metadataOffset, t - n.metadataOffset));
   return { header: n, metadata: r };
+}
+const z = "BD_IMAGEWALL_SETTINGS", Y = {
+  2: "#bdbdbd",
+  3: "#ffff40",
+  4: "#80ffff",
+  5: "#00ff00",
+  6: "#ffbe32",
+  7: "#ff0000"
+};
+function H(e) {
+  const t = Math.max(0, Math.floor(e)) & 16777215, n = t & 255, r = t >> 8 & 255, o = t >> 16 & 255;
+  return `#${[n, r, o].map((s) => s.toString(16).padStart(2, "0")).join("")}`;
+}
+const S = (e, t) => typeof e == "number" && Number.isFinite(e) ? e : t;
+function L(e, t = {}) {
+  const n = /* @__PURE__ */ new Map(), r = t[z];
+  if (r)
+    try {
+      const s = JSON.parse(r), a = Array.isArray(s == null ? void 0 : s.ChannelSettings) ? s.ChannelSettings : [];
+      for (const f of a) {
+        if (typeof (f == null ? void 0 : f.ChannelNumber) != "number") continue;
+        const u = Math.min(Math.max(S(f.Threshold, 0), 0), 1), h = Math.min(Math.max(S(f.Saturation, 0.8), 0), 1);
+        n.set(f.ChannelNumber, {
+          enabled: f.Enabled === !0,
+          colour: typeof f.Color == "number" ? H(f.Color) : void 0,
+          threshold: u,
+          saturation: h > u ? h : Math.min(1, u + 0.05),
+          gamma: Math.min(Math.max(S(f.Gamma, 1), 0.1), 10),
+          smoothing: Math.min(Math.max(Math.round(S(f.Smoothing, 1)), 0), 8)
+        });
+      }
+    } catch {
+    }
+  return [...e.keys()].sort((s, a) => s - a).map((s) => {
+    const a = n.get(s);
+    return {
+      slot: s,
+      name: e.get(s) ?? `Channel ${s}`,
+      enabled: a ? a.enabled === !0 : !0,
+      colour: (a == null ? void 0 : a.colour) ?? Y[s] ?? "#ffffff",
+      threshold: (a == null ? void 0 : a.threshold) ?? 0,
+      saturation: (a == null ? void 0 : a.saturation) ?? 0.8,
+      gamma: (a == null ? void 0 : a.gamma) ?? 1,
+      smoothing: (a == null ? void 0 : a.smoothing) ?? 1
+    };
+  });
+}
+const J = "BDFIRESETTINGS";
+function _(e) {
+  var n;
+  const t = e[J];
+  if (!t) return null;
+  try {
+    const r = JSON.parse(t), o = Array.isArray((n = r == null ? void 0 : r.ImagingMaskSettings) == null ? void 0 : n.MaskConfiguration) ? r.ImagingMaskSettings.MaskConfiguration[0] : null;
+    if (!o || typeof o.InputChannelId != "number" || typeof o.Threshold != "number") return null;
+    const s = o.Threshold / 65535;
+    return !(s > 0) || s >= 1 ? null : { slot: o.InputChannelId, fraction: s };
+  } catch {
+    return null;
+  }
 }
 const y = {
   width: 256,
@@ -326,8 +326,8 @@ async function te(e, t) {
     naming: a,
     channelNames: l,
     pixelAspectRatio: 0.3,
-    display: k(l, t.keywords),
-    mask: L(t.keywords)
+    display: L(l, t.keywords),
+    mask: _(t.keywords)
   };
 }
 class C extends Error {
@@ -338,7 +338,7 @@ class C extends Error {
 async function ne(e, t, n, r) {
   let o;
   try {
-    o = await J({ kind: "file", file: e });
+    o = await V({ kind: "file", file: e });
   } catch (f) {
     throw new C(`${e.name}: ${f instanceof Error ? f.message : String(f)}`);
   }
@@ -357,8 +357,8 @@ async function ne(e, t, n, r) {
     recordingId: a.recordingId,
     channelNames: a.channelNames,
     pixelAspectRatio: a.lasers[0].pixelAspectRatio,
-    display: k(a.channelNames, n.keywords),
-    mask: L(n.keywords)
+    display: L(a.channelNames, n.keywords),
+    mask: _(n.keywords)
   };
 }
 export {
