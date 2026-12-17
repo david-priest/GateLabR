@@ -1,7 +1,7 @@
-import { u as B, r as c, ds as F, j as K, dt as Q, du as r, dv as V, dw as O, dx as q } from "./embed-CIQTqbvT.js";
+import { u as B, r as c, dt as F, j as K, du as Q, dv as r, dw as V, dx as O, dy as q } from "./embed-BYRrHXDg.js";
 import { N as J } from "./cvwDecode-CKHzN2J_.js";
-import { u as U } from "./useSourceGeneration-6I3wZPsD.js";
-import { k as X, f as C } from "./LayoutTab-BiRiy2Ak.js";
+import { u as U } from "./useSourceGeneration-wNhBJjgh.js";
+import { k as X, f as C } from "./LayoutTab-Db89UPZO.js";
 function Y(t, n, v, N, R, T, l, d) {
   if (t.fillStyle = "#111", t.fillRect(T, l, d, d), !n) return;
   const g = v * R, y = Math.min(d / Math.max(g, 1), d / Math.max(N, 1)), W = g * y, S = N * y, s = T + (d - W) / 2, m = l + (d - S) / 2;
