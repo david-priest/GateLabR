@@ -1,5 +1,5 @@
-import { dm as At } from "./embed-DysIplkV.js";
-import { E as te, O as Tt, q as we, M as ke } from "./jspdf.es.min-Cq-NLzHX.js";
+import { dm as At } from "./embed-BbPcCyX7.js";
+import { E as te, O as Tt, q as we, M as ke } from "./jspdf.es.min-pncfoar2.js";
 /*! https://mths.be/cssesc v3.0.0 by @mathias */
 var ct, Lt;
 function Me() {

@@ -8471,6 +8471,17 @@ class $s {
      * the workspace all key off `key`, so switching modes cannot move anything.
      */
     hn(this, "channelLabelMode", "marker");
+    /**
+     * Whether a stored column holds a NaN, found by one pass and then remembered for that column.
+     *
+     * The gating walk asks this for every gated channel on every evaluation of the tree. Walking
+     * each column every time made the evaluation about a third slower (many-samples benchmark,
+     * 2026-12-21), so the answer is kept per column. It is keyed by the column itself: a sample's
+     * stored columns are replaced, never written, after they are stored (a compensated layer brings
+     * new columns, as does a derived channel given new values), and a replaced column is a new key.
+     * An integer column cannot hold a NaN.
+     */
+    hn(this, "nanByColumn", /* @__PURE__ */ new WeakMap());
     hn(this, "rangeCache", /* @__PURE__ */ new Map());
     /** orderedQuantileSample of each linear column, by the column itself. */
     hn(this, "orderedRawSamples", /* @__PURE__ */ new WeakMap());
@@ -10298,8 +10309,26 @@ class $s {
       measured: (t) => {
         const n = this.index(t);
         return n === void 0 ? void 0 : this.rawColumnData(n);
+      },
+      measuredHasNaN: (t) => {
+        const n = this.index(t);
+        return n === void 0 ? void 0 : this.columnHasNaN(this.rawColumnData(n));
       }
     };
+  }
+  columnHasNaN(t) {
+    let n = this.nanByColumn.get(t);
+    if (n === void 0) {
+      if (n = !1, t instanceof Float32Array || t instanceof Float64Array) {
+        for (let o = 0; o < t.length; o++)
+          if (Number.isNaN(t[o])) {
+            n = !0;
+            break;
+          }
+      }
+      this.nanByColumn.set(t, n);
+    }
+    return n;
   }
   /**
    * The current display transform for one channel, in serialisable form.
@@ -23209,16 +23238,16 @@ function jm(e, t, n, o, a, r) {
   const c = { [n]: i }, f = {}, h = /* @__PURE__ */ new Map(), p = (_, E) => {
     let N = h.get(_);
     if (!N) {
-      const j = "measured" in o && o.measured ? o.measured(_) : hi(o, E).column(_);
-      let F = !1;
-      if (j) {
-        for (let I = 0; I < j.length; I++)
-          if (Number.isNaN(j[I])) {
-            F = !0;
+      const j = "measured" in o && o.measured ? o.measured(_) : hi(o, E).column(_), F = j && "measuredHasNaN" in o && o.measuredHasNaN ? o.measuredHasNaN(_) : void 0;
+      let I = F ?? !1;
+      if (j && F === void 0) {
+        for (let L = 0; L < j.length; L++)
+          if (Number.isNaN(j[L])) {
+            I = !0;
             break;
           }
       }
-      N = { column: j, hasNaN: F }, h.set(_, N);
+      N = { column: j, hasNaN: I }, h.set(_, N);
     }
     return N;
   }, m = {}, y = new Uint32Array(0), b = {}, v = (_) => {
@@ -39247,7 +39276,7 @@ async function HF(e, t) {
   return new Blob([o], { type: "image/png" });
 }
 async function AI(e, t, n) {
-  const { svg2pdf: o } = await import("./svg2pdf.es.min-BgjcuFFn.js");
+  const { svg2pdf: o } = await import("./svg2pdf.es.min-DKeKodtq.js");
   que(t), await ade(t);
   const a = await tde(t), r = document.createElement("div");
   r.style.cssText = "position:fixed;left:-100000px;top:0;visibility:hidden", r.appendChild(t), document.body.appendChild(r);
@@ -46648,7 +46677,7 @@ async function xpe(e, t, n) {
   if (!o) return;
   const { root: a, width: r, height: i } = o;
   if (qF(a, { widthPx: r, heightPx: i }), n === "pdf") {
-    const f = r * 72 / 96, h = i * 72 / 96, { jsPDF: p } = await import("./jspdf.es.min-Cq-NLzHX.js").then((y) => y.j), m = new p({ orientation: f >= h ? "landscape" : "portrait", unit: "pt", format: [f, h], compress: !0 });
+    const f = r * 72 / 96, h = i * 72 / 96, { jsPDF: p } = await import("./jspdf.es.min-pncfoar2.js").then((y) => y.j), m = new p({ orientation: f >= h ? "landscape" : "portrait", unit: "pt", format: [f, h], compress: !0 });
     await AI(m, a, { width: f, height: h }) && m.save(`${t}.pdf`);
     return;
   }
@@ -75019,7 +75048,7 @@ async function K1(e, t) {
 async function NY(e, t, n = 300, o = []) {
   const a = kN(e, n);
   if (!a) return;
-  const r = a.width * 72 / 96, i = a.height * 72 / 96, { jsPDF: s } = await import("./jspdf.es.min-Cq-NLzHX.js").then((u) => u.j), l = new s({ orientation: r >= i ? "landscape" : "portrait", unit: "pt", format: [r, i], compress: !0 });
+  const r = a.width * 72 / 96, i = a.height * 72 / 96, { jsPDF: s } = await import("./jspdf.es.min-pncfoar2.js").then((u) => u.j), l = new s({ orientation: r >= i ? "landscape" : "portrait", unit: "pt", format: [r, i], compress: !0 });
   if (!await AI(l, a.root, { width: r, height: i })) {
     const u = await K1(a, n);
     l.addImage(u, "PNG", 0, 0, r, i, void 0, "FAST");
@@ -86465,7 +86494,7 @@ function lje(e, t, n, o, a = {}) {
   }
   return r;
 }
-const $2 = (e, t) => e.tab === t.tab && e.sampleId === t.sampleId && e.popId === t.popId && e.gateId === t.gateId && e.x === t.x && e.y === t.y, eT = 200, l7 = 80, cje = R.lazy(Km("CompensationTab", async () => ({ default: (await import("./CompensationTab-k1g_xH8s.js")).CompensationTab }))), uje = R.lazy(Km("TitrationWorkspace", async () => ({ default: (await import("./TitrationWorkspace-jY03BKbA.js")).TitrationWorkspace }))), dje = R.lazy(Km("LayoutTab", async () => ({ default: (await import("./LayoutTab-BMyuQ-nc.js").then((t) => t.L)).LayoutTab }))), fje = R.lazy(Km("CellHoverProbe", async () => ({ default: (await import("./CellHoverProbe-C0q-OmYP.js")).CellHoverProbe }))), c7 = R.lazy(Km("CellInspector", async () => ({ default: (await import("./CellInspector-Db-MdstV.js").then((t) => t.C)).CellInspector }))), hje = R.lazy(Km("CellMarker", async () => ({ default: (await import("./CellMarker-wviNRN0e.js")).CellMarker }))), pje = R.lazy(Km("ImagesTab", async () => ({ default: (await import("./ImagesTab-BtoyDKG_.js")).ImagesTab }))), mje = R.lazy(Km("PlotThumbnails", async () => ({ default: (await import("./PlotThumbnails-C43BxFiu.js")).PlotThumbnails }))), VS = ["no object", "one object", "two objects", "three or more"];
+const $2 = (e, t) => e.tab === t.tab && e.sampleId === t.sampleId && e.popId === t.popId && e.gateId === t.gateId && e.x === t.x && e.y === t.y, eT = 200, l7 = 80, cje = R.lazy(Km("CompensationTab", async () => ({ default: (await import("./CompensationTab-DUE-l_x3.js")).CompensationTab }))), uje = R.lazy(Km("TitrationWorkspace", async () => ({ default: (await import("./TitrationWorkspace-D3RI5p9N.js")).TitrationWorkspace }))), dje = R.lazy(Km("LayoutTab", async () => ({ default: (await import("./LayoutTab-BcU0uBIW.js").then((t) => t.L)).LayoutTab }))), fje = R.lazy(Km("CellHoverProbe", async () => ({ default: (await import("./CellHoverProbe-DxwcT5dz.js")).CellHoverProbe }))), c7 = R.lazy(Km("CellInspector", async () => ({ default: (await import("./CellInspector-DBMLw5eN.js").then((t) => t.C)).CellInspector }))), hje = R.lazy(Km("CellMarker", async () => ({ default: (await import("./CellMarker-DTjgswD1.js")).CellMarker }))), pje = R.lazy(Km("ImagesTab", async () => ({ default: (await import("./ImagesTab-GGSe4w7H.js")).ImagesTab }))), mje = R.lazy(Km("PlotThumbnails", async () => ({ default: (await import("./PlotThumbnails-C789NGnb.js")).PlotThumbnails }))), VS = ["no object", "one object", "two objects", "three or more"];
 function j3(e, t) {
   var a;
   const n = (a = Z_.find(([r]) => r === t)) == null ? void 0 : a[1], o = n ? e.index(n) : void 0;
