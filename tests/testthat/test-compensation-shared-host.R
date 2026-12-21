@@ -47,9 +47,9 @@ test_that("hosted-flow-compcounts: compcounts is not compensated again, and the 
   expect_shared_values(SummarizedExperiment::assay(sce, "compcounts")[rownames(expected), ], expected, "compcounts")
 })
 
-test_that("hosted-cytof-catalyst-in-place: an unstated counts with a stored matrix is said, naming the evidence", {
-  # GateLab asks before applying; GateLabR cannot tell from the object, so it warns and sends the
-  # note to the app, and refuses once the role is stated compensated.
+test_that("hosted-cytof-catalyst-in-place: an unstated counts with a stored matrix is refused, naming the evidence", {
+  # GateLab asks before applying; GateLabR cannot ask, so it refuses until the role is stated
+  # (David, 2026-12-16).
   case <- shared_case("hosted-cytof-catalyst-in-place")
   sce <- shared_sce(case)
   profile <- case$input$profile
@@ -57,17 +57,17 @@ test_that("hosted-cytof-catalyst-in-place: an unstated counts with a stored matr
   dimnames(spill) <- list(unlist(profile$channels), unlist(profile$channels))
   S4Vectors::metadata(sce)$spillover <- spill
   S4Vectors::metadata(sce)$cofactor <- 5
-  said <- NULL
-  applied <- withCallingHandlers(
-    shared_apply(sce, shared_profile("cytof-spillover", profile$channels, profile$matrix)),
-    warning = function(w) { said <<- conditionMessage(w); invokeRestart("muffleWarning") }
-  )
-  expect_names_evidence(said, case)
-  expect_names_evidence(applied$result$notes, case)
+  refusal <- tryCatch(shared_apply(sce, shared_profile("cytof-spillover", profile$channels, profile$matrix)),
+                      error = conditionMessage)
+  expect_type(refusal, "character")
+  expect_names_evidence(refusal, case)
   S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "compensated")
   refusal <- tryCatch(shared_apply(sce, shared_profile("cytof-spillover", profile$channels, profile$matrix)),
                       error = conditionMessage)
   expect_match(refusal, "'counts' is already compensated")
+  # Its counts are the values GateLab gates on: compensated once, as stored.
+  expected <- shared_values(case$expected$gatesOn)
+  expect_shared_values(SummarizedExperiment::assay(sce, "counts")[rownames(expected), ], expected, "counts")
 })
 
 test_that("hosted-exprs-beside-compensated: the launch names exprs as not compensated beside R's compensated assay", {

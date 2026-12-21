@@ -499,20 +499,34 @@
 
 # A source assay GateLabR takes as uncompensated by its name alone, in an object that stores a
 # spillover matrix: CATALYST::compCytof(overwrite = TRUE) compensates `counts` in place and leaves
-# no other trace, so the name cannot say whether the matrix was applied. Said with the evidence,
-# and with how to state it; silent once the role is stated in metadata(sce)$gatelabr_assay_roles.
-.gatelabr_warn_unstated_source_compensation <- function(sce, source_assay) {
+# no other trace, so the name cannot say whether the matrix was applied. In mass cytometry data,
+# where compCytof is what leaves that state, the Apply is refused, naming the evidence (David,
+# 2026-12-16: never compensate twice); in flow data, where a matrix read from the files' $SPILLOVER
+# beside uncompensated counts is the usual case, it is said and the Apply goes ahead. Either way
+# stating the role in metadata(sce)$gatelabr_assay_roles settles it, and nothing is said.
+.gatelabr_unstated_source_compensation <- function(sce, source_assay) {
   roles <- S4Vectors::metadata(sce)$gatelabr_assay_roles
   if (is.list(roles) && !is.null(roles[[source_assay]])) return(invisible(NULL))
   stored <- .gatelabr_sce_spillover_matrix(sce, with_source = TRUE)
   if (is.null(stored)) return(invisible(NULL))
+  evidence <- paste0(
+    "the source assay '", source_assay, "' is taken as uncompensated from its name alone, and ",
+    "metadata(sce)$", stored$source, " holds a spillover matrix"
+  )
+  state <- paste0(
+    "State what it is with metadata(sce)$gatelabr_assay_roles <- list(`", source_assay,
+    "` = \"counts\") for uncompensated values, or \"compensated\"."
+  )
+  if (identical(.gatelabr_sce_instrument(sce), "cytof")) {
+    stop("Compensation Apply refused: ", evidence, ". In mass cytometry data that is what ",
+         "CATALYST::compCytof(overwrite = TRUE) leaves after compensating '", source_assay,
+         "' in place, so its values may be compensated already, and an Apply would compensate ",
+         "them twice. ", state, " Then apply again if it is uncompensated.", call. = FALSE)
+  }
   note <- paste0(
-    "The source assay '", source_assay, "' is taken as uncompensated from its name alone, and ",
-    "metadata(sce)$", stored$source, " holds a spillover matrix: GateLabR cannot tell whether '",
-    source_assay, "' was compensated with it already (CATALYST::compCytof(overwrite = TRUE) leaves ",
-    "no other trace). If it was, these values are now compensated twice. State what it is with ",
-    "metadata(sce)$gatelabr_assay_roles <- list(`", source_assay, "` = \"counts\") for uncompensated ",
-    "values, or \"compensated\"."
+    "The ", sub("^the ", "", evidence), ": GateLabR cannot tell whether '", source_assay,
+    "' was compensated with it already (CATALYST::compCytof(overwrite = TRUE) leaves no other ",
+    "trace). If it was, these values are now compensated twice. ", state
   )
   warning(note, call. = FALSE)
   invisible(note)
@@ -557,8 +571,9 @@
          "else its name, else its values), and a spillover matrix applies to linear values. Draw ",
          "the linear assay (counts) and apply again.", call. = FALSE)
   }
-  # Said in the console, and carried to the app with the result (notes, arch-patterns H-D4).
-  notes <- .gatelabr_warn_unstated_source_compensation(sce, source_assay)
+  # Refused for mass cytometry data; for flow data said in the console and carried to the app
+  # with the result (notes, arch-patterns H-D4).
+  notes <- .gatelabr_unstated_source_compensation(sce, source_assay)
   expected_revision <- .gatelabr_assay_revision(sce, source_assay)
   for (target in targets) {
     supplied_revision <- suppressWarnings(
