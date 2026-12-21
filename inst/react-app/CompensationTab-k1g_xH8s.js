@@ -1,92 +1,92 @@
-import { u as Oe, r as T, j as e, D as Js, a as fr, l as gr, s as xr, z as vr, f as br, M as Bo, q as en, b as Ve, c as Yt, i as Vo, d as os, e as Pn, m as nt, g as yr, n as Wo, h as qo, k as jr, o as Go, p as wr, t as Ae, v as Ho, w as ge, x as ei, y as Nr, S as Cr, A as Sr, B as Mr, C as Vi, E as Wi, F as qi, G as Le, H as kr, I as Er, J as Tr, T as Ar, K as Fr, L as Ir, N as Gi, O as $r, P as Rr, Q as Hi, R as Bs, U as Rs, V as Xi, W as Yi, X as Lr, Y as Pr, Z as Or, _ as _r, $ as Dr, a0 as Kr } from "./embed-BYRrHXDg.js";
-import { F as Vs, e as Zi, c as zr, h as Ur, a as Qi, f as Vt, s as Br, t as Ls } from "./spilloverEstimate-BZCGOGzw.js";
+import { u as Oe, r as T, j as e, D as Js, a as fr, l as gr, s as vr, z as xr, f as br, M as Bo, q as en, b as Ve, c as Zt, i as Vo, d as as, e as Pn, m as nt, g as yr, n as Wo, h as qo, k as jr, o as Go, p as wr, t as Ae, v as Ho, w as ge, x as ei, y as Nr, S as Cr, A as Sr, B as Mr, C as Vi, E as Wi, F as qi, G as Le, H as kr, I as Er, J as Tr, T as Ar, K as Fr, L as Ir, N as Gi, O as $r, P as Rr, Q as Hi, R as Vs, U as Ls, V as Xi, W as Yi, X as Lr, Y as Pr, Z as Or, _ as _r, $ as Dr, a0 as Kr } from "./embed-DysIplkV.js";
+import { F as Yt, e as Zi, c as zr, h as Ur, a as Qi, f as Vt, s as Br, t as Ps } from "./spilloverEstimate-T_uc2RXt.js";
 function yt(n) {
-  const t = n.trim().normalize("NFC"), o = t.match(/^([A-Z][a-z]?)(\d{2,3})(?:Di)?(?:$|[_\s(\-])/);
-  if (o)
-    return { element: o[1], mass: Number(o[2]) };
-  const i = t.match(/^(\d{2,3})([A-Z][a-z]?)(?:Di)?(?:$|[_\s(\-])/);
-  return i ? { element: i[2], mass: Number(i[1]) } : null;
+  const t = n.trim().normalize("NFC"), i = t.match(/^([A-Z][a-z]?)(\d{2,3})(?:Di)?(?:$|[_\s(\-])/);
+  if (i)
+    return { element: i[1], mass: Number(i[2]) };
+  const o = t.match(/^(\d{2,3})([A-Z][a-z]?)(?:Di)?(?:$|[_\s(\-])/);
+  return o ? { element: o[2], mass: Number(o[1]) } : null;
 }
 function Ji(n) {
-  return n.map((t, o) => ({ channel: t, index: o, isotope: yt(t) })).sort((t, o) => t.isotope && o.isotope ? t.isotope.mass - o.isotope.mass || t.isotope.element.localeCompare(o.isotope.element) || t.index - o.index : t.isotope ? -1 : o.isotope ? 1 : t.index - o.index).map(({ index: t }) => t);
+  return n.map((t, i) => ({ channel: t, index: i, isotope: yt(t) })).sort((t, i) => t.isotope && i.isotope ? t.isotope.mass - i.isotope.mass || t.isotope.element.localeCompare(i.isotope.element) || t.index - i.index : t.isotope ? -1 : i.isotope ? 1 : t.index - i.index).map(({ index: t }) => t);
 }
 function Vr(n) {
-  const t = Ji(n.sourceChannels), o = Ji(n.receiverChannels);
+  const t = Ji(n.sourceChannels), i = Ji(n.receiverChannels);
   return {
-    sourceChannels: t.map((i) => n.sourceChannels[i]),
-    receiverChannels: o.map((i) => n.receiverChannels[i]),
+    sourceChannels: t.map((o) => n.sourceChannels[o]),
+    receiverChannels: i.map((o) => n.receiverChannels[o]),
     matrix: t.map(
-      (i) => o.map((a) => n.matrix[i][a])
+      (o) => i.map((a) => n.matrix[o][a])
     )
   };
 }
 function et(n, t) {
   if (n === t) return "self";
-  const o = yt(n), i = yt(t);
-  if (!o || !i) return "other";
-  const a = i.mass - o.mass;
-  return o.element === i.element ? a === -1 ? "M-1" : a === 1 ? "M+1" : "same-element" : a === -1 ? "M-1" : a === 1 ? "M+1" : a === 16 ? "oxide (+16)" : "other";
+  const i = yt(n), o = yt(t);
+  if (!i || !o) return "other";
+  const a = o.mass - i.mass;
+  return i.element === o.element ? a === -1 ? "M-1" : a === 1 ? "M+1" : "same-element" : a === -1 ? "M-1" : a === 1 ? "M+1" : a === 16 ? "oxide (+16)" : "other";
 }
-function Zt(n, t) {
-  const o = n.index(t);
-  if (o !== void 0) return o;
-  const i = n.channels.findIndex((a) => a.pnn === t);
-  return i < 0 ? void 0 : i;
+function Qt(n, t) {
+  const i = n.index(t);
+  if (i !== void 0) return i;
+  const o = n.channels.findIndex((a) => a.pnn === t);
+  return o < 0 ? void 0 : o;
 }
-function Cn(n, t, o) {
+function Cn(n, t, i) {
   if (!Number.isSafeInteger(n) || n < 0)
     throw new RangeError("Compensation event count must be a non-negative safe integer.");
   if (!Number.isSafeInteger(t) || t <= 0)
     throw new RangeError("Compensation preview size must be a positive safe integer.");
-  if (o && o.length !== n)
+  if (i && i.length !== n)
     throw new RangeError("Compensation population mask length does not match the sample.");
-  const i = o ? o.reduce((p, h) => p + (h ? 1 : 0), 0) : n, a = Math.min(i, t), l = new Uint32Array(a);
+  const o = i ? i.reduce((p, h) => p + (h ? 1 : 0), 0) : n, a = Math.min(o, t), l = new Uint32Array(a);
   if (a === 0) return l;
-  if (!o) {
+  if (!i) {
     if (a === 1) return l;
     for (let p = 0; p < a; p++)
       l[p] = Math.floor(p * (n - 1) / (a - 1));
     return l;
   }
-  const c = Array.from({ length: a }, (p, h) => a === 1 ? 0 : Math.floor(h * (i - 1) / (a - 1)));
+  const c = Array.from({ length: a }, (p, h) => a === 1 ? 0 : Math.floor(h * (o - 1) / (a - 1)));
   let m = 0, u = 0;
   for (let p = 0; p < n && u < a; p++)
-    o[p] && (m === c[u] && (l[u++] = p), m++);
+    i[p] && (m === c[u] && (l[u++] = p), m++);
   return l;
 }
 function On(n, t) {
   if (n.length === 0) return 0;
-  const o = Math.max(0, Math.min(1, t)) * (n.length - 1), i = Math.floor(o), a = Math.ceil(o);
-  return i === a ? n[i] : n[i] + (n[a] - n[i]) * (o - i);
+  const i = Math.max(0, Math.min(1, t)) * (n.length - 1), o = Math.floor(i), a = Math.ceil(i);
+  return o === a ? n[o] : n[o] + (n[a] - n[o]) * (i - o);
 }
-function Qt(n) {
+function Jt(n) {
   const t = n.filter(Number.isFinite).sort((l, c) => l - c);
   if (t.length === 0) return [-1, 1];
-  let o = On(t, 2e-3), i = On(t, 0.998);
-  if (!(i > o)) {
-    const l = Number.isFinite(o) ? o : 0, c = Math.max(1, Math.abs(l) * 0.05);
+  let i = On(t, 2e-3), o = On(t, 0.998);
+  if (!(o > i)) {
+    const l = Number.isFinite(i) ? i : 0, c = Math.max(1, Math.abs(l) * 0.05);
     return [l - c, l + c];
   }
-  const a = (i - o) * 0.035;
-  return o -= a, i += a, [o, i];
+  const a = (o - i) * 0.035;
+  return i -= a, o += a, [i, o];
 }
 function rn(n) {
   if (n.length === 0) return Number.NaN;
-  const t = [...n].sort((o, i) => o - i);
+  const t = [...n].sort((i, o) => i - o);
   return On(t, 0.5);
 }
-function Jt(n) {
+function es(n) {
   if (n.length === 0) return Number.NaN;
-  const t = rn(n), o = rn(n.map((c) => Math.abs(c - t))) * 1.4826;
-  if (Number.isFinite(o) && o > 0) return o;
-  const i = n.reduce((c, m) => c + m, 0) / n.length, a = n.reduce((c, m) => c + (m - i) ** 2, 0) / Math.max(1, n.length - 1), l = Math.sqrt(a);
+  const t = rn(n), i = rn(n.map((c) => Math.abs(c - t))) * 1.4826;
+  if (Number.isFinite(i) && i > 0) return i;
+  const o = n.reduce((c, m) => c + m, 0) / n.length, a = n.reduce((c, m) => c + (m - o) ** 2, 0) / Math.max(1, n.length - 1), l = Math.sqrt(a);
   return Number.isFinite(l) && l > 0 ? l : 1e-12;
 }
-function Ws(n, t, o = 12) {
-  if (n.length !== t.length || n.length < o * 8) return null;
-  const i = Array.from({ length: n.length }, (m, u) => u).sort((m, u) => n[m] - n[u]), a = [];
-  for (let m = 0; m < o; m++) {
-    const u = Math.floor(m * i.length / o), p = Math.floor((m + 1) * i.length / o), h = i.slice(u, p);
+function Ws(n, t, i = 12) {
+  if (n.length !== t.length || n.length < i * 8) return null;
+  const o = Array.from({ length: n.length }, (m, u) => u).sort((m, u) => n[m] - n[u]), a = [];
+  for (let m = 0; m < i; m++) {
+    const u = Math.floor(m * o.length / i), p = Math.floor((m + 1) * o.length / i), h = o.slice(u, p);
     if (h.length < 8) continue;
     const w = rn(h.map((f) => n[f])), C = rn(h.map((f) => t[f]));
     Number.isFinite(w) && Number.isFinite(C) && a.push({ x: w, y: C });
@@ -105,27 +105,27 @@ function Ws(n, t, o = 12) {
 function Wr(n, t) {
   if (n.length !== t.length || n.length < 120)
     return { excessMad: null, slopeDeltaMad: null };
-  const o = Array.from({ length: n.length }, (v, O) => O).filter((v) => Number.isFinite(n[v]) && Number.isFinite(t[v])).sort((v, O) => n[v] - n[O]);
-  if (o.length < 120) return { excessMad: null, slopeDeltaMad: null };
-  const i = Math.max(96, Math.floor(o.length * 0.8)), a = Math.min(o.length - 24, Math.floor(o.length * 0.9)), l = o.slice(0, i), c = o.slice(a);
+  const i = Array.from({ length: n.length }, (x, O) => O).filter((x) => Number.isFinite(n[x]) && Number.isFinite(t[x])).sort((x, O) => n[x] - n[O]);
+  if (i.length < 120) return { excessMad: null, slopeDeltaMad: null };
+  const o = Math.max(96, Math.floor(i.length * 0.8)), a = Math.min(i.length - 24, Math.floor(i.length * 0.9)), l = i.slice(0, o), c = i.slice(a);
   if (l.length < 96 || c.length < 24)
     return { excessMad: null, slopeDeltaMad: null };
-  const m = l.map((v) => n[v]), u = l.map((v) => t[v]), p = Ws(m, u, 10);
+  const m = l.map((x) => n[x]), u = l.map((x) => t[x]), p = Ws(m, u, 10);
   if (p === null) return { excessMad: null, slopeDeltaMad: null };
-  const h = rn(l.map((v) => t[v] - p * n[v])), w = l.map((v) => t[v] - (h + p * n[v])), C = Math.max(
-    Jt(w),
-    Jt(u) * 0.05,
+  const h = rn(l.map((x) => t[x] - p * n[x])), w = l.map((x) => t[x] - (h + p * n[x])), C = Math.max(
+    es(w),
+    es(u) * 0.05,
     1e-12
-  ), f = c.map((v) => t[v] - (h + p * n[v])).sort((v, O) => v - O), M = On(f, 0.75) / C, j = o.slice(Math.floor(o.length * 0.75)), S = j.map((v) => n[v]), k = j.map((v) => t[v]), A = Ws(S, k, 4), P = On(S, 0.9) - On(S, 0.1), g = A === null || !(P > 0) ? null : (A - p) * P / C;
+  ), f = c.map((x) => t[x] - (h + p * n[x])).sort((x, O) => x - O), k = On(f, 0.75) / C, j = i.slice(Math.floor(i.length * 0.75)), S = j.map((x) => n[x]), M = j.map((x) => t[x]), I = Ws(S, M, 4), P = On(S, 0.9) - On(S, 0.1), g = I === null || !(P > 0) ? null : (I - p) * P / C;
   return {
-    excessMad: Number.isFinite(M) ? M : null,
+    excessMad: Number.isFinite(k) ? k : null,
     slopeDeltaMad: Number.isFinite(g) ? g : null
   };
 }
-function Xo(n, t, o, i, a, l) {
-  const c = o.length, m = Wr(o, i), u = Math.min(50, Math.max(12, Math.floor(c * 0.01))), p = (x = 0, z = 0, G = 0) => ({
+function Xo(n, t, i, o, a, l) {
+  const c = i.length, m = Wr(i, o), u = Math.min(50, Math.max(12, Math.floor(c * 0.01))), p = (v = 0, z = 0, G = 0) => ({
     status: "insufficient",
-    sourceLowEvents: x,
+    sourceLowEvents: v,
     sourceHighEvents: z,
     destinationNegativeEvents: G,
     normalizedNegativeShift: null,
@@ -135,31 +135,31 @@ function Xo(n, t, o, i, a, l) {
     receiverZeroDeltaFraction: c > 0 ? (l - a) / c : 0
   });
   if (c < u * 3) return p();
-  const h = [...o].sort((x, z) => x - z), w = On(h, 0.25), C = o.flatMap((x, z) => x <= w ? [z] : []);
+  const h = [...i].sort((v, z) => v - z), w = On(h, 0.25), C = i.flatMap((v, z) => v <= w ? [z] : []);
   if (C.length < u) return p(C.length);
-  const f = C.map((x) => o[x]), M = rn(f), j = Jt(f);
-  let S = o.flatMap((x, z) => x >= M + 3 * j ? [z] : []);
-  if (S.length < u && (S = Array.from({ length: c }, (x, z) => z).sort((x, z) => o[z] - o[x]).slice(0, u)), S.length < u) return p(C.length, S.length);
-  const k = C.map((x) => i[x]), A = rn(k), P = Jt(k), g = A + 5 * P, v = i.flatMap((x, z) => x <= g ? [z] : []), O = new Set(v), _ = C.filter((x) => O.has(x)), R = S.filter((x) => O.has(x));
-  if (_.length < u || R.length < u)
-    return p(C.length, S.length, v.length);
-  const V = (rn(R.map((x) => i[x])) - rn(_.map((x) => i[x]))) / P, H = v.map((x) => n[x]), F = v.map((x) => t[x]);
+  const f = C.map((v) => i[v]), k = rn(f), j = es(f);
+  let S = i.flatMap((v, z) => v >= k + 3 * j ? [z] : []);
+  if (S.length < u && (S = Array.from({ length: c }, (v, z) => z).sort((v, z) => i[z] - i[v]).slice(0, u)), S.length < u) return p(C.length, S.length);
+  const M = C.map((v) => o[v]), I = rn(M), P = es(M), g = I + 5 * P, x = o.flatMap((v, z) => v <= g ? [z] : []), O = new Set(x), _ = C.filter((v) => O.has(v)), $ = S.filter((v) => O.has(v));
+  if (_.length < u || $.length < u)
+    return p(C.length, S.length, x.length);
+  const V = (rn($.map((v) => o[v])) - rn(_.map((v) => o[v]))) / P, H = x.map((v) => n[v]), A = x.map((v) => t[v]);
   return {
     status: "ready",
     sourceLowEvents: C.length,
     sourceHighEvents: S.length,
-    destinationNegativeEvents: v.length,
+    destinationNegativeEvents: x.length,
     normalizedNegativeShift: Number.isFinite(V) ? V : null,
-    residualSlope: Ws(H, F),
+    residualSlope: Ws(H, A),
     upperTailExcessMad: m.excessMad,
     upperTailSlopeDeltaMad: m.slopeDeltaMad,
     receiverZeroDeltaFraction: c > 0 ? (l - a) / c : 0
   };
 }
-function es(n, t, o, i, a, l) {
+function ns(n, t, i, o, a, l) {
   let c = 0, m = 0, u = 0;
-  for (let p = 0; p < o.length; p++) {
-    const h = Math.abs(o[p]) <= 1e-12, w = Math.abs(i[p]) <= 1e-12;
+  for (let p = 0; p < i.length; p++) {
+    const h = Math.abs(i[p]) <= 1e-12, w = Math.abs(o[p]) <= 1e-12;
     h && c++, w && m++, h && w && u++;
   }
   return {
@@ -172,11 +172,11 @@ function es(n, t, o, i, a, l) {
     })
   };
 }
-function Ps(n, t, o, i = {}) {
-  var x;
+function Os(n, t, i, o = {}) {
+  var v;
   if (n.compensatedLayerStatus().state !== "ready")
     return { ready: !1, reason: "Apply compensation to compare Original and Compensated data." };
-  const l = Zt(n, t), c = Zt(n, o);
+  const l = Qt(n, t), c = Qt(n, i);
   if (l === void 0 || c === void 0)
     return {
       ready: !1,
@@ -184,90 +184,90 @@ function Ps(n, t, o, i = {}) {
     };
   if (n.fcs.nEvents === 0)
     return { ready: !1, reason: "This sample contains no events." };
-  const m = ((x = i.fixedEventIndices) == null ? void 0 : x.slice()) ?? Cn(
+  const m = ((v = o.fixedEventIndices) == null ? void 0 : v.slice()) ?? Cn(
     n.fcs.nEvents,
-    i.maxEvents ?? 15e3,
-    i.eventMask
+    o.maxEvents ?? 15e3,
+    o.eventMask
   );
   for (const z of m)
-    if (z >= n.fcs.nEvents || i.eventMask && !i.eventMask[z])
+    if (z >= n.fcs.nEvents || o.eventMask && !o.eventMask[z])
       return { ready: !1, reason: "The frozen compensation event selection is no longer valid." };
-  const u = n.channels[l].key, p = n.channels[c].key, h = n.originalColumnData(l), w = n.originalColumnData(c), C = n.compensatedColumnData(l), f = n.compensatedColumnData(c), M = [], j = [], S = [], k = [], A = [], P = [], g = [], v = [];
+  const u = n.channels[l].key, p = n.channels[c].key, h = n.originalColumnData(l), w = n.originalColumnData(c), C = n.compensatedColumnData(l), f = n.compensatedColumnData(c), k = [], j = [], S = [], M = [], I = [], P = [], g = [], x = [];
   for (const z of m) {
     const G = n.rawToDisplay(u, h[z]), q = n.rawToDisplay(p, w[z]), Y = n.rawToDisplay(u, C[z]), r = n.rawToDisplay(p, f[z]);
-    [G, q, Y, r].every(Number.isFinite) && (M.push(G), j.push(q), S.push(h[z]), k.push(w[z]), A.push(Y), P.push(r), g.push(C[z]), v.push(f[z]));
+    [G, q, Y, r].every(Number.isFinite) && (k.push(G), j.push(q), S.push(h[z]), M.push(w[z]), I.push(Y), P.push(r), g.push(C[z]), x.push(f[z]));
   }
-  const O = Qt([...M, ...A]), _ = Qt([...j, ...P]), R = n.channelTicks(l, [O[0], O[1]]), V = n.channelTicks(c, [_[0], _[1]]), H = es(
-    M,
+  const O = Jt([...k, ...I]), _ = Jt([...j, ...P]), $ = n.channelTicks(l, [O[0], O[1]]), V = n.channelTicks(c, [_[0], _[1]]), H = ns(
+    k,
     j,
     S,
-    k,
+    M,
     O,
     _
-  ), F = es(
-    A,
+  ), A = ns(
+    I,
     P,
     g,
-    v,
+    x,
     O,
     _
   );
   return {
     ready: !0,
     preview: {
-      eventCount: M.length,
-      totalEvents: i.eventMask ? i.eligibleEventCount ?? i.eventMask.reduce((z, G) => z + (G ? 1 : 0), 0) : n.fcs.nEvents,
+      eventCount: k.length,
+      totalEvents: o.eventMask ? o.eligibleEventCount ?? o.eventMask.reduce((z, G) => z + (G ? 1 : 0), 0) : n.fcs.nEvents,
       xRange: O,
       yRange: _,
-      xTicks: R,
+      xTicks: $,
       yTicks: V,
       original: H,
-      compensated: F,
+      compensated: A,
       evidence: Xo(
         g,
-        v,
-        A,
+        x,
+        I,
         P,
         H.zeroPile.receiver,
-        F.zeroPile.receiver
+        A.zeroPile.receiver
       )
     }
   };
 }
-function Os(n, t, o, i, a, l, c = {}) {
-  const m = Zt(n, t), u = Zt(n, o);
+function _s(n, t, i, o, a, l, c = {}) {
+  const m = Qt(n, t), u = Qt(n, i);
   if (m === void 0 || u === void 0)
     return {
       ready: !1,
       reason: "This matrix pair is not present in the FCS file, so a data biplot cannot be drawn."
     };
-  if (a.length !== i.length || l.length !== i.length)
+  if (a.length !== o.length || l.length !== o.length)
     return { ready: !1, reason: "The solved compensation preview does not match the frozen event selection." };
-  const p = n.channels[m].key, h = n.channels[u].key, w = n.originalColumnData(m), C = n.originalColumnData(u), f = [], M = [], j = [], S = [], k = [], A = [], P = [], g = [];
-  for (let F = 0; F < i.length; F++) {
-    const x = i[F];
-    if (x >= n.fcs.nEvents)
+  const p = n.channels[m].key, h = n.channels[u].key, w = n.originalColumnData(m), C = n.originalColumnData(u), f = [], k = [], j = [], S = [], M = [], I = [], P = [], g = [];
+  for (let A = 0; A < o.length; A++) {
+    const v = o[A];
+    if (v >= n.fcs.nEvents)
       return { ready: !1, reason: "The frozen compensation event selection is no longer valid." };
-    const z = w[x], G = C[x], q = a[F], Y = l[F], r = n.rawToDisplay(p, z), xe = n.rawToDisplay(h, G), J = n.rawToDisplay(p, q), W = n.rawToDisplay(h, Y);
-    [z, G, q, Y, r, xe, J, W].every(Number.isFinite) && (f.push(r), M.push(xe), j.push(z), S.push(G), k.push(J), A.push(W), P.push(q), g.push(Y));
+    const z = w[v], G = C[v], q = a[A], Y = l[A], r = n.rawToDisplay(p, z), ve = n.rawToDisplay(h, G), J = n.rawToDisplay(p, q), W = n.rawToDisplay(h, Y);
+    [z, G, q, Y, r, ve, J, W].every(Number.isFinite) && (f.push(r), k.push(ve), j.push(z), S.push(G), M.push(J), I.push(W), P.push(q), g.push(Y));
   }
-  const v = c.xRange ?? Qt([...f, ...k]), O = c.yRange ?? Qt([...M, ...A]), _ = n.channelTicks(m, [v[0], v[1]]), R = n.channelTicks(u, [O[0], O[1]]), V = es(f, M, j, S, v, O), H = es(k, A, P, g, v, O);
+  const x = c.xRange ?? Jt([...f, ...M]), O = c.yRange ?? Jt([...k, ...I]), _ = n.channelTicks(m, [x[0], x[1]]), $ = n.channelTicks(u, [O[0], O[1]]), V = ns(f, k, j, S, x, O), H = ns(M, I, P, g, x, O);
   return {
     ready: !0,
     preview: {
       eventCount: f.length,
       totalEvents: c.totalEvents ?? n.fcs.nEvents,
-      xRange: v,
+      xRange: x,
       yRange: O,
       xTicks: _,
-      yTicks: R,
+      yTicks: $,
       original: V,
       compensated: H,
       evidence: Xo(
         P,
         g,
-        k,
-        A,
+        M,
+        I,
         V.zeroPile.receiver,
         H.zeroPile.receiver
       )
@@ -276,31 +276,31 @@ function Os(n, t, o, i, a, l, c = {}) {
 }
 const eo = 0.5, qr = 0.01, Gr = 1e-4, Hr = 0.05, Xr = 3, Yr = 1, Zr = 5;
 function Yo(n, t) {
-  const o = n.evidence.normalizedNegativeShift ?? 0, i = n.evidence.residualSlope ?? 0, a = Math.max(0, n.evidence.upperTailExcessMad ?? 0), l = Math.max(0, n.evidence.upperTailSlopeDeltaMad ?? 0), c = Math.abs(n.coefficient), m = Math.max(
+  const i = n.evidence.normalizedNegativeShift ?? 0, o = n.evidence.residualSlope ?? 0, a = Math.max(0, n.evidence.upperTailExcessMad ?? 0), l = Math.max(0, n.evidence.upperTailSlopeDeltaMad ?? 0), c = Math.abs(n.coefficient), m = Math.max(
     Gr,
     c * Hr
   );
   return {
-    negativeShift: Math.max(0, -o),
-    negativeSlope: Math.max(0, -i),
+    negativeShift: Math.max(0, -i),
+    negativeSlope: Math.max(0, -o),
     zeroDelta: t === "cytof" ? Math.max(0, n.evidence.receiverZeroDeltaFraction) : 0,
-    positiveShift: Math.max(0, o),
-    positiveSlope: Math.max(0, i),
+    positiveShift: Math.max(0, i),
+    positiveSlope: Math.max(0, o),
     upperTailExcess: a,
     upperTailSlopeDelta: l,
-    hasNegativeShift: o <= -eo,
-    hasNegativeSlope: i <= -m,
+    hasNegativeShift: i <= -eo,
+    hasNegativeSlope: o <= -m,
     hasNewZeroPile: t === "cytof" && n.evidence.receiverZeroDeltaFraction >= qr,
-    hasPositiveShift: o >= eo,
-    hasPositiveSlope: i >= m,
+    hasPositiveShift: i >= eo,
+    hasPositiveSlope: o >= m,
     hasHighTailCurve: a >= Xr && (l >= Yr || a >= Zr)
   };
 }
 function Qr(n) {
   return Number(n.hasNegativeShift) + Number(n.hasNegativeSlope) + Number(n.hasNewZeroPile) > 1 ? "multiple-overcompensation-signals" : n.hasNewZeroPile ? "new-zero-pile" : n.hasNegativeShift ? "negative-receiver-shift" : "negative-residual-slope";
 }
-function qs(n, t, o = "biological") {
-  const i = Yo(n, t), a = i.hasNegativeShift || i.hasNegativeSlope || i.hasNewZeroPile, l = i.hasPositiveShift || i.hasPositiveSlope, c = i.hasHighTailCurve || o === "control" && l;
+function qs(n, t, i = "biological") {
+  const o = Yo(n, t), a = o.hasNegativeShift || o.hasNegativeSlope || o.hasNewZeroPile, l = o.hasPositiveShift || o.hasPositiveSlope, c = o.hasHighTailCurve || i === "control" && l;
   return a && c ? {
     category: "mixed-evidence",
     label: "Mixed evidence · inspect",
@@ -311,9 +311,9 @@ function qs(n, t, o = "biological") {
     category: "overcompensation-like",
     label: "Overcompensation-like",
     detail: "A negative receiver shift, negative residual slope, or new NNLS zero pile is present. This is a review prompt, not an automatic coefficient verdict.",
-    reason: Qr(i),
+    reason: Qr(o),
     automaticFollowup: !0
-  } : i.hasHighTailCurve ? o === "control" ? {
+  } : o.hasHighTailCurve ? i === "control" ? {
     category: "undercompensation-like",
     label: "Undercompensation-like · control",
     detail: "A source-associated point or curve emerges in the upper tail. In a suitable single-stain/control sample this can support under-compensation review.",
@@ -325,11 +325,11 @@ function qs(n, t, o = "biological") {
     detail: "A source-associated point or curve emerges only at high expression. Spill can look this way, but biological co-expression can too.",
     reason: "high-tail-curve",
     automaticFollowup: n.physicalPrior > 0
-  } : l ? o === "control" ? {
+  } : l ? i === "control" ? {
     category: "undercompensation-like",
     label: "Undercompensation-like · control",
     detail: "Positive source-associated residual signal is present. This interpretation is valid only because control-data mode was selected.",
-    reason: Number(i.hasPositiveShift) + Number(i.hasPositiveSlope) > 1 ? "multiple-undercompensation-signals" : "positive-residual-control",
+    reason: Number(o.hasPositiveShift) + Number(o.hasPositiveSlope) > 1 ? "multiple-undercompensation-signals" : "positive-residual-control",
     automaticFollowup: !0
   } : {
     category: "positive-association-only",
@@ -353,64 +353,64 @@ function qs(n, t, o = "biological") {
 }
 function Nn(n, t) {
   if (!Number.isFinite(n) || n <= 0) return 0;
-  const o = t.filter((a) => Number.isFinite(a) && a > 0).sort((a, l) => a - l);
-  if (o.length === 0) return 0;
-  let i = 0;
-  for (const a of o)
-    if (a <= n) i++;
+  const i = t.filter((a) => Number.isFinite(a) && a > 0).sort((a, l) => a - l);
+  if (i.length === 0) return 0;
+  let o = 0;
+  for (const a of i)
+    if (a <= n) o++;
     else break;
-  return i / o.length;
+  return o / i.length;
 }
-function Jr(n, t, o = "biological") {
-  const i = n.map((M) => ({
-    ...Yo(M, t),
-    coefficient: Math.abs(M.coefficient)
-  })), a = (M) => i.map((j) => typeof j[M] == "number" ? j[M] : 0), l = a("negativeShift"), c = a("negativeSlope"), m = a("zeroDelta"), u = a("positiveShift"), p = a("positiveSlope"), h = a("upperTailExcess"), w = a("upperTailSlopeDelta"), C = a("coefficient"), f = n.flatMap((M, j) => {
-    const S = qs(M, t, o);
+function Jr(n, t, i = "biological") {
+  const o = n.map((k) => ({
+    ...Yo(k, t),
+    coefficient: Math.abs(k.coefficient)
+  })), a = (k) => o.map((j) => typeof j[k] == "number" ? j[k] : 0), l = a("negativeShift"), c = a("negativeSlope"), m = a("zeroDelta"), u = a("positiveShift"), p = a("positiveSlope"), h = a("upperTailExcess"), w = a("upperTailSlopeDelta"), C = a("coefficient"), f = n.flatMap((k, j) => {
+    const S = qs(k, t, i);
     if (!S.automaticFollowup || S.reason === null) return [];
-    const k = i[j], A = 0.22 * Nn(k.negativeShift, l) + 0.13 * Nn(k.negativeSlope, c) + 0.14 * Nn(k.zeroDelta, m) + (o === "control" ? 0.13 * Nn(k.positiveShift, u) : 0) + (o === "control" ? 0.08 * Nn(k.positiveSlope, p) : 0) + 0.12 * Nn(k.upperTailExcess, h) + 0.08 * Nn(k.upperTailSlopeDelta, w) + 0.05 * Nn(k.coefficient, C) + 0.05 * Math.max(0, Math.min(1, M.physicalPrior));
+    const M = o[j], I = 0.22 * Nn(M.negativeShift, l) + 0.13 * Nn(M.negativeSlope, c) + 0.14 * Nn(M.zeroDelta, m) + (i === "control" ? 0.13 * Nn(M.positiveShift, u) : 0) + (i === "control" ? 0.08 * Nn(M.positiveSlope, p) : 0) + 0.12 * Nn(M.upperTailExcess, h) + 0.08 * Nn(M.upperTailSlopeDelta, w) + 0.05 * Nn(M.coefficient, C) + 0.05 * Math.max(0, Math.min(1, k.physicalPrior));
     return [{
       index: j,
-      relativePriority: A,
+      relativePriority: I,
       reason: S.reason,
       category: S.category
     }];
   });
-  return Object.freeze(f.sort((M, j) => j.relativePriority - M.relativePriority || M.index - j.index));
+  return Object.freeze(f.sort((k, j) => j.relativePriority - k.relativePriority || k.index - j.index));
 }
-const vt = 0.25, el = 0.1, Zo = 0.607, nl = 500, tl = 60, sl = 3e3, il = [0.5, 0.75, 0.875, 0.9375, 0.96875, 0.984375, 0.9921875, 0.9995], ol = 4;
+const xt = 0.25, el = 0.1, Zo = 0.607, nl = 500, tl = 60, sl = 3e3, il = [0.5, 0.75, 0.875, 0.9375, 0.96875, 0.984375, 0.9921875, 0.9995], ol = 4;
 function al(n, t) {
-  const o = new Float64Array(t.length);
-  for (let i = 0; i < t.length; i++) o[i] = n[t[i]];
-  return o.sort();
+  const i = new Float64Array(t.length);
+  for (let o = 0; o < t.length; o++) i[o] = n[t[o]];
+  return i.sort();
 }
 function Gs(n, t) {
   if (n.length === 0) return Number.NaN;
-  const o = Math.max(0, Math.min(1, t)) * (n.length - 1), i = Math.floor(o), a = Math.ceil(o);
-  return n[i] + (n[a] - n[i]) * (o - i);
+  const i = Math.max(0, Math.min(1, t)) * (n.length - 1), o = Math.floor(i), a = Math.ceil(i);
+  return n[o] + (n[a] - n[o]) * (i - o);
 }
 function rl(n) {
   const t = n.length;
   if (t < nl) return { usable: !1, reason: "few-events" };
-  const o = new Uint32Array(t);
-  for (let u = 0; u < t; u++) o[u] = u;
-  o.sort((u, p) => n[u] - n[p]);
-  const i = [];
+  const i = new Uint32Array(t);
+  for (let u = 0; u < t; u++) i[u] = u;
+  i.sort((u, p) => n[u] - n[p]);
+  const o = [];
   let a = 0;
   for (const u of il) {
     const p = Math.min(t, Math.round(u * t));
-    p > a && i.push([a, p]), a = p;
+    p > a && o.push([a, p]), a = p;
   }
-  for (; i.length > 1 && i[i.length - 1][1] - i[i.length - 1][0] < tl; ) {
-    const u = i.pop();
-    i[i.length - 1][1] = u[1];
+  for (; o.length > 1 && o[o.length - 1][1] - o[o.length - 1][0] < tl; ) {
+    const u = o.pop();
+    o[o.length - 1][1] = u[1];
   }
-  if (i.length < ol) return { usable: !1, reason: "few-events" };
-  const l = [], c = new Float64Array(i.length);
-  i.forEach(([u, p], h) => {
+  if (o.length < ol) return { usable: !1, reason: "few-events" };
+  const l = [], c = new Float64Array(o.length);
+  o.forEach(([u, p], h) => {
     const w = p - u, C = Math.min(w, sl), f = new Uint32Array(C);
-    for (let M = 0; M < C; M++)
-      f[M] = o[u + (C === w ? M : Math.floor(M * w / C))];
+    for (let k = 0; k < C; k++)
+      f[k] = i[u + (C === w ? k : Math.floor(k * w / C))];
     l.push(f), c[h] = Gs(al(n, f), 0.5);
   });
   const m = c[c.length - 1] - c[0];
@@ -425,93 +425,93 @@ function ll(n) {
     0.001208650973866179,
     -5395239384953e-18
   ];
-  let o = 1.000000000190015, i = n;
-  for (const l of t) o += l / ++i;
+  let i = 1.000000000190015, o = n;
+  for (const l of t) i += l / ++o;
   const a = n + 5.5;
-  return (n + 0.5) * Math.log(a) - a + Math.log(2.5066282746310007 * o / n);
+  return (n + 0.5) * Math.log(a) - a + Math.log(2.5066282746310007 * i / n);
 }
 function cl(n, t) {
   if (n < 0) return 0;
   if (!(t > 0)) return 1;
-  const o = Math.floor(n), i = n - o, a = Math.max(0, Math.floor(t - 12 * Math.sqrt(t) - 12));
-  if (o + 1 < a) return 0;
+  const i = Math.floor(n), o = n - i, a = Math.max(0, Math.floor(t - 12 * Math.sqrt(t) - 12));
+  if (i + 1 < a) return 0;
   let l = 0, c = a * Math.log(t) - t - ll(a + 1);
-  for (let m = a; m <= o + 1; m++) {
+  for (let m = a; m <= i + 1; m++) {
     const u = Math.exp(c);
-    l += m <= o ? u : u * i, c += Math.log(t) - Math.log(m + 1);
+    l += m <= i ? u : u * o, c += Math.log(t) - Math.log(m + 1);
   }
   return Math.min(1, l);
 }
 function dl(n, t) {
-  const o = Math.max(0, n);
-  let i = 0, a = o + 12 * Math.sqrt(o + 1) + 20;
+  const i = Math.max(0, n);
+  let o = 0, a = i + 12 * Math.sqrt(i + 1) + 20;
   for (let l = 0; l < 60; l++) {
-    const c = (i + a) / 2;
-    cl(o, c) > t ? i = c : a = c;
+    const c = (o + a) / 2;
+    cl(i, c) > t ? o = c : a = c;
   }
-  return (i + a) / 2;
+  return (o + a) / 2;
 }
 function ul(n, t) {
-  const o = n.map((l, c) => c).sort((l, c) => n[l] - n[c]), i = t.reduce((l, c) => l + c, 0);
+  const i = n.map((l, c) => c).sort((l, c) => n[l] - n[c]), o = t.reduce((l, c) => l + c, 0);
   let a = 0;
-  for (const l of o)
-    if (a += t[l], a >= i / 2) return n[l];
+  for (const l of i)
+    if (a += t[l], a >= o / 2) return n[l];
   return Number.NaN;
 }
 const hl = 3;
-function no(n, t, o) {
-  const i = n.groups.length, a = new Float64Array(i), l = new Float64Array(i);
+function no(n, t, i) {
+  const o = n.groups.length, a = new Float64Array(o), l = new Float64Array(o);
   let c = 0, m = 0;
-  for (let u = 0; u < i; u++) {
+  for (let u = 0; u < o; u++) {
     const p = n.groups[u], h = p.length, w = n.centres[u], C = new Float64Array(h);
-    for (let A = 0; A < h; A++) {
-      const P = p[A];
-      C[A] = t[P] - o * (n.values[P] - w);
+    for (let I = 0; I < h; I++) {
+      const P = p[I];
+      C[I] = t[P] - i * (n.values[P] - w);
     }
-    C.sort(), a[u] = Gs(C, vt);
-    const f = vt * (h - 1), M = 1.96 * Math.sqrt(h * vt * (1 - vt)), j = C[Math.max(0, Math.floor(f - M))], S = C[Math.min(h - 1, Math.ceil(f + M))];
+    C.sort(), a[u] = Gs(C, xt);
+    const f = xt * (h - 1), k = 1.96 * Math.sqrt(h * xt * (1 - xt)), j = C[Math.max(0, Math.floor(f - k))], S = C[Math.min(h - 1, Math.ceil(f + k))];
     l[u] = Math.max((S - j) / 3.92, 1 / Math.sqrt(h));
-    const k = a[u] - Gs(C, el);
-    u === 0 && (c = k / Zo), u === i - 1 && (m = k);
+    const M = a[u] - Gs(C, el);
+    u === 0 && (c = M / Zo), u === o - 1 && (m = M);
   }
   return { floors: a, sigmas: l, referenceSpread: c, topWidth: m };
 }
-function to(n, { floors: t, sigmas: o }) {
-  const i = [], a = [];
+function to(n, { floors: t, sigmas: i }) {
+  const o = [], a = [];
   for (let l = 0; l < t.length; l++)
     for (let c = l + 1; c < t.length; c++) {
       const m = n.centres[c] - n.centres[l];
-      m > 0 && (i.push((t[c] - t[l]) / m), a.push(m / Math.hypot(o[l], o[c])));
+      m > 0 && (o.push((t[c] - t[l]) / m), a.push(m / Math.hypot(i[l], i[c])));
     }
-  return ul(i, a);
+  return ul(o, a);
 }
 function ml(n, t) {
-  const o = n.groups.length;
-  let i = no(n, t, 0), a = to(n, i);
-  for (let R = 0; R < hl; R++) {
-    i = no(n, t, a);
-    const V = to(n, i), H = Math.abs(V - a) <= 1e-6 + 1e-3 * Math.abs(a);
+  const i = n.groups.length;
+  let o = no(n, t, 0), a = to(n, o);
+  for (let $ = 0; $ < hl; $++) {
+    o = no(n, t, a);
+    const V = to(n, o), H = Math.abs(V - a) <= 1e-6 + 1e-3 * Math.abs(a);
     if (a = V, H) break;
   }
-  const { floors: l, sigmas: c, referenceSpread: m, topWidth: u } = i;
+  const { floors: l, sigmas: c, referenceSpread: m, topWidth: u } = o;
   let p = 0, h = 0, w = 0;
-  for (let R = 0; R < o; R++) {
-    const V = 1 / c[R] ** 2;
-    p += V, h += V * n.centres[R], w += V * l[R];
+  for (let $ = 0; $ < i; $++) {
+    const V = 1 / c[$] ** 2;
+    p += V, h += V * n.centres[$], w += V * l[$];
   }
   const C = h / p, f = w / p;
-  let M = 0, j = 0;
-  for (let R = 0; R < o; R++) {
-    const V = 1 / c[R] ** 2;
-    M += V * (n.centres[R] - C) ** 2, j += V * (n.centres[R] - C) * (l[R] - f);
+  let k = 0, j = 0;
+  for (let $ = 0; $ < i; $++) {
+    const V = 1 / c[$] ** 2;
+    k += V * (n.centres[$] - C) ** 2, j += V * (n.centres[$] - C) * (l[$] - f);
   }
-  const S = M > 0 ? j / M : 0;
-  let k = 0;
-  for (let R = 0; R < o; R++) {
-    const V = l[R] - (f + S * (n.centres[R] - C));
-    k += (V / c[R]) ** 2;
+  const S = k > 0 ? j / k : 0;
+  let M = 0;
+  for (let $ = 0; $ < i; $++) {
+    const V = l[$] - (f + S * (n.centres[$] - C));
+    M += (V / c[$]) ** 2;
   }
-  const A = k / Math.max(1, o - 2), P = M > 0 ? Math.sqrt(Math.max(1, A) / M) : Number.POSITIVE_INFINITY, g = Math.max(0, a * n.span), v = dl(g, vt), O = v / n.span + 1.96 * P, _ = Zo * Math.sqrt(m ** 2 + Math.max(1, v));
+  const I = M / Math.max(1, i - 2), P = k > 0 ? Math.sqrt(Math.max(1, I) / k) : Number.POSITIVE_INFINITY, g = Math.max(0, a * n.span), x = dl(g, xt), O = x / n.span + 1.96 * P, _ = Zo * Math.sqrt(m ** 2 + Math.max(1, x));
   return {
     slope: a,
     standardError: P,
@@ -519,10 +519,10 @@ function ml(n, t) {
     referenceFloor: l[0],
     referenceSpread: m,
     tightness: u / _,
-    misfit: A,
+    misfit: I,
     span: n.span,
-    groupCount: o,
-    points: Array.from(l, (R, V) => ({ source: n.centres[V], floor: R }))
+    groupCount: i,
+    points: Array.from(l, ($, V) => ({ source: n.centres[V], floor: $ }))
   };
 }
 const Qo = Object.freeze({
@@ -538,26 +538,27 @@ const Qo = Object.freeze({
   "below-floor": 0,
   "upper-bound-only": 1,
   consistent: 2,
-  "too-dim": 3
+  "too-dim": 3,
+  unreadable: 0
 };
 function pl(n) {
   var l;
   const t = ((l = n.marker) == null ? void 0 : l.trim()) ?? "";
   if (t === "" || t === n.pnn) return !0;
-  const o = yt(n.pnn), i = yt(t);
-  return !o || !i || o.element !== i.element || o.mass !== i.mass ? !1 : t.replace(String(i.mass), "").replace(i.element, "").replace(/Di\b/, "").replace(/[\s_()\-]/g, "") === "";
+  const i = yt(n.pnn), o = yt(t);
+  return !i || !o || i.element !== o.element || i.mass !== o.mass ? !1 : t.replace(String(o.mass), "").replace(o.element, "").replace(/Di\b/, "").replace(/[\s_()\-]/g, "") === "";
 }
-function Jo(n, t, o) {
-  const i = new Map(t.sourceChannels.map((m, u) => [m, u])), a = new Map(t.receiverChannels.map((m, u) => [m, u])), l = (m, u) => {
+function Jo(n, t, i) {
+  const o = new Map(t.sourceChannels.map((m, u) => [m, u])), a = new Map(t.receiverChannels.map((m, u) => [m, u])), l = (m, u) => {
     var C;
-    const p = i.get(m), h = a.get(u);
+    const p = o.get(m), h = a.get(u);
     if (p === void 0 || h === void 0) return 0;
     const w = (C = t.matrix[p]) == null ? void 0 : C[h];
     return Number.isFinite(w) ? w : 0;
   }, c = new Set(n.channels.map((m) => m.pnn));
   return {
     data: n,
-    settings: o,
+    settings: i,
     coefficient: l,
     sources: t.sourceChannels.filter((m) => c.has(m)),
     receivers: t.receiverChannels.filter((m) => c.has(m)),
@@ -567,12 +568,12 @@ function Jo(n, t, o) {
     emitters: t.sourceChannels.filter((m) => c.has(m))
   };
 }
-function as(n, t) {
-  const o = n.own.get(t);
-  if (o) return o;
-  const i = n.data.values(t);
-  if (!i) return null;
-  const a = Float64Array.from(i);
+function rs(n, t) {
+  const i = n.own.get(t);
+  if (i) return i;
+  const o = n.data.values(t);
+  if (!o) return null;
+  const a = Float64Array.from(o);
   for (const l of n.emitters) {
     if (l === t) continue;
     const c = n.coefficient(l, t);
@@ -584,79 +585,100 @@ function as(n, t) {
   return n.own.set(t, a), a;
 }
 function ea(n, t) {
-  const o = n.spillIn.get(t);
-  if (o) return o;
-  const i = new Float64Array(n.data.eventCount);
+  const i = n.spillIn.get(t);
+  if (i) return i;
+  const o = new Float64Array(n.data.eventCount);
   for (const a of n.emitters) {
     if (a === t) continue;
     const l = n.coefficient(a, t);
     if (!(l > 0)) continue;
-    const c = as(n, a);
+    const c = rs(n, a);
     if (c)
-      for (let m = 0; m < i.length; m++) i[m] += l * c[m];
+      for (let m = 0; m < o.length; m++) o[m] += l * c[m];
   }
-  return n.spillIn.set(t, i), i;
+  return n.spillIn.set(t, o), o;
 }
-function fl(n, t, o, i) {
-  const a = Math.max(0, o.slope - 1.96 * o.standardError), l = i.minimumCounts / o.span, c = { floorLower: a, detectionLimit: l, upperBoundReason: null };
-  if (n - o.upperBound > i.absoluteMargin && n > o.upperBound * i.ratioMargin && n >= l) return { ...c, verdict: "above-data" };
-  if (a - n > i.absoluteMargin && a > n * i.ratioMargin && a - n >= l) {
-    const w = t !== "other" && t !== "self" ? o.slope > i.plausibleMaximum ? "above-plausible" : o.tightness > i.tightnessLimit ? "wide-floor" : null : "no-physical-route";
+function fl(n, t, i, o) {
+  if (![i.slope, i.standardError, i.upperBound, i.span].every(Number.isFinite))
+    return { floorLower: null, detectionLimit: null, upperBoundReason: null, verdict: "unreadable" };
+  const a = Math.max(0, i.slope - 1.96 * i.standardError), l = o.minimumCounts / i.span, c = { floorLower: a, detectionLimit: l, upperBoundReason: null };
+  if (n - i.upperBound > o.absoluteMargin && n > i.upperBound * o.ratioMargin && n >= l) return { ...c, verdict: "above-data" };
+  if (a - n > o.absoluteMargin && a > n * o.ratioMargin && a - n >= l) {
+    const w = t !== "other" && t !== "self" ? i.slope > o.plausibleMaximum ? "above-plausible" : i.tightness > o.tightnessLimit ? "wide-floor" : null : "no-physical-route";
     return w ? { ...c, verdict: "upper-bound-only", upperBoundReason: w } : { ...c, verdict: "below-floor" };
   }
-  return (n > 0 ? n < l : l > i.dimLimit) ? { ...c, verdict: "too-dim" } : o.upperBound > i.plausibleMaximum && n <= i.plausibleMaximum ? { ...c, verdict: "upper-bound-only", upperBoundReason: "loose-bound" } : { ...c, verdict: "consistent" };
+  return (n > 0 ? n < l : l > o.dimLimit) ? { ...c, verdict: "too-dim" } : i.upperBound > o.plausibleMaximum && n <= o.plausibleMaximum ? { ...c, verdict: "upper-bound-only", upperBoundReason: "loose-bound" } : { ...c, verdict: "consistent" };
 }
-function gl(n, t, o, i) {
-  const { data: a, settings: l } = n, c = as(n, t), m = [], u = new Float64Array(a.eventCount);
+function gl(n, t, i, o) {
+  const { data: a, settings: l } = n, c = rs(n, t), m = [], u = new Float64Array(a.eventCount);
   for (const p of n.receivers) {
-    if (p === t || i && !i(t, p)) continue;
+    if (p === t || o && !o(t, p)) continue;
     const h = n.coefficient(t, p), w = et(t, p), C = w !== "other" && w !== "self";
     if (l.pairs === "physical" && !C && !(h > 0)) continue;
     const f = a.values(p);
     if (!f) continue;
-    const M = ea(n, p);
-    for (let A = 0; A < u.length; A++)
-      u[A] = f[A] - M[A] + h * c[A];
-    const j = ml(o, u), S = fl(h, w, j, l), k = Math.max(1, j.referenceSpread);
+    const k = ea(n, p);
+    for (let P = 0; P < u.length; P++)
+      u[P] = f[P] - k[P] + h * c[P];
+    let j = 0;
+    for (const P of i.groups) for (const g of P) Number.isFinite(u[g]) || j++;
+    if (j > 0) {
+      m.push({
+        source: t,
+        receiver: p,
+        coefficient: h,
+        interaction: w,
+        receiverUnlabelled: n.unlabelled.has(p),
+        verdict: "unreadable",
+        upperBoundReason: null,
+        floor: null,
+        floorLower: null,
+        detectionLimit: null,
+        impact: 0,
+        unmeasuredEvents: j
+      });
+      continue;
+    }
+    const S = ml(i, u), M = fl(h, w, S, l), I = Math.max(1, S.referenceSpread);
     m.push({
       source: t,
       receiver: p,
       coefficient: h,
       interaction: w,
       receiverUnlabelled: n.unlabelled.has(p),
-      floor: j,
-      ...S,
-      impact: S.verdict === "above-data" ? (h - j.upperBound) * j.span / k : S.verdict === "below-floor" || S.verdict === "upper-bound-only" ? (j.slope - h) * j.span / k : 0
+      floor: S,
+      ...M,
+      impact: M.verdict === "above-data" ? (h - S.upperBound) * S.span / I : M.verdict === "below-floor" || M.verdict === "upper-bound-only" ? (S.slope - h) * S.span / I : 0
     });
   }
   return m;
 }
-function xl(n, t) {
-  const o = n.flatMap((p) => p.interaction !== "oxide (+16)" || !(p.coefficient > 0) || !p.floor ? [] : p.coefficient < (p.detectionLimit ?? 1 / 0) ? [] : p.floor.tightness > t.tightnessLimit ? [] : p.floor.slope > t.plausibleMaximum ? [] : [{ source: p.source, receiver: p.receiver, ratio: p.floor.slope / p.coefficient }]);
-  if (o.length === 0) return null;
-  const i = o.map((p) => p.ratio).sort((p, h) => p - h), a = i.length / 2, l = i.length % 2 === 1 ? i[Math.floor(a)] : (i[a - 1] + i[a]) / 2, c = i[0], m = i[i.length - 1], u = c > t.ratioMargin || m < 1 / t.ratioMargin;
+function vl(n, t) {
+  const i = n.flatMap((p) => p.interaction !== "oxide (+16)" || !(p.coefficient > 0) || !p.floor ? [] : p.coefficient < (p.detectionLimit ?? 1 / 0) ? [] : p.floor.tightness > t.tightnessLimit ? [] : p.floor.slope > t.plausibleMaximum ? [] : [{ source: p.source, receiver: p.receiver, ratio: p.floor.slope / p.coefficient }]);
+  if (i.length === 0) return null;
+  const o = i.map((p) => p.ratio).sort((p, h) => p - h), a = o.length / 2, l = o.length % 2 === 1 ? o[Math.floor(a)] : (o[a - 1] + o[a]) / 2, c = o[0], m = o[o.length - 1], u = c > t.ratioMargin || m < 1 / t.ratioMargin;
   return {
-    pairs: o,
+    pairs: i,
     ratio: l,
     lowestRatio: c,
     highestRatio: m,
-    shared: o.length >= 2 && u && c > 0 && m / c <= 1.5
+    shared: i.length >= 2 && u && c > 0 && m / c <= 1.5
   };
 }
-function vl(n, t, o = {}, i = {}) {
-  const a = { ...Qo, ...o }, l = Jo(n, t, a), c = i.only, m = c ? { ...l, sources: l.sources.filter((w) => l.receivers.some((C) => c(w, C))) } : l, u = [], p = [];
+function xl(n, t, i = {}, o = {}) {
+  const a = { ...Qo, ...i }, l = Jo(n, t, a), c = o.only, m = c ? { ...l, sources: l.sources.filter((w) => l.receivers.some((C) => c(w, C))) } : l, u = [], p = [];
   let h = 0;
   return {
     stepCount: m.sources.length,
     step() {
       if (h >= m.sources.length) return !1;
-      const w = m.sources[h++], C = rl(as(m, w));
+      const w = m.sources[h++], C = rl(rs(m, w));
       return C.usable ? u.push(...gl(m, w, C.source, c)) : p.push({ source: w, reason: C.reason }), h < m.sources.length;
     },
     result() {
       return {
         pairs: [...u].sort((C, f) => so[C.verdict] - so[f.verdict] || f.impact - C.impact || f.coefficient - C.coefficient),
-        oxide: xl(u, a),
+        oxide: vl(u, a),
         eventCount: n.eventCount,
         unreadSources: p,
         settings: a
@@ -667,10 +689,10 @@ function vl(n, t, o = {}, i = {}) {
 function na(n) {
   return n.floor ? n.verdict === "above-data" ? n.floor.upperBound : n.verdict === "below-floor" ? Math.max(0, n.floor.slope) : null : null;
 }
-function bl(n, t, o, i) {
-  const a = Jo(n, t, Qo), l = as(a, o), c = n.values(i);
+function bl(n, t, i, o) {
+  const a = Jo(n, t, Qo), l = rs(a, i), c = n.values(o);
   if (!l || !c) return null;
-  const m = ea(a, i), u = a.coefficient(o, i), p = new Float64Array(n.eventCount);
+  const m = ea(a, o), u = a.coefficient(i, o), p = new Float64Array(n.eventCount);
   for (let h = 0; h < p.length; h++)
     p[h] = c[h] - m[h] + u * l[h];
   return { source: l, receiver: p };
@@ -679,31 +701,31 @@ const Wt = 300, Xn = 230, Te = { left: 38, right: 8, top: 8, bottom: 30 }, ta = 
 function oo(n) {
   return n >= 1e3 ? `${n / 1e3}k` : String(n);
 }
-function wl({ pair: n, events: t, sourceLabel: o, receiverLabel: i }) {
+function wl({ pair: n, events: t, sourceLabel: i, receiverLabel: o }) {
   const { t: a } = Oe(), l = n.floor, c = T.useMemo(() => {
-    var F;
+    var A;
     if (!l) return null;
-    const u = t.source.length, p = ((F = l.points[1]) == null ? void 0 : F.source) ?? 0, h = [], w = [];
-    for (let x = 0; x < u; x++) (t.source[x] > p ? h : w).push(x);
-    const C = (x, z) => x.length <= z ? x : Array.from({ length: z }, (G, q) => x[Math.floor(q * x.length / z)]), f = [...C(w, jl), ...C(h, yl)], M = l.points[l.points.length - 1], j = In(Math.max(20, M.source * 4));
-    let S = Math.max(20, M.floor * 4, n.coefficient * M.source * 2);
-    const k = f.map((x) => t.receiver[x]).sort((x, z) => x - z);
-    S = Math.max(S, k[Math.floor(k.length * 0.98)] ?? 0);
-    const A = In(Math.min(0, k[Math.floor(k.length * 5e-3)] ?? 0)), P = In(S), g = Wt - Te.left - Te.right, v = Xn - Te.top - Te.bottom, O = (x) => Te.left + Math.max(0, Math.min(1, In(x) / j)) * g, _ = (x) => Te.top + (1 - Math.max(0, Math.min(1, (In(x) - A) / (P - A)))) * v, R = f.map((x) => `M${O(t.source[x]).toFixed(1)} ${_(t.receiver[x]).toFixed(1)}h0`).join(""), V = l.points[0], H = (x) => {
+    const u = t.source.length, p = ((A = l.points[1]) == null ? void 0 : A.source) ?? 0, h = [], w = [];
+    for (let v = 0; v < u; v++) (t.source[v] > p ? h : w).push(v);
+    const C = (v, z) => v.length <= z ? v : Array.from({ length: z }, (G, q) => v[Math.floor(q * v.length / z)]), f = [...C(w, jl), ...C(h, yl)], k = l.points[l.points.length - 1], j = In(Math.max(20, k.source * 4));
+    let S = Math.max(20, k.floor * 4, n.coefficient * k.source * 2);
+    const M = f.map((v) => t.receiver[v]).sort((v, z) => v - z);
+    S = Math.max(S, M[Math.floor(M.length * 0.98)] ?? 0);
+    const I = In(Math.min(0, M[Math.floor(M.length * 5e-3)] ?? 0)), P = In(S), g = Wt - Te.left - Te.right, x = Xn - Te.top - Te.bottom, O = (v) => Te.left + Math.max(0, Math.min(1, In(v) / j)) * g, _ = (v) => Te.top + (1 - Math.max(0, Math.min(1, (In(v) - I) / (P - I)))) * x, $ = f.map((v) => `M${O(t.source[v]).toFixed(1)} ${_(t.receiver[v]).toFixed(1)}h0`).join(""), V = l.points[0], H = (v) => {
       let G = "";
       for (let q = 0; q <= 48; q++) {
-        const Y = ta * Math.sinh(j * q / 48), r = V.floor + x * (Y - V.source);
+        const Y = ta * Math.sinh(j * q / 48), r = V.floor + v * (Y - V.source);
         G += `${q === 0 ? "M" : "L"}${O(Y).toFixed(1)} ${_(r).toFixed(1)}`;
       }
       return G;
     };
     return {
-      points: R,
+      points: $,
       matrixLine: H(n.coefficient),
       boundLine: H(l.upperBound),
-      floors: l.points.map((x) => ({ x: O(x.source), y: _(x.floor) })),
-      xTicks: io.filter((x) => In(x) <= j).map((x) => ({ tick: x, at: O(x) })),
-      yTicks: io.filter((x) => In(x) <= P).map((x) => ({ tick: x, at: _(x) }))
+      floors: l.points.map((v) => ({ x: O(v.source), y: _(v.floor) })),
+      xTicks: io.filter((v) => In(v) <= j).map((v) => ({ tick: v, at: O(v) })),
+      yTicks: io.filter((v) => In(v) <= P).map((v) => ({ tick: v, at: _(v) }))
     };
   }, [t, l, n.coefficient]);
   if (!l || !c) return null;
@@ -715,8 +737,8 @@ function wl({ pair: n, events: t, sourceLabel: o, receiverLabel: i }) {
         viewBox: `0 0 ${Wt} ${Xn}`,
         role: "img",
         "aria-label": a("Receiver floor against source signal for {source} to {receiver}: matrix {matrix}, events allow at most {bound}", {
-          source: o,
-          receiver: i,
+          source: i,
+          receiver: o,
           matrix: m(n.coefficient),
           bound: m(l.upperBound)
         }),
@@ -737,8 +759,8 @@ function wl({ pair: n, events: t, sourceLabel: o, receiverLabel: i }) {
           c.floors.map((u, p) => /* @__PURE__ */ e.jsx("circle", { className: "gl-comp-floor-point", cx: u.x, cy: u.y, r: 3 }, p)),
           c.xTicks.map(({ tick: u, at: p }) => /* @__PURE__ */ e.jsx("text", { className: "gl-comp-floor-tick", x: p, y: Xn - Te.bottom + 11, textAnchor: "middle", children: oo(u) }, `x${u}`)),
           c.yTicks.map(({ tick: u, at: p }) => /* @__PURE__ */ e.jsx("text", { className: "gl-comp-floor-tick", x: Te.left - 4, y: p + 3, textAnchor: "end", children: oo(u) }, `y${u}`)),
-          /* @__PURE__ */ e.jsx("text", { className: "gl-comp-floor-axis", x: Te.left + (Wt - Te.left - Te.right) / 2, y: Xn - 4, textAnchor: "middle", children: a("{channel} (counts)", { channel: o }) }),
-          /* @__PURE__ */ e.jsx("text", { className: "gl-comp-floor-axis", transform: `translate(9 ${Te.top + (Xn - Te.top - Te.bottom) / 2}) rotate(-90)`, textAnchor: "middle", children: a("{channel} (counts)", { channel: i }) })
+          /* @__PURE__ */ e.jsx("text", { className: "gl-comp-floor-axis", x: Te.left + (Wt - Te.left - Te.right) / 2, y: Xn - 4, textAnchor: "middle", children: a("{channel} (counts)", { channel: i }) }),
+          /* @__PURE__ */ e.jsx("text", { className: "gl-comp-floor-axis", transform: `translate(9 ${Te.top + (Xn - Te.top - Te.bottom) / 2}) rotate(-90)`, textAnchor: "middle", children: a("{channel} (counts)", { channel: o }) })
         ]
       }
     ),
@@ -765,27 +787,30 @@ function Be(n) {
 function Nl(n) {
   const t = n.floor;
   if (!t || n.floorLower === null || n.detectionLimit === null) return { text: "not read", values: {} };
-  const o = Be(t.upperBound), i = Be(n.floorLower);
+  const i = Be(t.upperBound), o = Be(n.floorLower);
   switch (n.verdict) {
     case "above-data":
     case "upper-bound-only":
-      return { text: "at most {bound}", values: { bound: o } };
+      return { text: "at most {bound}", values: { bound: i } };
     case "below-floor":
-      return { text: "{lower} to {bound}", values: { lower: i, bound: o } };
+      return { text: "{lower} to {bound}", values: { lower: o, bound: i } };
     case "too-dim":
       return { text: "readable from {limit}", values: { limit: Be(n.detectionLimit) } };
+    case "unreadable":
+      return { text: "not read", values: {} };
     case "consistent":
-      return n.coefficient > 0 ? { text: "{lower} to {bound}", values: { lower: i, bound: o } } : { text: "below {bound}", values: { bound: Be(Math.max(t.upperBound, n.detectionLimit)) } };
+      return n.coefficient > 0 ? { text: "{lower} to {bound}", values: { lower: o, bound: i } } : { text: "below {bound}", values: { bound: Be(Math.max(t.upperBound, n.detectionLimit)) } };
   }
 }
 function sa(n) {
-  const t = n.floor, o = {
+  const t = n.floor, i = {
     matrix: Be(n.coefficient),
     floor: t ? Be(t.slope) : "",
     lower: n.floorLower !== null ? Be(n.floorLower) : "",
     bound: t ? Be(t.upperBound) : "",
     limit: n.detectionLimit !== null ? Be(n.detectionLimit) : "",
-    route: n.interaction
+    route: n.interaction,
+    events: n.unmeasuredEvents !== void 0 ? n.unmeasuredEvents.toLocaleString("en-US") : ""
   };
   switch (n.verdict) {
     case "above-data":
@@ -793,49 +818,56 @@ function sa(n) {
         tone: "above",
         label: "Matrix above the events",
         detail: "The matrix value ({matrix}) is more than these events allow (at most {bound}).",
-        values: o
+        values: i
       };
     case "below-floor":
       return n.coefficient > 0 ? {
         tone: "below",
         label: "Matrix below the floor",
         detail: "The receiver's floor rises with the source by {floor} ({lower} to {bound}); the matrix value is {matrix}.",
-        values: o
+        values: i
       } : {
         tone: "below",
         label: "Possible missing coefficient",
         detail: "The receiver's floor rises with the source by {floor} ({lower} to {bound}) on a pair with a physical route ({route}); the matrix holds no value.",
-        values: o
+        values: i
       };
     case "upper-bound-only":
       return {
         tone: "bound",
         label: "Upper bound only",
         detail: n.upperBoundReason === "loose-bound" ? "These events only cap the coefficient at {bound}, above any spillover expected between two masses, so they neither support nor contradict the matrix value ({matrix})." : n.upperBoundReason === "no-physical-route" ? "The receiver follows the source, but these masses have no physical route for spillover: read as a marker on the same cells. The events cap the coefficient at {bound}." : n.upperBoundReason === "above-plausible" ? "The receiver rises with the source by {floor}, steeper than spillover: a marker on the same cells. The events cap the coefficient at {bound}; a population without the receiver's marker could read it." : "The receiver's marker is on the source's bright cells, so the events only cap the coefficient at {bound}. A population without the receiver's marker could read it.",
-        values: o
+        values: i
       };
     case "consistent":
       return {
         tone: "consistent",
         label: "Consistent",
         detail: n.coefficient <= 0 ? "No spillover is seen in these events; one of {limit} or more would show." : t && n.floorLower !== null && n.coefficient >= n.floorLower && n.coefficient <= t.upperBound ? "The matrix value ({matrix}) lies within what these events support ({lower} to {bound})." : "The matrix value ({matrix}) is outside what these events support ({lower} to {bound}), but by less than the screen's margin.",
-        values: o
+        values: i
+      };
+    case "unreadable":
+      return {
+        tone: "above",
+        label: "Not read",
+        detail: n.unmeasuredEvents !== void 0 ? "The receiver has no value on {events} of the source's events, so this pair is not read and says nothing for the matrix value ({matrix})." : "These events give no fit for this pair, so it is not read and says nothing for the matrix value ({matrix}).",
+        values: i
       };
     case "too-dim":
       return {
         tone: "dim",
         label: "Source too dim",
         detail: n.coefficient > 0 ? "The source is not bright enough in these events to read the matrix value ({matrix}); a coefficient of {limit} or more would show." : "The source is not bright enough in these events to read this pair; only a coefficient of {limit} or more would show.",
-        values: o
+        values: i
       };
   }
 }
 const ao = {
-  attention: ["above-data", "below-floor"],
+  attention: ["above-data", "below-floor", "unreadable"],
   bound: ["upper-bound-only"],
   consistent: ["consistent"],
   dim: ["too-dim"],
-  all: ["above-data", "below-floor", "upper-bound-only", "consistent", "too-dim"]
+  all: ["above-data", "below-floor", "unreadable", "upper-bound-only", "consistent", "too-dim"]
 }, ro = {
   attention: "Needs a look",
   bound: "Upper bound only",
@@ -846,8 +878,8 @@ const ao = {
 function Cl({
   state: n,
   channelLabel: t,
-  populationName: o,
-  selected: i,
+  populationName: i,
+  selected: o,
   onSelect: a,
   isStaged: l,
   canStage: c,
@@ -856,61 +888,61 @@ function Cl({
   onRunAgain: p
 }) {
   var g;
-  const { t: h } = Oe(), [w, C] = T.useState("attention"), f = n.result, M = T.useMemo(() => {
-    const v = { attention: 0, bound: 0, consistent: 0, dim: 0, all: 0 };
+  const { t: h } = Oe(), [w, C] = T.useState("attention"), f = n.result, k = T.useMemo(() => {
+    const x = { attention: 0, bound: 0, consistent: 0, dim: 0, all: 0 };
     for (const O of (f == null ? void 0 : f.pairs) ?? []) {
-      v.all++;
+      x.all++;
       for (const _ of ["attention", "bound", "consistent", "dim"])
-        ao[_].includes(O.verdict) && v[_]++;
+        ao[_].includes(O.verdict) && x[_]++;
     }
-    return v;
+    return x;
   }, [f]), j = T.useMemo(
-    () => ((f == null ? void 0 : f.pairs) ?? []).filter((v) => ao[w].includes(v.verdict)),
+    () => ((f == null ? void 0 : f.pairs) ?? []).filter((x) => ao[w].includes(x.verdict)),
     [w, f]
-  ), S = (g = f == null ? void 0 : f.oxide) != null && g.shared ? f.oxide : null, k = T.useMemo(() => !S || !f ? [] : f.pairs.filter((v) => v.interaction === "oxide (+16)" && v.coefficient > 0 && m(v.source, v.receiver)).map((v) => ({ source: v.source, receiver: v.receiver, value: v.coefficient * S.ratio })), [S, f, m]), A = n.status === "running", P = (v) => {
-    const O = sa(v), _ = Nl(v), R = na(v), V = (i == null ? void 0 : i.source) === v.source && i.receiver === v.receiver, H = l(v.source, v.receiver), F = `${t(v.source)} → ${t(v.receiver)}`;
+  ), S = (g = f == null ? void 0 : f.oxide) != null && g.shared ? f.oxide : null, M = T.useMemo(() => !S || !f ? [] : f.pairs.filter((x) => x.interaction === "oxide (+16)" && x.coefficient > 0 && m(x.source, x.receiver)).map((x) => ({ source: x.source, receiver: x.receiver, value: x.coefficient * S.ratio })), [S, f, m]), I = n.status === "running", P = (x) => {
+    const O = sa(x), _ = Nl(x), $ = na(x), V = (o == null ? void 0 : o.source) === x.source && o.receiver === x.receiver, H = l(x.source, x.receiver), A = `${t(x.source)} → ${t(x.receiver)}`;
     return /* @__PURE__ */ e.jsxs(
       "tr",
       {
         className: `${V ? "is-selected" : ""}${H ? " is-staged" : ""}`,
         "aria-selected": V,
-        onClick: () => a(v.source, v.receiver),
+        onClick: () => a(x.source, x.receiver),
         children: [
-          /* @__PURE__ */ e.jsx("th", { scope: "row", children: /* @__PURE__ */ e.jsxs("button", { type: "button", className: "gl-comp-screen-pair", onClick: () => a(v.source, v.receiver), children: [
-            /* @__PURE__ */ e.jsx("strong", { children: F }),
+          /* @__PURE__ */ e.jsx("th", { scope: "row", children: /* @__PURE__ */ e.jsxs("button", { type: "button", className: "gl-comp-screen-pair", onClick: () => a(x.source, x.receiver), children: [
+            /* @__PURE__ */ e.jsx("strong", { children: A }),
             /* @__PURE__ */ e.jsxs("small", { children: [
-              v.source,
+              x.source,
               " → ",
-              v.receiver,
-              ` · ${v.interaction === "other" ? h("no physical route") : v.interaction}`,
-              v.receiverUnlabelled ? ` · ${h("receiver has no antibody")}` : ""
+              x.receiver,
+              ` · ${x.interaction === "other" ? h("no physical route") : x.interaction}`,
+              x.receiverUnlabelled ? ` · ${h("receiver has no antibody")}` : ""
             ] })
           ] }) }),
           /* @__PURE__ */ e.jsxs("td", { className: "is-number", children: [
-            Be(v.coefficient),
+            Be(x.coefficient),
             H && /* @__PURE__ */ e.jsx("em", { children: h("staged") })
           ] }),
           /* @__PURE__ */ e.jsx("td", { className: "is-number", children: h(_.text, _.values) }),
           /* @__PURE__ */ e.jsx("td", { children: /* @__PURE__ */ e.jsx("span", { className: `gl-comp-screen-reading is-${O.tone}`, title: h(O.detail, O.values), children: h(O.label) }) }),
           /* @__PURE__ */ e.jsxs("td", { children: [
-            R !== null && !m(v.source, v.receiver) && /* @__PURE__ */ e.jsx("small", { className: "gl-comp-screen-unstageable", children: h("The matrix has no {source} row to stage {value} in.", { source: v.source, value: Be(R) }) }),
-            R !== null && m(v.source, v.receiver) && /* @__PURE__ */ e.jsx(
+            $ !== null && !m(x.source, x.receiver) && /* @__PURE__ */ e.jsx("small", { className: "gl-comp-screen-unstageable", children: h("The matrix has no {source} row to stage {value} in.", { source: x.source, value: Be($) }) }),
+            $ !== null && m(x.source, x.receiver) && /* @__PURE__ */ e.jsx(
               "button",
               {
                 type: "button",
                 className: "gl-mini-btn",
                 disabled: !c,
-                "aria-label": h("Stage {value} for {pair}", { value: Be(R), pair: F }),
-                onClick: (x) => {
-                  x.stopPropagation(), a(v.source, v.receiver), u([{ source: v.source, receiver: v.receiver, value: R }]);
+                "aria-label": h("Stage {value} for {pair}", { value: Be($), pair: A }),
+                onClick: (v) => {
+                  v.stopPropagation(), a(x.source, x.receiver), u([{ source: x.source, receiver: x.receiver, value: $ }]);
                 },
-                children: h("Stage {value}", { value: Be(R) })
+                children: h("Stage {value}", { value: Be($) })
               }
             )
           ] })
         ]
       },
-      `${v.source}>${v.receiver}`
+      `${x.source}>${x.receiver}`
     );
   };
   return /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-attention gl-comp-screen", "aria-labelledby": "comp-screen-heading", children: [
@@ -919,21 +951,21 @@ function Cl({
         /* @__PURE__ */ e.jsx("h3", { id: "comp-screen-heading", children: h("Matrix against the events") }),
         /* @__PURE__ */ e.jsx("p", { children: h("Each pair's matrix value beside the coefficient this file's stored counts support. Spillover puts a floor under the receiver that rises with the source; a marker on the same cells only adds counts above it. A reading is a prompt to look at the pair, and nothing here changes the matrix until you apply it.") })
       ] }),
-      /* @__PURE__ */ e.jsx("div", { className: "gl-comp-attention-actions", children: /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", disabled: A, onClick: p, children: h("Read again") }) })
+      /* @__PURE__ */ e.jsx("div", { className: "gl-comp-attention-actions", children: /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", disabled: I, onClick: p, children: h("Read again") }) })
     ] }),
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-screen-scope", role: "status", "aria-live": "polite", children: [
-      A ? /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
+      I ? /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
         /* @__PURE__ */ e.jsx("progress", { max: Math.max(1, n.total), value: n.completed }),
         /* @__PURE__ */ e.jsx("span", { children: h("Reading {completed} of {total} source channels…", { completed: n.completed, total: n.total }) })
       ] }) : f ? /* @__PURE__ */ e.jsx("span", { children: h("{pairs} pairs read from {events} events of {population}.", {
         pairs: f.pairs.length.toLocaleString(),
         events: f.eventCount.toLocaleString(),
-        population: o ?? h("All Events")
+        population: i ?? h("All Events")
       }) }) : /* @__PURE__ */ e.jsx("span", { children: h("Not read yet.") }),
-      o === null && /* @__PURE__ */ e.jsx("small", { children: h("Every event is in scope. Beads, debris and doublets carry signal in many channels at once and can be read as spillover: choose a population of single cells under Review scope.") }),
+      i === null && /* @__PURE__ */ e.jsx("small", { children: h("Every event is in scope. Beads, debris and doublets carry signal in many channels at once and can be read as spillover: choose a population of single cells under Review scope.") }),
       f && f.unreadSources.length > 0 && /* @__PURE__ */ e.jsx("small", { children: h("{count} source channels could not be read (too few events, or no range): {channels}", {
         count: f.unreadSources.length,
-        channels: f.unreadSources.map(({ source: v }) => t(v)).join(", ")
+        channels: f.unreadSources.map(({ source: x }) => t(x)).join(", ")
       }) })
     ] }),
     S && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-screen-oxide", children: [
@@ -950,29 +982,29 @@ function Cl({
         {
           type: "button",
           className: "gl-mini-btn",
-          disabled: !c || k.length === 0,
-          onClick: () => u(k),
-          children: h("Stage {count} oxide values × {ratio}", { count: k.length, ratio: S.ratio.toFixed(2) })
+          disabled: !c || M.length === 0,
+          onClick: () => u(M),
+          children: h("Stage {count} oxide values × {ratio}", { count: M.length, ratio: S.ratio.toFixed(2) })
         }
       )
     ] }),
     f && /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
-      /* @__PURE__ */ e.jsx("div", { className: "gl-comp-screen-filters", role: "tablist", "aria-label": h("Pairs by reading"), children: Object.keys(ro).map((v) => /* @__PURE__ */ e.jsxs(
+      /* @__PURE__ */ e.jsx("div", { className: "gl-comp-screen-filters", role: "tablist", "aria-label": h("Pairs by reading"), children: Object.keys(ro).map((x) => /* @__PURE__ */ e.jsxs(
         "button",
         {
           type: "button",
           role: "tab",
-          "aria-selected": w === v,
-          className: `gl-chip${w === v ? " active" : ""}`,
-          onClick: () => C(v),
+          "aria-selected": w === x,
+          className: `gl-chip${w === x ? " active" : ""}`,
+          onClick: () => C(x),
           children: [
-            h(ro[v]),
+            h(ro[x]),
             " (",
-            M[v],
+            k[x],
             ")"
           ]
         },
-        v
+        x
       )) }),
       j.length === 0 ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-attention-empty", children: h(w === "attention" ? "No pair's matrix value disagrees with these events." : "No pair has this reading.") }) : /* @__PURE__ */ e.jsx("div", { className: "gl-comp-screen-table-wrap", children: /* @__PURE__ */ e.jsxs("table", { className: "gl-comp-screen-table", children: [
         /* @__PURE__ */ e.jsx("thead", { children: /* @__PURE__ */ e.jsxs("tr", { children: [
@@ -988,44 +1020,44 @@ function Cl({
   ] });
 }
 function Sl(n, t) {
-  const o = new Map(n.channels.map((a, l) => [a.pnn, l])), i = /* @__PURE__ */ new Map();
+  const i = new Map(n.channels.map((a, l) => [a.pnn, l])), o = /* @__PURE__ */ new Map();
   return {
     eventCount: t.length,
     channels: n.channels.map((a) => ({ pnn: a.pnn, marker: a.marker })),
     values(a) {
-      const l = i.get(a);
+      const l = o.get(a);
       if (l) return l;
-      const c = o.get(a);
+      const c = i.get(a);
       if (c === void 0) return null;
       const m = n.originalColumnData(c), u = new Float64Array(t.length);
       for (let p = 0; p < u.length; p++) u[p] = m[t[p]];
-      return i.set(a, u), u;
+      return o.set(a, u), u;
     }
   };
 }
 const Ml = 12, lo = { status: "idle", completed: 0, total: 0, result: null, data: null };
 function kl(n) {
-  const { enabled: t, sample: o, eventIndices: i, matrix: a, revision: l } = n, [c, m] = T.useState(lo), u = T.useRef(null);
+  const { enabled: t, sample: i, eventIndices: o, matrix: a, revision: l } = n, [c, m] = T.useState(lo), u = T.useRef(null);
   return T.useEffect(() => {
     if (!a) {
       u.current = null, m(lo);
       return;
     }
     if (!t) return;
-    const p = [o, i, a, l];
-    if (u.current && p.every((S, k) => S === u.current[k])) return;
+    const p = [i, o, a, l];
+    if (u.current && p.every((S, M) => S === u.current[M])) return;
     let h = !1, w = null;
-    const C = Sl(o, i), f = vl(C, a);
-    let M = 0;
+    const C = Sl(i, o), f = xl(C, a);
+    let k = 0;
     m((S) => ({ ...S, status: "running", completed: 0, total: f.stepCount }));
     const j = () => {
       if (h) return;
       const S = performance.now();
-      let k = !0;
-      for (; k && performance.now() - S < Ml; )
-        k = f.step(), M++;
-      if (k) {
-        m((A) => ({ ...A, status: "running", completed: M, total: f.stepCount })), w = setTimeout(j, 0);
+      let M = !0;
+      for (; M && performance.now() - S < Ml; )
+        M = f.step(), k++;
+      if (M) {
+        m((I) => ({ ...I, status: "running", completed: k, total: f.stepCount })), w = setTimeout(j, 0);
         return;
       }
       u.current = p, m({ status: "done", completed: f.stepCount, total: f.stepCount, result: f.result(), data: C });
@@ -1033,90 +1065,90 @@ function kl(n) {
     return w = setTimeout(j, 0), () => {
       h = !0, w !== null && clearTimeout(w);
     };
-  }, [t, i, a, l, o]), c;
+  }, [t, o, a, l, i]), c;
 }
 const El = Object.freeze({ values: Object.freeze({}), revision: 0 });
 function Tl(n, t) {
   if (n === t) return !0;
-  const o = Object.keys(n);
-  return o.length !== Object.keys(t).length ? !1 : o.every((i) => Object.prototype.hasOwnProperty.call(t, i) && Object.is(n[i], t[i]));
+  const i = Object.keys(n);
+  return i.length !== Object.keys(t).length ? !1 : i.every((o) => Object.prototype.hasOwnProperty.call(t, o) && Object.is(n[o], t[o]));
 }
 function Al(n, t) {
-  const o = typeof t == "function" ? t(n.values) : t;
+  const i = typeof t == "function" ? t(n.values) : t;
   return {
-    values: o,
-    revision: Tl(n.values, o) ? n.revision : n.revision + 1
+    values: i,
+    revision: Tl(n.values, i) ? n.revision : n.revision + 1
   };
 }
 function Fl() {
-  const [n, t] = T.useState(El), o = T.useCallback((i) => {
-    t((a) => Al(a, i));
+  const [n, t] = T.useState(El), i = T.useCallback((o) => {
+    t((a) => Al(a, o));
   }, []);
-  return { stagedCoefficients: n.values, stagedRevision: n.revision, setStagedCoefficients: o };
+  return { stagedCoefficients: n.values, stagedRevision: n.revision, setStagedCoefficients: i };
 }
 function Il(n, t) {
-  const o = n.index(t);
-  if (o !== void 0) return o;
-  const i = n.channels.findIndex((a) => a.pnn === t);
-  return i < 0 ? void 0 : i;
+  const i = n.index(t);
+  if (i !== void 0) return i;
+  const o = n.channels.findIndex((a) => a.pnn === t);
+  return o < 0 ? void 0 : o;
 }
 function Hs(n, t) {
   if (n.length === 0) return 0;
-  const o = Math.max(0, Math.min(1, t)) * (n.length - 1), i = Math.floor(o), a = Math.ceil(o);
-  return i === a ? n[i] : n[i] + (n[a] - n[i]) * (o - i);
+  const i = Math.max(0, Math.min(1, t)) * (n.length - 1), o = Math.floor(i), a = Math.ceil(i);
+  return o === a ? n[o] : n[o] + (n[a] - n[o]) * (i - o);
 }
 function $l(n) {
   const t = n.filter(Number.isFinite).sort((l, c) => l - c);
   if (t.length === 0) return [-1, 1];
-  let o = Hs(t, 2e-3), i = Hs(t, 0.998);
-  if (!(i > o)) {
-    const l = Number.isFinite(o) ? o : 0, c = Math.max(1, Math.abs(l) * 0.05);
+  let i = Hs(t, 2e-3), o = Hs(t, 0.998);
+  if (!(o > i)) {
+    const l = Number.isFinite(i) ? i : 0, c = Math.max(1, Math.abs(l) * 0.05);
     return [l - c, l + c];
   }
-  const a = (i - o) * 0.035;
-  return o -= a, i += a, [o, i];
+  const a = (o - i) * 0.035;
+  return i -= a, o += a, [i, o];
 }
 function Rl(n) {
   if (n.length === 0) return "0:empty";
   let t = 2166136261;
-  for (const o of n)
-    t ^= o, t = Math.imul(t, 16777619) >>> 0;
+  for (const i of n)
+    t ^= i, t = Math.imul(t, 16777619) >>> 0;
   return `${n.length}:${n[0]}:${n[n.length - 1]}:${t.toString(16)}`;
 }
-function Ll(n, t, o = {}) {
+function Ll(n, t, i = {}) {
   var m;
   if (n.compensatedLayerStatus().state !== "ready")
     return { ready: !1, reason: "Apply compensation before comparing Uncompensated and Compensated data." };
-  const a = ((m = o.fixedEventIndices) == null ? void 0 : m.slice()) ?? Cn(
+  const a = ((m = i.fixedEventIndices) == null ? void 0 : m.slice()) ?? Cn(
     n.fcs.nEvents,
-    o.maxEvents ?? 2500,
-    o.eventMask
+    i.maxEvents ?? 2500,
+    i.eventMask
   );
   for (const u of a)
-    if (u >= n.fcs.nEvents || o.eventMask && !o.eventMask[u])
+    if (u >= n.fcs.nEvents || i.eventMask && !i.eventMask[u])
       return { ready: !1, reason: "The frozen global-inspector event selection is no longer valid." };
   const l = /* @__PURE__ */ new Map();
   for (const u of Array.from(new Set(t))) {
     const p = Il(n, u);
     if (p === void 0) continue;
-    const h = n.channels[p], w = n.originalColumnData(p), C = n.compensatedColumnData(p), f = new Float64Array(a.length), M = new Float64Array(a.length), j = new Float64Array(a.length), S = new Float64Array(a.length), k = [];
+    const h = n.channels[p], w = n.originalColumnData(p), C = n.compensatedColumnData(p), f = new Float64Array(a.length), k = new Float64Array(a.length), j = new Float64Array(a.length), S = new Float64Array(a.length), M = [];
     for (let g = 0; g < a.length; g++) {
-      const v = a[g], O = w[v], _ = C[v], R = n.rawToDisplay(h.key, O), V = n.rawToDisplay(h.key, _);
-      f[g] = O, M[g] = _, j[g] = R, S[g] = V, Number.isFinite(R) && k.push(R), Number.isFinite(V) && k.push(V);
+      const x = a[g], O = w[x], _ = C[x], $ = n.rawToDisplay(h.key, O), V = n.rawToDisplay(h.key, _);
+      f[g] = O, k[g] = _, j[g] = $, S[g] = V, Number.isFinite($) && M.push($), Number.isFinite(V) && M.push(V);
     }
-    const A = $l(k), P = Object.freeze({
+    const I = $l(M), P = Object.freeze({
       key: h.key,
       pnn: h.pnn,
-      range: A,
-      ticks: n.channelTicks(p, [A[0], A[1]]),
+      range: I,
+      ticks: n.channelTicks(p, [I[0], I[1]]),
       originalRaw: f,
-      compensatedRaw: M,
+      compensatedRaw: k,
       originalDisplay: j,
       compensatedDisplay: S
     });
     l.set(u, P), l.set(h.key, P), l.set(h.pnn, P);
   }
-  const c = o.eventMask ? o.eligibleEventCount ?? o.eventMask.reduce((u, p) => u + (p ? 1 : 0), 0) : n.fcs.nEvents;
+  const c = i.eventMask ? i.eligibleEventCount ?? i.eventMask.reduce((u, p) => u + (p ? 1 : 0), 0) : n.fcs.nEvents;
   return {
     ready: !0,
     dataset: Object.freeze({
@@ -1127,13 +1159,13 @@ function Ll(n, t, o = {}) {
     })
   };
 }
-function co(n, t, o, i, a, l, c) {
+function co(n, t, i, o, a, l, c) {
   const m = [], u = [];
   let p = 0, h = 0, w = 0;
   for (const C of a) {
     m.push(Math.max(l[0], Math.min(l[1], n[C]))), u.push(Math.max(c[0], Math.min(c[1], t[C])));
-    const f = Math.abs(o[C]) <= 1e-12, M = Math.abs(i[C]) <= 1e-12;
-    f && p++, M && h++, f && M && w++;
+    const f = Math.abs(i[C]) <= 1e-12, k = Math.abs(o[C]) <= 1e-12;
+    f && p++, k && h++, f && k && w++;
   }
   return {
     x: m,
@@ -1141,16 +1173,16 @@ function co(n, t, o, i, a, l, c) {
     zeroPile: Object.freeze({ source: p, receiver: h, corner: w })
   };
 }
-function ia(n, t, o) {
-  const i = n.channels.get(t), a = n.channels.get(o);
-  if (!i || !a)
+function ia(n, t, i) {
+  const o = n.channels.get(t), a = n.channels.get(i);
+  if (!o || !a)
     return { ready: !1, reason: "One or both channels are absent from the frozen global-inspector dataset." };
   const l = [];
   for (let c = 0; c < n.eventIndices.length; c++)
     [
-      i.originalDisplay[c],
+      o.originalDisplay[c],
       a.originalDisplay[c],
-      i.compensatedDisplay[c],
+      o.compensatedDisplay[c],
       a.compensatedDisplay[c]
     ].every(Number.isFinite) && l.push(c);
   return {
@@ -1159,77 +1191,77 @@ function ia(n, t, o) {
       eventCount: l.length,
       totalEvents: n.eligibleEventCount,
       eventSignature: n.eventSignature,
-      xRange: i.range,
+      xRange: o.range,
       yRange: a.range,
-      xTicks: i.ticks,
+      xTicks: o.ticks,
       yTicks: a.ticks,
       original: co(
-        i.originalDisplay,
+        o.originalDisplay,
         a.originalDisplay,
-        i.originalRaw,
+        o.originalRaw,
         a.originalRaw,
         l,
-        i.range,
+        o.range,
         a.range
       ),
       compensated: co(
-        i.compensatedDisplay,
+        o.compensatedDisplay,
         a.compensatedDisplay,
-        i.compensatedRaw,
+        o.compensatedRaw,
         a.compensatedRaw,
         l,
-        i.range,
+        o.range,
         a.range
       )
     })
   };
 }
-function uo(n, t, o, i, a) {
-  const l = Math.max(1, Math.min(24, Math.round(a) || 3)), c = 256, m = l, u = c + 2 * m, p = new Float64Array(u * u), h = Math.max(1e-12, t[1] - t[0]), w = Math.max(1e-12, o[1] - o[0]);
-  for (let k = 0; k < n.x.length; k++) {
-    const A = Math.max(0, Math.min(
+function uo(n, t, i, o, a) {
+  const l = Math.max(1, Math.min(24, Math.round(a) || 3)), c = 256, m = l, u = c + 2 * m, p = new Float64Array(u * u), h = Math.max(1e-12, t[1] - t[0]), w = Math.max(1e-12, i[1] - i[0]);
+  for (let M = 0; M < n.x.length; M++) {
+    const I = Math.max(0, Math.min(
       u - 1,
-      Math.floor((n.x[k] - t[0]) / h * c) + m
+      Math.floor((n.x[M] - t[0]) / h * c) + m
     )), P = Math.max(0, Math.min(
       u - 1,
-      Math.floor((n.y[k] - o[0]) / w * c) + m
+      Math.floor((n.y[M] - i[0]) / w * c) + m
     ));
-    p[P * u + A]++;
+    p[P * u + I]++;
   }
-  const C = new Float64Array(u * u), f = (l * 2 + 1) ** 2, M = u + 1, j = new Float64Array(M * M);
-  for (let k = 0; k < u; k++) {
-    let A = 0;
+  const C = new Float64Array(u * u), f = (l * 2 + 1) ** 2, k = u + 1, j = new Float64Array(k * k);
+  for (let M = 0; M < u; M++) {
+    let I = 0;
     for (let P = 0; P < u; P++)
-      A += p[k * u + P], j[(k + 1) * M + P + 1] = j[k * M + P + 1] + A;
+      I += p[M * u + P], j[(M + 1) * k + P + 1] = j[M * k + P + 1] + I;
   }
-  for (let k = l; k < u - l; k++) {
-    const A = k - l, P = k + l + 1;
+  for (let M = l; M < u - l; M++) {
+    const I = M - l, P = M + l + 1;
     for (let g = l; g < u - l; g++) {
-      const v = g - l, O = g + l + 1, _ = j[P * M + O] - j[A * M + O] - j[P * M + v] + j[A * M + v];
-      C[k * u + g] = _ / f;
+      const x = g - l, O = g + l + 1, _ = j[P * k + O] - j[I * k + O] - j[P * k + x] + j[I * k + x];
+      C[M * u + g] = _ / f;
     }
   }
   const S = [];
-  for (let k = m; k < m + c; k++)
-    for (let A = m; A < m + c; A++) {
-      const P = C[k * u + A];
+  for (let M = m; M < m + c; M++)
+    for (let I = m; I < m + c; I++) {
+      const P = C[M * u + I];
       P > 0 && S.push(P);
     }
-  return S.sort((k, A) => k - A), S.length === 0 ? 1 : Math.max(1e-12, Hs(S, i));
+  return S.sort((M, I) => M - I), S.length === 0 ? 1 : Math.max(1e-12, Hs(S, o));
 }
 function ni(n, t) {
-  const o = Math.max(1, Math.min(10, Number.isFinite(n) ? n : 6)), i = Math.max(1, (Number.isFinite(t) ? t : 220) - 50);
-  return Math.max(1, Math.min(24, o * 170 / i));
+  const i = Math.max(1, Math.min(10, Number.isFinite(n) ? n : 6)), o = Math.max(1, (Number.isFinite(t) ? t : 220) - 50);
+  return Math.max(1, Math.min(24, i * 170 / o));
 }
-function ti(n, t = 0.95, o = 3, i = Js) {
+function ti(n, t = 0.95, i = 3, o = Js) {
   const a = Math.max(
-    uo(n.original, n.xRange, n.yRange, t, o),
-    uo(n.compensated, n.xRange, n.yRange, t, o)
+    uo(n.original, n.xRange, n.yRange, t, i),
+    uo(n.compensated, n.xRange, n.yRange, t, i)
   );
-  return fr(a, i);
+  return fr(a, o);
 }
-function ns(n, t) {
-  const o = t.size / 220, i = Math.sqrt(o), a = Math.max(9, Math.min(12, 11 * i)), l = Math.max(10, Math.min(13, 12 * i));
+function ts(n, t) {
+  const i = t.size / 220, o = Math.sqrt(i), a = Math.max(9, Math.min(12, 11 * o)), l = Math.max(10, Math.min(13, 12 * o));
   gr().renderMiniPlot(n, {
     plot_size: t.size,
     canvas_scale: t.canvasScale ?? 3,
@@ -1245,7 +1277,7 @@ function ns(n, t) {
     x_label: t.sourceLabel,
     y_label: t.receiverLabel,
     title: t.title,
-    point_size: Math.max(0.55, Math.min(1.2, 1.15 * o)) * (t.pointSize ?? 1),
+    point_size: Math.max(0.55, Math.min(1.2, 1.15 * i)) * (t.pointSize ?? 1),
     point_alpha: t.pointAlpha,
     density_clip_quantile: 0.95,
     density_color_power: t.densityColorPower,
@@ -1257,7 +1289,7 @@ function ns(n, t) {
     font_sizes: {
       tick: a,
       axis_label: l,
-      title: Math.max(10, Math.min(13, 12 * i)),
+      title: Math.max(10, Math.min(13, 12 * o)),
       gate_label: a
     }
   });
@@ -1272,23 +1304,23 @@ function ho(n) {
 function aa(n, t) {
   return `gatelab-compensation-${ho(n.replace(/\.[^.]+$/, ""))}-${ho(t)}`;
 }
-function Xs(n, t, o, i) {
+function Xs(n, t, i, o) {
   const a = aa(n, t);
-  return o === "pdf" || i <= 1 ? `${a}.${o}` : `${a}-${o}-pages.zip`;
+  return i === "pdf" || o <= 1 ? `${a}.${i}` : `${a}-${i}-pages.zip`;
 }
-function Yn(n, t, o, i, a = {}) {
+function Yn(n, t, i, o, a = {}) {
   const l = document.createElementNS(Rn, "text");
-  return l.setAttribute("x", String(o)), l.setAttribute("y", String(i)), l.setAttribute("font-family", "Arial, Helvetica, sans-serif"), l.setAttribute("font-size", String(a.size ?? 10)), l.setAttribute("font-weight", String(a.weight ?? 400)), l.setAttribute("fill", a.fill ?? "#253247"), a.anchor && l.setAttribute("text-anchor", a.anchor), l.textContent = t, n.appendChild(l), l;
+  return l.setAttribute("x", String(i)), l.setAttribute("y", String(o)), l.setAttribute("font-family", "Arial, Helvetica, sans-serif"), l.setAttribute("font-size", String(a.size ?? 10)), l.setAttribute("font-weight", String(a.weight ?? 400)), l.setAttribute("fill", a.fill ?? "#253247"), a.anchor && l.setAttribute("text-anchor", a.anchor), l.textContent = t, n.appendChild(l), l;
 }
 function mo(n, t) {
   return n.length <= t ? n : `${n.slice(0, Math.max(1, t - 1))}…`;
 }
-function po(n, t, o, i, a, l, c, m, u, p, h, w) {
+function po(n, t, i, o, a, l, c, m, u, p, h, w) {
   const C = document.createElement("div");
-  ns(C, {
-    title: i === "original" ? "Original" : "Compensated",
-    panel: o[i],
-    preview: o,
+  ts(C, {
+    title: o === "original" ? "Original" : "Compensated",
+    panel: i[o],
+    preview: i,
     sourceLabel: t.sourceLabel,
     receiverLabel: t.receiverLabel,
     size: c,
@@ -1299,14 +1331,14 @@ function po(n, t, o, i, a, l, c, m, u, p, h, w) {
     pointSize: w,
     canvasScale: 300 / 96
   });
-  const f = C.querySelector("canvas"), M = C.querySelector("svg");
-  if (!f || !M) throw new Error("GateLab could not render a compensation export panel.");
+  const f = C.querySelector("canvas"), k = C.querySelector("svg");
+  if (!f || !k) throw new Error("GateLab could not render a compensation export panel.");
   const j = document.createElementNS(Rn, "g");
   j.setAttribute("transform", `translate(${a},${l})`);
   const S = document.createElementNS(Rn, "image");
-  S.setAttribute("x", "0"), S.setAttribute("y", "0"), S.setAttribute("width", String(c)), S.setAttribute("height", String(c)), S.setAttribute("href", f.toDataURL("image/png")), j.appendChild(S), j.appendChild(M.cloneNode(!0)), n.appendChild(j);
+  S.setAttribute("x", "0"), S.setAttribute("y", "0"), S.setAttribute("width", String(c)), S.setAttribute("height", String(c)), S.setAttribute("href", f.toDataURL("image/png")), j.appendChild(S), j.appendChild(k.cloneNode(!0)), n.appendChild(j);
 }
-function fo(n, t, o, i) {
+function fo(n, t, i, o) {
   const a = document.createElementNS(Rn, "svg");
   a.setAttribute("xmlns", Rn), a.setAttribute("width", String(Ln)), a.setAttribute("height", String(jt)), a.setAttribute("viewBox", `0 0 ${Ln} ${jt}`);
   const l = document.createElementNS(Rn, "rect");
@@ -1316,19 +1348,19 @@ function fo(n, t, o, i) {
     28,
     41,
     { size: 9, fill: "#5f6d80" }
-  ), Yn(a, `Page ${o + 1} of ${i}`, Ln - 28, 23, {
+  ), Yn(a, `Page ${i + 1} of ${o}`, Ln - 28, 23, {
     size: 9,
     fill: "#5f6d80",
     anchor: "end"
   });
-  const c = 28, m = 18, u = 53, p = 771, h = (Ln - c * 2 - m) / 2, w = (p - u) / 3, C = 204, f = 12, M = C * 2 + f;
+  const c = 28, m = 18, u = 53, p = 771, h = (Ln - c * 2 - m) / 2, w = (p - u) / 3, C = 204, f = 12, k = C * 2 + f;
   return n.forEach((j, S) => {
-    const k = j.buildPreview(), A = ni(t.densitySmoothing, C), P = ti(
-      k,
+    const M = j.buildPreview(), I = ni(t.densitySmoothing, C), P = ti(
+      M,
       0.95,
-      A,
+      I,
       t.densityColorPower
-    ), g = S % 2, v = Math.floor(S / 2), O = c + g * (h + m), _ = u + v * w, R = O + (h - M) / 2, V = _ + 25, H = j.relationship && j.relationship !== "other" ? ` · ${j.relationship}` : "";
+    ), g = S % 2, x = Math.floor(S / 2), O = c + g * (h + m), _ = u + x * w, $ = O + (h - k) / 2, V = _ + 25, H = j.relationship && j.relationship !== "other" ? ` · ${j.relationship}` : "";
     if (Yn(
       a,
       mo(`${j.sourceLabel} → ${j.receiverLabel}`, 58),
@@ -1341,9 +1373,9 @@ function fo(n, t, o, i) {
       O + h - 5,
       _ + 14,
       { size: 8.5, fill: "#5f6d80", anchor: "end" }
-    ), po(a, j, k, "original", R, V, C, A, P, t.densityColorPower, t.pointAlpha, t.pointSize ?? 1), po(a, j, k, "compensated", R + C + f, V, C, A, P, t.densityColorPower, t.pointAlpha, t.pointSize ?? 1), v < 2) {
-      const F = document.createElementNS(Rn, "line");
-      F.setAttribute("x1", String(O)), F.setAttribute("x2", String(O + h)), F.setAttribute("y1", String(_ + w - 3)), F.setAttribute("y2", String(_ + w - 3)), F.setAttribute("stroke", "#e6eaf0"), F.setAttribute("stroke-width", "1"), a.appendChild(F);
+    ), po(a, j, M, "original", $, V, C, I, P, t.densityColorPower, t.pointAlpha, t.pointSize ?? 1), po(a, j, M, "compensated", $ + C + f, V, C, I, P, t.densityColorPower, t.pointAlpha, t.pointSize ?? 1), x < 2) {
+      const A = document.createElementNS(Rn, "line");
+      A.setAttribute("x1", String(O)), A.setAttribute("x2", String(O + h)), A.setAttribute("y1", String(_ + w - 3)), A.setAttribute("y2", String(_ + w - 3)), A.setAttribute("stroke", "#e6eaf0"), A.setAttribute("stroke-width", "1"), a.appendChild(A);
     }
   }), Yn(
     a,
@@ -1357,49 +1389,49 @@ function go(n) {
   return br(n, { widthPx: Ln, heightPx: jt }), `<?xml version="1.0" encoding="UTF-8"?>
 ${new XMLSerializer().serializeToString(n)}`;
 }
-async function xo(n, t = 300) {
-  const o = URL.createObjectURL(new Blob([n], { type: "image/svg+xml" }));
+async function vo(n, t = 300) {
+  const i = URL.createObjectURL(new Blob([n], { type: "image/svg+xml" }));
   try {
-    const i = await new Promise((m, u) => {
+    const o = await new Promise((m, u) => {
       const p = new Image();
-      p.onload = () => m(p), p.onerror = () => u(new Error("GateLab could not rasterize the compensation export page.")), p.src = o;
+      p.onload = () => m(p), p.onerror = () => u(new Error("GateLab could not rasterize the compensation export page.")), p.src = i;
     }), a = Math.max(1, t / 96), l = document.createElement("canvas");
     l.width = Math.round(Ln * a), l.height = Math.round(jt * a);
     const c = l.getContext("2d");
     if (!c) throw new Error("Canvas export is unavailable in this browser.");
-    return c.fillStyle = "#ffffff", c.fillRect(0, 0, l.width, l.height), c.scale(a, a), c.drawImage(i, 0, 0, Ln, jt), await new Promise((m, u) => {
+    return c.fillStyle = "#ffffff", c.fillRect(0, 0, l.width, l.height), c.scale(a, a), c.drawImage(o, 0, 0, Ln, jt), await new Promise((m, u) => {
       l.toBlob((p) => p ? m(p) : u(new Error("GateLab could not encode the PNG export.")), "image/png");
     });
   } finally {
-    URL.revokeObjectURL(o);
+    URL.revokeObjectURL(i);
   }
 }
-function vo(n, t) {
-  const o = URL.createObjectURL(n), i = document.createElement("a");
-  i.href = o, i.download = t, document.body.appendChild(i), i.click(), i.remove(), setTimeout(() => URL.revokeObjectURL(o), 1e3);
+function xo(n, t) {
+  const i = URL.createObjectURL(n), o = document.createElement("a");
+  o.href = i, o.download = t, document.body.appendChild(o), o.click(), o.remove(), setTimeout(() => URL.revokeObjectURL(i), 1e3);
 }
-function Pl(n, t, o, i) {
-  const a = Math.max(2, String(o).length);
-  return `${n}-page-${String(t + 1).padStart(a, "0")}.${i}`;
+function Pl(n, t, i, o) {
+  const a = Math.max(2, String(i).length);
+  return `${n}-page-${String(t + 1).padStart(a, "0")}.${o}`;
 }
-async function Ol(n, t, o, i) {
+async function Ol(n, t, i, o) {
   const a = oa(n.length);
   if (a === 0) throw new Error("No compensation pairs are available to export.");
   const l = aa(t.sampleName, t.populationName);
-  if (o === "pdf") {
-    const { jsPDF: p } = await import("./jspdf.es.min-DJ7KljV-.js").then((f) => f.j), h = new p({ orientation: "landscape", unit: "pt", format: "a4", compress: !0 }), w = h.internal.pageSize.getWidth(), C = h.internal.pageSize.getHeight();
+  if (i === "pdf") {
+    const { jsPDF: p } = await import("./jspdf.es.min-Cq-NLzHX.js").then((f) => f.j), h = new p({ orientation: "landscape", unit: "pt", format: "a4", compress: !0 }), w = h.internal.pageSize.getWidth(), C = h.internal.pageSize.getHeight();
     for (let f = 0; f < a; f++) {
       f > 0 && h.addPage("a4", "landscape");
-      const M = n.slice(
+      const k = n.slice(
         f * bt,
         (f + 1) * bt
-      ), j = go(fo(M, t, f, a)), S = await xo(j), k = await new Promise((A, P) => {
+      ), j = go(fo(k, t, f, a)), S = await vo(j), M = await new Promise((I, P) => {
         const g = new FileReader();
-        g.onload = () => A(String(g.result)), g.onerror = () => P(g.error ?? new Error("GateLab could not read an export page.")), g.readAsDataURL(S);
+        g.onload = () => I(String(g.result)), g.onerror = () => P(g.error ?? new Error("GateLab could not read an export page.")), g.readAsDataURL(S);
       });
-      h.addImage(k, "PNG", 0, 0, w, C, void 0, "FAST"), i == null || i({ completedPages: f + 1, totalPages: a }), await new Promise((A) => setTimeout(A, 0));
+      h.addImage(M, "PNG", 0, 0, w, C, void 0, "FAST"), o == null || o({ completedPages: f + 1, totalPages: a }), await new Promise((I) => setTimeout(I, 0));
     }
-    h.save(Xs(t.sampleName, t.populationName, o, a));
+    h.save(Xs(t.sampleName, t.populationName, i, a));
     return;
   }
   const c = {};
@@ -1408,23 +1440,23 @@ async function Ol(n, t, o, i) {
     const h = n.slice(
       p * bt,
       (p + 1) * bt
-    ), w = go(fo(h, t, p, a)), C = Pl(l, p, a, o);
-    if (o === "svg") {
-      const f = xr(w);
+    ), w = go(fo(h, t, p, a)), C = Pl(l, p, a, i);
+    if (i === "svg") {
+      const f = vr(w);
       c[C] = f, a === 1 && (m = new Blob([f], { type: "image/svg+xml" }));
     } else {
-      const f = await xo(w), M = new Uint8Array(await f.arrayBuffer());
-      c[C] = M, a === 1 && (m = f);
+      const f = await vo(w), k = new Uint8Array(await f.arrayBuffer());
+      c[C] = k, a === 1 && (m = f);
     }
-    i == null || i({ completedPages: p + 1, totalPages: a }), await new Promise((f) => setTimeout(f, 0));
+    o == null || o({ completedPages: p + 1, totalPages: a }), await new Promise((f) => setTimeout(f, 0));
   }
   const u = Xs(
     t.sampleName,
     t.populationName,
-    o,
+    i,
     a
   );
-  vo(a === 1 && m ? m : new Blob([vr(c, { level: 6 })], { type: "application/zip" }), u);
+  xo(a === 1 && m ? m : new Blob([xr(c, { level: 6 })], { type: "application/zip" }), u);
 }
 const _l = [
   { format: "pdf", title: "PDF", detail: "One multipage A4 landscape document." },
@@ -1434,21 +1466,21 @@ const _l = [
 function Dl({
   sampleName: n,
   populationName: t,
-  filterLabel: o,
-  pairCount: i,
+  filterLabel: i,
+  pairCount: o,
   onExport: a,
   onClose: l
 }) {
-  const { t: c } = Oe(), [m, u] = T.useState("pdf"), [p, h] = T.useState(null), [w, C] = T.useState(null), f = oa(i), M = p !== null && p.completedPages < p.totalPages, j = Xs(n, t, m, f), S = async () => {
+  const { t: c } = Oe(), [m, u] = T.useState("pdf"), [p, h] = T.useState(null), [w, C] = T.useState(null), f = oa(o), k = p !== null && p.completedPages < p.totalPages, j = Xs(n, t, m, f), S = async () => {
     C(null), h({ completedPages: 0, totalPages: f });
     try {
       await a(m, h), l();
-    } catch (k) {
-      h(null), C(k instanceof Error ? k.message : String(k));
+    } catch (M) {
+      h(null), C(M instanceof Error ? M.message : String(M));
     }
   };
   return /* @__PURE__ */ e.jsxs("div", { className: "gl-modal-backdrop", children: [
-    /* @__PURE__ */ e.jsx(Bo, { onClose: M ? null : l }),
+    /* @__PURE__ */ e.jsx(Bo, { onClose: k ? null : l }),
     /* @__PURE__ */ e.jsxs(
       "div",
       {
@@ -1461,23 +1493,23 @@ function Dl({
           /* @__PURE__ */ e.jsx("p", { className: "gl-comp-export-intro", children: c("Export the currently filtered channel pairs as clean paired Original and Compensated biplots. Every pair retains the same frozen events, axes, transform, density scale, and edge piling in both panels.") }),
           /* @__PURE__ */ e.jsxs("fieldset", { className: "gl-comp-export-versions gl-comp-comparison-export-formats", children: [
             /* @__PURE__ */ e.jsx("legend", { children: c("Format") }),
-            _l.map((k) => /* @__PURE__ */ e.jsxs("label", { children: [
+            _l.map((M) => /* @__PURE__ */ e.jsxs("label", { children: [
               /* @__PURE__ */ e.jsx(
                 "input",
                 {
                   type: "radio",
                   name: "compensation-comparison-export-format",
-                  value: k.format,
-                  checked: m === k.format,
-                  disabled: M,
-                  onChange: () => u(k.format)
+                  value: M.format,
+                  checked: m === M.format,
+                  disabled: k,
+                  onChange: () => u(M.format)
                 }
               ),
               /* @__PURE__ */ e.jsxs("span", { children: [
-                /* @__PURE__ */ e.jsx("strong", { children: k.title }),
-                /* @__PURE__ */ e.jsx("small", { children: c(k.detail) })
+                /* @__PURE__ */ e.jsx("strong", { children: M.title }),
+                /* @__PURE__ */ e.jsx("small", { children: c(M.detail) })
               ] })
-            ] }, k.format))
+            ] }, M.format))
           ] }),
           /* @__PURE__ */ e.jsxs("dl", { className: "gl-comp-export-summary gl-comp-comparison-export-summary", children: [
             /* @__PURE__ */ e.jsxs("div", { children: [
@@ -1486,7 +1518,7 @@ function Dl({
             ] }),
             /* @__PURE__ */ e.jsxs("div", { children: [
               /* @__PURE__ */ e.jsx("dt", { children: c("Scope") }),
-              /* @__PURE__ */ e.jsx("dd", { children: c(i === 1 ? "{count} filtered pair · both assays" : "{count} filtered pairs · both assays", { count: i.toLocaleString() }) })
+              /* @__PURE__ */ e.jsx("dd", { children: c(o === 1 ? "{count} filtered pair · both assays" : "{count} filtered pairs · both assays", { count: o.toLocaleString() }) })
             ] }),
             /* @__PURE__ */ e.jsxs("div", { children: [
               /* @__PURE__ */ e.jsx("dt", { children: c("Pages") }),
@@ -1498,7 +1530,7 @@ function Dl({
             ] }),
             /* @__PURE__ */ e.jsxs("div", { children: [
               /* @__PURE__ */ e.jsx("dt", { children: c("Filter") }),
-              /* @__PURE__ */ e.jsx("dd", { title: o, children: o })
+              /* @__PURE__ */ e.jsx("dd", { title: i, children: i })
             ] })
           ] }),
           p && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-comparison-export-progress", role: "status", "aria-live": "polite", children: [
@@ -1507,8 +1539,8 @@ function Dl({
           ] }),
           w && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-warning", role: "alert", children: c(w) }),
           /* @__PURE__ */ e.jsxs("div", { className: "gl-modal-actions", children: [
-            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", disabled: M, onClick: l, children: c("Cancel") }),
-            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn", disabled: M || f === 0, onClick: () => void S(), children: M ? c("Rendering…") : c("Download {format}", { format: m.toUpperCase() }) })
+            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", disabled: k, onClick: l, children: c("Cancel") }),
+            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn", disabled: k || f === 0, onClick: () => void S(), children: k ? c("Rendering…") : c("Download {format}", { format: m.toUpperCase() }) })
           ] })
         ]
       }
@@ -1521,36 +1553,36 @@ function bo(n) {
 function yo(n, t) {
   if (!Array.isArray(n) || n.length === 0)
     throw new Error(`The ${t} channel axis is empty.`);
-  const o = n.map((i, a) => {
-    if (typeof i != "string" || i.trim().length === 0)
+  const i = n.map((o, a) => {
+    if (typeof o != "string" || o.trim().length === 0)
       throw new Error(`The ${t} channel at position ${a + 1} is blank or invalid.`);
-    return i.trim().normalize("NFC");
+    return o.trim().normalize("NFC");
   });
-  if (new Set(o).size !== o.length)
+  if (new Set(i).size !== i.length)
     throw new Error(`The ${t} channel axis contains duplicate identities.`);
-  return o;
+  return i;
 }
 function Kl(n) {
-  const t = yo(n.sourceChannels, "source"), o = yo(n.receiverChannels, "receiver");
+  const t = yo(n.sourceChannels, "source"), i = yo(n.receiverChannels, "receiver");
   if (!Array.isArray(n.matrix) || n.matrix.length !== t.length)
     throw new Error("The spill matrix row count does not match its source channel axis.");
-  const i = [
-    ["channel", ...o].map(bo).join(",")
+  const o = [
+    ["channel", ...i].map(bo).join(",")
   ];
   return n.matrix.forEach((a, l) => {
-    if (!Array.isArray(a) || a.length !== o.length)
+    if (!Array.isArray(a) || a.length !== i.length)
       throw new Error(
         `Spill matrix row ${l + 1} does not match the receiver channel axis.`
       );
     const c = a.map((m, u) => {
       if (typeof m != "number" || !Number.isFinite(m))
         throw new Error(
-          `Spill coefficient ${t[l]} → ${o[u]} is not finite.`
+          `Spill coefficient ${t[l]} → ${i[u]} is not finite.`
         );
       return Object.is(m, -0) ? "0" : String(m);
     });
-    i.push([bo(t[l]), ...c].join(","));
-  }), `${i.join(`
+    o.push([bo(t[l]), ...c].join(","));
+  }), `${o.join(`
 `)}
 `;
 }
@@ -1572,19 +1604,19 @@ function Ul(n) {
 function ra({
   profileLabel: n,
   installedLabel: t,
-  installedMatrix: o,
-  workingMatrix: i = null,
+  installedMatrix: i,
+  workingMatrix: o = null,
   pendingEditCount: a = 0,
   onClose: l
 }) {
-  const { t: c } = Oe(), [m, u] = T.useState("installed"), [p, h] = T.useState(null), w = m === "working" && i ? i : o, C = zl(n, m), f = T.useMemo(
+  const { t: c } = Oe(), [m, u] = T.useState("installed"), [p, h] = T.useState(null), w = m === "working" && o ? o : i, C = zl(n, m), f = T.useMemo(
     () => Ul(C),
     [C]
-  ), M = () => {
+  ), k = () => {
     h(null);
     try {
-      const S = Kl(w), k = URL.createObjectURL(new Blob([S], { type: "text/csv;charset=utf-8" })), A = document.createElement("a");
-      A.href = k, A.download = C, document.body.appendChild(A), A.click(), A.remove(), setTimeout(() => URL.revokeObjectURL(k), 1e3);
+      const S = Kl(w), M = URL.createObjectURL(new Blob([S], { type: "text/csv;charset=utf-8" })), I = document.createElement("a");
+      I.href = M, I.download = C, document.body.appendChild(I), I.click(), I.remove(), setTimeout(() => URL.revokeObjectURL(M), 1e3);
     } catch (S) {
       h(S instanceof Error ? S.message : String(S));
     }
@@ -1612,7 +1644,7 @@ function ra({
         children: [
           /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-export-title", children: c("Export spill matrix") }),
           /* @__PURE__ */ e.jsx("p", { className: "gl-comp-export-intro", children: c("Coefficients are exported as exact fractions, not the rounded percentages shown in the matrix. Source channels are rows and receiver channels are columns. The CSV can be imported by GateLab or base R.") }),
-          i && a > 0 && /* @__PURE__ */ e.jsxs("fieldset", { className: "gl-comp-export-versions", children: [
+          o && a > 0 && /* @__PURE__ */ e.jsxs("fieldset", { className: "gl-comp-export-versions", children: [
             /* @__PURE__ */ e.jsx("legend", { children: c("Matrix version") }),
             /* @__PURE__ */ e.jsxs("label", { children: [
               /* @__PURE__ */ e.jsx(
@@ -1672,7 +1704,7 @@ function ra({
           p && /* @__PURE__ */ e.jsx("div", { className: p.includes("copied") ? "gl-comp-status" : "gl-comp-warning", role: "status", children: p }),
           /* @__PURE__ */ e.jsxs("div", { className: "gl-modal-actions", children: [
             /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", onClick: l, children: c("Cancel") }),
-            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn", onClick: M, children: c("Download CSV") })
+            /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn", onClick: k, children: c("Download CSV") })
           ] })
         ]
       }
@@ -1681,21 +1713,21 @@ function ra({
 }
 const fn = 64, jo = 20, Bl = 5e-3, Vl = 0.5, Wl = 3, wo = 3;
 function la(n, t) {
-  const o = en(n, 0.05) - en(n, 5e-3);
-  return Math.max(t > 0 ? t / 2e3 : 0, Number.isFinite(o) ? o : 0, 1e-6);
+  const i = en(n, 0.05) - en(n, 5e-3);
+  return Math.max(t > 0 ? t / 2e3 : 0, Number.isFinite(i) ? i : 0, 1e-6);
 }
 function gt(n, t) {
-  let o = 0, i = n.length;
-  for (; o < i; ) {
-    const a = o + i >>> 1;
-    n[a] < t ? o = a + 1 : i = a;
+  let i = 0, o = n.length;
+  for (; i < o; ) {
+    const a = i + o >>> 1;
+    n[a] < t ? i = a + 1 : o = a;
   }
-  return o;
+  return i;
 }
-function ca(n, t, o) {
-  const i = Ve(n, o);
-  if (i.length < 2 * jo) return null;
-  const a = la(i, t), l = i.map((q) => Math.asinh(q / a)), c = en(l, 1e-3), m = en(l, 0.999);
+function ca(n, t, i) {
+  const o = Ve(n, i);
+  if (o.length < 2 * jo) return null;
+  const a = la(o, t), l = o.map((q) => Math.asinh(q / a)), c = en(l, 1e-3), m = en(l, 0.999);
   if (!(m > c)) return null;
   const u = new Float64Array(fn), p = (m - c) / fn;
   for (let q = 0; q < l.length; q++)
@@ -1703,24 +1735,24 @@ function ca(n, t, o) {
   const h = u.map((q, Y) => (u[Math.max(0, Y - 1)] + u[Y] + u[Math.min(fn - 1, Y + 1)]) / 3), w = new Float64Array(fn), C = new Float64Array(fn);
   for (let q = 1; q < fn; q++) w[q] = Math.max(w[q - 1], h[q - 1]);
   for (let q = fn - 2; q >= 0; q--) C[q] = Math.max(C[q + 1], h[q + 1]);
-  let f = -1 / 0, M = 0, j = 0;
+  let f = -1 / 0, k = 0, j = 0;
   for (let q = 1; q < fn - 1; q++) {
     const Y = Math.min(w[q], C[q]) - h[q];
-    Y > f + 1e-9 ? (f = Y, M = q, j = q) : Math.abs(Y - f) <= 1e-9 && q === j + 1 && (j = q);
+    Y > f + 1e-9 ? (f = Y, k = q, j = q) : Math.abs(Y - f) <= 1e-9 && q === j + 1 && (j = q);
   }
-  const S = M + j >> 1, k = c + (S + 0.5) * p, A = gt(l, k), P = Math.min(w[S], C[S]), g = P > 0 ? h[S] / P : 1, v = Yt(l.slice(0, A)), O = Yt(l.slice(A)), _ = Math.hypot(v.rsd, O.rsd), R = A === 0 || A === l.length ? 0 : _ > 0 ? Math.SQRT2 * (O.median - v.median) / _ : 1 / 0, V = Math.max(jo, Bl * l.length), H = A >= V && l.length - A >= V && g <= Vl && R >= Wl, F = (q) => Math.sinh(q) * a, x = F(k);
-  let z = H ? Math.min(x, F(v.median + wo * v.rsd)) : x, G = H ? Math.max(x, F(O.median - wo * O.rsd)) : x;
-  return gt(i, z) < A / 2 && (z = x), i.length - gt(i, G) < (i.length - A) / 2 && (G = x), {
+  const S = k + j >> 1, M = c + (S + 0.5) * p, I = gt(l, M), P = Math.min(w[S], C[S]), g = P > 0 ? h[S] / P : 1, x = Zt(l.slice(0, I)), O = Zt(l.slice(I)), _ = Math.hypot(x.rsd, O.rsd), $ = I === 0 || I === l.length ? 0 : _ > 0 ? Math.SQRT2 * (O.median - x.median) / _ : 1 / 0, V = Math.max(jo, Bl * l.length), H = I >= V && l.length - I >= V && g <= Vl && $ >= Wl, A = (q) => Math.sinh(q) * a, v = A(M);
+  let z = H ? Math.min(v, A(x.median + wo * x.rsd)) : v, G = H ? Math.max(v, A(O.median - wo * O.rsd)) : v;
+  return gt(o, z) < I / 2 && (z = v), o.length - gt(o, G) < (o.length - I) / 2 && (G = v), {
     bimodal: H,
-    cut: x,
+    cut: v,
     negativeUpper: z,
     positiveLower: G,
-    negativeCount: gt(i, z),
-    positiveCount: i.length - gt(i, G),
-    separation: R,
+    negativeCount: gt(o, z),
+    positiveCount: o.length - gt(o, G),
+    separation: $,
     valleyRatio: g,
     cofactor: a,
-    negativeSpread: v.rsd,
+    negativeSpread: x.rsd,
     positiveSpread: O.rsd
   };
 }
@@ -1731,208 +1763,208 @@ function ql(n) {
 const da = 5e4, Gl = 0.01, No = 50;
 function Zn(n) {
   const t = /* @__PURE__ */ new Map();
-  let o;
-  for (const i of n) {
-    const a = (t.get(i) ?? 0) + 1;
-    t.set(i, a), (o === void 0 || a > (t.get(o) ?? 0)) && (o = i);
+  let i;
+  for (const o of n) {
+    const a = (t.get(o) ?? 0) + 1;
+    t.set(o, a), (i === void 0 || a > (t.get(i) ?? 0)) && (i = o);
   }
-  return o;
+  return i;
 }
-function Hl(n, t, o) {
-  const i = [...n, ...t], a = [...t, ...n], l = [], c = [], m = (h) => h.filter((w) => w != null);
-  for (const h of o) {
+function Hl(n, t, i) {
+  const o = [...n, ...t], a = [...t, ...n], l = [], c = [], m = (h) => h.filter((w) => w != null);
+  for (const h of i) {
     let w = !1;
     for (const C of ["voltage", "gain"]) {
       const f = (j) => {
         var S;
-        return (S = j.channels.find((k) => k.pnn === h)) == null ? void 0 : S[C];
-      }, M = Zn(m(a.map(f))) ?? Zn(m(i.map(f)));
-      if (M !== void 0) {
+        return (S = j.channels.find((M) => M.pnn === h)) == null ? void 0 : S[C];
+      }, k = Zn(m(a.map(f))) ?? Zn(m(o.map(f)));
+      if (k !== void 0) {
         w = !0;
-        for (const j of i) {
+        for (const j of o) {
           const S = f(j);
-          S != null && S !== M && l.push({ code: "setting-differs", setting: C, fileId: j.id, channel: h, value: S, expected: M });
+          S != null && S !== k && l.push({ code: "setting-differs", setting: C, fileId: j.id, channel: h, value: S, expected: k });
         }
       }
     }
     w || c.push(h);
   }
   c.length > 0 && l.push({ code: "settings-not-recorded", channels: c });
-  const u = Zn(m(a.map((h) => h.cytometer))) ?? Zn(m(i.map((h) => h.cytometer))), p = Zn(m(a.map((h) => h.acquired))) ?? Zn(m(i.map((h) => h.acquired)));
-  for (const h of i)
+  const u = Zn(m(a.map((h) => h.cytometer))) ?? Zn(m(o.map((h) => h.cytometer))), p = Zn(m(a.map((h) => h.acquired))) ?? Zn(m(o.map((h) => h.acquired)));
+  for (const h of o)
     u !== void 0 && h.cytometer && h.cytometer !== u && l.push({ code: "cytometer-differs", fileId: h.id, cytometer: h.cytometer, expected: u }), p !== void 0 && h.acquired && h.acquired !== p && l.push({ code: "date-differs", fileId: h.id, acquired: h.acquired, expected: p });
   return l;
 }
-function ua(n, t, o, i) {
+function ua(n, t, i, o) {
   const a = t.map((c) => n.values(c));
   if (a.some((c) => c === null)) return null;
-  const l = t.map(() => new Float64Array(i.length));
-  for (let c = 0; c < i.length; c++) {
-    const m = i[c];
+  const l = t.map(() => new Float64Array(o.length));
+  for (let c = 0; c < o.length; c++) {
+    const m = o[c];
     for (let u = 0; u < t.length; u++) {
       let p = 0;
-      for (let h = 0; h < t.length; h++) p += a[h][m] * o[h][u];
+      for (let h = 0; h < t.length; h++) p += a[h][m] * i[h][u];
       l[u][c] = p;
     }
   }
   return l;
 }
-function Xl(n, t, o, i, a) {
-  const l = Vo(i.map((u) => [...u]));
+function Xl(n, t, i, o, a) {
+  const l = Vo(o.map((u) => [...u]));
   if (!l) return [];
-  const c = ua(a, t, l, os(a.eventCount, da));
+  const c = ua(a, t, l, as(a.eventCount, da));
   if (!c) return [];
   const m = [];
-  for (const u of o) {
+  for (const u of i) {
     const p = t.indexOf(u.channel), h = n.find((P) => P.id === u.positive.fileId), w = n.find((P) => P.id === u.negative.fileId), C = h == null ? void 0 : h.values(u.channel), f = w == null ? void 0 : w.values(u.channel);
     if (p < 0 || !C || !f) continue;
-    const M = Ve(C, Pn(u.positive, C)), j = Ve(f, Pn(u.negative, f)), S = en(M, 0.99) - nt(j), k = en(c[p].slice().sort(), 0.99);
-    if (!(S > 0) || !Number.isFinite(k)) continue;
-    const A = k / S;
-    m.push({ channel: u.channel, controlTop: S, sampleTop: k, ratio: A, exceeds: A > 1 });
+    const k = Ve(C, Pn(u.positive, C)), j = Ve(f, Pn(u.negative, f)), S = en(k, 0.99) - nt(j), M = en(c[p].slice().sort(), 0.99);
+    if (!(S > 0) || !Number.isFinite(M)) continue;
+    const I = M / S;
+    m.push({ channel: u.channel, controlTop: S, sampleTop: M, ratio: I, exceeds: I > 1 });
   }
   return m;
 }
-function Yl(n, t, o, i) {
-  const a = o.indexOf(t), l = Vo(i.map((u) => [...u]));
+function Yl(n, t, i, o) {
+  const a = i.indexOf(t), l = Vo(o.map((u) => [...u]));
   if (a < 0 || !l) return [];
-  const c = ua(n, o, l, os(n.eventCount, da));
+  const c = ua(n, i, l, as(n.eventCount, da));
   if (!c) return [];
   const m = [];
-  return o.forEach((u, p) => {
+  return i.forEach((u, p) => {
     var g;
     if (p === a) return;
-    const h = ((g = n.channels.find((v) => v.pnn === u)) == null ? void 0 : g.range) ?? 0, w = ca(c[p], h);
+    const h = ((g = n.channels.find((x) => x.pnn === u)) == null ? void 0 : g.range) ?? 0, w = ca(c[p], h);
     if (!(w != null && w.bimodal)) return;
     const C = Pn({ fileId: n.id, upper: w.negativeUpper }, c[p]), f = Pn({ fileId: n.id, lower: w.positiveLower }, c[p]);
     if (C.length < No || f.length < No) return;
-    const M = nt(Ve(c[p], f)) - nt(Ve(c[p], C));
-    if (!(M > 0)) return;
-    const j = Yt(Ve(c[a], f)), S = Yt(Ve(c[a], C)), k = j.median - S.median, A = 1.2533 * Math.hypot(j.rsd / Math.sqrt(f.length), S.rsd / Math.sqrt(C.length)) / M, P = k / M;
+    const k = nt(Ve(c[p], f)) - nt(Ve(c[p], C));
+    if (!(k > 0)) return;
+    const j = Zt(Ve(c[a], f)), S = Zt(Ve(c[a], C)), M = j.median - S.median, I = 1.2533 * Math.hypot(j.rsd / Math.sqrt(f.length), S.rsd / Math.sqrt(C.length)) / k, P = M / k;
     m.push({
       source: u,
       receiver: t,
       residual: P,
-      shift: k,
-      uncertainty: A,
+      shift: M,
+      uncertainty: I,
       brightCount: f.length,
       dimCount: C.length,
-      flagged: Math.abs(P) >= Gl && Math.abs(P) >= 3 * A
+      flagged: Math.abs(P) >= Gl && Math.abs(P) >= 3 * I
     });
   }), m.sort((u, p) => Math.abs(p.residual) - Math.abs(u.residual));
 }
-const Zl = 2e4, xt = 2, Qn = 10, Ql = 0.5, Jl = 3, ec = 0.05, nc = 0.1, tc = 3, Co = 20;
+const Zl = 2e4, vt = 2, Qn = 10, Ql = 0.5, Jl = 3, ec = 0.05, nc = 0.1, tc = 3, Co = 20;
 function sc(n, t) {
-  const o = os(n.eventCount, Zl), i = [0.05, 0.25, 0.5, 0.99].map(() => new Float64Array(t.length));
+  const i = as(n.eventCount, Zl), o = [0.05, 0.25, 0.5, 0.99].map(() => new Float64Array(t.length));
   t.forEach((u, p) => {
-    const h = Ve(n.values(u.pnn) ?? [], o);
+    const h = Ve(n.values(u.pnn) ?? [], i);
     [0.05, 0.25, 0.5, 0.99].forEach((w, C) => {
-      i[C][p] = en(h, w);
+      o[C][p] = en(h, w);
     });
   });
-  const [a, l, c, m] = i;
-  return { events: o, p05: a, p25: l, p50: c, p99: m };
+  const [a, l, c, m] = o;
+  return { events: i, p05: a, p25: l, p50: c, p99: m };
 }
 function qt(n, t) {
-  const o = n.filter(Number.isFinite).sort((i, a) => i - a);
-  return o.length === 0 ? NaN : t ? o[0] : en(o, 0.5);
+  const i = n.filter(Number.isFinite).sort((o, a) => o - a);
+  return i.length === 0 ? NaN : t ? i[0] : en(i, 0.5);
 }
 function ic(n) {
   var H;
-  const t = yr(n), o = t.map((F) => F.pnn), i = n.map((F) => sc(F, t)), a = n.map((F) => Wo(F)), l = /* @__PURE__ */ new Map();
-  for (const F of n)
-    for (const x of F.channels)
-      x.marker && !l.has(x.pnn) && l.set(x.pnn, x.marker);
-  const c = t.map((F) => ({ ...F, marker: F.marker ?? l.get(F.pnn) ?? null })), m = n.map((F, x) => a[x] ? { channel: null, candidates: [] } : qo(F, c)), u = n.map((F, x) => x).filter((F) => a[F]), p = n.length < 3, h = o.map((F, x) => u.length > 0 ? qt(u.map((z) => i[z].p50[x]), !1) : qt(i.map((z) => z.p25[x]), p)), w = o.map((F, x) => u.length > 0 ? qt(u.map((z) => i[z].p99[x]), !1) : h[x] + tc * qt(i.map((z) => z.p25[x] - z.p05[x]), p)), C = o.map((F, x) => Math.max(w[x], 2 * (w[x] - h[x]), 1e-9)), f = (F, x) => i[F].p99[x] - w[x], M = (F, x) => f(F, x) / C[x], j = n.map((F, x) => {
+  const t = yr(n), i = t.map((A) => A.pnn), o = n.map((A) => sc(A, t)), a = n.map((A) => Wo(A)), l = /* @__PURE__ */ new Map();
+  for (const A of n)
+    for (const v of A.channels)
+      v.marker && !l.has(v.pnn) && l.set(v.pnn, v.marker);
+  const c = t.map((A) => ({ ...A, marker: A.marker ?? l.get(A.pnn) ?? null })), m = n.map((A, v) => a[v] ? { channel: null, candidates: [] } : qo(A, c)), u = n.map((A, v) => v).filter((A) => a[A]), p = n.length < 3, h = i.map((A, v) => u.length > 0 ? qt(u.map((z) => o[z].p50[v]), !1) : qt(o.map((z) => z.p25[v]), p)), w = i.map((A, v) => u.length > 0 ? qt(u.map((z) => o[z].p99[v]), !1) : h[v] + tc * qt(o.map((z) => z.p25[v] - z.p05[v]), p)), C = i.map((A, v) => Math.max(w[v], 2 * (w[v] - h[v]), 1e-9)), f = (A, v) => o[A].p99[v] - w[v], k = (A, v) => f(A, v) / C[v], j = n.map((A, v) => {
     let z = -1;
-    for (let G = 0; G < o.length; G++)
-      Number.isFinite(f(x, G)) && (z < 0 || f(x, G) > f(x, z)) && (z = G);
+    for (let G = 0; G < i.length; G++)
+      Number.isFinite(f(v, G)) && (z < 0 || f(v, G) > f(v, z)) && (z = G);
     return z;
-  }), S = (F, x) => M(F, x) > xt && f(F, x) >= Ql * f(F, j[F]), k = (F, x) => {
-    const z = n[F], G = z.values(o[x]);
+  }), S = (A, v) => k(A, v) > vt && f(A, v) >= Ql * f(A, j[A]), M = (A, v) => {
+    const z = n[A], G = z.values(i[v]);
     if (!G) return [];
-    const { events: q } = i[F], Y = [], r = [];
+    const { events: q } = o[A], Y = [], r = [];
     for (const J of q)
-      (G[J] - h[x] > xt * C[x] ? Y : r).push(J);
-    const xe = [];
-    for (let J = 0; J < o.length; J++) {
-      if (J === x || M(F, J) < Qn) continue;
-      const W = z.values(o[J]);
+      (G[J] - h[v] > vt * C[v] ? Y : r).push(J);
+    const ve = [];
+    for (let J = 0; J < i.length; J++) {
+      if (J === v || k(A, J) < Qn) continue;
+      const W = z.values(i[J]);
       if (!W) continue;
       const U = (te) => W[te] - w[J] >= Qn * C[J];
       if (r.filter(U).length >= Math.max(Co, ec * q.length)) {
-        xe.push(o[J]);
+        ve.push(i[J]);
         continue;
       }
-      const B = Y.map((te) => (W[te] - h[J]) / (G[te] - h[x])), X = Math.max(en(Float64Array.from(B).sort(), 0.25), 0);
-      Y.filter((te, ae) => U(te) && B[ae] > Jl * X).length >= Math.max(Co, nc * Y.length) && xe.push(o[J]);
+      const B = Y.map((te) => (W[te] - h[J]) / (G[te] - h[v])), X = Math.max(en(Float64Array.from(B).sort(), 0.25), 0);
+      Y.filter((te, ae) => U(te) && B[ae] > Jl * X).length >= Math.max(Co, nc * Y.length) && ve.push(i[J]);
     }
-    return xe;
-  }, A = n.map(() => null), P = /* @__PURE__ */ new Map(), g = (F, x, z, G = []) => ({ role: F, channel: x, matchedBy: z, duplicate: !1, independentChannels: [], notes: G });
-  n.forEach((F, x) => {
-    if (a[x]) {
-      A[x] = g("unstained", -1, "name");
+    return ve;
+  }, I = n.map(() => null), P = /* @__PURE__ */ new Map(), g = (A, v, z, G = []) => ({ role: A, channel: v, matchedBy: z, duplicate: !1, independentChannels: [], notes: G });
+  n.forEach((A, v) => {
+    if (a[v]) {
+      I[v] = g("unstained", -1, "name");
       return;
     }
-    if (jr(n[x])) {
-      const Y = m[x].channel === null ? -1 : o.indexOf(m[x].channel);
-      A[x] = g("fmo", Y, "name", m[x].candidates.length > 1 ? ["name-fits-several-channels"] : []);
+    if (jr(n[v])) {
+      const Y = m[v].channel === null ? -1 : i.indexOf(m[v].channel);
+      I[v] = g("fmo", Y, "name", m[v].candidates.length > 1 ? ["name-fits-several-channels"] : []);
       return;
     }
-    if (o.length < 2 || j[x] < 0) return;
-    const z = m[x].channel === null ? -1 : o.indexOf(m[x].channel), G = z >= 0 && M(x, z) >= Qn ? z : j[x];
-    if (M(x, G) < Qn) return;
-    const q = k(x, G);
-    q.length > 0 && (A[x] = { ...g("mixed", G, null), independentChannels: q });
+    if (i.length < 2 || j[v] < 0) return;
+    const z = m[v].channel === null ? -1 : i.indexOf(m[v].channel), G = z >= 0 && k(v, z) >= Qn ? z : j[v];
+    if (k(v, G) < Qn) return;
+    const q = M(v, G);
+    q.length > 0 && (I[v] = { ...g("mixed", G, null), independentChannels: q });
   });
-  const v = n.map((F, x) => ({ f: x, j: m[x].channel === null ? -1 : o.indexOf(m[x].channel) })).filter(({ f: F, j: x }) => A[F] === null && x >= 0).sort((F, x) => Number(S(x.f, x.j)) - Number(S(F.f, F.j)) || f(x.f, x.j) - f(F.f, F.j));
-  for (const { f: F, j: x } of v) {
-    const z = S(F, x), G = z ? [] : [M(F, x) > xt ? "name-and-signal-disagree" : "named-channel-has-no-signal"];
-    A[F] = g("single-stain", x, z ? "name-and-signal" : "name", G), P.has(x) ? A[F].duplicate = !0 : P.set(x, F);
+  const x = n.map((A, v) => ({ f: v, j: m[v].channel === null ? -1 : i.indexOf(m[v].channel) })).filter(({ f: A, j: v }) => I[A] === null && v >= 0).sort((A, v) => Number(S(v.f, v.j)) - Number(S(A.f, A.j)) || f(v.f, v.j) - f(A.f, A.j));
+  for (const { f: A, j: v } of x) {
+    const z = S(A, v), G = z ? [] : [k(A, v) > vt ? "name-and-signal-disagree" : "named-channel-has-no-signal"];
+    I[A] = g("single-stain", v, z ? "name-and-signal" : "name", G), P.has(v) ? I[A].duplicate = !0 : P.set(v, A);
   }
   const O = /* @__PURE__ */ new Map();
-  n.forEach((F, x) => {
-    if (A[x] !== null) return;
-    const z = o.map((Y, r) => r).filter((Y) => S(x, Y) && M(x, Y) >= Qn && !P.has(Y)), G = m[x].candidates.map((Y) => o.indexOf(Y)).filter((Y) => z.includes(Y)), q = (G.length > 0 ? G : z).sort((Y, r) => f(x, r) - f(x, Y));
-    q.length > 0 && O.set(x, { channels: q, tied: G.length > 0 });
+  n.forEach((A, v) => {
+    if (I[v] !== null) return;
+    const z = i.map((Y, r) => r).filter((Y) => S(v, Y) && k(v, Y) >= Qn && !P.has(Y)), G = m[v].candidates.map((Y) => i.indexOf(Y)).filter((Y) => z.includes(Y)), q = (G.length > 0 ? G : z).sort((Y, r) => f(v, r) - f(v, Y));
+    q.length > 0 && O.set(v, { channels: q, tied: G.length > 0 });
   });
-  const _ = /* @__PURE__ */ new Map(), R = (F, x) => {
+  const _ = /* @__PURE__ */ new Map(), $ = (A, v) => {
     var z;
-    for (const G of ((z = O.get(F)) == null ? void 0 : z.channels) ?? []) {
-      if (x.has(G)) continue;
-      x.add(G);
+    for (const G of ((z = O.get(A)) == null ? void 0 : z.channels) ?? []) {
+      if (v.has(G)) continue;
+      v.add(G);
       const q = _.get(G);
-      if (q === void 0 || R(q, x))
-        return _.set(G, F), !0;
+      if (q === void 0 || $(q, v))
+        return _.set(G, A), !0;
     }
     return !1;
   };
-  [...O.keys()].sort((F, x) => f(x, j[x]) - f(F, j[F])).forEach((F) => R(F, /* @__PURE__ */ new Set()));
-  for (const [F, x] of _)
-    A[x] = g("single-stain", F, (H = O.get(x)) != null && H.tied ? "name-and-signal" : "signal"), P.set(F, x);
-  n.forEach((F, x) => {
+  [...O.keys()].sort((A, v) => f(v, j[v]) - f(A, j[A])).forEach((A) => $(A, /* @__PURE__ */ new Set()));
+  for (const [A, v] of _)
+    I[v] = g("single-stain", A, (H = O.get(v)) != null && H.tied ? "name-and-signal" : "signal"), P.set(A, v);
+  n.forEach((A, v) => {
     var q;
-    if (A[x] !== null) return;
-    const z = m[x].candidates.length > 1 ? ["name-fits-several-channels"] : [], G = j[x];
-    if (G < 0 || M(x, G) <= xt)
-      A[x] = g("unstained", -1, "signal", z);
-    else if (M(x, G) >= Qn) {
+    if (I[v] !== null) return;
+    const z = m[v].candidates.length > 1 ? ["name-fits-several-channels"] : [], G = j[v];
+    if (G < 0 || k(v, G) <= vt)
+      I[v] = g("unstained", -1, "signal", z);
+    else if (k(v, G) >= Qn) {
       const Y = P.get(G);
-      Y !== void 0 && ((q = A[Y]) == null ? void 0 : q.matchedBy) !== "signal" && m[x].candidates.length === 0 ? A[x] = g("mixed", G, null) : (A[x] = { ...g("single-stain", G, "signal", z), duplicate: Y !== void 0 }, Y === void 0 && P.set(G, x));
+      Y !== void 0 && ((q = I[Y]) == null ? void 0 : q.matchedBy) !== "signal" && m[v].candidates.length === 0 ? I[v] = g("mixed", G, null) : (I[v] = { ...g("single-stain", G, "signal", z), duplicate: Y !== void 0 }, Y === void 0 && P.set(G, v));
     } else
-      A[x] = g("unknown", -1, null, [...z, "weak-signal"]);
+      I[v] = g("unknown", -1, null, [...z, "weak-signal"]);
   });
-  const V = n.map((F, x) => {
-    const z = A[x], G = j[x];
+  const V = n.map((A, v) => {
+    const z = I[v], G = j[v];
     return {
-      fileId: F.id,
+      fileId: A.id,
       role: z.role,
-      channel: z.channel >= 0 ? o[z.channel] : null,
+      channel: z.channel >= 0 ? i[z.channel] : null,
       matchedBy: z.matchedBy,
       duplicate: z.duplicate,
-      particle: Go(F),
-      brightest: G >= 0 && M(x, G) > xt ? { channel: o[G], fold: M(x, G) } : null,
-      fold: z.channel >= 0 ? M(x, z.channel) : null,
+      particle: Go(A),
+      brightest: G >= 0 && k(v, G) > vt ? { channel: i[G], fold: k(v, G) } : null,
+      fold: z.channel >= 0 ? k(v, z.channel) : null,
       independentChannels: z.independentChannels,
       notes: z.notes
     };
@@ -1940,47 +1972,47 @@ function ic(n) {
   return {
     channels: t,
     controls: V,
-    channelsWithoutControl: o.filter((F, x) => !P.has(x))
+    channelsWithoutControl: i.filter((A, v) => !P.has(v))
   };
 }
 const oc = 0.25, So = 1.5, ac = 2e4;
 function Mo(n) {
   var a, l;
-  const t = (a = n.scatter) == null ? void 0 : a.forward, o = (l = n.scatter) == null ? void 0 : l.side;
-  if (!t || !o) return null;
-  const i = os(n.eventCount, ac);
-  return [nt(Ve(t, i)), nt(Ve(o, i))];
+  const t = (a = n.scatter) == null ? void 0 : a.forward, i = (l = n.scatter) == null ? void 0 : l.side;
+  if (!t || !i) return null;
+  const o = as(n.eventCount, ac);
+  return [nt(Ve(t, o)), nt(Ve(i, o))];
 }
 function Ys(n, t) {
-  const o = Mo(n), i = Mo(t);
-  return !o || !i ? !1 : o.some((a, l) => {
-    const c = i[l];
+  const i = Mo(n), o = Mo(t);
+  return !i || !o ? !1 : i.some((a, l) => {
+    const c = o[l];
     return !(a > 0) || !(c > 0) ? !1 : a / c > So || c / a > So;
   });
 }
 function rc(n, t) {
   if (t.length === 0) return null;
-  const o = [...t].sort((i, a) => a.eventCount - i.eventCount);
-  return o.find((i) => !Ys(n, i)) ?? o[0];
+  const i = [...t].sort((o, a) => a.eventCount - o.eventCount);
+  return i.find((o) => !Ys(n, o)) ?? i[0];
 }
-function lc(n, t, o, i, a = {}) {
-  var R, V, H;
-  const l = n.find((F) => F.id === t), c = l == null ? void 0 : l.values(o);
-  if (!l || !c) throw new Error(`No file "${t}" with channel "${o}".`);
-  const m = ((R = a.populations) == null ? void 0 : R[l.id]) ?? null, u = { fileId: l.id, mask: m }, p = ((V = l.channels.find((F) => F.pnn === o)) == null ? void 0 : V.range) ?? 0, h = ca(c, p, m ? Pn(u, c) : null), w = a.negative ?? "auto", C = rc(l, i), f = Go(l), M = a.kind === "beads" || a.kind === "cells" ? a.kind : f ?? (h != null && h.bimodal && h.positiveSpread < oc ? "beads" : "cells"), j = a.kind === "beads" || a.kind === "cells" ? "chosen" : f ? "name" : "peaks", S = { channel: o, fileId: l.id, kind: M, kindFrom: j, split: h }, k = (C == null ? void 0 : C.values(o)) ?? null, A = C && k ? { fileId: C.id, mask: ((H = a.populations) == null ? void 0 : H[C.id]) ?? null } : null, P = A && k ? ql(Ve(k, Pn(A, k))) : null, g = C !== null && A !== null && !Ys(l, C);
-  let v = h != null && h.bimodal ? "own-peak" : "no-own-peak";
+function lc(n, t, i, o, a = {}) {
+  var $, V, H;
+  const l = n.find((A) => A.id === t), c = l == null ? void 0 : l.values(i);
+  if (!l || !c) throw new Error(`No file "${t}" with channel "${i}".`);
+  const m = (($ = a.populations) == null ? void 0 : $[l.id]) ?? null, u = { fileId: l.id, mask: m }, p = ((V = l.channels.find((A) => A.pnn === i)) == null ? void 0 : V.range) ?? 0, h = ca(c, p, m ? Pn(u, c) : null), w = a.negative ?? "auto", C = rc(l, o), f = Go(l), k = a.kind === "beads" || a.kind === "cells" ? a.kind : f ?? (h != null && h.bimodal && h.positiveSpread < oc ? "beads" : "cells"), j = a.kind === "beads" || a.kind === "cells" ? "chosen" : f ? "name" : "peaks", S = { channel: i, fileId: l.id, kind: k, kindFrom: j, split: h }, M = (C == null ? void 0 : C.values(i)) ?? null, I = C && M ? { fileId: C.id, mask: ((H = a.populations) == null ? void 0 : H[C.id]) ?? null } : null, P = I && M ? ql(Ve(M, Pn(I, M))) : null, g = C !== null && I !== null && !Ys(l, C);
+  let x = h != null && h.bimodal ? "own-peak" : "no-own-peak";
   if (h != null && h.bimodal && w === "auto" && g && P !== null) {
-    const F = Ve(c, Pn({ ...u, upper: h.cut }, c));
-    nt(F) > P ? v = "own-peak-not-negative" : h.negativeCount < Vs && (v = "own-peak-small");
+    const A = Ve(c, Pn({ ...u, upper: h.cut }, c));
+    nt(A) > P ? x = "own-peak-not-negative" : h.negativeCount < Yt && (x = "own-peak-small");
   }
-  if (w !== "unstained" && (h != null && h.bimodal) && v === "own-peak")
+  if (w !== "unstained" && (h != null && h.bimodal) && x === "own-peak")
     return {
       ...S,
       negativeSource: "internal",
       negativeFileId: l.id,
       negativeReason: w === "internal" ? "chosen" : "own-peak",
       spec: {
-        channel: o,
+        channel: i,
         positive: { ...u, lower: h.positiveLower },
         negative: { ...u, upper: h.negativeUpper }
       },
@@ -1988,90 +2020,90 @@ function lc(n, t, o, i, a = {}) {
       scatterDiffers: !1
     };
   const O = { ...S, negativeSource: null, negativeFileId: null, negativeReason: null, spec: null, scatterDiffers: !1 };
-  if (w === "internal" || w === "auto" && M === "beads" && !g)
+  if (w === "internal" || w === "auto" && k === "beads" && !g)
     return { ...O, problem: "no-negative-population" };
-  if (!C || !A || P === null) return { ...O, problem: "no-unstained-control" };
-  const _ = (h == null ? void 0 : h.bimodal) && v !== "own-peak-not-negative";
+  if (!C || !I || P === null) return { ...O, problem: "no-unstained-control" };
+  const _ = (h == null ? void 0 : h.bimodal) && x !== "own-peak-not-negative";
   return {
     ...S,
     negativeSource: "unstained",
     negativeFileId: C.id,
-    negativeReason: w === "unstained" ? "chosen" : v === "own-peak" ? "no-own-peak" : v,
-    spec: { channel: o, positive: { ...u, lower: _ ? h.positiveLower : P }, negative: A },
+    negativeReason: w === "unstained" ? "chosen" : x === "own-peak" ? "no-own-peak" : x,
+    spec: { channel: i, positive: { ...u, lower: _ ? h.positiveLower : P }, negative: I },
     problem: null,
     scatterDiffers: Ys(l, C)
   };
 }
-const _s = (n) => n.channels.map((t) => t.pnn).sort().join("");
+const Ds = (n) => n.channels.map((t) => t.pnn).sort().join("");
 function cc(n, t = {}) {
-  const o = n.filter((p) => {
+  const i = n.filter((p) => {
     var h;
     return ((h = t[p.id]) == null ? void 0 : h.role) !== "ignored";
-  }), i = /* @__PURE__ */ new Map();
-  for (const p of o) {
-    const h = _s(p);
-    i.set(h, [...i.get(h) ?? [], p]);
+  }), o = /* @__PURE__ */ new Map();
+  for (const p of i) {
+    const h = Ds(p);
+    o.set(h, [...o.get(h) ?? [], p]);
   }
   let a = [], l = -1;
-  for (const p of i.values()) {
+  for (const p of o.values()) {
     const h = p.filter((w) => Wo(w) || qo(w, p[0].channels).channel !== null).length;
     (h > l || h === l && p.length > a.length) && (a = p, l = h);
   }
-  const c = a.length > 0 ? a[0].channels.map((p) => p.pnn) : [], m = a.length > 0 ? _s(a[0]) : "";
-  a = o.filter((p) => _s(p) === m || c.length > 0 && c.every((h) => p.channels.some((w) => w.pnn === h)));
+  const c = a.length > 0 ? a[0].channels.map((p) => p.pnn) : [], m = a.length > 0 ? Ds(a[0]) : "";
+  a = i.filter((p) => Ds(p) === m || c.length > 0 && c.every((h) => p.channels.some((w) => w.pnn === h)));
   const u = new Set(a.map((p) => p.id));
   return {
     files: a,
-    otherChannels: o.filter((p) => !u.has(p.id)).map((p) => p.id),
+    otherChannels: i.filter((p) => !u.has(p.id)).map((p) => p.id),
     detection: ic(a)
   };
 }
 function ko(n) {
   var t;
-  return ((t = n.embedded) == null ? void 0 : t.matrix.some((o, i) => o.some((a, l) => i !== l && a !== 0))) ?? !1;
+  return ((t = n.embedded) == null ? void 0 : t.matrix.some((i, o) => i.some((a, l) => o !== l && a !== 0))) ?? !1;
 }
 function dc(n, t = {}) {
-  const { files: o, detection: i } = n, a = o.map((g, v) => {
-    const O = i.controls[v], _ = t[g.id] ?? {}, R = _.role ?? O.role, V = _.channel !== void 0 ? _.channel : O.channel;
-    return { file: g, detected: O, choice: _, role: R, channel: V, chosen: _.role !== void 0 || _.channel !== void 0 };
+  const { files: i, detection: o } = n, a = i.map((g, x) => {
+    const O = o.controls[x], _ = t[g.id] ?? {}, $ = _.role ?? O.role, V = _.channel !== void 0 ? _.channel : O.channel;
+    return { file: g, detected: O, choice: _, role: $, channel: V, chosen: _.role !== void 0 || _.channel !== void 0 };
   }), l = /* @__PURE__ */ new Map();
-  for (const g of i.channels) {
-    const v = a.filter((O) => O.role === "single-stain" && O.channel === g.pnn).sort((O, _) => Number(_.chosen) - Number(O.chosen) || Number(O.detected.duplicate) - Number(_.detected.duplicate) || (_.detected.fold ?? 0) - (O.detected.fold ?? 0));
-    v.length > 0 && l.set(g.pnn, v[0].file.id);
+  for (const g of o.channels) {
+    const x = a.filter((O) => O.role === "single-stain" && O.channel === g.pnn).sort((O, _) => Number(_.chosen) - Number(O.chosen) || Number(O.detected.duplicate) - Number(_.detected.duplicate) || (_.detected.fold ?? 0) - (O.detected.fold ?? 0));
+    x.length > 0 && l.set(g.pnn, x[0].file.id);
   }
   const c = a.filter((g) => g.role === "unstained").map((g) => g.file), m = /* @__PURE__ */ new Map();
   for (const g of a) {
     if (g.role !== "single-stain" || g.channel === null || l.get(g.channel) !== g.file.id) continue;
-    const v = lc(o, g.file.id, g.channel, c, {
+    const x = lc(i, g.file.id, g.channel, c, {
       kind: g.choice.kind,
       negative: g.choice.negative
-    }), { negativeLower: O, negativeUpper: _, positiveLower: R, positiveUpper: V } = g.choice, H = (x) => Object.fromEntries(Object.entries(x).filter(([, z]) => z !== void 0));
-    let F = v.spec;
-    F ? F = {
-      channel: F.channel,
-      positive: { ...F.positive, ...H({ lower: R, upper: V }) },
+    }), { negativeLower: O, negativeUpper: _, positiveLower: $, positiveUpper: V } = g.choice, H = (v) => Object.fromEntries(Object.entries(v).filter(([, z]) => z !== void 0));
+    let A = x.spec;
+    A ? A = {
+      channel: A.channel,
+      positive: { ...A.positive, ...H({ lower: $, upper: V }) },
       // The boundaries are on this file's events: they do not apply to an unstained control's.
-      negative: v.negativeSource !== "internal" ? F.negative : { ...F.negative, ...H({ lower: O, upper: _ }) }
-    } : _ !== void 0 && R !== void 0 && g.choice.negative !== "unstained" && (F = {
+      negative: x.negativeSource !== "internal" ? A.negative : { ...A.negative, ...H({ lower: O, upper: _ }) }
+    } : _ !== void 0 && $ !== void 0 && g.choice.negative !== "unstained" && (A = {
       channel: g.channel,
-      positive: { fileId: g.file.id, lower: R, ...H({ upper: V }) },
+      positive: { fileId: g.file.id, lower: $, ...H({ upper: V }) },
       negative: { fileId: g.file.id, upper: _, ...H({ lower: O }) }
     }), m.set(g.file.id, {
-      planned: v,
-      spec: F,
-      moved: [O, _, R, V].some((x) => x !== void 0)
+      planned: x,
+      spec: A,
+      moved: [O, _, $, V].some((v) => v !== void 0)
     });
   }
   const u = (g) => {
-    var v;
-    return ((v = m.get(l.get(g) ?? "")) == null ? void 0 : v.spec) ?? null;
-  }, p = i.channels.map((g) => g.pnn).filter((g) => u(g) !== null), h = Zi(o, p, p.map((g) => u(g))), w = new Map(h.rows.map((g) => [g.channel, g])), C = p.filter((g) => {
-    var v;
-    return ((v = w.get(g)) == null ? void 0 : v.calculated) != null;
-  }), f = C.map((g) => u(g)), M = C.length < 2 ? null : C.length === p.length ? h : Zi(o, C, f);
-  M == null || M.rows.forEach((g) => w.set(g.channel, g));
+    var x;
+    return ((x = m.get(l.get(g) ?? "")) == null ? void 0 : x.spec) ?? null;
+  }, p = o.channels.map((g) => g.pnn).filter((g) => u(g) !== null), h = Zi(i, p, p.map((g) => u(g))), w = new Map(h.rows.map((g) => [g.channel, g])), C = p.filter((g) => {
+    var x;
+    return ((x = w.get(g)) == null ? void 0 : x.calculated) != null;
+  }), f = C.map((g) => u(g)), k = C.length < 2 ? null : C.length === p.length ? h : Zi(i, C, f);
+  k == null || k.rows.forEach((g) => w.set(g.channel, g));
   const j = a.map((g) => {
-    const v = m.get(g.file.id) ?? null, O = v !== null, _ = (v == null ? void 0 : v.spec) ?? null, R = _ !== null && _.negative.fileId === g.file.id && _.negative.upper !== void 0;
+    const x = m.get(g.file.id) ?? null, O = x !== null, _ = (x == null ? void 0 : x.spec) ?? null, $ = _ !== null && _.negative.fileId === g.file.id && _.negative.upper !== void 0;
     return {
       file: g.file,
       detected: g.detected,
@@ -2079,51 +2111,51 @@ function dc(n, t = {}) {
       channel: g.channel,
       chosen: g.chosen,
       duplicate: g.role === "single-stain" && g.channel !== null && !O,
-      planned: (v == null ? void 0 : v.planned) ?? null,
+      planned: (x == null ? void 0 : x.planned) ?? null,
       spec: _,
-      negativeLower: R ? _.negative.lower ?? null : null,
-      negativeUpper: R ? _.negative.upper : null,
+      negativeLower: $ ? _.negative.lower ?? null : null,
+      negativeUpper: $ ? _.negative.upper : null,
       positiveLower: (_ == null ? void 0 : _.positive.lower) ?? null,
       positiveUpper: (_ == null ? void 0 : _.positive.upper) ?? null,
-      boundariesMoved: (v == null ? void 0 : v.moved) ?? !1,
+      boundariesMoved: (x == null ? void 0 : x.moved) ?? !1,
       row: O && g.channel !== null ? w.get(g.channel) ?? null : null
     };
-  }), S = j.filter((g) => g.role === "mixed").map((g) => g.file), k = new Set(f.flatMap((g) => [g.positive.fileId, g.negative.fileId])), A = o.filter((g) => k.has(g.id)), P = S.find(ko) ?? o.find(ko) ?? null;
+  }), S = j.filter((g) => g.role === "mixed").map((g) => g.file), M = new Set(f.flatMap((g) => [g.positive.fileId, g.negative.fileId])), I = i.filter((g) => M.has(g.id)), P = S.find(ko) ?? i.find(ko) ?? null;
   return {
-    channels: i.channels,
+    channels: o.channels,
     files: j,
     otherChannels: n.otherChannels,
     matrixChannels: C,
-    estimate: M,
-    channelsWithoutControl: i.channels.map((g) => g.pnn).filter((g) => !C.includes(g)),
-    reference: M && (P != null && P.embedded) ? { fileId: P.id, differences: zr(M, P.embedded) } : null,
-    settings: M ? Hl(A, S, C) : [],
-    brightness: M ? S.map((g) => ({
+    estimate: k,
+    channelsWithoutControl: o.channels.map((g) => g.pnn).filter((g) => !C.includes(g)),
+    reference: k && (P != null && P.embedded) ? { fileId: P.id, differences: zr(k, P.embedded) } : null,
+    settings: k ? Hl(I, S, C) : [],
+    brightness: k ? S.map((g) => ({
       fileId: g.id,
-      findings: Xl(o, C, f, M.matrix, g)
+      findings: Xl(i, C, f, k.matrix, g)
     })) : [],
-    fmo: M ? j.filter((g) => g.role === "fmo" && g.channel !== null && C.includes(g.channel)).map((g) => ({
+    fmo: k ? j.filter((g) => g.role === "fmo" && g.channel !== null && C.includes(g.channel)).map((g) => ({
       fileId: g.file.id,
       omitted: g.channel,
-      residuals: Yl(g.file, g.channel, C, M.matrix)
+      residuals: Yl(g.file, g.channel, C, k.matrix)
     })) : []
   };
 }
 function uc(n) {
-  const t = new Map(n.files.map((i) => [i.file.id, i])), o = (i) => ({
-    ...i.lower !== void 0 && Number.isFinite(i.lower) ? { lower: i.lower } : {},
-    ...i.upper !== void 0 && Number.isFinite(i.upper) ? { upper: i.upper } : {}
+  const t = new Map(n.files.map((o) => [o.file.id, o])), i = (o) => ({
+    ...o.lower !== void 0 && Number.isFinite(o.lower) ? { lower: o.lower } : {},
+    ...o.upper !== void 0 && Number.isFinite(o.upper) ? { upper: o.upper } : {}
   });
-  return n.matrixChannels.map((i) => {
+  return n.matrixChannels.map((o) => {
     const a = n.files.find((m) => {
       var u, p;
-      return ((u = m.spec) == null ? void 0 : u.channel) === i && ((p = m.row) == null ? void 0 : p.channel) === i;
+      return ((u = m.spec) == null ? void 0 : u.channel) === o && ((p = m.row) == null ? void 0 : p.channel) === o;
     }), l = a.spec, c = t.get(l.negative.fileId).file;
     return {
-      channel: i,
+      channel: o,
       row: "control",
-      events: { fileName: a.file.fileName, count: a.row.positiveCount, ...o(l.positive) },
-      negative: { fileName: c.fileName, count: a.row.negativeCount, ...o(l.negative) }
+      events: { fileName: a.file.fileName, count: a.row.positiveCount, ...i(l.positive) },
+      negative: { fileName: c.fileName, count: a.row.negativeCount, ...i(l.negative) }
     };
   });
 }
@@ -2137,14 +2169,14 @@ const Eo = 5e-3, hc = 5, Gt = 160, le = { width: 620, height: 190, left: 10, rig
 }, $n = (n) => Math.abs(n) >= 1e3 ? Math.round(n).toLocaleString("en-US") : ge(n, 3);
 function mc(n, t) {
   if (!t.has(n)) return n;
-  for (let o = 2; ; o++) if (!t.has(`${n} ${o}`)) return `${n} ${o}`;
+  for (let i = 2; ; i++) if (!t.has(`${n} ${i}`)) return `${n} ${i}`;
 }
 function pc(n, t) {
   switch (n.code) {
     case "few-positive-events":
-      return t("Only {count} positive events (fewer than {limit}).", { count: n.count, limit: Vs });
+      return t("Only {count} positive events (fewer than {limit}).", { count: n.count, limit: Yt });
     case "few-negative-events":
-      return t("Only {count} negative events (fewer than {limit}).", { count: n.count, limit: Vs });
+      return t("Only {count} negative events (fewer than {limit}).", { count: n.count, limit: Yt });
     case "coefficient-above-one":
       return t("Brighter in {receiver} than in its own channel ({value}): check its channel.", {
         receiver: n.receiver,
@@ -2158,53 +2190,66 @@ function pc(n, t) {
       });
     case "positive-at-top-of-range":
       return t("{percent} of the positive events are at the top of the range.", { percent: Ae(n.fraction) });
+    case "receiver-not-measured":
+      return t("{receiver} has a value on only {positive} positive and {negative} negative events: its coefficient is not calculated and is stored as 0.", {
+        receiver: n.receiver,
+        positive: n.positive,
+        negative: n.negative
+      });
+    case "few-receiver-events":
+      return t("{receiver} has a value on only {positive} positive and {negative} negative events (fewer than {limit}).", {
+        receiver: n.receiver,
+        positive: n.positive,
+        negative: n.negative,
+        limit: Yt
+      });
     case "saturated":
       return t("Its positive events are at the top of the range: the detector was saturated, and no row can be calculated. Record the control dimmer, or at the voltage of a dimmer sample.");
     default:
       return t("The positive events are not above the negative events: no row.");
   }
 }
-function fc(n, t, o, i) {
+function fc(n, t, i, o) {
   var l, c, m, u, p, h, w, C;
-  if (o) return [i("Its channels are not the controls': not used.")];
+  if (i) return [o("Its channels are not the controls': not used.")];
   if (!n) return [];
   const a = [];
   if (n.duplicate && n.channel !== null) {
-    const f = t.files.find((M) => M.planned !== null && M.channel === n.channel);
-    a.push(i("Not used: {file} is the control for {channel}.", { file: (f == null ? void 0 : f.file.fileName) ?? "", channel: n.channel }));
+    const f = t.files.find((k) => k.planned !== null && k.channel === n.channel);
+    a.push(o("Not used: {file} is the control for {channel}.", { file: (f == null ? void 0 : f.file.fileName) ?? "", channel: n.channel }));
   }
-  n.role === "single-stain" && n.channel === null && a.push(i("Choose its channel.")), ((l = n.planned) == null ? void 0 : l.problem) === "no-negative-population" && a.push(i("No negative peak was found. Bead controls carry their own negative beads: mark the two populations by hand, or choose Cells to use the unstained control.")), ((c = n.planned) == null ? void 0 : c.problem) === "no-unstained-control" && a.push(i("No negative population, and no unstained control to take one from.")), ((m = n.planned) == null ? void 0 : m.negativeReason) === "own-peak-not-negative" ? a.push(i("Its lower peak is above the unstained control's events, so it is not a negative population: the unstained control is used.")) : ((u = n.planned) == null ? void 0 : u.negativeReason) === "own-peak-small" && a.push(i("It has only {count} negative events of its own: the unstained control is used.", { count: ((p = n.planned.split) == null ? void 0 : p.negativeCount) ?? 0 })), (h = n.planned) != null && h.scatterDiffers && a.push(i("The unstained control is of other particles (its scatter differs)."));
-  for (const f of ((w = n.row) == null ? void 0 : w.warnings) ?? []) a.push(pc(f, i));
+  n.role === "single-stain" && n.channel === null && a.push(o("Choose its channel.")), ((l = n.planned) == null ? void 0 : l.problem) === "no-negative-population" && a.push(o("No negative peak was found. Bead controls carry their own negative beads: mark the two populations by hand, or choose Cells to use the unstained control.")), ((c = n.planned) == null ? void 0 : c.problem) === "no-unstained-control" && a.push(o("No negative population, and no unstained control to take one from.")), ((m = n.planned) == null ? void 0 : m.negativeReason) === "own-peak-not-negative" ? a.push(o("Its lower peak is above the unstained control's events, so it is not a negative population: the unstained control is used.")) : ((u = n.planned) == null ? void 0 : u.negativeReason) === "own-peak-small" && a.push(o("It has only {count} negative events of its own: the unstained control is used.", { count: ((p = n.planned.split) == null ? void 0 : p.negativeCount) ?? 0 })), (h = n.planned) != null && h.scatterDiffers && a.push(o("The unstained control is of other particles (its scatter differs)."));
+  for (const f of ((w = n.row) == null ? void 0 : w.warnings) ?? []) a.push(pc(f, o));
   if (n.role === "single-stain" || n.role === "fmo") {
     for (const f of n.detected.notes)
-      f === "named-channel-has-no-signal" ? a.push(i("Named for a channel that holds no signal.")) : f === "name-and-signal-disagree" ? a.push(i("Named for this channel, but brightest in {channel}.", { channel: ((C = n.detected.brightest) == null ? void 0 : C.channel) ?? "?" })) : f === "name-fits-several-channels" && a.push(i("Its name fits several channels."));
-    n.chosen && n.role === "single-stain" && n.channel !== null && n.detected.brightest && n.detected.brightest.channel !== n.channel && a.push(i("Brightest in {channel}.", { channel: n.detected.brightest.channel }));
+      f === "named-channel-has-no-signal" ? a.push(o("Named for a channel that holds no signal.")) : f === "name-and-signal-disagree" ? a.push(o("Named for this channel, but brightest in {channel}.", { channel: ((C = n.detected.brightest) == null ? void 0 : C.channel) ?? "?" })) : f === "name-fits-several-channels" && a.push(o("Its name fits several channels."));
+    n.chosen && n.role === "single-stain" && n.channel !== null && n.detected.brightest && n.detected.brightest.channel !== n.channel && a.push(o("Brightest in {channel}.", { channel: n.detected.brightest.channel }));
   }
-  return n.detected.notes.includes("weak-signal") && n.role === "unknown" && a.push(i("A little signal, not enough for a control.")), n.boundariesMoved && a.push(i("Boundaries set by hand.")), a;
+  return n.detected.notes.includes("weak-signal") && n.role === "unknown" && a.push(o("A little signal, not enough for a control.")), n.boundariesMoved && a.push(o("Boundaries set by hand.")), a;
 }
 function gc(n, t) {
   return n.chosen ? t("Chosen") : n.detected.matchedBy === "name-and-signal" ? t("Name and signal") : n.detected.matchedBy === "name" ? t("Name") : n.detected.matchedBy === "signal" ? t("Signal") : "";
 }
-function xc(n, t, o) {
+function vc(n, t, i) {
   var l;
-  const i = [];
-  n.channelsWithoutControl.length > 0 && i.push(n.brightness.length > 0 || n.fmo.length > 0 ? o("No usable control for {channels}: left out of the matrix. A sample stained in one of them is not compensated for it, and the findings below may come from it.", { channels: n.channelsWithoutControl.join(", ") }) : o("No usable control for {channels}: left out of the matrix.", { channels: n.channelsWithoutControl.join(", ") }));
+  const o = [];
+  n.channelsWithoutControl.length > 0 && o.push(n.brightness.length > 0 || n.fmo.length > 0 ? i("No usable control for {channels}: left out of the matrix. A sample stained in one of them is not compensated for it, and the findings below may come from it.", { channels: n.channelsWithoutControl.join(", ") }) : i("No usable control for {channels}: left out of the matrix.", { channels: n.channelsWithoutControl.join(", ") }));
   for (const c of n.settings)
-    c.code === "setting-differs" ? i.push(c.setting === "voltage" ? o("{file}: {channel} was run at {value} V, the others at {expected} V. Spillover changes with voltage.", {
+    c.code === "setting-differs" ? o.push(c.setting === "voltage" ? i("{file}: {channel} was run at {value} V, the others at {expected} V. Spillover changes with voltage.", {
       file: t(c.fileId),
       channel: c.channel,
       value: c.value,
       expected: c.expected
-    }) : o("{file}: {channel} was run at gain {value}, the others at {expected}.", {
+    }) : i("{file}: {channel} was run at gain {value}, the others at {expected}.", {
       file: t(c.fileId),
       channel: c.channel,
       value: c.value,
       expected: c.expected
-    })) : c.code === "settings-not-recorded" ? i.push(o("No file records a voltage or a gain for {channels}: the settings were not compared.", { channels: c.channels.join(", ") })) : c.code === "cytometer-differs" ? i.push(o("{file} was run on {cytometer}, the others on {expected}.", {
+    })) : c.code === "settings-not-recorded" ? o.push(i("No file records a voltage or a gain for {channels}: the settings were not compared.", { channels: c.channels.join(", ") })) : c.code === "cytometer-differs" ? o.push(i("{file} was run on {cytometer}, the others on {expected}.", {
       file: t(c.fileId),
       cytometer: c.cytometer,
       expected: c.expected
-    })) : i.push(o("{file} was acquired on {date}, the others on {expected}.", {
+    })) : o.push(i("{file} was acquired on {date}, the others on {expected}.", {
       file: t(c.fileId),
       date: c.acquired,
       expected: c.expected
@@ -2214,25 +2259,25 @@ function xc(n, t, o) {
     for (const u of m)
       u.exceeds && u.ratio > (((l = a.get(u.channel)) == null ? void 0 : l.ratio) ?? 0) && a.set(u.channel, { fileId: c, ratio: u.ratio });
   for (const [c, { fileId: m, ratio: u }] of a)
-    i.push(o("{channel}: {file} is {ratio} times as bright as the control reaches, so the spillover of its brightest events is extrapolated.", {
+    o.push(i("{channel}: {file} is {ratio} times as bright as the control reaches, so the spillover of its brightest events is extrapolated.", {
       channel: c,
       file: t(m),
       ratio: ge(u, 3)
     }));
   for (const { fileId: c, omitted: m, residuals: u } of n.fmo) {
     const p = u.filter((h) => h.flagged);
-    p.length === 0 && i.push(o("{file}: nothing is left in {channel} after compensation ({count} stained channels checked).", {
+    p.length === 0 && o.push(i("{file}: nothing is left in {channel} after compensation ({count} stained channels checked).", {
       file: t(c),
       channel: m,
       count: u.length
     }));
     for (const h of p)
-      i.push(h.residual > 0 ? o("{file}: {value} of {source} is left in {receiver} after compensation. The coefficient looks too small.", {
+      o.push(h.residual > 0 ? i("{file}: {value} of {source} is left in {receiver} after compensation. The coefficient looks too small.", {
         file: t(c),
         value: Ae(h.residual),
         source: h.source,
         receiver: h.receiver
-      }) : o("{file}: {receiver} is pulled {value} of {source} below its level after compensation. The coefficient looks too large.", {
+      }) : i("{file}: {receiver} is pulled {value} of {source} below its level after compensation. The coefficient looks too large.", {
         file: t(c),
         value: Ae(-h.residual),
         source: h.source,
@@ -2241,7 +2286,7 @@ function xc(n, t, o) {
   }
   if (n.reference && n.reference.differences.length > 0) {
     const c = n.reference.differences[0], m = n.reference.differences.filter((u) => Math.abs(u.difference) > Math.max(Eo, hc * (u.uncertainty ?? 0))).length;
-    i.push(o("Against the matrix embedded in {file}: the largest difference is {source} into {receiver}, {calculated} calculated against {reference}. {count} of {total} coefficients differ by more than {threshold} and more than five standard errors.", {
+    o.push(i("Against the matrix embedded in {file}: the largest difference is {source} into {receiver}, {calculated} calculated against {reference}. {count} of {total} coefficients differ by more than {threshold} and more than five standard errors.", {
       file: t(n.reference.fileId),
       source: c.source,
       receiver: c.receiver,
@@ -2252,21 +2297,21 @@ function xc(n, t, o) {
       threshold: Ae(Eo)
     }));
   }
-  return i;
+  return o;
 }
 const Zs = {
   negativeLower: void 0,
   negativeUpper: void 0,
   positiveLower: void 0,
   positiveUpper: void 0
-}, vc = {
+}, xc = {
   negativeLower: "Lower boundary of the negative events",
   negativeUpper: "Upper boundary of the negative events",
   positiveLower: "Lower boundary of the positive events",
   positiveUpper: "Upper boundary of the positive events"
 };
-function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
-  var U, I;
+function bc({ entry: n, files: t, onBoundaries: i, onReset: o }) {
+  var U, F;
   const { t: a } = Oe(), l = n.channel, c = n.file.values(l), m = n.spec && n.spec.negative.fileId !== n.file.id ? t.find((B) => B.id === n.spec.negative.fileId) ?? null : null, u = (m == null ? void 0 : m.values(l)) ?? null, p = T.useMemo(() => {
     var te, ae, ie;
     if (!c) return null;
@@ -2279,27 +2324,27 @@ function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
     } : null;
   }, [c, u, l, n.file, n.planned]), [h, w] = T.useState(null), C = T.useRef(null);
   if (T.useEffect(() => w(null), [n.file.id, l]), !c || !p) return /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: a("This file has no events to draw in {channel}.", { channel: l }) });
-  const { scale: f, counts: M, otherCounts: j, sorted: S } = p, k = { width: le.width - le.left - le.right, height: le.height - le.top - le.bottom }, A = (B) => le.left + (Ls(B, f.cofactor) - f.lo) / (f.hi - f.lo) * k.width, P = (B) => Math.max(le.left, Math.min(le.left + k.width, B)), g = (B) => {
-    const X = C.current.getBoundingClientRect(), de = (B - X.left) / X.width * le.width, te = (P(de) - le.left) / k.width;
+  const { scale: f, counts: k, otherCounts: j, sorted: S } = p, M = { width: le.width - le.left - le.right, height: le.height - le.top - le.bottom }, I = (B) => le.left + (Ps(B, f.cofactor) - f.lo) / (f.hi - f.lo) * M.width, P = (B) => Math.max(le.left, Math.min(le.left + M.width, B)), g = (B) => {
+    const X = C.current.getBoundingClientRect(), de = (B - X.left) / X.width * le.width, te = (P(de) - le.left) / M.width;
     return Vt(f.lo + te * (f.hi - f.lo), f.cofactor);
-  }, v = (B, X) => {
-    const de = Math.max(1, ...B), te = k.width / B.length, ae = le.top + k.height;
+  }, x = (B, X) => {
+    const de = Math.max(1, ...B), te = M.width / B.length, ae = le.top + M.height;
     let ie = X ? `M${le.left},${ae}` : "";
     return B.forEach((L, ne) => {
-      const Fe = ae - L / de * k.height, ve = le.left + ne * te;
-      ie += `${ie === "" ? "M" : "L"}${ve.toFixed(1)},${Fe.toFixed(1)}L${(ve + te).toFixed(1)},${Fe.toFixed(1)}`;
-    }), X ? `${ie}L${le.left + k.width},${ae}Z` : ie;
-  }, O = { lo: Vt(f.lo, f.cofactor), hi: Vt(f.hi, f.cofactor) }, _ = (B) => (h == null ? void 0 : h.which) === B ? h.value : n[B], R = _("negativeUpper"), V = _("positiveLower"), H = R === null ? null : _("negativeLower") ?? O.lo, F = V === null ? null : _("positiveUpper") ?? O.hi, x = (B, X) => {
-    const [de, te] = B === "negativeLower" ? [O.lo, R ?? O.hi] : B === "negativeUpper" ? [H ?? O.lo, V ?? O.hi] : B === "positiveLower" ? [R ?? O.lo, F ?? O.hi] : [V ?? O.lo, O.hi];
+      const Fe = ae - L / de * M.height, xe = le.left + ne * te;
+      ie += `${ie === "" ? "M" : "L"}${xe.toFixed(1)},${Fe.toFixed(1)}L${(xe + te).toFixed(1)},${Fe.toFixed(1)}`;
+    }), X ? `${ie}L${le.left + M.width},${ae}Z` : ie;
+  }, O = { lo: Vt(f.lo, f.cofactor), hi: Vt(f.hi, f.cofactor) }, _ = (B) => (h == null ? void 0 : h.which) === B ? h.value : n[B], $ = _("negativeUpper"), V = _("positiveLower"), H = $ === null ? null : _("negativeLower") ?? O.lo, A = V === null ? null : _("positiveUpper") ?? O.hi, v = (B, X) => {
+    const [de, te] = B === "negativeLower" ? [O.lo, $ ?? O.hi] : B === "negativeUpper" ? [H ?? O.lo, V ?? O.hi] : B === "positiveLower" ? [$ ?? O.lo, A ?? O.hi] : [V ?? O.lo, O.hi];
     return Math.max(de, Math.min(te, X));
   }, z = (B, X) => {
     if (w(null), X === (n[B] ?? (B === "negativeLower" ? O.lo : B === "positiveUpper" ? O.hi : null))) return;
-    const de = (f.hi - f.lo) / Gt / 2, te = Ls(X, f.cofactor), ae = B === "negativeLower" && te <= f.lo + de || B === "positiveUpper" && te >= f.hi - de;
-    o({ [B]: ae ? void 0 : X });
+    const de = (f.hi - f.lo) / Gt / 2, te = Ps(X, f.cofactor), ae = B === "negativeLower" && te <= f.lo + de || B === "positiveUpper" && te >= f.hi - de;
+    i({ [B]: ae ? void 0 : X });
   }, G = (B, X) => {
-    const de = B.startsWith("negative") ? "negative" : "positive", te = B.endsWith("Lower") ? "lower" : "upper", ae = P(A(X)), ie = (L) => {
-      const ne = Ls(X, f.cofactor) + L * (f.hi - f.lo) / Gt;
-      z(B, x(B, Vt(ne, f.cofactor)));
+    const de = B.startsWith("negative") ? "negative" : "positive", te = B.endsWith("Lower") ? "lower" : "upper", ae = P(I(X)), ie = (L) => {
+      const ne = Ps(X, f.cofactor) + L * (f.hi - f.lo) / Gt;
+      z(B, v(B, Vt(ne, f.cofactor)));
     };
     return /* @__PURE__ */ e.jsxs(
       "g",
@@ -2307,7 +2352,7 @@ function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
         className: `gl-comp-controls-handle is-${de} is-${te}`,
         role: "slider",
         tabIndex: 0,
-        "aria-label": a(vc[B]),
+        "aria-label": a(xc[B]),
         "aria-valuenow": Math.round(X),
         "aria-valuetext": $n(X),
         onKeyDown: (L) => {
@@ -2318,7 +2363,7 @@ function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
           L.preventDefault(), (Fe = (ne = L.currentTarget).setPointerCapture) == null || Fe.call(ne, L.pointerId), w({ which: B, value: X });
         },
         onPointerMove: (L) => {
-          (h == null ? void 0 : h.which) === B && w({ which: B, value: x(B, g(L.clientX)) });
+          (h == null ? void 0 : h.which) === B && w({ which: B, value: v(B, g(L.clientX)) });
         },
         onPointerUp: (L) => {
           var ne, Fe;
@@ -2326,8 +2371,8 @@ function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
         },
         onPointerCancel: () => w(null),
         children: [
-          /* @__PURE__ */ e.jsx("rect", { x: ae - 7, y: le.top, width: 14, height: k.height, fill: "transparent" }),
-          /* @__PURE__ */ e.jsx("line", { x1: ae, x2: ae, y1: le.top, y2: le.top + k.height }),
+          /* @__PURE__ */ e.jsx("rect", { x: ae - 7, y: le.top, width: 14, height: M.height, fill: "transparent" }),
+          /* @__PURE__ */ e.jsx("line", { x1: ae, x2: ae, y1: le.top, y2: le.top + M.height }),
           /* @__PURE__ */ e.jsx("path", { d: `M${ae - 5},${le.top}h10l-5,7z` })
         ]
       }
@@ -2339,14 +2384,14 @@ function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
       S[te] < B ? X = te + 1 : de = te;
     }
     return X;
-  }, Y = _("negativeLower"), r = _("positiveUpper"), xe = V === null ? 0 : (r === null ? S.length : q(r)) - q(V), J = R === null ? ((U = n.row) == null ? void 0 : U.negativeCount) ?? 0 : q(R) - (Y === null ? 0 : q(Y)), W = () => {
-    o({ ...Zs, negativeUpper: S[Math.floor(S.length * 0.1)], positiveLower: S[Math.floor(S.length * 0.5)] });
+  }, Y = _("negativeLower"), r = _("positiveUpper"), ve = V === null ? 0 : (r === null ? S.length : q(r)) - q(V), J = $ === null ? ((U = n.row) == null ? void 0 : U.negativeCount) ?? 0 : q($) - (Y === null ? 0 : q(Y)), W = () => {
+    i({ ...Zs, negativeUpper: S[Math.floor(S.length * 0.1)], positiveLower: S[Math.floor(S.length * 0.5)] });
   };
   return /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-histogram", children: [
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-histogram-head", children: [
       /* @__PURE__ */ e.jsx("strong", { children: a("{file}: events in {channel}", { file: n.file.fileName, channel: l }) }),
-      n.boundariesMoved && /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn", onClick: i, children: a("Reset boundaries") }),
-      n.spec === null && ((I = n.planned) == null ? void 0 : I.problem) === "no-negative-population" && /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn gl-comp-controls-by-hand", onClick: W, children: a("Mark by hand") })
+      n.boundariesMoved && /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn", onClick: o, children: a("Reset boundaries") }),
+      n.spec === null && ((F = n.planned) == null ? void 0 : F.problem) === "no-negative-population" && /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn gl-comp-controls-by-hand", onClick: W, children: a("Mark by hand") })
     ] }),
     /* @__PURE__ */ e.jsxs(
       "svg",
@@ -2357,77 +2402,77 @@ function bc({ entry: n, files: t, onBoundaries: o, onReset: i }) {
         role: "group",
         "aria-label": a("Histogram of {file} in {channel}", { file: n.file.fileName, channel: l }),
         children: [
-          R !== null && H !== null && /* @__PURE__ */ e.jsx(
+          $ !== null && H !== null && /* @__PURE__ */ e.jsx(
             "rect",
             {
               className: "gl-comp-controls-negative",
-              x: P(A(H)),
+              x: P(I(H)),
               y: le.top,
-              width: Math.max(0, P(A(R)) - P(A(H))),
-              height: k.height
+              width: Math.max(0, P(I($)) - P(I(H))),
+              height: M.height
             }
           ),
-          V !== null && F !== null && /* @__PURE__ */ e.jsx(
+          V !== null && A !== null && /* @__PURE__ */ e.jsx(
             "rect",
             {
               className: "gl-comp-controls-positive",
-              x: P(A(V)),
+              x: P(I(V)),
               y: le.top,
-              width: Math.max(0, P(A(F)) - P(A(V))),
-              height: k.height
+              width: Math.max(0, P(I(A)) - P(I(V))),
+              height: M.height
             }
           ),
-          /* @__PURE__ */ e.jsx("path", { className: "gl-comp-controls-own", d: v(M, !0) }),
-          j && /* @__PURE__ */ e.jsx("path", { className: "gl-comp-controls-other", d: v(j, !1) }),
-          /* @__PURE__ */ e.jsx("line", { className: "gl-comp-controls-axis", x1: le.left, x2: le.left + k.width, y1: le.top + k.height, y2: le.top + k.height }),
+          /* @__PURE__ */ e.jsx("path", { className: "gl-comp-controls-own", d: x(k, !0) }),
+          j && /* @__PURE__ */ e.jsx("path", { className: "gl-comp-controls-other", d: x(j, !1) }),
+          /* @__PURE__ */ e.jsx("line", { className: "gl-comp-controls-axis", x1: le.left, x2: le.left + M.width, y1: le.top + M.height, y2: le.top + M.height }),
           Br(f).map((B) => {
-            const X = le.left + B.at * k.width;
+            const X = le.left + B.at * M.width;
             return /* @__PURE__ */ e.jsxs("g", { className: "gl-comp-controls-tick", children: [
-              /* @__PURE__ */ e.jsx("line", { x1: X, x2: X, y1: le.top + k.height, y2: le.top + k.height + 4 }),
+              /* @__PURE__ */ e.jsx("line", { x1: X, x2: X, y1: le.top + M.height, y2: le.top + M.height + 4 }),
               /* @__PURE__ */ e.jsx("text", { x: X, y: le.height - 6, textAnchor: "middle", children: B.label })
             ] }, B.label);
           }),
           H !== null && G("negativeLower", H),
-          R !== null && G("negativeUpper", R),
-          F !== null && G("positiveUpper", F),
+          $ !== null && G("negativeUpper", $),
+          A !== null && G("positiveUpper", A),
           V !== null && G("positiveLower", V)
         ]
       }
     ),
     /* @__PURE__ */ e.jsxs("p", { className: "gl-comp-controls-counts", children: [
-      V !== null && /* @__PURE__ */ e.jsx("span", { className: "is-positive", children: r === null ? a("Positive: {count} events at or above {value}", { count: xe.toLocaleString("en-US"), value: $n(V) }) : a("Positive: {count} events from {lower} to {upper}", { count: xe.toLocaleString("en-US"), lower: $n(V), upper: $n(r) }) }),
-      R !== null ? /* @__PURE__ */ e.jsx("span", { className: "is-negative", children: Y === null ? a("Negative: {count} events below {value}", { count: J.toLocaleString("en-US"), value: $n(R) }) : a("Negative: {count} events from {lower} to {upper}", { count: J.toLocaleString("en-US"), lower: $n(Y), upper: $n(R) }) }) : m ? /* @__PURE__ */ e.jsx("span", { className: "is-negative", children: a("Negative: all {count} events of {file} (dashed line)", { count: J.toLocaleString("en-US"), file: m.fileName }) }) : null
+      V !== null && /* @__PURE__ */ e.jsx("span", { className: "is-positive", children: r === null ? a("Positive: {count} events at or above {value}", { count: ve.toLocaleString("en-US"), value: $n(V) }) : a("Positive: {count} events from {lower} to {upper}", { count: ve.toLocaleString("en-US"), lower: $n(V), upper: $n(r) }) }),
+      $ !== null ? /* @__PURE__ */ e.jsx("span", { className: "is-negative", children: Y === null ? a("Negative: {count} events below {value}", { count: J.toLocaleString("en-US"), value: $n($) }) : a("Negative: {count} events from {lower} to {upper}", { count: J.toLocaleString("en-US"), lower: $n(Y), upper: $n($) }) }) : m ? /* @__PURE__ */ e.jsx("span", { className: "is-negative", children: a("Negative: all {count} events of {file} (dashed line)", { count: J.toLocaleString("en-US"), file: m.fileName }) }) : null
     ] }),
     /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: a("Each set of events has a lower and an upper boundary: drag one, or select it and use the arrow keys. Events outside both sets are not used.") })
   ] });
 }
-function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
-  const { t: a } = Oe(), [l] = T.useState(() => n.filter(({ sample: W }) => W.instrument === "flow")), [c, m] = T.useState([]), [u, p] = T.useState({}), [h, w] = T.useState(null), [C, f] = T.useState(() => mc("Calculated matrix", t)), [M, j] = T.useState(null), [S, k] = T.useState(!1), [A, P] = T.useState(!1), g = T.useRef(null), v = T.useMemo(
-    () => [...l, ...c].map(({ id: W, name: U, sample: I }) => wr(I, W, U)),
+function yc({ workspaceFiles: n, takenNames: t, onAdd: i, onClose: o }) {
+  const { t: a } = Oe(), [l] = T.useState(() => n.filter(({ sample: W }) => W.instrument === "flow")), [c, m] = T.useState([]), [u, p] = T.useState({}), [h, w] = T.useState(null), [C, f] = T.useState(() => mc("Calculated matrix", t)), [k, j] = T.useState(null), [S, M] = T.useState(!1), [I, P] = T.useState(!1), g = T.useRef(null), x = T.useMemo(
+    () => [...l, ...c].map(({ id: W, name: U, sample: F }) => wr(F, W, U)),
     [l, c]
-  ), O = v.filter((W) => {
+  ), O = x.filter((W) => {
     var U;
     return ((U = u[W.id]) == null ? void 0 : U.role) === "ignored";
-  }).map((W) => W.id).join(""), _ = T.useMemo(() => cc(v, u), [v, O]), R = T.useMemo(() => dc(_, u), [_, u]), V = T.useMemo(() => new Map(R.files.map((W) => [W.file.id, W])), [R]), H = (W) => {
+  }).map((W) => W.id).join(""), _ = T.useMemo(() => cc(x, u), [x, O]), $ = T.useMemo(() => dc(_, u), [_, u]), V = T.useMemo(() => new Map($.files.map((W) => [W.file.id, W])), [$]), H = (W) => {
     var U;
-    return ((U = v.find((I) => I.id === W)) == null ? void 0 : U.fileName) ?? W;
-  }, F = (h !== null ? V.get(h) : void 0) ?? R.files.find((W) => W.planned !== null) ?? null, x = T.useMemo(() => xc(R, H, a), [R, a]), z = (W, U) => {
-    j(null), p((I) => ({ ...I, [W]: { ...I[W], ...U } }));
+    return ((U = x.find((F) => F.id === W)) == null ? void 0 : U.fileName) ?? W;
+  }, A = (h !== null ? V.get(h) : void 0) ?? $.files.find((W) => W.planned !== null) ?? null, v = T.useMemo(() => vc($, H, a), [$, a]), z = (W, U) => {
+    j(null), p((F) => ({ ...F, [W]: { ...F[W], ...U } }));
   }, G = async (W) => {
-    k(!0), j(null);
+    M(!0), j(null);
     try {
       const U = [];
-      for (const I of W)
+      for (const F of W)
         try {
-          const B = new Cr(Sr(await I.arrayBuffer()));
+          const B = new Cr(Sr(await F.arrayBuffer()));
           if (B.instrument !== "flow") throw new Error(a("not a flow cytometry file"));
-          U.push({ id: `added-${Date.now()}-${U.length}-${I.name}`, name: I.name, sample: B });
+          U.push({ id: `added-${Date.now()}-${U.length}-${F.name}`, name: F.name, sample: B });
         } catch (B) {
-          j(a("{file} could not be read: {reason}", { file: I.name, reason: B instanceof Error ? B.message : String(B) }));
+          j(a("{file} could not be read: {reason}", { file: F.name, reason: B instanceof Error ? B.message : String(B) }));
         }
-      m((I) => [...I, ...U.filter((B) => ![...l, ...I].some((X) => X.name === B.name))]);
+      m((F) => [...F, ...U.filter((B) => ![...l, ...F].some((X) => X.name === B.name))]);
     } finally {
-      k(!1);
+      M(!1);
     }
   }, q = (W) => {
     const U = Array.from(W.currentTarget.files ?? []);
@@ -2435,25 +2480,25 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
   }, Y = () => void ei(g.current, { "application/vnd.isac.fcs": [".fcs"] }, "Compensation controls", !0).then((W) => {
     W && W.length > 0 && G(W);
   }), r = async () => {
-    if (R.estimate) {
+    if ($.estimate) {
       P(!0), j(null);
       try {
         const W = await Nr(
-          R.matrixChannels,
-          R.estimate.matrix,
-          uc(R),
+          $.matrixChannels,
+          $.estimate.matrix,
+          uc($),
           C.trim().normalize("NFC").slice(0, 200) || "Calculated matrix"
         );
-        i(o(W));
+        o(i(W));
       } catch (W) {
         j(W instanceof Error ? W.message : String(W));
       } finally {
         P(!1);
       }
     }
-  }, xe = R.estimate ? Math.max(0, ...R.estimate.matrix.flatMap((W, U) => W.filter((I, B) => U !== B).map(Math.abs))) : 0, J = Object.keys(u).length > 0;
+  }, ve = $.estimate ? Math.max(0, ...$.estimate.matrix.flatMap((W, U) => W.filter((F, B) => U !== B).map(Math.abs))) : 0, J = Object.keys(u).length > 0;
   return /* @__PURE__ */ e.jsx("div", { className: "gl-modal-backdrop", onKeyDown: (W) => {
-    W.key === "Escape" && i();
+    W.key === "Escape" && o();
   }, children: /* @__PURE__ */ e.jsxs("div", { className: "gl-modal gl-comp-controls", role: "dialog", "aria-modal": "true", "aria-labelledby": "comp-controls-title", children: [
     /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-controls-title", children: a("Calculate a matrix from single-stained controls") }),
     /* @__PURE__ */ e.jsx("p", { className: "gl-comp-controls-intro", children: a("Each file is read for what it is: a single-stained control and its channel, an unstained control, an FMO control or a stained sample. Correct anything read wrongly. The matrix is added to the list of matrices and compensates no file until you use it.") }),
@@ -2463,9 +2508,9 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
         p({}), j(null);
       }, children: a("Reset to what was read") }),
       /* @__PURE__ */ e.jsx("span", { className: "gl-hint", children: a("{files} files · {controls} controls used · {channels} channels in the matrix", {
-        files: v.length,
-        controls: R.files.filter((W) => W.planned !== null).length,
-        channels: R.matrixChannels.length
+        files: x.length,
+        controls: $.files.filter((W) => W.planned !== null).length,
+        channels: $.matrixChannels.length
       }) }),
       /* @__PURE__ */ e.jsx(
         "input",
@@ -2481,7 +2526,7 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
       )
     ] }),
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-body", children: [
-      /* @__PURE__ */ e.jsx("div", { className: "gl-comp-controls-files", children: v.length === 0 ? /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: a("No flow files yet. Add the control files, and a stained sample of the same experiment if you have one.") }) : /* @__PURE__ */ e.jsxs("table", { className: "gl-comp-controls-table", children: [
+      /* @__PURE__ */ e.jsx("div", { className: "gl-comp-controls-files", children: x.length === 0 ? /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: a("No flow files yet. Add the control files, and a stained sample of the same experiment if you have one.") }) : /* @__PURE__ */ e.jsxs("table", { className: "gl-comp-controls-table", children: [
         /* @__PURE__ */ e.jsx("thead", { children: /* @__PURE__ */ e.jsxs("tr", { children: [
           /* @__PURE__ */ e.jsx("th", { children: a("File") }),
           /* @__PURE__ */ e.jsx("th", { children: a("Read as") }),
@@ -2492,8 +2537,8 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
           /* @__PURE__ */ e.jsx("th", { children: a("Events used") }),
           /* @__PURE__ */ e.jsx("th", { children: a("Notes") })
         ] }) }),
-        /* @__PURE__ */ e.jsx("tbody", { children: v.map((W) => {
-          const U = V.get(W.id) ?? null, I = u[W.id] ?? {}, B = I.role === "ignored" ? "ignored" : (U == null ? void 0 : U.role) ?? "ignored", X = _.otherChannels.includes(W.id), de = fc(U, R, X, a), te = B === "single-stain" || B === "fmo", ae = (F == null ? void 0 : F.file.id) === W.id;
+        /* @__PURE__ */ e.jsx("tbody", { children: x.map((W) => {
+          const U = V.get(W.id) ?? null, F = u[W.id] ?? {}, B = F.role === "ignored" ? "ignored" : (U == null ? void 0 : U.role) ?? "ignored", X = _.otherChannels.includes(W.id), de = fc(U, $, X, a), te = B === "single-stain" || B === "fmo", ae = (A == null ? void 0 : A.file.id) === W.id;
           return /* @__PURE__ */ e.jsxs(
             "tr",
             {
@@ -2520,7 +2565,7 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
                     onChange: (ie) => z(W.id, { channel: ie.currentTarget.value || null, ...Zs }),
                     children: [
                       /* @__PURE__ */ e.jsx("option", { value: "", children: "—" }),
-                      R.channels.map((ie) => /* @__PURE__ */ e.jsx("option", { value: ie.pnn, children: ie.pnn }, ie.pnn))
+                      $.channels.map((ie) => /* @__PURE__ */ e.jsx("option", { value: ie.pnn, children: ie.pnn }, ie.pnn))
                     ]
                   }
                 ) : "" }),
@@ -2529,7 +2574,7 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
                   "select",
                   {
                     "aria-label": a("Particles of {file}", { file: W.fileName }),
-                    value: I.kind ?? "auto",
+                    value: F.kind ?? "auto",
                     onChange: (ie) => z(W.id, { kind: ie.currentTarget.value }),
                     children: [
                       /* @__PURE__ */ e.jsx("option", { value: "auto", children: U.planned.kindFrom === "chosen" ? a("Automatic") : U.planned.kind === "beads" ? a("Automatic: beads") : a("Automatic: cells") }),
@@ -2542,10 +2587,10 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
                   "select",
                   {
                     "aria-label": a("Negative events of {file}", { file: W.fileName }),
-                    value: I.negative ?? "auto",
+                    value: F.negative ?? "auto",
                     onChange: (ie) => z(W.id, { negative: ie.currentTarget.value }),
                     children: [
-                      /* @__PURE__ */ e.jsx("option", { value: "auto", children: I.negative !== void 0 && I.negative !== "auto" ? a("Automatic") : U.spec === null ? a("Automatic: none found") : U.spec.negative.fileId === W.id ? a("Automatic: its own") : a("Automatic: unstained") }),
+                      /* @__PURE__ */ e.jsx("option", { value: "auto", children: F.negative !== void 0 && F.negative !== "auto" ? a("Automatic") : U.spec === null ? a("Automatic: none found") : U.spec.negative.fileId === W.id ? a("Automatic: its own") : a("Automatic: unstained") }),
                       /* @__PURE__ */ e.jsx("option", { value: "internal", children: a("Its own negative peak") }),
                       /* @__PURE__ */ e.jsx("option", { value: "unstained", children: a("The unstained control") })
                     ]
@@ -2563,50 +2608,50 @@ function yc({ workspaceFiles: n, takenNames: t, onAdd: o, onClose: i }) {
         }) })
       ] }) }),
       /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-side", children: [
-        F != null && F.planned && F.channel !== null ? /* @__PURE__ */ e.jsx(
+        A != null && A.planned && A.channel !== null ? /* @__PURE__ */ e.jsx(
           bc,
           {
-            entry: F,
+            entry: A,
             files: _.files,
-            onBoundaries: (W) => z(F.file.id, W),
-            onReset: () => z(F.file.id, Zs)
+            onBoundaries: (W) => z(A.file.id, W),
+            onReset: () => z(A.file.id, Zs)
           }
         ) : /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: a("Select a single-stained control to see its events and the boundaries of its negative and positive events.") }),
         /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-report", children: [
           /* @__PURE__ */ e.jsx("h4", { children: a("Findings") }),
-          x.length === 0 ? /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: R.estimate ? a("Nothing to report.") : a("At least two channels need a control.") }) : /* @__PURE__ */ e.jsx("ul", { children: x.map((W) => /* @__PURE__ */ e.jsx("li", { children: W }, W)) })
+          v.length === 0 ? /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: $.estimate ? a("Nothing to report.") : a("At least two channels need a control.") }) : /* @__PURE__ */ e.jsx("ul", { children: v.map((W) => /* @__PURE__ */ e.jsx("li", { children: W }, W)) })
         ] })
       ] })
     ] }),
-    R.estimate && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-matrix", children: [
-      /* @__PURE__ */ e.jsx("h4", { children: a("Calculated matrix · {count} channels", { count: R.matrixChannels.length }) }),
+    $.estimate && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-controls-matrix", children: [
+      /* @__PURE__ */ e.jsx("h4", { children: a("Calculated matrix · {count} channels", { count: $.matrixChannels.length }) }),
       /* @__PURE__ */ e.jsx("div", { className: "gl-comp-controls-matrix-scroll", children: /* @__PURE__ */ e.jsxs("table", { "aria-label": a("Calculated spillover matrix"), children: [
         /* @__PURE__ */ e.jsx("thead", { children: /* @__PURE__ */ e.jsxs("tr", { children: [
           /* @__PURE__ */ e.jsx("th", { title: a("Rows are the fluorochrome, columns the channel it spills into."), children: a("From \\ into") }),
-          R.matrixChannels.map((W) => /* @__PURE__ */ e.jsx("th", { children: W.replace(/-A$/i, "") }, W))
+          $.matrixChannels.map((W) => /* @__PURE__ */ e.jsx("th", { children: W.replace(/-A$/i, "") }, W))
         ] }) }),
-        /* @__PURE__ */ e.jsx("tbody", { children: R.estimate.matrix.map((W, U) => /* @__PURE__ */ e.jsxs("tr", { children: [
-          /* @__PURE__ */ e.jsx("th", { children: R.matrixChannels[U].replace(/-A$/i, "") }),
-          W.map((I, B) => /* @__PURE__ */ e.jsx(
+        /* @__PURE__ */ e.jsx("tbody", { children: $.estimate.matrix.map((W, U) => /* @__PURE__ */ e.jsxs("tr", { children: [
+          /* @__PURE__ */ e.jsx("th", { children: $.matrixChannels[U].replace(/-A$/i, "") }),
+          W.map((F, B) => /* @__PURE__ */ e.jsx(
             "td",
             {
-              style: Ho(I, xe, U === B),
-              title: `${R.matrixChannels[U]} → ${R.matrixChannels[B]}: ${Ae(I, !1, 4)}` + (U !== B && R.estimate.rows[U].uncertainty ? ` ± ${Ae(R.estimate.rows[U].uncertainty[B], !1, 2)}` : ""),
-              children: U === B ? "100%" : I === 0 ? "·" : `${(100 * I).toFixed(2)}%`
+              style: Ho(F, ve, U === B),
+              title: `${$.matrixChannels[U]} → ${$.matrixChannels[B]}: ${Ae(F, !1, 4)}` + (U !== B && $.estimate.rows[U].uncertainty && Number.isFinite($.estimate.rows[U].uncertainty[B]) ? ` ± ${Ae($.estimate.rows[U].uncertainty[B], !1, 2)}` : ""),
+              children: U === B ? "100%" : F === 0 ? "·" : `${(100 * F).toFixed(2)}%`
             },
-            R.matrixChannels[B]
+            $.matrixChannels[B]
           ))
-        ] }, R.matrixChannels[U])) })
+        ] }, $.matrixChannels[U])) })
       ] }) })
     ] }),
-    M && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-error", role: "alert", children: M }),
+    k && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-error", role: "alert", children: k }),
     /* @__PURE__ */ e.jsxs("div", { className: "gl-modal-actions gl-comp-controls-actions", children: [
       /* @__PURE__ */ e.jsxs("label", { className: "gl-comp-controls-name", children: [
         /* @__PURE__ */ e.jsx("span", { children: a("Name") }),
         /* @__PURE__ */ e.jsx("input", { value: C, maxLength: 200, onChange: (W) => f(W.currentTarget.value) })
       ] }),
-      /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", onClick: () => i(), children: a("Close") }),
-      /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn", disabled: !R.estimate || A, onClick: () => void r(), children: a("Add to matrices") })
+      /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", onClick: () => o(), children: a("Close") }),
+      /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn", disabled: !$.estimate || I, onClick: () => void r(), children: a("Add to matrices") })
     ] })
   ] }) });
 }
@@ -2616,27 +2661,27 @@ function jc(n, t) {
 function ha({ row: n }) {
   const { t } = Oe();
   if (n.number === null) return null;
-  const o = `M${n.number}`;
+  const i = `M${n.number}`;
   return /* @__PURE__ */ e.jsxs(
     "span",
     {
       className: "gl-comp-lib-tag" + (n.primary ? " is-primary" : ""),
-      title: n.primary ? t("{tag}, the primary matrix: the one in use when the data came in", { tag: o }) : o,
+      title: n.primary ? t("{tag}, the primary matrix: the one in use when the data came in", { tag: i }) : i,
       children: [
         /* @__PURE__ */ e.jsx(Mr, { size: 12 }),
-        o
+        i
       ]
     }
   );
 }
-function ts(n) {
+function ss(n) {
   return n.number === null ? n.name : `M${n.number} ${n.name}`;
 }
 function wc({
   rows: n,
   fileCount: t,
-  unsavedEmbeddedFiles: o = [],
-  busy: i,
+  unsavedEmbeddedFiles: i = [],
+  busy: o,
   planSwitch: a,
   onUse: l,
   onRename: c,
@@ -2647,14 +2692,14 @@ function wc({
   onDeleteVersion: w,
   onImport: C,
   chooseImport: f,
-  controls: M
+  controls: k
 }) {
-  const { t: j } = Oe(), S = T.useRef(null), [k, A] = T.useState(null), [P, g] = T.useState(null), [v, O] = T.useState(null), [_, R] = T.useState(null), [V, H] = T.useState(null), [F, x] = T.useState({}), [z, G] = T.useState(null), [q, Y] = T.useState(!1), [r, xe] = T.useState(null), J = async (L) => {
-    xe(null);
+  const { t: j } = Oe(), S = T.useRef(null), [M, I] = T.useState(null), [P, g] = T.useState(null), [x, O] = T.useState(null), [_, $] = T.useState(null), [V, H] = T.useState(null), [A, v] = T.useState({}), [z, G] = T.useState(null), [q, Y] = T.useState(!1), [r, ve] = T.useState(null), J = async (L) => {
+    ve(null);
     try {
-      xe({ text: await C(L), error: !1 });
+      ve({ text: await C(L), error: !1 });
     } catch (ne) {
-      xe({ text: ne instanceof Error ? ne.message : String(ne), error: !0 });
+      ve({ text: ne instanceof Error ? ne.message : String(ne), error: !0 });
     }
   }, W = (L) => {
     var Fe;
@@ -2662,16 +2707,16 @@ function wc({
     L.currentTarget.value = "", ne && J(ne);
   }, U = () => void ei(S.current, { "text/csv": [".csv", ".tsv", ".txt"] }, "Spillover matrix").then((L) => {
     L != null && L[0] && J(L[0]);
-  }), I = () => {
-    if (!k) return;
-    const L = n.find(({ id: ne }) => ne === k.id);
-    A(null), L && k.draft.trim() !== L.name && c(L, k.draft);
+  }), F = () => {
+    if (!M) return;
+    const L = n.find(({ id: ne }) => ne === M.id);
+    I(null), L && M.draft.trim() !== L.name && c(L, M.draft);
   }, B = async (L) => {
-    xe(null);
+    ve(null);
     try {
       await m(L);
     } catch (ne) {
-      xe({ text: ne instanceof Error ? ne.message : String(ne), error: !0 });
+      ve({ text: ne instanceof Error ? ne.message : String(ne), error: !0 });
     }
   }, X = (L) => ({
     ...L,
@@ -2680,59 +2725,59 @@ function wc({
     {
       label: j("Use this version…"),
       className: "gl-comp-version-use",
-      disabled: i || !l || L.active && L.filesUsing === t,
+      disabled: o || !l || L.active && L.filesUsing === t,
       title: l ? L.active && L.filesUsing === t ? j("Every file is already compensated with this version.") : j("Compensate every file with this version. The other versions stay as they are.") : j("The matrix of a hosted SCE is chosen in R."),
       onClick: () => g(X(L))
     },
     {
       label: j("Duplicate and edit…"),
       className: "gl-comp-version-edit",
-      disabled: i || !u,
+      disabled: o || !u,
       title: j(u ? "Copy this version as a new matrix, use the copy for every file and edit its coefficients beside the plots. This version stays as it is." : "The matrix of a hosted SCE is chosen in R."),
       onClick: () => O({ row: X(L), copy: qi(X(L).name, new Set(n.map(({ name: ne }) => ne))) })
     },
-    { label: j("Duplicate"), className: "gl-comp-version-duplicate", disabled: i, onClick: () => void B(X(L)) },
+    { label: j("Duplicate"), className: "gl-comp-version-duplicate", disabled: o, onClick: () => void B(X(L)) },
     { label: j("Export CSV…"), className: "gl-comp-version-export", onClick: () => G(X(L)) },
-    ...w && L.canDelete ? [{ label: j("Delete…"), className: "gl-comp-version-delete", danger: !0, disabled: i, onClick: () => H(L) }] : []
+    ...w && L.canDelete ? [{ label: j("Delete…"), className: "gl-comp-version-delete", danger: !0, disabled: o, onClick: () => H(L) }] : []
   ], te = (L) => {
     var ye;
-    const ne = new Date(((ye = L.profile) == null ? void 0 : ye.createdAt) ?? ""), Fe = Number.isNaN(ne.getTime()) ? "" : ` · ${ne.toLocaleString()}`, ve = L.parentVersion === null ? j("Baseline") : L.revisionReason === "reset-to-baseline" ? j("Reset to the baseline from version {version}", { version: L.parentVersion }) : j("Edited from version {version}", { version: L.parentVersion }), Sn = L.filesUsing > 0 && !(L.active && L.filesUsing === t) ? ` · ${j("{used} of {files} files", { used: L.filesUsing, files: t })}` : "";
-    return `${ve}${Fe}${Sn}`;
+    const ne = new Date(((ye = L.profile) == null ? void 0 : ye.createdAt) ?? ""), Fe = Number.isNaN(ne.getTime()) ? "" : ` · ${ne.toLocaleString()}`, xe = L.parentVersion === null ? j("Baseline") : L.revisionReason === "reset-to-baseline" ? j("Reset to the baseline from version {version}", { version: L.parentVersion }) : j("Edited from version {version}", { version: L.parentVersion }), Sn = L.filesUsing > 0 && !(L.active && L.filesUsing === t) ? ` · ${j("{used} of {files} files", { used: L.filesUsing, files: t })}` : "";
+    return `${xe}${Fe}${Sn}`;
   }, ae = (L) => [
     {
       label: j("Use for the workspace…"),
       className: "gl-comp-lib-use",
-      disabled: i || !l || L.unusable !== null || L.active && L.filesUsing === t,
+      disabled: o || !l || L.unusable !== null || L.active && L.filesUsing === t,
       title: l ? L.unusable !== null ? j("GateLab cannot store this matrix, so only its own file uses it: {reason}", { reason: L.unusable }) : L.active && L.filesUsing === t ? j("Every file is already compensated with this matrix.") : void 0 : j("The matrix of a hosted SCE is chosen in R."),
       onClick: () => g(L)
     },
     ...L.canRename ? [{
       label: j("Rename…"),
       className: "gl-comp-lib-rename",
-      disabled: i,
-      onClick: () => A({ id: L.id, draft: L.name })
+      disabled: o,
+      onClick: () => I({ id: L.id, draft: L.name })
     }] : [],
     {
       label: j("Duplicate and edit…"),
       className: "gl-comp-lib-edit",
-      disabled: i || !u || L.unusable !== null,
+      disabled: o || !u || L.unusable !== null,
       title: u ? L.unusable !== null ? j("GateLab cannot store this matrix, so only its own file uses it: {reason}", { reason: L.unusable }) : j("Copy this matrix, use the copy for every file and edit its coefficients beside the plots. This matrix stays as it is.") : j("The matrix of a hosted SCE is chosen in R."),
       onClick: () => O({ row: L, copy: qi(L.name, new Set(n.map(({ name: ne }) => ne))) })
     },
-    { label: j("Duplicate"), className: "gl-comp-lib-duplicate", disabled: i || L.unusable !== null, onClick: () => void B(L) },
+    { label: j("Duplicate"), className: "gl-comp-lib-duplicate", disabled: o || L.unusable !== null, onClick: () => void B(L) },
     { label: j("Export CSV…"), className: "gl-comp-lib-export", onClick: () => G(L) },
-    ...L.canDelete ? [{ label: j("Delete…"), className: "gl-comp-lib-delete", danger: !0, disabled: i, onClick: () => R(L) }] : []
+    ...L.canDelete ? [{ label: j("Delete…"), className: "gl-comp-lib-delete", danger: !0, disabled: o, onClick: () => $(L) }] : []
   ], ie = n.find(({ active: L }) => L) ?? null;
   return /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-matrices", "aria-labelledby": "comp-matrices-heading", children: [
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-matrices-head", children: [
       /* @__PURE__ */ e.jsx("h3", { id: "comp-matrices-heading", children: j("Matrices") }),
-      /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn", disabled: i, onClick: f ?? U, children: j("Import CSV/TSV…") }),
-      M && /* @__PURE__ */ e.jsx(
+      /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-mini-btn", disabled: o, onClick: f ?? U, children: j("Import CSV/TSV…") }),
+      k && /* @__PURE__ */ e.jsx(
         "button",
         {
           type: "button",
           className: "gl-mini-btn gl-comp-lib-calculate",
-          disabled: i,
+          disabled: o,
           title: j("Calculate a spillover matrix from single-stained control files. It is added to this list and compensates no file until you use it."),
           onClick: () => Y(!0),
           children: j("Calculate from controls…")
@@ -2763,18 +2808,18 @@ function wc({
     ),
     n.length === 0 ? /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: j("No matrix yet: the files carry none, and none has been imported.") }) : /* @__PURE__ */ e.jsx("ul", { className: "gl-comp-lib-list", "aria-label": j("Matrices"), children: n.map((L) => /* @__PURE__ */ e.jsxs("li", { className: "gl-comp-lib-row" + (L.active ? " is-active" : ""), "data-matrix-id": L.id, children: [
       /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-lib-text", children: [
-        (k == null ? void 0 : k.id) === L.id ? /* @__PURE__ */ e.jsx(
+        (M == null ? void 0 : M.id) === L.id ? /* @__PURE__ */ e.jsx(
           "input",
           {
             className: "gl-comp-lib-name-input",
             "aria-label": j("Name of {name}", { name: L.name }),
-            value: k.draft,
+            value: M.draft,
             autoFocus: !0,
             maxLength: 200,
-            onChange: (ne) => A({ id: L.id, draft: ne.currentTarget.value }),
-            onBlur: I,
+            onChange: (ne) => I({ id: L.id, draft: ne.currentTarget.value }),
+            onBlur: F,
             onKeyDown: (ne) => {
-              ne.key === "Enter" ? (ne.preventDefault(), I()) : ne.key === "Escape" && (ne.preventDefault(), ne.stopPropagation(), A(null));
+              ne.key === "Enter" ? (ne.preventDefault(), F()) : ne.key === "Escape" && (ne.preventDefault(), ne.stopPropagation(), I(null));
             }
           }
         ) : /* @__PURE__ */ e.jsxs("span", { className: "gl-comp-lib-title", children: [
@@ -2801,7 +2846,7 @@ function wc({
         }
       ),
       L.versions.length > 1 && (() => {
-        const ne = F[L.id] ?? L.active, Fe = `comp-versions-${L.id.replace(/[^A-Za-z0-9_-]/g, "_")}`;
+        const ne = A[L.id] ?? L.active, Fe = `comp-versions-${L.id.replace(/[^A-Za-z0-9_-]/g, "_")}`;
         return /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
           /* @__PURE__ */ e.jsx(
             "button",
@@ -2810,54 +2855,54 @@ function wc({
               className: "gl-comp-lib-versions-toggle",
               "aria-expanded": ne,
               "aria-controls": Fe,
-              onClick: () => x((ve) => ({ ...ve, [L.id]: !ne })),
+              onClick: () => v((xe) => ({ ...xe, [L.id]: !ne })),
               children: j("{count} versions", { count: L.versions.length })
             }
           ),
-          ne && /* @__PURE__ */ e.jsx("ol", { id: Fe, className: "gl-comp-lib-versions", "aria-label": j("Versions of {name}", { name: L.name }), children: [...L.versions].reverse().map((ve) => {
+          ne && /* @__PURE__ */ e.jsx("ol", { id: Fe, className: "gl-comp-lib-versions", "aria-label": j("Versions of {name}", { name: L.name }), children: [...L.versions].reverse().map((xe) => {
             var Sn;
             return /* @__PURE__ */ e.jsxs(
               "li",
               {
-                className: "gl-comp-lib-version" + (ve.active ? " is-active" : ""),
-                "data-profile-id": (Sn = ve.profile) == null ? void 0 : Sn.profileId,
+                className: "gl-comp-lib-version" + (xe.active ? " is-active" : ""),
+                "data-profile-id": (Sn = xe.profile) == null ? void 0 : Sn.profileId,
                 children: [
                   /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-lib-text", children: [
-                    /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-version-name", children: j("Version {version}", { version: ve.version }) }),
-                    /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-meta", children: te(ve) })
+                    /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-version-name", children: j("Version {version}", { version: xe.version }) }),
+                    /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-meta", children: te(xe) })
                   ] }),
-                  ve.active && /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-active", children: j("Active") }),
+                  xe.active && /* @__PURE__ */ e.jsx("span", { className: "gl-comp-lib-active", children: j("Active") }),
                   /* @__PURE__ */ e.jsx(
                     Vi,
                     {
-                      label: j("{name}: version actions", { name: X(ve).name }),
-                      items: de(ve),
+                      label: j("{name}: version actions", { name: X(xe).name }),
+                      items: de(xe),
                       icon: /* @__PURE__ */ e.jsx(Wi, { size: 16 }),
                       className: "gl-comp-lib-menu"
                     }
                   )
                 ]
               },
-              ve.id
+              xe.id
             );
           }) })
         ] });
       })()
     ] }, L.id)) }),
-    o.length > 0 && /* @__PURE__ */ e.jsx("p", { className: "gl-hint gl-comp-lib-unsaved", children: j("The workspace cannot be saved while files use their own embedded matrix beside stored matrices: {files}. Use a matrix for the workspace, set those files to Original, or delete the stored matrices no file uses.", {
-      files: o.join(", ")
+    i.length > 0 && /* @__PURE__ */ e.jsx("p", { className: "gl-hint gl-comp-lib-unsaved", children: j("The workspace cannot be saved while files use their own embedded matrix beside stored matrices: {files}. Use a matrix for the workspace, set those files to Original, or delete the stored matrices no file uses.", {
+      files: i.join(", ")
     }) }),
     r && /* @__PURE__ */ e.jsx("div", { className: r.error ? "gl-comp-error" : "gl-comp-status", role: r.error ? "alert" : "status", children: r.text }),
-    v && u && /* @__PURE__ */ e.jsx(
+    x && u && /* @__PURE__ */ e.jsx(
       Ao,
       {
-        row: v.row,
-        copy: v.copy,
-        plan: a(v.row),
-        revertible: o.length === 0,
-        busy: i,
+        row: x.row,
+        copy: x.copy,
+        plan: a(x.row),
+        revertible: i.length === 0,
+        busy: o,
         onUse: async (L) => {
-          await u(L, v.copy), xe(null), p == null || p(v.copy);
+          await u(L, x.copy), ve(null), p == null || p(x.copy);
         },
         onClose: () => O(null)
       }
@@ -2867,28 +2912,28 @@ function wc({
       {
         row: P,
         plan: a(P),
-        revertible: o.length === 0,
-        busy: i,
+        revertible: i.length === 0,
+        busy: o,
         onUse: async (L) => {
-          await l(L), xe(null);
+          await l(L), ve(null);
         },
         onClose: () => g(null)
       }
     ),
     _ && /* @__PURE__ */ e.jsx("div", { className: "gl-modal-backdrop", onKeyDown: (L) => {
-      L.key === "Escape" && R(null);
+      L.key === "Escape" && $(null);
     }, children: /* @__PURE__ */ e.jsxs("div", { className: "gl-modal gl-comp-lib-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "comp-matrix-delete-title", children: [
-      /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-matrix-delete-title", children: j("Delete {name}?", { name: ts(_) }) }),
+      /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-matrix-delete-title", children: j("Delete {name}?", { name: ss(_) }) }),
       /* @__PURE__ */ e.jsx("p", { children: j("It leaves the workspace's list of matrices. No file is compensated with it.") }),
       /* @__PURE__ */ e.jsxs("div", { className: "gl-modal-actions", children: [
-        /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", autoFocus: !0, onClick: () => R(null), children: j("Cancel") }),
+        /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", autoFocus: !0, onClick: () => $(null), children: j("Cancel") }),
         /* @__PURE__ */ e.jsx(
           "button",
           {
             type: "button",
             className: "gl-btn gl-btn-danger",
             onClick: () => {
-              h(_), R(null);
+              h(_), $(null);
             },
             children: j("Delete")
           }
@@ -2898,7 +2943,7 @@ function wc({
     V && w && /* @__PURE__ */ e.jsx("div", { className: "gl-modal-backdrop", onKeyDown: (L) => {
       L.key === "Escape" && H(null);
     }, children: /* @__PURE__ */ e.jsxs("div", { className: "gl-modal gl-comp-lib-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "comp-version-delete-title", children: [
-      /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-version-delete-title", children: j("Delete {name}?", { name: ts(X(V)) }) }),
+      /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-version-delete-title", children: j("Delete {name}?", { name: ss(X(V)) }) }),
       /* @__PURE__ */ e.jsx("p", { children: j("It leaves the list of versions. No file is compensated with it, and no other version was edited from it.") }),
       /* @__PURE__ */ e.jsxs("div", { className: "gl-modal-actions", children: [
         /* @__PURE__ */ e.jsx("button", { type: "button", className: "gl-btn-ghost", autoFocus: !0, onClick: () => H(null), children: j("Cancel") }),
@@ -2915,14 +2960,14 @@ function wc({
         )
       ] })
     ] }) }),
-    q && M && /* @__PURE__ */ e.jsx(
+    q && k && /* @__PURE__ */ e.jsx(
       yc,
       {
-        workspaceFiles: M.files,
+        workspaceFiles: k.files,
         takenNames: new Set(n.map(({ name: L }) => L)),
-        onAdd: M.onAdd,
+        onAdd: k.onAdd,
         onClose: (L) => {
-          Y(!1), L !== void 0 && xe({ text: L, error: !1 });
+          Y(!1), L !== void 0 && ve({ text: L, error: !1 });
         }
       }
     ),
@@ -2940,13 +2985,13 @@ function wc({
 function Ao({
   row: n,
   copy: t,
-  plan: o,
-  revertible: i,
+  plan: i,
+  revertible: o,
   busy: a,
   onUse: l,
   onClose: c
 }) {
-  const { t: m } = Oe(), [u, p] = T.useState(!1), [h, w] = T.useState(!1), [C, f] = T.useState(null), M = o.uncovered.length > 0, j = async () => {
+  const { t: m } = Oe(), [u, p] = T.useState(!1), [h, w] = T.useState(!1), [C, f] = T.useState(null), k = i.uncovered.length > 0, j = async () => {
     w(!0), f(null);
     try {
       await l(n), c();
@@ -2959,27 +3004,27 @@ function Ao({
   return /* @__PURE__ */ e.jsx("div", { className: "gl-modal-backdrop", onKeyDown: (S) => {
     S.key === "Escape" && !h && c();
   }, children: /* @__PURE__ */ e.jsxs("div", { className: "gl-modal gl-comp-lib-dialog gl-comp-lib-switch", role: "dialog", "aria-modal": "true", "aria-labelledby": "comp-matrix-switch-title", children: [
-    /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-matrix-switch-title", children: t === void 0 ? m("Use {name} for the workspace", { name: ts(n) }) : m("Duplicate and edit {name}", { name: ts(n) }) }),
-    t === void 0 ? /* @__PURE__ */ e.jsx("p", { children: m("Every file in the workspace ({count}) is compensated with {name}.", { count: o.fileCount, name: n.name }) }) : /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
+    /* @__PURE__ */ e.jsx("div", { className: "gl-modal-title", id: "comp-matrix-switch-title", children: t === void 0 ? m("Use {name} for the workspace", { name: ss(n) }) : m("Duplicate and edit {name}", { name: ss(n) }) }),
+    t === void 0 ? /* @__PURE__ */ e.jsx("p", { children: m("Every file in the workspace ({count}) is compensated with {name}.", { count: i.fileCount, name: n.name }) }) : /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
       /* @__PURE__ */ e.jsx("p", { className: "gl-comp-lib-copy", children: m("GateLab stores a copy, {copy}, and compensates every file in the workspace ({count}) with it, so the plots show each coefficient you change. {name} stays in the list as it is; use it again to go back.", {
         copy: t,
-        count: o.fileCount,
+        count: i.fileCount,
         name: n.name
       }) }),
       /* @__PURE__ */ e.jsx("p", { children: m("Edited coefficients change no file until you choose Apply revised matrix, which asks again.") })
     ] }),
-    /* @__PURE__ */ e.jsx("p", { children: o.gateCount > 0 ? m("Membership is recomputed for {gates} gates and {populations} populations drawn on channels this matrix compensates.", {
-      gates: o.gateCount,
-      populations: o.populationCount
+    /* @__PURE__ */ e.jsx("p", { children: i.gateCount > 0 ? m("Membership is recomputed for {gates} gates and {populations} populations drawn on channels this matrix compensates.", {
+      gates: i.gateCount,
+      populations: i.populationCount
     }) : m("No gate is drawn on a channel this matrix compensates.") }),
-    o.leavingEmbedded.length > 0 && /* @__PURE__ */ e.jsx("p", { className: "gl-comp-lib-leaving", children: m("Leaving their own embedded matrix: {files}.", { files: o.leavingEmbedded.join(", ") }) }),
-    !i && !M && /* @__PURE__ */ e.jsx("p", { className: "gl-comp-lib-irreversible", children: m("The workspace as it stands cannot be saved, so Revert workspace cannot return to it afterwards; it returns to the last state that was saved or checkpointed.") }),
-    M && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-error gl-comp-lib-uncovered", role: "alert", children: [
+    i.leavingEmbedded.length > 0 && /* @__PURE__ */ e.jsx("p", { className: "gl-comp-lib-leaving", children: m("Leaving their own embedded matrix: {files}.", { files: i.leavingEmbedded.join(", ") }) }),
+    !o && !k && /* @__PURE__ */ e.jsx("p", { className: "gl-comp-lib-irreversible", children: m("The workspace as it stands cannot be saved, so Revert workspace cannot return to it afterwards; it returns to the last state that was saved or checkpointed.") }),
+    k && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-error gl-comp-lib-uncovered", role: "alert", children: [
       /* @__PURE__ */ e.jsx("p", { children: m("These files cannot be compensated with this matrix, so it cannot be used for the workspace:") }),
-      /* @__PURE__ */ e.jsx("ul", { children: o.uncovered.map((S) => /* @__PURE__ */ e.jsx("li", { children: S.wrongInstrument ? m("{file}: not a file of this instrument kind", { file: S.name }) : S.missingChannels.length > 0 ? m("{file}: lacks {channels}", { file: S.name, channels: S.missingChannels.join(", ") }) : m("{file}: {reason}", { file: S.name, reason: S.message ?? "" }) }, S.name)) }),
+      /* @__PURE__ */ e.jsx("ul", { children: i.uncovered.map((S) => /* @__PURE__ */ e.jsx("li", { children: S.wrongInstrument ? m("{file}: not a file of this instrument kind", { file: S.name }) : S.missingChannels.length > 0 ? m("{file}: lacks {channels}", { file: S.name, channels: S.missingChannels.join(", ") }) : m("{file}: {reason}", { file: S.name, reason: S.message ?? "" }) }, S.name)) }),
       /* @__PURE__ */ e.jsx("p", { children: m("Remove these files from the workspace, or choose a matrix that covers their channels.") })
     ] }),
-    !M && /* @__PURE__ */ e.jsxs("label", { className: "gl-comp-gate-acknowledgement", children: [
+    !k && /* @__PURE__ */ e.jsxs("label", { className: "gl-comp-gate-acknowledgement", children: [
       /* @__PURE__ */ e.jsx(
         "input",
         {
@@ -2999,7 +3044,7 @@ function Ao({
         {
           type: "button",
           className: "gl-btn",
-          disabled: M || !u || h || a,
+          disabled: k || !u || h || a,
           onClick: () => void j(),
           children: m(h ? "Compensating…" : t === void 0 ? "Use for the workspace" : "Make the copy and edit")
         }
@@ -3010,8 +3055,8 @@ function Ao({
 function Jn({
   value: n,
   onValueChange: t,
-  scrubStep: o,
-  className: i = "",
+  scrubStep: i,
+  className: o = "",
   disabled: a,
   min: l,
   max: c,
@@ -3022,18 +3067,18 @@ function Jn({
   onPointerUp: w,
   onPointerCancel: C,
   onLostPointerCapture: f,
-  ...M
+  ...k
 }) {
-  const { t: j } = Oe(), S = T.useRef(null), [k, A] = T.useState(!1), P = (g) => {
-    var v, O, _;
-    ((v = S.current) == null ? void 0 : v.pointerId) === g.pointerId && (S.current = null, A(!1), (_ = (O = g.currentTarget).hasPointerCapture) != null && _.call(O, g.pointerId) && g.currentTarget.releasePointerCapture(g.pointerId));
+  const { t: j } = Oe(), S = T.useRef(null), [M, I] = T.useState(!1), P = (g) => {
+    var x, O, _;
+    ((x = S.current) == null ? void 0 : x.pointerId) === g.pointerId && (S.current = null, I(!1), (_ = (O = g.currentTarget).hasPointerCapture) != null && _.call(O, g.pointerId) && g.currentTarget.releasePointerCapture(g.pointerId));
   };
   return /* @__PURE__ */ e.jsx(
     "input",
     {
-      ...M,
+      ...k,
       type: "number",
-      className: `gl-scrubbable-number${k ? " is-scrubbing" : ""}${i ? ` ${i}` : ""}`,
+      className: `gl-scrubbable-number${M ? " is-scrubbing" : ""}${o ? ` ${o}` : ""}`,
       value: n,
       disabled: a,
       min: l,
@@ -3042,13 +3087,13 @@ function Jn({
       title: u ?? j("Type a value, use the arrows, or drag vertically to adjust"),
       onChange: (g) => t(g.currentTarget.value),
       onPointerDown: (g) => {
-        var H, F;
+        var H, A;
         if (p == null || p(g), g.defaultPrevented || a || g.button !== 0) return;
-        const v = g.currentTarget.getBoundingClientRect();
-        if (g.clientX >= v.right - 18) return;
-        const O = Number(n), _ = (o ?? Number(m)) || 0.1;
+        const x = g.currentTarget.getBoundingClientRect();
+        if (g.clientX >= x.right - 18) return;
+        const O = Number(n), _ = (i ?? Number(m)) || 0.1;
         if (!Number.isFinite(O) || !(_ > 0)) return;
-        const R = String(_), V = R.includes("e-") ? Number(R.split("e-")[1]) : R.includes(".") ? R.split(".")[1].length : 0;
+        const $ = String(_), V = $.includes("e-") ? Number($.split("e-")[1]) : $.includes(".") ? $.split(".")[1].length : 0;
         S.current = {
           pointerId: g.pointerId,
           startY: g.clientY,
@@ -3056,19 +3101,19 @@ function Jn({
           step: _,
           decimals: V,
           lastSteps: 0
-        }, (F = (H = g.currentTarget).setPointerCapture) == null || F.call(H, g.pointerId);
+        }, (A = (H = g.currentTarget).setPointerCapture) == null || A.call(H, g.pointerId);
       },
       onPointerMove: (g) => {
         h == null || h(g);
-        const v = S.current;
-        if (!v || v.pointerId !== g.pointerId) return;
-        const O = v.startY - g.clientY;
+        const x = S.current;
+        if (!x || x.pointerId !== g.pointerId) return;
+        const O = x.startY - g.clientY;
         if (Math.abs(O) < 3) return;
         const _ = O > 0 ? Math.floor(O / 4) : Math.ceil(O / 4);
-        if (_ === v.lastSteps) return;
-        let R = v.startValue + _ * v.step;
+        if (_ === x.lastSteps) return;
+        let $ = x.startValue + _ * x.step;
         const V = l === void 0 ? Number.NEGATIVE_INFINITY : Number(l), H = c === void 0 ? Number.POSITIVE_INFINITY : Number(c);
-        Number.isFinite(V) && (R = Math.max(V, R)), Number.isFinite(H) && (R = Math.min(H, R)), S.current = { ...v, lastSteps: _ }, A(!0), t(R.toFixed(Math.min(10, v.decimals))), g.preventDefault();
+        Number.isFinite(V) && ($ = Math.max(V, $)), Number.isFinite(H) && ($ = Math.min(H, $)), S.current = { ...x, lastSteps: _ }, I(!0), t($.toFixed(Math.min(10, x.decimals))), g.preventDefault();
       },
       onPointerUp: (g) => {
         w == null || w(g), P(g);
@@ -3077,37 +3122,37 @@ function Jn({
         C == null || C(g), P(g);
       },
       onLostPointerCapture: (g) => {
-        var v;
-        f == null || f(g), ((v = S.current) == null ? void 0 : v.pointerId) === g.pointerId && (S.current = null, A(!1));
+        var x;
+        f == null || f(g), ((x = S.current) == null ? void 0 : x.pointerId) === g.pointerId && (S.current = null, I(!1));
       }
     }
   );
 }
 const si = T.createContext(Js), ii = T.createContext(0.85), oi = T.createContext(1), Fo = "", Ht = [];
-let Ds = !1;
+let Ks = !1;
 function Nc(n) {
   const t = { cancelled: !1, run: n };
   Ht.push(t);
-  const o = () => {
-    if (Ds) return;
-    Ds = !0;
-    const i = () => {
-      Ds = !1;
+  const i = () => {
+    if (Ks) return;
+    Ks = !0;
+    const o = () => {
+      Ks = !1;
       let l = Ht.shift();
       for (; l != null && l.cancelled; ) l = Ht.shift();
-      l == null || l.run(), Ht.length > 0 && o();
+      l == null || l.run(), Ht.length > 0 && i();
     }, a = window;
-    typeof a.requestIdleCallback == "function" ? a.requestIdleCallback(i, { timeout: 50 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(i) : setTimeout(i, 0);
+    typeof a.requestIdleCallback == "function" ? a.requestIdleCallback(o, { timeout: 50 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(o) : setTimeout(o, 0);
   };
-  return o(), () => {
+  return i(), () => {
     t.cancelled = !0;
   };
 }
-function ss({
+function is({
   title: n,
   panel: t,
-  preview: o,
-  sourceLabel: i,
+  preview: i,
+  sourceLabel: o,
   receiverLabel: a,
   minimumSize: l = 210,
   maximumSize: c = 420,
@@ -3115,27 +3160,27 @@ function ss({
   densitySmoothing: u,
   showZeroPile: p = !0
 }) {
-  const { t: h } = Oe(), w = T.useContext(si), C = T.useContext(ii), f = T.useContext(oi), M = T.useRef(null);
+  const { t: h } = Oe(), w = T.useContext(si), C = T.useContext(ii), f = T.useContext(oi), k = T.useRef(null);
   T.useEffect(() => {
-    const k = M.current;
-    if (!k) return;
-    let A = null, P = 0;
+    const M = k.current;
+    if (!M) return;
+    let I = null, P = 0;
     const g = () => {
       var H;
-      A = null;
-      const _ = ((H = k.parentElement) == null ? void 0 : H.clientWidth) ?? 230, R = Math.max(l, Math.min(c, Math.floor(_)));
-      if (R === P && k.childElementCount > 0) return;
-      P = R;
-      const V = ni(u, R);
-      ns(k, {
+      I = null;
+      const _ = ((H = M.parentElement) == null ? void 0 : H.clientWidth) ?? 230, $ = Math.max(l, Math.min(c, Math.floor(_)));
+      if ($ === P && M.childElementCount > 0) return;
+      P = $;
+      const V = ni(u, $);
+      ts(M, {
         title: n,
         panel: t,
-        preview: o,
-        sourceLabel: i,
+        preview: i,
+        sourceLabel: o,
         receiverLabel: a,
-        size: R,
+        size: $,
         densityColorCeiling: m ?? ti(
-          o,
+          i,
           0.95,
           V,
           w
@@ -3145,22 +3190,22 @@ function ss({
         pointAlpha: C,
         pointSize: f
       });
-    }, v = () => {
-      A !== null && cancelAnimationFrame(A), A = requestAnimationFrame(g);
+    }, x = () => {
+      I !== null && cancelAnimationFrame(I), I = requestAnimationFrame(g);
     };
-    v();
-    const O = typeof ResizeObserver > "u" ? null : new ResizeObserver(v);
-    return O == null || O.observe(k.parentElement ?? k), () => {
-      O == null || O.disconnect(), A !== null && cancelAnimationFrame(A);
+    x();
+    const O = typeof ResizeObserver > "u" ? null : new ResizeObserver(x);
+    return O == null || O.observe(M.parentElement ?? M), () => {
+      O == null || O.disconnect(), I !== null && cancelAnimationFrame(I);
     };
-  }, [m, w, u, c, l, t, C, f, o, a, i, n]);
-  const j = (k) => o.eventCount > 0 ? `${(k / o.eventCount * 100).toFixed(1)}%` : "0.0%", S = t.zeroPile.source > 0 || t.zeroPile.receiver > 0 || t.zeroPile.corner > 0;
+  }, [m, w, u, c, l, t, C, f, i, a, o, n]);
+  const j = (M) => i.eventCount > 0 ? `${(M / i.eventCount * 100).toFixed(1)}%` : "0.0%", S = t.zeroPile.source > 0 || t.zeroPile.receiver > 0 || t.zeroPile.corner > 0;
   return /* @__PURE__ */ e.jsxs("figure", { className: "gl-comp-biplot", "aria-label": h("{title} density biplot; {source} on x, {receiver} on y", {
     title: n,
-    source: i,
+    source: o,
     receiver: a
   }), children: [
-    /* @__PURE__ */ e.jsx("div", { ref: M, className: "gl-comp-biplot-surface" }),
+    /* @__PURE__ */ e.jsx("div", { ref: k, className: "gl-comp-biplot-surface" }),
     p && S && /* @__PURE__ */ e.jsx("figcaption", { className: "gl-comp-zero-pile", children: h("Exact zero · source {source} · receiver {receiver} · both {both}", {
       source: j(t.zeroPile.source),
       receiver: j(t.zeroPile.receiver),
@@ -3171,8 +3216,8 @@ function ss({
 function Cc({
   title: n,
   preview: t,
-  sourceLabel: o,
-  receiverLabel: i,
+  sourceLabel: i,
+  receiverLabel: o,
   minimumSize: a,
   maximumSize: l,
   densityColorCeiling: c,
@@ -3182,65 +3227,65 @@ function Cc({
   return T.useEffect(() => {
     const f = C.current;
     if (!f) return;
-    let M = null, j = 0;
+    let k = null, j = 0;
     const S = () => {
-      var F;
-      M = null;
-      const P = ((F = f.parentElement) == null ? void 0 : F.clientWidth) ?? a, g = Math.max(a, Math.min(l, Math.floor(P)));
+      var A;
+      k = null;
+      const P = ((A = f.parentElement) == null ? void 0 : A.clientWidth) ?? a, g = Math.max(a, Math.min(l, Math.floor(P)));
       if (g === j && f.dataset.cacheReady === "true") return;
       j = g, f.dataset.cacheReady = "false";
-      const v = ni(m, g), O = c ?? ti(
+      const x = ni(m, g), O = c ?? ti(
         t,
         0.95,
-        v,
+        x,
         p
       );
-      ns(f, {
+      ts(f, {
         title: n,
         panel: t.original,
         preview: t,
-        sourceLabel: o,
-        receiverLabel: i,
+        sourceLabel: i,
+        receiverLabel: o,
         size: g,
         densityColorCeiling: O,
-        densitySmoothingRadius: v,
+        densitySmoothingRadius: x,
         densityColorPower: p,
         pointAlpha: h,
         pointSize: w,
         canvasScale: 2
       });
-      const _ = f.querySelector("canvas"), R = f.querySelector("svg"), V = document.createElement("div");
-      ns(V, {
+      const _ = f.querySelector("canvas"), $ = f.querySelector("svg"), V = document.createElement("div");
+      ts(V, {
         title: n,
         panel: t.compensated,
         preview: t,
-        sourceLabel: o,
-        receiverLabel: i,
+        sourceLabel: i,
+        receiverLabel: o,
         size: g,
         densityColorCeiling: O,
-        densitySmoothingRadius: v,
+        densitySmoothingRadius: x,
         densityColorPower: p,
         pointAlpha: h,
         pointSize: w,
         canvasScale: 2
       });
       const H = V.querySelector("canvas");
-      !_ || !H || !R || (_.classList.add("gl-comp-cached-canvas", "is-original"), _.dataset.assayLayer = "original", H.classList.add("gl-comp-cached-canvas", "is-compensated"), H.dataset.assayLayer = "compensated", f.insertBefore(H, R), f.dataset.cacheReady = "true");
-    }, k = () => {
-      M == null || M(), M = Nc(S);
+      !_ || !H || !$ || (_.classList.add("gl-comp-cached-canvas", "is-original"), _.dataset.assayLayer = "original", H.classList.add("gl-comp-cached-canvas", "is-compensated"), H.dataset.assayLayer = "compensated", f.insertBefore(H, $), f.dataset.cacheReady = "true");
+    }, M = () => {
+      k == null || k(), k = Nc(S);
     };
-    k();
-    const A = typeof ResizeObserver > "u" ? null : new ResizeObserver(k);
-    return A == null || A.observe(f.parentElement ?? f), () => {
-      A == null || A.disconnect(), M == null || M();
+    M();
+    const I = typeof ResizeObserver > "u" ? null : new ResizeObserver(M);
+    return I == null || I.observe(f.parentElement ?? f), () => {
+      I == null || I.disconnect(), k == null || k();
     };
-  }, [c, p, m, l, a, h, w, t, i, o, n]), /* @__PURE__ */ e.jsx(
+  }, [c, p, m, l, a, h, w, t, o, i, n]), /* @__PURE__ */ e.jsx(
     "figure",
     {
       className: "gl-comp-biplot",
       "aria-label": u("Cached uncompensated and compensated density biplot; {source} on x, {receiver} on y", {
-        source: o,
-        receiver: i
+        source: i,
+        receiver: o
       }),
       children: /* @__PURE__ */ e.jsx(
         "div",
@@ -3256,8 +3301,8 @@ function Cc({
 function Io({
   preview: n,
   sourceLabel: t,
-  receiverLabel: o,
-  kind: i,
+  receiverLabel: i,
+  kind: o,
   densitySmoothing: a,
   compact: l = !1,
   compensatedTitle: c = "Compensated"
@@ -3270,31 +3315,31 @@ function Io({
     }) }),
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-biplot-panels", children: [
       /* @__PURE__ */ e.jsx(
-        ss,
+        is,
         {
           title: m("Original"),
           panel: n.original,
           preview: n,
           sourceLabel: t,
-          receiverLabel: o,
+          receiverLabel: i,
           densitySmoothing: a,
           showZeroPile: !l
         }
       ),
       /* @__PURE__ */ e.jsx(
-        ss,
+        is,
         {
           title: c,
           panel: n.compensated,
           preview: n,
           sourceLabel: t,
-          receiverLabel: o,
+          receiverLabel: i,
           densitySmoothing: a,
           showZeroPile: !l
         }
       )
     ] }),
-    !l && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-diagnostic-note", children: i === "cytof" ? /* @__PURE__ */ e.jsx(e.Fragment, { children: m("Receiver events at exact zero: {original}% → {compensated}% ({delta} percentage points). A rise can be consistent with NNLS over-subtraction, while a residual source-associated rise can be consistent with under-compensation. Neither is a verdict without a suitable negative/control population.", {
+    !l && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-diagnostic-note", children: o === "cytof" ? /* @__PURE__ */ e.jsx(e.Fragment, { children: m("Receiver events at exact zero: {original}% → {compensated}% ({delta} percentage points). A rise can be consistent with NNLS over-subtraction, while a residual source-associated rise can be consistent with under-compensation. Neither is a verdict without a suitable negative/control population.", {
       original: u.toFixed(1),
       compensated: p.toFixed(1),
       delta: `${h >= 0 ? "+" : ""}${h.toFixed(1)}`
@@ -3331,35 +3376,35 @@ function Io({
 function Sc({
   matrixView: n,
   sourceChannels: t,
-  receiverChannels: o,
-  selectedSourceIndex: i,
+  receiverChannels: i,
+  selectedSourceIndex: o,
   selectedReceiverIndex: a,
   stagedCoefficients: l,
   maximumAbsoluteOffDiagonal: c,
   onSelect: m
 }) {
-  const { t: u } = Oe(), p = 6, h = 74, w = 44, C = 10, f = o.length * p, M = t.length * p, j = h + f + h, S = w + M + C, k = T.useMemo(() => {
+  const { t: u } = Oe(), p = 6, h = 74, w = 44, C = 10, f = i.length * p, k = t.length * p, j = h + f + h, S = w + k + C, M = T.useMemo(() => {
     const P = [];
     for (let g = 0; g < n.matrix.length; g++)
-      for (let v = 0; v < n.matrix[g].length; v++) {
-        const O = n.sourceAxisKeys[g], _ = n.receiverAxisKeys[v], R = `${O}${Fo}${_}`, V = l[R] ?? n.matrix[g][v], H = O === _;
+      for (let x = 0; x < n.matrix[g].length; x++) {
+        const O = n.sourceAxisKeys[g], _ = n.receiverAxisKeys[x], $ = `${O}${Fo}${_}`, V = l[$] ?? n.matrix[g][x], H = O === _;
         if (!H && (!Number.isFinite(V) || V === 0)) continue;
-        const F = c > 0 && Number.isFinite(V) ? Math.min(1, Math.abs(V) / c) : 0, x = F > 0 ? 0.12 + 0.82 * Math.sqrt(F) : 0;
+        const A = c > 0 && Number.isFinite(V) ? Math.min(1, Math.abs(V) / c) : 0, v = A > 0 ? 0.12 + 0.82 * Math.sqrt(A) : 0;
         P.push({
           sourceIndex: g,
-          receiverIndex: v,
-          pairKey: R,
+          receiverIndex: x,
+          pairKey: $,
           value: V,
           diagonal: H,
-          fill: H ? "#cfd4db" : Number.isFinite(V) ? V < 0 ? `rgba(47,128,237,${x})` : `rgba(211,47,47,${x})` : "#ae3e3e"
+          fill: H ? "#cfd4db" : Number.isFinite(V) ? V < 0 ? `rgba(47,128,237,${v})` : `rgba(211,47,47,${v})` : "#ae3e3e"
         });
       }
     return P;
-  }, [n, c, l]), A = (P) => {
+  }, [n, c, l]), I = (P) => {
     const g = P.currentTarget.getBoundingClientRect();
     if (!(g.width > 0) || !(g.height > 0)) return;
-    const v = (P.clientX - g.left) * j / g.width, O = (P.clientY - g.top) * S / g.height, _ = Math.floor((v - h) / p), R = Math.floor((O - w) / p);
-    R < 0 || R >= t.length || _ < 0 || _ >= o.length || n.sourceAxisKeys[R] === n.receiverAxisKeys[_] || m(`${n.sourceAxisKeys[R]}${Fo}${n.receiverAxisKeys[_]}`);
+    const x = (P.clientX - g.left) * j / g.width, O = (P.clientY - g.top) * S / g.height, _ = Math.floor((x - h) / p), $ = Math.floor((O - w) / p);
+    $ < 0 || $ >= t.length || _ < 0 || _ >= i.length || n.sourceAxisKeys[$] === n.receiverAxisKeys[_] || m(`${n.sourceAxisKeys[$]}${Fo}${n.receiverAxisKeys[_]}`);
   };
   return /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-mini-matrix", "aria-labelledby": "comp-mini-matrix-heading", children: [
     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-mini-matrix-head", children: [
@@ -3375,12 +3420,12 @@ function Sc({
         role: "img",
         "aria-label": u("Mini compensation matrix with {sources} source rows and {receivers} receiver columns", {
           sources: t.length,
-          receivers: o.length
+          receivers: i.length
         }),
-        onPointerDown: A,
+        onPointerDown: I,
         children: [
-          /* @__PURE__ */ e.jsx("rect", { x: h, y: w, width: f, height: M, fill: "#f8fafc", stroke: "#aeb8c6", strokeWidth: "0.7" }),
-          o.map((P, g) => /* @__PURE__ */ e.jsx(
+          /* @__PURE__ */ e.jsx("rect", { x: h, y: w, width: f, height: k, fill: "#f8fafc", stroke: "#aeb8c6", strokeWidth: "0.7" }),
+          i.map((P, g) => /* @__PURE__ */ e.jsx(
             "text",
             {
               x: h + (g + 0.55) * p,
@@ -3398,7 +3443,7 @@ function Sc({
               x: h - 3,
               y: w + (g + 0.72) * p,
               textAnchor: "end",
-              className: g === i ? "is-selected" : void 0,
+              className: g === o ? "is-selected" : void 0,
               children: P.pnn
             },
             P.key
@@ -3407,7 +3452,7 @@ function Sc({
             "rect",
             {
               x: h,
-              y: w + i * p,
+              y: w + o * p,
               width: f,
               height: p,
               fill: "rgba(47,128,237,0.08)",
@@ -3420,12 +3465,12 @@ function Sc({
               x: h + a * p,
               y: w,
               width: p,
-              height: M,
+              height: k,
               fill: "rgba(47,128,237,0.08)",
               pointerEvents: "none"
             }
           ),
-          k.map((P) => /* @__PURE__ */ e.jsx(
+          M.map((P) => /* @__PURE__ */ e.jsx(
             "rect",
             {
               x: h + P.receiverIndex * p,
@@ -3434,7 +3479,7 @@ function Sc({
               height: p,
               fill: P.fill,
               pointerEvents: "none",
-              children: /* @__PURE__ */ e.jsx("title", { children: P.diagonal ? u("{channel} · self", { channel: t[P.sourceIndex].combined }) : `${t[P.sourceIndex].combined} → ${o[P.receiverIndex].combined} · ${Ae(P.value)}` })
+              children: /* @__PURE__ */ e.jsx("title", { children: P.diagonal ? u("{channel} · self", { channel: t[P.sourceIndex].combined }) : `${t[P.sourceIndex].combined} → ${i[P.receiverIndex].combined} · ${Ae(P.value)}` })
             },
             P.pairKey
           )),
@@ -3442,7 +3487,7 @@ function Sc({
             "rect",
             {
               x: h + a * p,
-              y: w + i * p,
+              y: w + o * p,
               width: p,
               height: p,
               fill: "none",
@@ -3460,8 +3505,8 @@ function Sc({
 function Mc({
   dataset: n,
   pair: t,
-  plotSize: o,
-  densitySmoothing: i,
+  plotSize: i,
+  densitySmoothing: o,
   flagged: a,
   selected: l,
   onSelect: c,
@@ -3469,16 +3514,16 @@ function Mc({
 }) {
   const { t: u } = Oe(), p = T.useRef(null), [h, w] = T.useState(() => typeof IntersectionObserver > "u");
   T.useEffect(() => {
-    const M = p.current;
-    if (!M || typeof IntersectionObserver > "u") {
+    const k = p.current;
+    if (!k || typeof IntersectionObserver > "u") {
       w(!0);
       return;
     }
     const j = new IntersectionObserver(
-      (S) => w(S.some((k) => k.isIntersecting)),
+      (S) => w(S.some((M) => M.isIntersecting)),
       { rootMargin: "450px 0px" }
     );
-    return j.observe(M), () => j.disconnect();
+    return j.observe(k), () => j.disconnect();
   }, []);
   const C = T.useMemo(
     () => h ? ia(n, t.source.key, t.receiver.key) : null,
@@ -3493,7 +3538,7 @@ function Mc({
       "data-event-signature": f == null ? void 0 : f.eventSignature,
       "data-x-range": f ? `${f.xRange[0]},${f.xRange[1]}` : void 0,
       "data-y-range": f ? `${f.yRange[0]},${f.yRange[1]}` : void 0,
-      style: { width: o, height: o },
+      style: { width: i, height: i },
       children: [
         /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-global-tile-head", children: [
           /* @__PURE__ */ e.jsxs(
@@ -3528,7 +3573,7 @@ function Mc({
                 source: t.source.label,
                 receiver: t.receiver.label
               }),
-              onChange: (M) => m(M.currentTarget.checked)
+              onChange: (k) => m(k.currentTarget.checked)
             }
           ) })
         ] }),
@@ -3549,16 +3594,16 @@ function Mc({
               receiver: t.receiver.label,
               coefficient: (t.coefficient * 100).toFixed(1)
             }),
-            children: /* @__PURE__ */ e.jsx("div", { className: "gl-comp-global-plot", style: { width: o, height: o }, children: f ? /* @__PURE__ */ e.jsx(
+            children: /* @__PURE__ */ e.jsx("div", { className: "gl-comp-global-plot", style: { width: i, height: i }, children: f ? /* @__PURE__ */ e.jsx(
               Cc,
               {
                 title: "",
                 preview: f,
                 sourceLabel: t.source.label,
                 receiverLabel: t.receiver.label,
-                minimumSize: o,
-                maximumSize: o,
-                densitySmoothing: i
+                minimumSize: i,
+                maximumSize: i,
+                densitySmoothing: o
               }
             ) : C && !C.ready ? /* @__PURE__ */ e.jsx("span", { children: C.reason }) : /* @__PURE__ */ e.jsx("span", { "aria-hidden": "true" }) })
           }
@@ -3570,9 +3615,9 @@ function Mc({
 function kc({
   stateKey: n,
   header: t,
-  children: o
+  children: i
 }) {
-  const { t: i } = Oe(), [a, l] = Le(
+  const { t: o } = Oe(), [a, l] = Le(
     `compensation.${n}.globalInspectorLayer`,
     "compensated"
   );
@@ -3591,25 +3636,25 @@ function kc({
               type: "button",
               className: "gl-comp-layer-toggle",
               "aria-pressed": a === "compensated",
-              "aria-label": i("Showing {shown} data; click to show {other} data", {
-                shown: i(a === "original" ? "uncompensated" : "compensated"),
-                other: i(a === "original" ? "compensated" : "uncompensated")
+              "aria-label": o("Showing {shown} data; click to show {other} data", {
+                shown: o(a === "original" ? "uncompensated" : "compensated"),
+                other: o(a === "original" ? "compensated" : "uncompensated")
               }),
-              title: i("Toggle every plot between uncompensated and compensated data without changing its frame"),
+              title: o("Toggle every plot between uncompensated and compensated data without changing its frame"),
               onClick: () => l((c) => c === "original" ? "compensated" : "original"),
               children: [
                 /* @__PURE__ */ e.jsx("span", { className: "gl-comp-layer-toggle-track", "aria-hidden": "true", children: /* @__PURE__ */ e.jsx("i", {}) }),
-                /* @__PURE__ */ e.jsx("span", { children: i(a === "original" ? "Uncompensated" : "Compensated") })
+                /* @__PURE__ */ e.jsx("span", { children: o(a === "original" ? "Uncompensated" : "Compensated") })
               ]
             }
           )
         ] }),
-        o
+        i
       ]
     }
   );
 }
-const Ec = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', Ks = 58 * Math.PI / 180, $o = 54, Ro = {
+const Ec = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', zs = 58 * Math.PI / 180, $o = 54, Ro = {
   view: { least: 12, budgeted: 38, most: 44, largest: 72, budget: 760 },
   inline: { least: 42, budgeted: 54, most: 64, largest: 96, budget: 960 }
 }, Tc = 30, Ac = 16, Fc = {
@@ -3623,14 +3668,14 @@ const Ec = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', 
   { id: "review", label: "Review" },
   { id: "display", label: "Display" }
 ];
-function zs({ label: n, text: t }) {
+function Us({ label: n, text: t }) {
   return /* @__PURE__ */ e.jsx("span", { className: "gl-hint-icon gl-comp-pane-hint", role: "img", "aria-label": n, title: t, children: "?" });
 }
 function $c(n) {
   if (!n) return ["its channels do not map to the file"];
   if (n.ok) return ["not a valid spillover matrix"];
-  const t = new Set(n.errors.map(({ code: i }) => i)), o = [];
-  return t.has("negative-coefficient") && o.push("negative coefficients"), t.has("non-unit-diagonal") && o.push("diagonal not 1"), o.length > 0 ? o : ["not a valid spillover matrix"];
+  const t = new Set(n.errors.map(({ code: o }) => o)), i = [];
+  return t.has("negative-coefficient") && i.push("negative coefficients"), t.has("non-unit-diagonal") && i.push("diagonal not 1"), i.length > 0 ? i : ["not a valid spillover matrix"];
 }
 const Rc = [
   { id: "evidence", label: "Evidence" },
@@ -3640,23 +3685,23 @@ function Dc(n) {
   if (!Number.isFinite(n)) return String(n);
   const t = n * 100;
   if (t === 0) return "0.0";
-  const o = Math.abs(t), i = o >= 1 ? 1 : o >= 0.1 ? 2 : 3;
-  return t.toFixed(i);
+  const i = Math.abs(t), o = i >= 1 ? 1 : i >= 0.1 ? 2 : 3;
+  return t.toFixed(o);
 }
-function Us(n) {
+function Bs(n) {
   return n.replace(/(?: · (?:edited|revised))+$/u, "");
 }
-function is(n, t) {
-  const o = n.index(t), i = o === void 0 ? void 0 : n.channels[o], a = (i == null ? void 0 : i.pnn) ?? t, l = n.labelForKey(t), c = ((i == null ? void 0 : i.label) ?? "").trim() || ((i == null ? void 0 : i.marker) ?? "").trim(), m = c && c !== a ? `${c} (${a})` : a;
+function os(n, t) {
+  const i = n.index(t), o = i === void 0 ? void 0 : n.channels[i], a = (o == null ? void 0 : o.pnn) ?? t, l = n.labelForKey(t), c = ((o == null ? void 0 : o.label) ?? "").trim() || ((o == null ? void 0 : o.marker) ?? "").trim(), m = c && c !== a ? `${c} (${a})` : a;
   return { key: t, pnn: a, label: l, combined: m };
 }
 function Kc(n, t) {
-  const o = n.channels.find((i) => i.pnn === t);
-  return ((o == null ? void 0 : o.label) ?? "").trim() || ((o == null ? void 0 : o.marker) ?? "").trim();
+  const i = n.channels.find((o) => o.pnn === t);
+  return ((i == null ? void 0 : i.label) ?? "").trim() || ((i == null ? void 0 : i.marker) ?? "").trim();
 }
 function Xt(n, t) {
-  const o = n.channels.find((i) => i.pnn === t);
-  return is(n, (o == null ? void 0 : o.key) ?? t);
+  const i = n.channels.find((o) => o.pnn === t);
+  return os(n, (i == null ? void 0 : i.key) ?? t);
 }
 function zc(n, t) {
   return n === "cytof-spillover" && t === "nnls" ? "CyTOF NNLS" : "Flow linear inverse";
@@ -3666,85 +3711,85 @@ function Uc(n) {
 }
 function Qs(n) {
   if (n.length === 0) return 0;
-  n.sort((o, i) => o - i);
+  n.sort((i, o) => i - o);
   const t = Math.floor(n.length / 2);
   return n.length % 2 === 0 ? (n[t - 1] + n[t]) / 2 : n[t];
 }
 function Bc(n) {
-  return Object.fromEntries(n.scientific.solverSettings.map(({ key: t, value: o }) => [t, o]));
+  return Object.fromEntries(n.scientific.solverSettings.map(({ key: t, value: i }) => [t, i]));
 }
 function Vc(n, t) {
-  const o = Object.freeze({ ...n.scientific.matrix, matrix: t }), i = Bc(n);
+  const i = Object.freeze({ ...n.scientific.matrix, matrix: t }), o = Bc(n);
   return n.scientific.kind === "flow-spillover" ? {
     kind: "flow-spillover",
     method: "matrix-inverse",
     solverVersion: n.scientific.solverVersion,
     solverSettings: {
-      singularTolerance: Number(i.singularTolerance),
-      conditionWarningThreshold: Number(i.conditionWarningThreshold)
+      singularTolerance: Number(o.singularTolerance),
+      conditionWarningThreshold: Number(o.conditionWarningThreshold)
     },
-    matrix: o
+    matrix: i
   } : {
     kind: "cytof-spillover",
     method: "nnls",
     solverVersion: n.scientific.solverVersion,
     solverSettings: {
-      tolerance: Number(i.tolerance),
-      kktTolerance: Number(i.kktTolerance),
-      maxIterations: Number(i.maxIterations),
-      adaptationVersion: String(i.adaptationVersion)
+      tolerance: Number(o.tolerance),
+      kktTolerance: Number(o.kktTolerance),
+      maxIterations: Number(o.maxIterations),
+      adaptationVersion: String(o.adaptationVersion)
     },
-    matrix: o,
+    matrix: i,
     includedChannels: n.scientific.includedChannels
   };
 }
-function zo(n, t, o, i) {
-  const a = n.scientific.matrix.sourceChannels.indexOf(t), l = n.scientific.matrix.receiverChannels.indexOf(o);
+function zo(n, t, i, o) {
+  const a = n.scientific.matrix.sourceChannels.indexOf(t), l = n.scientific.matrix.receiverChannels.indexOf(i);
   if (a < 0 || l < 0)
     throw new Error("The selected coefficient is absent from the installed profile axes.");
   return Object.freeze(n.scientific.matrix.matrix.map(
-    (c, m) => Object.freeze(c.map((u, p) => m === a && p === l ? i : u))
+    (c, m) => Object.freeze(c.map((u, p) => m === a && p === l ? o : u))
   ));
 }
-function Wc(n, t, o) {
+function Wc(n, t, i) {
   var c;
   if (!n) return null;
-  const i = n.scientific.matrix.sourceChannels.indexOf(t), a = n.scientific.matrix.receiverChannels.indexOf(o);
-  if (i < 0 || a < 0) return null;
-  const l = (c = n.scientific.matrix.matrix[i]) == null ? void 0 : c[a];
+  const o = n.scientific.matrix.sourceChannels.indexOf(t), a = n.scientific.matrix.receiverChannels.indexOf(i);
+  if (o < 0 || a < 0) return null;
+  const l = (c = n.scientific.matrix.matrix[o]) == null ? void 0 : c[a];
   return Number.isFinite(l) ? l : null;
 }
-function Uo(n, t, o) {
-  const i = Math.max(Math.abs(n), Math.abs(t), 1e-3);
-  return Object.freeze(o === "cytof" ? { lower: 0, upper: Math.max(n + i, i * 2) } : { lower: n - i, upper: n + i });
+function Uo(n, t, i) {
+  const o = Math.max(Math.abs(n), Math.abs(t), 1e-3);
+  return Object.freeze(i === "cytof" ? { lower: 0, upper: Math.max(n + o, o * 2) } : { lower: n - o, upper: n + o });
 }
 function qc(n, t) {
-  const o = (t - n) / 3;
-  return Object.freeze([n, n + o, n + 2 * o, t]);
+  const i = (t - n) / 3;
+  return Object.freeze([n, n + i, n + 2 * i, t]);
 }
 function Gc(n, t) {
-  return n.length === t.length && n.every((o, i) => {
+  return n.length === t.length && n.every((i, o) => {
     var a;
-    return o.length === ((a = t[i]) == null ? void 0 : a.length) && o.every((l, c) => l === t[i][c]);
+    return i.length === ((a = t[o]) == null ? void 0 : a.length) && i.every((l, c) => l === t[o][c]);
   });
 }
 function Hc(n, t) {
   if (n.compensatedLayerStatus().state !== "ready" || t.length === 0 || n.fcs.nEvents === 0) return null;
-  const i = t.flatMap((w) => {
+  const o = t.flatMap((w) => {
     const C = n.channels.findIndex((f) => f.pnn === w);
     return C < 0 ? [] : [C];
   });
-  if (i.length === 0) return null;
+  if (o.length === 0) return null;
   const a = Math.min(2048, n.fcs.nEvents), l = [];
   let c = 0, m = 0, u = 0, p = "", h = -1;
-  for (const w of i) {
-    const C = n.originalColumnData(w), f = n.compensatedColumnData(w), M = [];
+  for (const w of o) {
+    const C = n.originalColumnData(w), f = n.compensatedColumnData(w), k = [];
     for (let S = 0; S < a; S++) {
-      const k = a === 1 ? 0 : Math.floor(S * (n.fcs.nEvents - 1) / (a - 1)), A = C[k], P = f[k], g = Math.abs(P - A);
-      M.push(g), l.push(g), g > Math.max(1e-6, Math.abs(A) * 1e-6) && c++, A < 0 && P === 0 && u++, m = Math.max(m, g);
+      const M = a === 1 ? 0 : Math.floor(S * (n.fcs.nEvents - 1) / (a - 1)), I = C[M], P = f[M], g = Math.abs(P - I);
+      k.push(g), l.push(g), g > Math.max(1e-6, Math.abs(I) * 1e-6) && c++, I < 0 && P === 0 && u++, m = Math.max(m, g);
     }
-    const j = Qs(M);
-    j > h && (h = j, p = is(n, n.channels[w].key).combined);
+    const j = Qs(k);
+    j > h && (h = j, p = os(n, n.channels[w].key).combined);
   }
   return {
     previewEvents: a,
@@ -3773,29 +3818,29 @@ function Yc(n) {
       delimiter: "csv",
       sourceColumnHeader: "source"
     }
-  }, o = Bs(
+  }, i = Vs(
     t.input,
     "cytof-spillover"
   );
-  return o.ok ? {
+  return i.ok ? {
     draft: {
       fileName: n.name,
       source: "host",
       parsed: t,
-      matrix: o.value,
-      validationWarnings: o.warnings
+      matrix: i.value,
+      validationWarnings: i.warnings
     },
     error: null
   } : {
     draft: null,
-    error: `The SCE spillover matrix is invalid. ${o.errors.map(({ message: i }) => i).join(" ")}`
+    error: `The SCE spillover matrix is invalid. ${i.errors.map(({ message: o }) => o).join(" ")}`
   };
 }
 function Zc({
   sample: n,
   sampleName: t = "sample.fcs",
-  hostedCompensationMatrix: o = null,
-  compensationOn: i,
+  hostedCompensationMatrix: i = null,
+  compensationOn: o,
   onApplyProfile: a,
   hostApplyNotes: l = [],
   otherEmbeddedLayerFiles: c = [],
@@ -3806,21 +3851,21 @@ function Zc({
   hasExistingGates: w = !1,
   applyStatus: C = null,
   installedProfile: f = null,
-  applyTargetCount: M = 1,
+  applyTargetCount: k = 1,
   applyTargetEventCount: j,
   applyWorkerCount: S,
-  applyWorkerLimit: k,
-  onApplyWorkerCountChange: A,
+  applyWorkerLimit: M,
+  onApplyWorkerCountChange: I,
   installedBaselineProfile: P = null,
   reviewPopulations: g = [],
-  reviewPopulationMasks: v = _c,
+  reviewPopulationMasks: x = _c,
   onPreviewCompensationCandidate: O,
   onSolveCompensationSweep: _,
-  onCancelCompensationSweep: R,
+  onCancelCompensationSweep: $,
   onSuspendBackgroundWork: V,
   visible: H = !0,
-  stateKey: F,
-  densityColorPower: x = Js,
+  stateKey: A,
+  densityColorPower: v = Js,
   channelLabelMode: z = "marker",
   onDensityColorPowerChange: G = () => {
   },
@@ -3828,31 +3873,31 @@ function Zc({
   onApplyRevision: Y
 }) {
   var Ui, Bi;
-  const { t: r } = Oe(), xe = kr("compensation"), J = n.compensatedLayerStatus(), W = J.state === "missing" ? null : J.metadata, U = (W == null ? void 0 : W.runtimeIdentity) === "profile" ? W : null, I = (f == null ? void 0 : f.profileId) === (U == null ? void 0 : U.profileId) ? f : null, B = !U && n.instrument === "flow" ? n.spillover : null, X = (o == null ? void 0 : o.kind) === "flow-spillover" ? o : null, de = T.useMemo(
-    () => Yc(o),
-    [o]
+  const { t: r } = Oe(), ve = kr("compensation"), J = n.compensatedLayerStatus(), W = J.state === "missing" ? null : J.metadata, U = (W == null ? void 0 : W.runtimeIdentity) === "profile" ? W : null, F = (f == null ? void 0 : f.profileId) === (U == null ? void 0 : U.profileId) ? f : null, B = !U && n.instrument === "flow" ? n.spillover : null, X = (i == null ? void 0 : i.kind) === "flow-spillover" ? i : null, de = T.useMemo(
+    () => Yc(i),
+    [i]
   ), [te, ae] = Le(
-    `compensation.${F}.selectedPair`,
+    `compensation.${A}.selectedPair`,
     null
   ), [ie, L] = T.useState(null), [ne, Fe] = Le(
-    `compensation.${F}.openDrawers`,
+    `compensation.${A}.openDrawers`,
     { evidence: !1, review: !1 }
-  ), [ve, Sn] = Le(
+  ), [xe, Sn] = Le(
     "compensation.inspectorWidth",
     Ko
   ), [ye, _n] = Le(
-    `compensation.${F}.workspaceView`,
+    `compensation.${A}.workspaceView`,
     "matrix"
   ), [nn, wt] = Le(
-    `compensation.${F}.globalPairFilter`,
+    `compensation.${A}.globalPairFilter`,
     "relevant"
   ), [ma, pa] = Le(
-    `compensation.${F}.globalLayout`,
+    `compensation.${A}.globalLayout`,
     null
   ), [fa, ga] = Le(
     "compensation.globalPlotSize.v5",
     160
-  ), [xa, va] = Le(
+  ), [va, xa] = Le(
     "compensation.densitySmoothing.v3",
     6
   ), [ba, ya] = Le(
@@ -3864,27 +3909,27 @@ function Zc({
   ), [ai, Na] = Le(
     "compensation.paneSection.v1",
     "matrices"
-  ), [rs, Ca] = Le(
+  ), [ls, Ca] = Le(
     "compensation.pairPreviewEventLimit.v1",
     Oo
-  ), [tt, ri] = T.useState(""), [st, ls] = T.useState(!1), [cs, li] = T.useState(null), [Dn, ds] = Le(
-    `compensation.${F}.reviewPopulation`,
+  ), [tt, ri] = T.useState(""), [st, cs] = T.useState(!1), [ds, li] = T.useState(null), [Dn, us] = Le(
+    `compensation.${A}.reviewPopulation`,
     "all"
   ), [Nt, Sa] = Le(
-    `compensation.${F}.flaggedPairs`,
+    `compensation.${A}.flaggedPairs`,
     []
   ), [ln, Ma] = Le(
-    `compensation.${F}.evidenceMode`,
+    `compensation.${A}.evidenceMode`,
     "biological"
   ), [ka, Ea] = Le(
-    `compensation.${F}.sweepBounds`,
+    `compensation.${A}.sweepBounds`,
     {}
-  ), [us, hs] = Le(
-    `compensation.${F}.sweepWorkers`,
+  ), [hs, ms] = Le(
+    `compensation.${A}.sweepWorkers`,
     2
-  ), [Xe, ci] = T.useState(""), [We, ms] = T.useState(""), [Ta, ps] = T.useState(0), [Aa, Fa] = T.useState(0), { stagedCoefficients: me, stagedRevision: di, setStagedCoefficients: Ct } = Fl(), [Ia, Kn] = T.useState({}), [cn, Mn] = T.useState({ state: "idle" }), [$a, gn] = T.useState({}), [Ra, kn] = T.useState({}), [ze, zn] = T.useState(null), [La, it] = T.useState(null), [Ie, Un] = T.useState(null), [ui, De] = T.useState(null), [St, fs] = T.useState(""), [Pa, hi] = T.useState(!1), [Oa, mi] = T.useState(!1), Ye = T.useRef(0), Bn = T.useRef(0), [pi, ue] = T.useState(null), [gs, xs] = T.useState(!1), [fi, $e] = T.useState(!1), [he, Mt] = T.useState(
+  ), [Xe, ci] = T.useState(""), [We, ps] = T.useState(""), [Ta, fs] = T.useState(0), [Aa, Fa] = T.useState(0), { stagedCoefficients: me, stagedRevision: di, setStagedCoefficients: Ct } = Fl(), [Ia, Kn] = T.useState({}), [cn, Mn] = T.useState({ state: "idle" }), [$a, gn] = T.useState({}), [Ra, kn] = T.useState({}), [ze, zn] = T.useState(null), [La, it] = T.useState(null), [Ie, Un] = T.useState(null), [ui, De] = T.useState(null), [St, gs] = T.useState(""), [Pa, hi] = T.useState(!1), [Oa, mi] = T.useState(!1), Ye = T.useRef(0), Bn = T.useRef(0), [pi, ue] = T.useState(null), [vs, xs] = T.useState(!1), [fi, $e] = T.useState(!1), [he, Mt] = T.useState(
     () => de.draft
-  ), [ot, xn] = T.useState(
+  ), [ot, vn] = T.useState(
     () => {
       var b;
       const s = ((b = de.draft) == null ? void 0 : b.matrix.receiverChannels) ?? [], d = /* @__PURE__ */ new Map();
@@ -3894,14 +3939,14 @@ function Zc({
       }
       return new Set(s.filter((N) => d.get(N) === 1));
     }
-  ), [gi, vn] = T.useState(
+  ), [gi, xn] = T.useState(
     () => de.error
-  ), [qe, dn] = T.useState(!1), [kt, xi] = T.useState(!1), [Et, vi] = T.useState(
+  ), [qe, dn] = T.useState(!1), [kt, vi] = T.useState(!1), [Et, xi] = T.useState(
     () => {
       var s;
       return ((s = u[0]) == null ? void 0 : s.id) ?? "";
     }
-  ), [vs, Tt] = T.useState(!1), [At, Ke] = T.useState(null), [_a, tn] = T.useState(!1), [Da, un] = T.useState(null), Ze = T.useRef(!1), bi = T.useRef(null), yi = T.useRef(null), En = T.useRef(null), [Ft, Ka] = T.useState(null), [bs, ji] = T.useState(null), [ys, wi] = T.useState("fit");
+  ), [bs, Tt] = T.useState(!1), [At, Ke] = T.useState(null), [_a, tn] = T.useState(!1), [Da, un] = T.useState(null), Ze = T.useRef(!1), bi = T.useRef(null), yi = T.useRef(null), En = T.useRef(null), [Ft, Ka] = T.useState(null), [ys, ji] = T.useState(null), [js, wi] = T.useState("fit");
   T.useEffect(() => {
     if (!Ft || typeof ResizeObserver > "u") {
       ji(null);
@@ -3911,15 +3956,15 @@ function Zc({
       const { width: b, height: N } = Ft.getBoundingClientRect();
       ji((E) => {
         if (b <= 0 || N <= 0) return null;
-        const $ = { width: Math.round(b), height: Math.round(N) };
-        return E && E.width === $.width && E.height === $.height ? E : $;
+        const R = { width: Math.round(b), height: Math.round(N) };
+        return E && E.width === R.width && E.height === R.height ? E : R;
       });
     };
     s();
     const d = new ResizeObserver(s);
     return d.observe(Ft), () => d.disconnect();
   }, [Ft]);
-  const se = _a || C !== null, bn = Math.max(0, Math.floor(M)), za = Math.max(
+  const se = _a || C !== null, bn = Math.max(0, Math.floor(k)), za = Math.max(
     0,
     Math.floor(j ?? n.fcs.nEvents)
   ), yn = u.find(
@@ -3927,7 +3972,7 @@ function Zc({
   ) ?? u[0] ?? null;
   T.useEffect(() => {
     var s;
-    Et && u.some(({ id: d }) => d === Et) || (vi(((s = u[0]) == null ? void 0 : s.id) ?? ""), Tt(!1));
+    Et && u.some(({ id: d }) => d === Et) || (xi(((s = u[0]) == null ? void 0 : s.id) ?? ""), Tt(!1));
   }, [u, Et]);
   const Ne = C ?? (At ? {
     phase: "applying",
@@ -3939,14 +3984,14 @@ function Zc({
   T.useEffect(() => {
     H || (Bn.current++, Ye.current++, Mn({ state: "idle" }), Un(null), zn(null), V == null || V());
   }, [V, H]);
-  const js = T.useMemo(
+  const ws = T.useMemo(
     () => n.channels.map(({ pnn: s, columnIndex: d }) => ({ pnn: s, columnIndex: d })),
     [n]
   ), Re = T.useMemo(() => {
     if (!B) return null;
     const s = B.channels.map((E) => {
-      const $ = n.index(E);
-      return $ === void 0 ? null : n.channels[$].pnn;
+      const R = n.index(E);
+      return R === void 0 ? null : n.channels[R].pnn;
     });
     if (s.some((E) => E === null))
       return {
@@ -3966,7 +4011,7 @@ function Zc({
       keyword: N,
       roundedCoefficients: b
     };
-  }, [n, B]), ce = Dn === "all" ? null : g.find(({ id: s }) => s === Dn) ?? null, Ce = ce ? v[ce.id] ?? null : null, Se = Ce ? (ce == null ? void 0 : ce.eventCount) ?? 0 : n.fcs.nEvents, It = rs === "all" ? "all" : _o.includes(Number(rs)) ? Number(rs) : Oo, at = T.useMemo(
+  }, [n, B]), ce = Dn === "all" ? null : g.find(({ id: s }) => s === Dn) ?? null, Ce = ce ? x[ce.id] ?? null : null, Se = Ce ? (ce == null ? void 0 : ce.eventCount) ?? 0 : n.fcs.nEvents, It = ls === "all" ? "all" : _o.includes(Number(ls)) ? Number(ls) : Oo, at = T.useMemo(
     () => Cn(
       n.fcs.nEvents,
       It === "all" ? Math.max(1, n.fcs.nEvents) : It,
@@ -3976,7 +4021,7 @@ function Zc({
   ), rt = T.useMemo(
     () => Cn(n.fcs.nEvents, 2048, Ce),
     [Ce, n]
-  ), ws = T.useMemo(
+  ), Ns = T.useMemo(
     () => Cn(
       n.fcs.nEvents,
       Pc,
@@ -3985,24 +4030,24 @@ function Zc({
     [Ce, n]
   );
   T.useEffect(() => {
-    Dn !== "all" && !g.some(({ id: s }) => s === Dn) && ds("all");
-  }, [Dn, g, ds]), T.useEffect(() => {
-    Ye.current++, R == null || R(), gn({}), kn({}), zn(null), Un(null), De(null);
-  }, [Dn, Ce, R]);
+    Dn !== "all" && !g.some(({ id: s }) => s === Dn) && us("all");
+  }, [Dn, g, us]), T.useEffect(() => {
+    Ye.current++, $ == null || $(), gn({}), kn({}), zn(null), Un(null), De(null);
+  }, [Dn, Ce, $]);
   const Me = T.useMemo(() => he ? Tr({
     kind: "cytof-spillover",
     matrix: he.matrix,
-    sampleChannels: js,
+    sampleChannels: ws,
     includedChannels: Array.from(ot)
-  }) : null, [he, ot, js, z]), y = T.useMemo(() => {
+  }) : null, [he, ot, ws, z]), y = T.useMemo(() => {
     var d;
     if (B) {
       const b = n.spilloverOrigin, N = b.kind === "external" ? b : null;
       return {
         sourceAxisKeys: B.channels,
         receiverAxisKeys: B.channels,
-        sourceChannels: B.channels.map((E) => is(n, E)),
-        receiverChannels: B.channels.map((E) => is(n, E)),
+        sourceChannels: B.channels.map((E) => os(n, E)),
+        receiverChannels: B.channels.map((E) => os(n, E)),
         matrix: B.matrix,
         kind: "flow",
         title: X ? "SCE spillover matrix" : N ? `Compensation matrix from ${N.label}` : "Embedded compensation matrix",
@@ -4010,27 +4055,27 @@ function Zc({
         coefficientNote: N ? "This FCS carries no spillover matrix of its own; these coefficients came from the imported FlowJo workspace and are applied unchanged." + (N.droppedChannels.length ? ` ${N.droppedChannels.length} of its parameter(s) are not in this file (${N.droppedChannels.join(", ")}) and were left out, which changes the result for the channels they spill into.` : "") : "Applying the embedded matrix leaves its coefficients unchanged." + (b.kind === "fcs" && ((d = b.droppedChannels) != null && d.length) ? ` ${b.droppedChannels.length} of its parameter(s) are not among this file's channels (${b.droppedChannels.join(", ")}) and were left out, which changes the result for the channels they spill into.` : "")
       };
     }
-    if (!I || !U) return null;
-    const s = I.scientific.kind === "cytof-spillover" ? Vr(I.scientific.matrix) : I.scientific.matrix;
+    if (!F || !U) return null;
+    const s = F.scientific.kind === "cytof-spillover" ? Vr(F.scientific.matrix) : F.scientific.matrix;
     return s.matrix.length !== s.sourceChannels.length || s.matrix.some((b) => !b || b.length !== s.receiverChannels.length) ? null : {
       sourceAxisKeys: s.sourceChannels,
       receiverAxisKeys: s.receiverChannels,
       sourceChannels: s.sourceChannels.map((b) => Xt(n, b)),
       receiverChannels: s.receiverChannels.map((b) => Xt(n, b)),
       matrix: s.matrix,
-      kind: I.scientific.kind === "cytof-spillover" ? "cytof" : "flow",
-      title: I.scientific.kind === "cytof-spillover" ? "Uploaded spill matrix" : "Applied compensation matrix",
-      subtitle: I.scientific.kind === "cytof-spillover" ? r("{sources} source rows ↓ · {receivers} receiver columns → · isotope-mass order", {
+      kind: F.scientific.kind === "cytof-spillover" ? "cytof" : "flow",
+      title: F.scientific.kind === "cytof-spillover" ? "Uploaded spill matrix" : "Applied compensation matrix",
+      subtitle: F.scientific.kind === "cytof-spillover" ? r("{sources} source rows ↓ · {receivers} receiver columns → · isotope-mass order", {
         sources: s.sourceChannels.length,
         receivers: s.receiverChannels.length
       }) : "Source rows ↓ · Receiver columns → · exact installed coefficients",
-      coefficientNote: I.scientific.kind === "cytof-spillover" ? "This is the exact uploaded matrix. The NNLS solve uses its selected, matched channels; original measurements remain stored separately." : "This is the exact installed matrix. Original measurements remain stored separately."
+      coefficientNote: F.scientific.kind === "cytof-spillover" ? "This is the exact uploaded matrix. The NNLS solve uses its selected, matched channels; original measurements remain stored separately." : "This is the exact installed matrix. Original measurements remain stored separately."
     };
-  }, [X, U, I, n, B, r, z]), Pe = ma ?? (y && y.sourceAxisKeys.length <= Ac ? "matrix" : "compact"), je = (y == null ? void 0 : y.sourceChannels) ?? [], ke = (y == null ? void 0 : y.receiverChannels) ?? [];
+  }, [X, U, F, n, B, r, z]), Pe = ma ?? (y && y.sourceAxisKeys.length <= Ac ? "matrix" : "compact"), je = (y == null ? void 0 : y.sourceChannels) ?? [], ke = (y == null ? void 0 : y.receiverChannels) ?? [];
   T.useEffect(() => {
-    hs((s) => Math.max(1, Math.min(Do, Math.round(s) || 1)));
-  }, [hs]);
-  const $t = ie ?? te, Ns = T.useMemo(() => {
+    ms((s) => Math.max(1, Math.min(Do, Math.round(s) || 1)));
+  }, [ms]);
+  const $t = ie ?? te, Cs = T.useMemo(() => {
     if (!y || !te) return !1;
     const [s, d] = te.split(_e);
     return s !== d && y.sourceAxisKeys.includes(s) && y.receiverAxisKeys.includes(d);
@@ -4052,13 +4097,13 @@ function Zc({
   }, [$t, y, ke, je]);
   T.useEffect(() => {
     if (!K) {
-      fs("");
+      gs("");
       return;
     }
     const s = me[K.pairKey];
-    fs(ge((s ?? K.value) * 100, 6));
+    gs(ge((s ?? K.value) * 100, 6));
   }, [K == null ? void 0 : K.pairKey, K == null ? void 0 : K.value, me]);
-  const Ue = T.useMemo(() => K ? Ps(
+  const Ue = T.useMemo(() => K ? Os(
     n,
     K.source.key,
     K.receiver.key,
@@ -4067,31 +4112,31 @@ function Zc({
       fixedEventIndices: at,
       eligibleEventCount: Se
     }
-  ) : null, [i, J.state, at, Se, Ce, n, K]), Ge = T.useMemo(() => {
+  ) : null, [o, J.state, at, Se, Ce, n, K]), Ge = T.useMemo(() => {
     if (!y || y.kind === "cytof" || J.state !== "ready")
       return { candidateCount: 0, screenedCount: 0, evaluableCount: 0, items: [] };
     const s = [];
     for (let E = 0; E < y.matrix.length; E++)
-      for (let $ = 0; $ < y.matrix[E].length; $++) {
-        const D = y.sourceAxisKeys[E], Z = y.receiverAxisKeys[$];
+      for (let R = 0; R < y.matrix[E].length; R++) {
+        const D = y.sourceAxisKeys[E], Z = y.receiverAxisKeys[R];
         if (D === Z) continue;
-        const Q = y.matrix[E][$];
+        const Q = y.matrix[E][R];
         if (!Number.isFinite(Q)) continue;
         const ee = null;
         Q === 0 && ln === "biological" || s.push({
           sourceIndex: E,
-          receiverIndex: $,
+          receiverIndex: R,
           pairKey: `${D}${_e}${Z}`,
           source: je[E],
-          receiver: ke[$],
+          receiver: ke[R],
           coefficient: Q,
           interaction: ee,
           physicalPrior: 0
         });
       }
-    s.sort((E, $) => $.physicalPrior - E.physicalPrior || Math.abs($.coefficient) - Math.abs(E.coefficient));
+    s.sort((E, R) => R.physicalPrior - E.physicalPrior || Math.abs(R.coefficient) - Math.abs(E.coefficient));
     const d = s.slice(0, 240), b = d.flatMap((E) => {
-      const $ = Ps(
+      const R = Os(
         n,
         E.source.key,
         E.receiver.key,
@@ -4101,12 +4146,12 @@ function Zc({
           eligibleEventCount: Se
         }
       );
-      return $.ready ? [{ ...E, evidence: $.preview.evidence }] : [];
+      return R.ready ? [{ ...E, evidence: R.preview.evidence }] : [];
     }), N = Jr(
-      b.map(({ coefficient: E, physicalPrior: $, evidence: D }) => ({ coefficient: E, physicalPrior: $, evidence: D })),
+      b.map(({ coefficient: E, physicalPrior: R, evidence: D }) => ({ coefficient: E, physicalPrior: R, evidence: D })),
       y.kind,
       ln
-    ).map(({ index: E, relativePriority: $ }) => ({ ...b[E], relativePriority: $ }));
+    ).map(({ index: E, relativePriority: R }) => ({ ...b[E], relativePriority: R }));
     return {
       candidateCount: s.length,
       screenedCount: d.length,
@@ -4114,8 +4159,8 @@ function Zc({
       items: N.slice(0, 8)
     };
   }, [Ta, ln, J.state, y, ke, rt, Se, Ce, n, je]), Ee = T.useMemo(() => new Set(
-    I ? I.scientific.kind === "flow-spillover" ? I.scientific.matrix.receiverChannels : I.scientific.includedChannels : []
-  ), [I]), pe = T.useMemo(() => y ? Ll(
+    F ? F.scientific.kind === "flow-spillover" ? F.scientific.matrix.receiverChannels : F.scientific.includedChannels : []
+  ), [F]), pe = T.useMemo(() => y ? Ll(
     n,
     Array.from(/* @__PURE__ */ new Set([
       ...y.sourceAxisKeys,
@@ -4123,12 +4168,12 @@ function Zc({
     ])),
     {
       eventMask: Ce,
-      fixedEventIndices: ws,
+      fixedEventIndices: Ns,
       eligibleEventCount: Se
     }
   ) : null, [
-    i,
-    ws,
+    o,
+    Ns,
     J.state,
     y,
     Se,
@@ -4138,26 +4183,26 @@ function Zc({
   T.useEffect(() => {
     if (!y || Ee.size === 0) return;
     const s = Ee.has(Xe) ? Xe : y.sourceAxisKeys.find((b) => Ee.has(b)) ?? "", d = Ee.has(We) && We !== s ? We : y.receiverAxisKeys.find((b) => b !== s && Ee.has(b)) ?? "";
-    s !== Xe && ci(s), d !== We && ms(d);
+    s !== Xe && ci(s), d !== We && ps(d);
   }, [Ee, We, Xe, y]);
-  const Vn = T.useMemo(() => new Set(Nt), [Nt]), Cs = T.useMemo(() => {
+  const Vn = T.useMemo(() => new Set(Nt), [Nt]), Ss = T.useMemo(() => {
     var b;
     if (!y) return [];
     const s = [], d = Ee.size > 0;
     for (let N = 0; N < y.sourceAxisKeys.length; N++) {
       const E = y.sourceAxisKeys[N];
       if (!(d && !Ee.has(E)))
-        for (let $ = 0; $ < y.receiverAxisKeys.length; $++) {
-          const D = y.receiverAxisKeys[$];
+        for (let R = 0; R < y.receiverAxisKeys.length; R++) {
+          const D = y.receiverAxisKeys[R];
           if (E === D || d && !Ee.has(D)) continue;
-          const Z = (b = y.matrix[N]) == null ? void 0 : b[$];
+          const Z = (b = y.matrix[N]) == null ? void 0 : b[R];
           if (!Number.isFinite(Z)) continue;
-          const Q = je[N], ee = ke[$];
+          const Q = je[N], ee = ke[R];
           if (!Q || !ee || pe != null && pe.ready && (!pe.dataset.channels.has(Q.key) || !pe.dataset.channels.has(ee.key))) continue;
           const re = y.kind === "cytof" ? et(E, D) : null, fe = re !== null && re !== "self" && re !== "other";
           s.push({
             sourceIndex: N,
-            receiverIndex: $,
+            receiverIndex: R,
             pairKey: `${E}${_e}${D}`,
             source: Q,
             receiver: ee,
@@ -4170,18 +4215,18 @@ function Zc({
     return s;
   }, [pe, Ee, y, ke, je]), He = T.useMemo(() => {
     const s = tt.trim().toLocaleLowerCase();
-    return Cs.filter((d) => {
+    return Ss.filter((d) => {
       const b = Math.abs(d.coefficient) > 1e-12, N = d.physicalPrior > 0;
       return nn === "all" || nn === "relevant" && (b || N) || nn === "nonzero" && b || nn === "physical" && N || nn === "flagged" && Vn.has(d.pairKey) ? s ? `${d.source.combined} ${d.receiver.combined}`.toLocaleLowerCase().includes(s) : !0 : !1;
     });
-  }, [Vn, Cs, nn, tt]);
+  }, [Vn, Ss, nn, tt]);
   T.useEffect(() => {
     var d;
-    if (!cs || ye !== "global") return;
-    const s = [...((d = En.current) == null ? void 0 : d.querySelectorAll(".gl-comp-global-tile")) ?? []].find((b) => b.dataset.pairKey === cs);
+    if (!ds || ye !== "global") return;
+    const s = [...((d = En.current) == null ? void 0 : d.querySelectorAll(".gl-comp-global-tile")) ?? []].find((b) => b.dataset.pairKey === ds);
     s && (s.scrollIntoView({ block: "center", inline: "center" }), li(null));
-  }, [st, Pe, cs, He, ye]);
-  const Ss = T.useMemo(() => {
+  }, [st, Pe, ds, He, ye]);
+  const Ms = T.useMemo(() => {
     if (Pe === "compact" || Pe === "matrix") return [];
     const s = /* @__PURE__ */ new Map();
     for (const d of He) {
@@ -4195,8 +4240,8 @@ function Zc({
     for (const d of He) s.set(`${d.sourceIndex}:${d.receiverIndex}`, d);
     return s;
   }, [Pe, He]), Ni = T.useMemo(
-    () => Pe === "compact" ? He : Pe === "matrix" ? [...He].sort((s, d) => s.sourceIndex - d.sourceIndex || s.receiverIndex - d.receiverIndex) : Ss.flatMap((s) => s.pairs),
-    [Ss, Pe, He]
+    () => Pe === "compact" ? He : Pe === "matrix" ? [...He].sort((s, d) => s.sourceIndex - d.sourceIndex || s.receiverIndex - d.receiverIndex) : Ms.flatMap((s) => s.pairs),
+    [Ms, Pe, He]
   ), Ci = `${r(Fc[nn])}${tt.trim() ? r(" · search “{query}”", { query: tt.trim() }) : ""}`, lt = Math.max(120, Math.min(220, Math.round(fa) || 120)), Si = T.useRef(null), [Mi, ki] = T.useState(0);
   T.useEffect(() => {
     const s = Si.current;
@@ -4204,10 +4249,10 @@ function Zc({
     const d = new ResizeObserver(() => ki(s.clientWidth));
     return d.observe(s), ki(s.clientWidth), () => d.disconnect();
   }, [Pe, ye, pe == null ? void 0 : pe.ready]);
-  const Ei = (y == null ? void 0 : y.receiverChannels.length) ?? 0, Ms = Ei > 0 && Mi > 0 ? Math.max(120, Math.min(lt, Math.floor((Mi - 92 - 12) / Ei))) : lt, jn = Math.max(1, Math.min(10, Math.round(xa) || 6)), Rt = Math.max(0.1, Math.min(1, Number(ba) || 0.85)), Lt = Math.max(0.3, Math.min(3, Number(ja) || 1)), be = T.useMemo(() => !I || !y || J.state !== "ready" ? [] : Nt.flatMap((s) => {
+  const Ei = (y == null ? void 0 : y.receiverChannels.length) ?? 0, ks = Ei > 0 && Mi > 0 ? Math.max(120, Math.min(lt, Math.floor((Mi - 92 - 12) / Ei))) : lt, jn = Math.max(1, Math.min(10, Math.round(va) || 6)), Rt = Math.max(0.1, Math.min(1, Number(ba) || 0.85)), Lt = Math.max(0.3, Math.min(3, Number(ja) || 1)), be = T.useMemo(() => !F || !y || J.state !== "ready" ? [] : Nt.flatMap((s) => {
     const [d, b] = s.split(_e), N = y.sourceAxisKeys.indexOf(d), E = y.receiverAxisKeys.indexOf(b);
     if (N < 0 || E < 0 || d === b || !Ee.has(d) || !Ee.has(b)) return [];
-    const $ = Ps(
+    const R = Os(
       n,
       je[N].key,
       ke[E].key,
@@ -4217,7 +4262,7 @@ function Zc({
         eligibleEventCount: Se
       }
     );
-    if (!$.ready) return [];
+    if (!R.ready) return [];
     const D = Ge.items.find((Z) => Z.pairKey === s);
     return [{
       sourceIndex: N,
@@ -4228,22 +4273,22 @@ function Zc({
       coefficient: y.matrix[N][E],
       interaction: y.kind === "cytof" ? et(d, b) : null,
       physicalPrior: y.kind === "cytof" && et(d, b) !== "other" ? 1 : 0,
-      evidence: $.preview.evidence,
+      evidence: R.preview.evidence,
       relativePriority: (D == null ? void 0 : D.relativePriority) ?? 0
     }];
-  }), [Nt, Ee, J.state, y, I, ke, Ge.items, rt, Se, Ce, n, je]), sn = be, Ti = T.useMemo(() => {
-    if (!I) return 0.01;
+  }), [Nt, Ee, J.state, y, F, ke, Ge.items, rt, Se, Ce, n, je]), sn = be, Ti = T.useMemo(() => {
+    if (!F) return 0.01;
     const s = [];
-    for (let d = 0; d < I.scientific.matrix.matrix.length; d++) {
-      const b = I.scientific.matrix.sourceChannels[d];
-      for (let N = 0; N < I.scientific.matrix.matrix[d].length; N++) {
-        if (b === I.scientific.matrix.receiverChannels[N]) continue;
-        const E = Math.abs(I.scientific.matrix.matrix[d][N]);
+    for (let d = 0; d < F.scientific.matrix.matrix.length; d++) {
+      const b = F.scientific.matrix.sourceChannels[d];
+      for (let N = 0; N < F.scientific.matrix.matrix[d].length; N++) {
+        if (b === F.scientific.matrix.receiverChannels[N]) continue;
+        const E = Math.abs(F.scientific.matrix.matrix[d][N]);
         Number.isFinite(E) && E > 1e-12 && s.push(E);
       }
     }
     return s.length > 0 ? Qs(s) : 0.01;
-  }, [I]), ks = (s, d) => {
+  }, [F]), Es = (s, d) => {
     const b = ka[s];
     if (b) return b;
     const N = Uo(d, Ti, (y == null ? void 0 : y.kind) ?? "flow");
@@ -4252,29 +4297,29 @@ function Zc({
       upperPercent: ge(N.upper * 100, 5)
     };
   }, ct = (s, d) => {
-    const b = ks(s, d), N = Number(b.lowerPercent) / 100, E = Number(b.upperPercent) / 100;
+    const b = Es(s, d), N = Number(b.lowerPercent) / 100, E = Number(b.upperPercent) / 100;
     return !Number.isFinite(N) || !Number.isFinite(E) ? { lower: N, upper: E, error: "Enter finite lower and upper sweep bounds." } : (y == null ? void 0 : y.kind) === "cytof" && N < 0 ? { lower: N, upper: E, error: "CyTOF NNLS sweep bounds cannot be negative." } : E > N ? { lower: N, upper: E, error: null } : { lower: N, upper: E, error: "The upper sweep bound must be greater than the lower bound." };
   }, Pt = (s, d, b, N) => {
     Ea((E) => ({
       ...E,
       [s]: {
         ...E[s] ?? (() => {
-          const $ = Uo(d, Ti, (y == null ? void 0 : y.kind) ?? "flow");
+          const R = Uo(d, Ti, (y == null ? void 0 : y.kind) ?? "flow");
           return {
-            lowerPercent: ge($.lower * 100, 5),
-            upperPercent: ge($.upper * 100, 5)
+            lowerPercent: ge(R.lower * 100, 5),
+            upperPercent: ge(R.upper * 100, 5)
           };
         })(),
         [b]: N
       }
     })), gn((E) => {
       if (!(s in E)) return E;
-      const $ = { ...E };
-      return delete $[s], $;
+      const R = { ...E };
+      return delete R[s], R;
     }), kn((E) => {
       if (!(s in E)) return E;
-      const $ = { ...E };
-      return delete $[s], $;
+      const R = { ...E };
+      return delete R[s], R;
     });
   }, dt = (s, d) => {
     Sa((b) => d ? b.includes(s) ? b : [...b, s] : b.filter((N) => N !== s)), d ? (ae(s), it(s)) : (gn((b) => {
@@ -4294,33 +4339,33 @@ function Zc({
     }
     const s = `${Xe}${_e}${We}`;
     dt(s, !0), De(null);
-  }, Es = sn.reduce((s, d) => s + (ct(d.pairKey, d.coefficient).error ? 1 : 0), 0), hn = T.useMemo(() => {
-    if (!I) return null;
-    const s = I.scientific.matrix.matrix.map((d) => Array.from(d));
+  }, Ts = sn.reduce((s, d) => s + (ct(d.pairKey, d.coefficient).error ? 1 : 0), 0), hn = T.useMemo(() => {
+    if (!F) return null;
+    const s = F.scientific.matrix.matrix.map((d) => Array.from(d));
     for (const [d, b] of Object.entries(me)) {
-      const [N, E] = d.split(_e), $ = I.scientific.matrix.sourceChannels.indexOf(N), D = I.scientific.matrix.receiverChannels.indexOf(E);
-      $ >= 0 && D >= 0 && (s[$][D] = b);
+      const [N, E] = d.split(_e), R = F.scientific.matrix.sourceChannels.indexOf(N), D = F.scientific.matrix.receiverChannels.indexOf(E);
+      R >= 0 && D >= 0 && (s[R][D] = b);
     }
     return Object.freeze(s.map((d) => Object.freeze(d)));
-  }, [I, di]), Va = T.useMemo(
+  }, [F, di]), Va = T.useMemo(
     () => Cn(n.fcs.nEvents, Lc, Ce),
     [Ce, n]
-  ), Ts = T.useMemo(() => {
-    if (!I || I.scientific.kind !== "cytof-spillover" || !hn) return null;
-    const { sourceChannels: s, receiverChannels: d } = I.scientific.matrix, b = I.scientific.includedChannels, N = b.map((E, $) => {
+  ), As = T.useMemo(() => {
+    if (!F || F.scientific.kind !== "cytof-spillover" || !hn) return null;
+    const { sourceChannels: s, receiverChannels: d } = F.scientific.matrix, b = F.scientific.includedChannels, N = b.map((E, R) => {
       const D = s.indexOf(E);
       return Object.freeze(b.map((Z, Q) => {
-        if ($ === Q) return 1;
+        if (R === Q) return 1;
         const ee = d.indexOf(Z);
         return D < 0 || ee < 0 ? 0 : hn[D][ee];
       }));
     });
     return { sourceChannels: b, receiverChannels: b, matrix: Object.freeze(N) };
-  }, [I, hn]), Tn = kl({
+  }, [F, hn]), Tn = kl({
     enabled: H && ye === "screen",
     sample: n,
     eventIndices: Va,
-    matrix: Ts,
+    matrix: As,
     revision: Aa
   }), Ai = T.useMemo(
     () => {
@@ -4331,7 +4376,7 @@ function Zc({
   );
   T.useEffect(() => {
     const s = Object.keys(me).length;
-    if (!H || s === 0 || !I || I.scientific.kind !== "flow-spillover" || J.state !== "ready" || !hn || !K || !O) {
+    if (!H || s === 0 || !F || F.scientific.kind !== "flow-spillover" || J.state !== "ready" || !hn || !K || !O) {
       Bn.current++, Mn({ state: "idle" });
       return;
     }
@@ -4345,28 +4390,28 @@ function Zc({
       return;
     }
     const b = ++Bn.current, N = K.pairKey;
-    Mn(($) => ({
+    Mn((R) => ({
       state: "updating",
       pairKey: N,
-      ...($.state === "ready" || $.state === "updating") && $.pairKey === N && $.preview ? { preview: $.preview } : {}
+      ...(R.state === "ready" || R.state === "updating") && R.pairKey === N && R.preview ? { preview: R.preview } : {}
     }));
     const E = window.setTimeout(() => {
       O(
-        I,
+        F,
         d,
         hn
-      ).then(($) => {
+      ).then((R) => {
         if (Bn.current !== b) return;
-        const D = $.sourceChannels.indexOf(K.source.pnn), Z = $.sourceChannels.indexOf(K.receiver.pnn);
+        const D = R.sourceChannels.indexOf(K.source.pnn), Z = R.sourceChannels.indexOf(K.receiver.pnn);
         if (D < 0 || Z < 0)
           throw new Error(r("The preview result did not contain the selected flow channels."));
-        const Q = Os(
+        const Q = _s(
           n,
           K.source.pnn,
           K.receiver.pnn,
           d,
-          $.candidateColumns[D],
-          $.candidateColumns[Z],
+          R.candidateColumns[D],
+          R.candidateColumns[Z],
           { totalEvents: Se }
         );
         if (!Q.ready) throw new Error(Q.reason);
@@ -4375,9 +4420,9 @@ function Zc({
           pairKey: N,
           preview: Q.preview
         });
-      }).catch(($) => {
+      }).catch((R) => {
         if (Bn.current !== b) return;
-        const D = $ instanceof Error ? $.message : String($);
+        const D = R instanceof Error ? R.message : String(R);
         /cancel|supersed|stale/i.test(D) || Mn({ state: "error", pairKey: N, message: D });
       });
     }, 90);
@@ -4385,7 +4430,7 @@ function Zc({
   }, [
     J.state,
     O,
-    I,
+    F,
     at,
     Se,
     n,
@@ -4426,13 +4471,13 @@ function Zc({
         y.sourceAxisKeys[d] === y.receiverAxisKeys[b] || !Number.isFinite(N) || N <= 1 || s.push(`${je[d].combined} → ${ke[b].combined}`);
       }
     return s;
-  }, [y, ke, je]), As = T.useMemo(() => {
+  }, [y, ke, je]), Fs = T.useMemo(() => {
     if (!y) return [];
     const s = [];
     for (let d = 0; d < y.matrix.length; d++)
       for (let b = 0; b < y.matrix[d].length; b++) {
-        const N = y.matrix[d][b], E = y.sourceAxisKeys[d] === y.receiverAxisKeys[b], $ = `${je[d].combined} → ${ke[b].combined}`;
-        Number.isFinite(N) ? E && Math.abs(N - 1) > 1e-8 ? s.push(`${je[d].combined}: diagonal is ${Ae(N)}, not 100%`) : !E && N < 0 ? s.push(`${$}: negative coefficient (${Ae(N)})`) : !E && N > 1 && s.push(`${$}: coefficient above 100%`) : s.push(`${$}: non-finite coefficient (${String(N)})`);
+        const N = y.matrix[d][b], E = y.sourceAxisKeys[d] === y.receiverAxisKeys[b], R = `${je[d].combined} → ${ke[b].combined}`;
+        Number.isFinite(N) ? E && Math.abs(N - 1) > 1e-8 ? s.push(`${je[d].combined}: diagonal is ${Ae(N)}, not 100%`) : !E && N < 0 ? s.push(`${R}: negative coefficient (${Ae(N)})`) : !E && N > 1 && s.push(`${R}: coefficient above 100%`) : s.push(`${R}: non-finite coefficient (${String(N)})`);
       }
     return s;
   }, [y, ke, je]), Ii = T.useMemo(
@@ -4442,9 +4487,9 @@ function Zc({
     () => U && J.state === "ready" ? Hc(n, U.includedPnns) : null,
     [J.state, U, n]
   ), _t = T.useMemo(() => {
-    const s = [...As];
+    const s = [...Fs];
     return J.state === "stale" && s.push(...J.reasons.map((d) => `Profile unavailable: ${Uc(d)}`)), s;
-  }, [J, As]), $i = U ? (I == null ? void 0 : I.name) ?? "Installed compensation profile" : B ? X ? "SCE spillover matrix" : "Embedded FCS matrix" : "No compatible matrix", qa = U ? zc(U.kind, U.method) : B ? "Flow linear inverse" : "Not configured", Dt = r(qa), Fs = (U == null ? void 0 : U.includedPnns.length) ?? (B == null ? void 0 : B.channels.length) ?? 0, Kt = (I == null ? void 0 : I.name) ?? (U == null ? void 0 : U.profileId) ?? $i, Ri = Us(Kt), Ga = Ri !== Kt || (I == null ? void 0 : I.recordType) === "revision" ? `${Ri} · ${r("revised")}` : Kt, Ha = B !== null && !Ii || U !== null && J.state === "ready", Li = T.useMemo(() => {
+  }, [J, Fs]), $i = U ? (F == null ? void 0 : F.name) ?? "Installed compensation profile" : B ? X ? "SCE spillover matrix" : "Embedded FCS matrix" : "No compatible matrix", qa = U ? zc(U.kind, U.method) : B ? "Flow linear inverse" : "Not configured", Dt = r(qa), Is = (U == null ? void 0 : U.includedPnns.length) ?? (B == null ? void 0 : B.channels.length) ?? 0, Kt = (F == null ? void 0 : F.name) ?? (U == null ? void 0 : U.profileId) ?? $i, Ri = Bs(Kt), Ga = Ri !== Kt || (F == null ? void 0 : F.recordType) === "revision" ? `${Ri} · ${r("revised")}` : Kt, Ha = B !== null && !Ii || U !== null && J.state === "ready", Li = T.useMemo(() => {
     if (!y) return 0;
     let s = 0;
     for (let d = 0; d < y.matrix.length; d++)
@@ -4454,24 +4499,24 @@ function Zc({
         Number.isFinite(N) && (s = Math.max(s, Math.abs(N)));
       }
     return s;
-  }, [y]), ut = !!((I == null ? void 0 : I.scientific.kind) === "flow-spillover" && J.state === "ready" && y && Math.max(y.sourceAxisKeys.length, y.receiverAxisKeys.length) <= Oc), Wn = T.useMemo(() => {
+  }, [y]), ut = !!((F == null ? void 0 : F.scientific.kind) === "flow-spillover" && J.state === "ready" && y && Math.max(y.sourceAxisKeys.length, y.receiverAxisKeys.length) <= Oc), Wn = T.useMemo(() => {
     const d = [...je, ...ke].map((Q) => Q.combined), b = typeof document > "u" ? null : document.createElement("canvas").getContext("2d");
     b && (b.font = `11px ${Ec}`);
-    const N = (Q) => b ? b.measureText(Q).width : Q.length * 11 * 0.55, E = d.reduce((Q, ee) => Math.max(Q, N(ee)), 0), $ = Math.min(320, Math.max(94, Math.ceil(E) + 12)), D = Math.min(260, Math.max(82, Math.ceil(E) + 6)), Z = Math.max(88, Math.ceil(D * Math.sin(Ks) + 12));
-    return { rowLabelWidth: $, columnLabelWidth: D, columnLabelHeight: Z };
+    const N = (Q) => b ? b.measureText(Q).width : Q.length * 11 * 0.55, E = d.reduce((Q, ee) => Math.max(Q, N(ee)), 0), R = Math.min(320, Math.max(94, Math.ceil(E) + 12)), D = Math.min(260, Math.max(82, Math.ceil(E) + 6)), Z = Math.max(88, Math.ceil(D * Math.sin(zs) + 12));
+    return { rowLabelWidth: R, columnLabelWidth: D, columnLabelHeight: Z };
   }, [ut, ke, je]), ht = ut ? Ro.inline : Ro.view, Xa = y ? (() => {
-    const s = Math.max(1, y.sourceAxisKeys.length), d = Math.max(1, y.receiverAxisKeys.length), b = Math.max(s, d), { least: N, budgeted: E, most: $, budget: D } = ht;
-    if (!bs) return Math.max(N, Math.min(E, Math.floor(D / b)));
-    const Z = (bs.width - $o - Wn.rowLabelWidth - Wn.columnLabelWidth * Math.cos(Ks)) / d, Q = (bs.height - $o - Wn.columnLabelHeight) / s;
-    return Math.max(N, Math.min($, Math.floor(Math.min(Z, Q))));
-  })() : 13, on = y && ys !== "fit" ? Math.max(ht.least, Math.min(ht.largest, Math.round(ys))) : Xa, Ya = on >= Tc, mt = T.useMemo(() => ({
+    const s = Math.max(1, y.sourceAxisKeys.length), d = Math.max(1, y.receiverAxisKeys.length), b = Math.max(s, d), { least: N, budgeted: E, most: R, budget: D } = ht;
+    if (!ys) return Math.max(N, Math.min(E, Math.floor(D / b)));
+    const Z = (ys.width - $o - Wn.rowLabelWidth - Wn.columnLabelWidth * Math.cos(zs)) / d, Q = (ys.height - $o - Wn.columnLabelHeight) / s;
+    return Math.max(N, Math.min(R, Math.floor(Math.min(Z, Q))));
+  })() : 13, on = y && js !== "fit" ? Math.max(ht.least, Math.min(ht.largest, Math.round(js))) : Xa, Ya = on >= Tc, mt = T.useMemo(() => ({
     ...Wn,
     // The last column's label leans past the matrix's right edge by its horizontal extent.
-    overhang: Math.max(0, Math.ceil(Wn.columnLabelWidth * Math.cos(Ks) - on / 2))
+    overhang: Math.max(0, Math.ceil(Wn.columnLabelWidth * Math.cos(zs) - on / 2))
   }), [Wn, on]);
   T.useEffect(() => {
     Ct({}), Kn({}), Mn({ state: "idle" }), Bn.current++;
-  }, [I == null ? void 0 : I.profileId]), T.useEffect(() => {
+  }, [F == null ? void 0 : F.profileId]), T.useEffect(() => {
     (y == null ? void 0 : y.kind) === "flow" && nn === "physical" && wt("relevant");
   }, [nn, y == null ? void 0 : y.kind, wt]);
   const Za = (s) => {
@@ -4486,40 +4531,40 @@ function Zc({
     s.preventDefault();
     const d = s.currentTarget;
     (E = d.setPointerCapture) == null || E.call(d, s.pointerId);
-    const b = ($) => {
+    const b = (R) => {
       var Z;
       const D = (Z = En.current) == null ? void 0 : Z.getBoundingClientRect();
-      D && Sn(Pi(D.right - $.clientX));
+      D && Sn(Pi(D.right - R.clientX));
     }, N = () => {
-      var $;
-      window.removeEventListener("pointermove", b), window.removeEventListener("pointerup", N), window.removeEventListener("pointercancel", N), ($ = d.releasePointerCapture) == null || $.call(d, s.pointerId);
+      var R;
+      window.removeEventListener("pointermove", b), window.removeEventListener("pointerup", N), window.removeEventListener("pointercancel", N), (R = d.releasePointerCapture) == null || R.call(d, s.pointerId);
     };
     window.addEventListener("pointermove", b), window.addEventListener("pointerup", N), window.addEventListener("pointercancel", N);
   }, Ja = (s) => {
     let d = null;
-    s.key === "ArrowLeft" ? d = ve + 40 : s.key === "ArrowRight" ? d = ve - 40 : s.key === "Home" && (d = Ko), d !== null && (s.preventDefault(), Sn(Pi(d)));
+    s.key === "ArrowLeft" ? d = xe + 40 : s.key === "ArrowRight" ? d = xe - 40 : s.key === "Home" && (d = Ko), d !== null && (s.preventDefault(), Sn(Pi(d)));
   }, er = async (s) => {
     var b;
     const d = (b = s.currentTarget.files) == null ? void 0 : b[0];
     s.currentTarget.value = "", d && await Oi(d);
-  }, Is = () => void ei(bi.current, { "text/csv": [".csv", ".tsv", ".txt"] }, "CyTOF spillover matrix").then((s) => {
+  }, $s = () => void ei(bi.current, { "text/csv": [".csv", ".tsv", ".txt"] }, "CyTOF spillover matrix").then((s) => {
     s != null && s[0] && Oi(s[0]);
   }), Oi = async (s) => {
-    vn(null), ue(null), $e(!1), Ke(null), dn(!1);
+    xn(null), ue(null), $e(!1), Ke(null), dn(!1);
     try {
-      const d = _r(await s.text()), b = Bs(
+      const d = _r(await s.text()), b = Vs(
         d.input,
         "cytof-spillover"
       );
       if (!b.ok)
-        throw new Error(b.errors.map(({ message: $ }) => $).join(" "));
+        throw new Error(b.errors.map(({ message: R }) => R).join(" "));
       const N = /* @__PURE__ */ new Map();
-      for (const { pnn: $ } of js) {
-        const D = $.trim().normalize("NFC");
+      for (const { pnn: R } of ws) {
+        const D = R.trim().normalize("NFC");
         N.set(D, (N.get(D) ?? 0) + 1);
       }
       const E = b.value.receiverChannels.filter(
-        ($) => N.get($) === 1
+        (R) => N.get(R) === 1
       );
       Mt({
         fileName: s.name,
@@ -4527,12 +4572,12 @@ function Zc({
         parsed: d,
         matrix: b.value,
         validationWarnings: b.warnings
-      }), xn(new Set(E));
+      }), vn(new Set(E));
     } catch (d) {
-      Mt(null), xn(/* @__PURE__ */ new Set()), vn(d instanceof Error ? d.message : String(d));
+      Mt(null), vn(/* @__PURE__ */ new Set()), xn(d instanceof Error ? d.message : String(d));
     }
   }, nr = (s, d) => {
-    xn((b) => {
+    vn((b) => {
       const N = new Set(b);
       return d ? N.add(s) : N.delete(s), N;
     });
@@ -4541,7 +4586,7 @@ function Zc({
     if (!he)
       throw new Error(r("Choose a CyTOF spillover matrix first."));
     const s = ((N = (b = globalThis.crypto) == null ? void 0 : b.randomUUID) == null ? void 0 : N.call(b)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, d = he.fileName.replace(/\.(?:csv|tsv|txt)$/i, "") || "CyTOF compensation";
-    return Rs(
+    return Ls(
       {
         kind: "cytof-spillover",
         method: "nnls",
@@ -4569,35 +4614,35 @@ function Zc({
   }, tr = async () => {
     if (!(Ze.current || se || !he || !(Me != null && Me.canApply) || !a)) {
       if (w && !qe) {
-        vn(
+        xn(
           r("Confirm that existing gate memberships will be recomputed in compensated coordinates before applying.")
         );
         return;
       }
-      vn(null), ue(null), Ke(null), Ze.current = !0, tn(!0), un(he.fileName);
+      xn(null), ue(null), Ke(null), Ze.current = !0, tn(!0), un(he.fileName);
       try {
         const s = await _i();
         await a(s, Ke), ue(r("Applied {name} to {channels} channels across {files} checked FCS files. Original measurements remain available.", {
           name: s.name,
           channels: ot.size,
           files: bn
-        })), Mt(null), xn(/* @__PURE__ */ new Set()), dn(!1), Ke(null);
+        })), Mt(null), vn(/* @__PURE__ */ new Set()), dn(!1), Ke(null);
       } catch (s) {
         const d = s instanceof Error ? s.message : String(s);
-        /cancel/i.test(d) ? ue(r("CyTOF compensation was cancelled; the previous assay was left unchanged.")) : vn(d);
+        /cancel/i.test(d) ? ue(r("CyTOF compensation was cancelled; the previous assay was left unchanged.")) : xn(d);
       } finally {
         Ze.current = !1, tn(!1), un(null);
       }
     }
   }, sr = async () => {
-    if (!(Ze.current || se || !he || !(Me != null && Me.canApply) || !yn || !p || !vs)) {
+    if (!(Ze.current || se || !he || !(Me != null && Me.canApply) || !yn || !p || !bs)) {
       if (w && !qe) {
-        vn(
+        xn(
           r("Confirm that existing gate memberships will be recomputed in compensated coordinates before adopting the assay.")
         );
         return;
       }
-      vn(null), ue(null), Ke(null), Ze.current = !0, tn(!0), un(yn.label);
+      xn(null), ue(null), Ke(null), Ze.current = !0, tn(!0), un(yn.label);
       try {
         const s = await _i();
         await p(
@@ -4607,9 +4652,9 @@ function Zc({
         ), ue(r("Using existing SCE assay {assay} with {matrix}. No assay values were recomputed.", {
           assay: yn.label,
           matrix: s.name
-        })), Mt(null), xn(/* @__PURE__ */ new Set()), dn(!1), Tt(!1), Ke(null);
+        })), Mt(null), vn(/* @__PURE__ */ new Set()), dn(!1), Tt(!1), Ke(null);
       } catch (s) {
-        vn(s instanceof Error ? s.message : String(s));
+        xn(s instanceof Error ? s.message : String(s));
       } finally {
         Ze.current = !1, tn(!1), un(null);
       }
@@ -4623,24 +4668,24 @@ function Zc({
       );
       return;
     }
-    const s = n.channels.map(($, D) => ({ pnn: $.pnn, index: D })).filter(({ index: $ }) => n.isFluorChannel($) && !n.isImagingFeatureChannel($)).map(({ pnn: $ }) => $);
+    const s = n.channels.map((R, D) => ({ pnn: R.pnn, index: D })).filter(({ index: R }) => n.isFluorChannel(R) && !n.isImagingFeatureChannel(R)).map(({ pnn: R }) => R);
     if (s.length < 2) {
       $e(!0), ue(r("An empty matrix needs at least two fluorescence channels."));
       return;
     }
-    const d = Bs({
+    const d = Vs({
       sourceChannels: s,
       receiverChannels: s,
-      matrix: s.map(($, D) => s.map((Z, Q) => D === Q ? 1 : 0))
+      matrix: s.map((R, D) => s.map((Z, Q) => D === Q ? 1 : 0))
     }, "flow-spillover");
     if (!d.ok) {
-      $e(!0), ue(d.errors.map(({ message: $ }) => $).join(" "));
+      $e(!0), ue(d.errors.map(({ message: R }) => R).join(" "));
       return;
     }
     const b = `${t.replace(/\.fcs$/i, "") || "Flow"} manual matrix`;
     ue(null), $e(!1), Ke(null), Ze.current = !0, tn(!0), un(b);
     try {
-      const $ = ((E = (N = globalThis.crypto) == null ? void 0 : N.randomUUID) == null ? void 0 : E.call(N)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, D = await Rs(
+      const R = ((E = (N = globalThis.crypto) == null ? void 0 : N.randomUUID) == null ? void 0 : E.call(N)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, D = await Ls(
         {
           kind: "flow-spillover",
           method: "matrix-inverse",
@@ -4649,7 +4694,7 @@ function Zc({
           matrix: d.value
         },
         {
-          profileId: `flow-manual-${$}`,
+          profileId: `flow-manual-${R}`,
           name: b,
           createdAt: /* @__PURE__ */ new Date(),
           origin: { type: "manual", startedAs: "identity" },
@@ -4660,8 +4705,8 @@ function Zc({
         }
       );
       await a(D, Ke), dn(!1), ue(r("Manual matrix editing is ready: every spillover starts at zero. Select a pair and set its coefficient."));
-    } catch ($) {
-      $e(!0), ue($ instanceof Error ? $.message : String($));
+    } catch (R) {
+      $e(!0), ue(R instanceof Error ? R.message : String(R));
     } finally {
       Ze.current = !1, tn(!1);
     }
@@ -4673,13 +4718,13 @@ function Zc({
         );
         return;
       }
-      xi(!0);
+      vi(!0);
       try {
         await m(), $e(!1), ue(r("No file is compensated: the original assay is active and every file reads its stored values. The matrix stays in the Matrices list."));
       } catch (s) {
         $e(!0), ue(s instanceof Error ? s.message : String(s));
       } finally {
-        xi(!1);
+        vi(!1);
       }
     }
   }, ar = async () => {
@@ -4694,7 +4739,7 @@ function Zc({
     const s = (X == null ? void 0 : X.name) || `${t.replace(/\.fcs$/i, "") || "Flow"} spillover`;
     ue(null), $e(!1), Ke(null), Ze.current = !0, tn(!0), un(s);
     try {
-      const E = ((N = (b = globalThis.crypto) == null ? void 0 : b.randomUUID) == null ? void 0 : N.call(b)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, $ = await Rs(
+      const E = ((N = (b = globalThis.crypto) == null ? void 0 : b.randomUUID) == null ? void 0 : N.call(b)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, R = await Ls(
         {
           kind: "flow-spillover",
           method: "matrix-inverse",
@@ -4727,7 +4772,7 @@ function Zc({
           }
         }
       );
-      await a($, Ke), dn(!1);
+      await a(R, Ke), dn(!1);
       const D = r(X ? "Flow matrix editing is ready. The exact hosted matrix is retained as the baseline, and Original measurements remain available." : "Flow matrix editing is ready. The exact embedded matrix is retained as the baseline, and Original measurements remain available.");
       ue(Re.roundedCoefficients > 0 ? r("Flow matrix editing is ready. {count} coefficients within 0.001% of 0 or 100% were set to exactly 0 or 100% to store the matrix; all others are as the file carries them. Original measurements remain available.", {
         count: Re.roundedCoefficients
@@ -4738,15 +4783,15 @@ function Zc({
       Ze.current = !1, tn(!1), un(null), Ke(null);
     }
   }, Di = (s, d) => {
-    var E, $;
+    var E, R;
     const b = je[s], N = ke[d];
-    !y || !b || !N || y.sourceAxisKeys[s] === y.receiverAxisKeys[d] || (ae(`${y.sourceAxisKeys[s]}${_e}${y.receiverAxisKeys[d]}`), ($ = (E = yi.current) == null ? void 0 : E.querySelector(
+    !y || !b || !N || y.sourceAxisKeys[s] === y.receiverAxisKeys[d] || (ae(`${y.sourceAxisKeys[s]}${_e}${y.receiverAxisKeys[d]}`), (R = (E = yi.current) == null ? void 0 : E.querySelector(
       `button[data-source-index="${s}"][data-receiver-index="${d}"]`
-    )) == null || $.focus());
+    )) == null || R.focus());
   }, rr = (s, d, b) => {
     if (!y) return;
     const N = y.sourceAxisKeys.length, E = y.receiverAxisKeys.length;
-    let $ = d, D = b;
+    let R = d, D = b;
     const Z = (ee, re) => {
       let fe = ee + re;
       for (; fe >= 0 && fe < E; ) {
@@ -4770,10 +4815,10 @@ function Zc({
         D = Z(b, 1);
         break;
       case "ArrowUp":
-        $ = Q(d, -1);
+        R = Q(d, -1);
         break;
       case "ArrowDown":
-        $ = Q(d, 1);
+        R = Q(d, 1);
         break;
       case "Home": {
         D = y.sourceAxisKeys[d] === y.receiverAxisKeys[0] ? 1 : 0;
@@ -4787,16 +4832,16 @@ function Zc({
       default:
         return;
     }
-    s.preventDefault(), Di($, D);
+    s.preventDefault(), Di(R, D);
   }, An = (s, d) => {
-    if (!I || !Number.isFinite(d)) return;
-    const [b, N] = s.split(_e), E = I.scientific.matrix.sourceChannels.indexOf(b), $ = I.scientific.matrix.receiverChannels.indexOf(N);
-    if (E < 0 || $ < 0) return;
-    if (I.scientific.kind === "cytof-spillover" && d < 0) {
+    if (!F || !Number.isFinite(d)) return;
+    const [b, N] = s.split(_e), E = F.scientific.matrix.sourceChannels.indexOf(b), R = F.scientific.matrix.receiverChannels.indexOf(N);
+    if (E < 0 || R < 0) return;
+    if (F.scientific.kind === "cytof-spillover" && d < 0) {
       $e(!0), ue(r("CyTOF NNLS spill coefficients cannot be negative."));
       return;
     }
-    const D = I.scientific.matrix.matrix[E][$];
+    const D = F.scientific.matrix.matrix[E][R];
     Ct((Z) => {
       const Q = { ...Z };
       return d === D ? delete Q[s] : Q[s] = d, Q;
@@ -4808,14 +4853,14 @@ function Zc({
   }, Ki = (s, d, b, N) => {
     const E = b[0];
     if (!E) return null;
-    const $ = E.sourceChannels.indexOf(s.source.pnn), D = E.sourceChannels.indexOf(s.receiver.pnn);
-    if ($ < 0 || D < 0) return null;
-    const Z = Os(
+    const R = E.sourceChannels.indexOf(s.source.pnn), D = E.sourceChannels.indexOf(s.receiver.pnn);
+    if (R < 0 || D < 0) return null;
+    const Z = _s(
       n,
       s.source.pnn,
       s.receiver.pnn,
       N,
-      E.currentColumns[$],
+      E.currentColumns[R],
       E.currentColumns[D],
       { totalEvents: Se }
     );
@@ -4828,7 +4873,7 @@ function Zc({
     return b.forEach((ee, re) => {
       const fe = ee.sourceChannels.indexOf(s.source.pnn), mn = ee.sourceChannels.indexOf(s.receiver.pnn);
       if (fe < 0 || mn < 0) return;
-      const Je = Os(
+      const Je = _s(
         n,
         s.source.pnn,
         s.receiver.pnn,
@@ -4848,7 +4893,7 @@ function Zc({
       });
     }), Q.sort((ee, re) => ee.value - re.value || Number(re.isCurrent) - Number(ee.isCurrent)), { pairKey: s.pairKey, values: Object.freeze(Q) };
   }, lr = async (s) => {
-    if (!I || !y || !_ || se || Ie || ze) return;
+    if (!F || !y || !_ || se || Ie || ze) return;
     const d = ct(s.pairKey, s.coefficient);
     if (d.error) {
       De(d.error);
@@ -4866,11 +4911,11 @@ function Zc({
     const N = ++Ye.current, E = [d.lower, d.upper];
     zn(s.pairKey), De(null);
     try {
-      const $ = await _(
-        I,
+      const R = await _(
+        F,
         b,
         E.map((Z) => zo(
-          I,
+          F,
           y.sourceAxisKeys[s.sourceIndex],
           y.receiverAxisKeys[s.receiverIndex],
           Z
@@ -4879,21 +4924,21 @@ function Zc({
         1
       );
       if (Ye.current !== N) return;
-      const D = Ki(s, E, $, b);
+      const D = Ki(s, E, R, b);
       if (!D) throw new Error(r("The fast bounds preview could not be built for this pair."));
       kn((Z) => ({ ...Z, [s.pairKey]: D }));
-    } catch ($) {
+    } catch (R) {
       if (Ye.current !== N) return;
-      const D = $ instanceof Error ? $.message : String($);
+      const D = R instanceof Error ? R.message : String(R);
       De(/cancel/i.test(D) ? r("Fast bounds preview cancelled.") : D);
     } finally {
       Ye.current === N && zn(null);
     }
   }, cr = async () => {
     var N;
-    if (!I || !_ || sn.length === 0 || se || Ie !== null || ze !== null) return;
-    if (Es > 0) {
-      De(r("Fix the sweep bounds for {count} flagged pairs before running.", { count: Es }));
+    if (!F || !_ || sn.length === 0 || se || Ie !== null || ze !== null) return;
+    if (Ts > 0) {
+      De(r("Fix the sweep bounds for {count} flagged pairs before running.", { count: Ts }));
       return;
     }
     const s = Cn(
@@ -4906,12 +4951,12 @@ function Zc({
       return;
     }
     const d = ++Ye.current, b = sn.flatMap((E) => {
-      const $ = ct(E.pairKey, E.coefficient);
-      return qc($.lower, $.upper).map((D) => ({
+      const R = ct(E.pairKey, E.coefficient);
+      return qc(R.lower, R.upper).map((D) => ({
         pair: E,
         value: D,
         matrix: zo(
-          I,
+          F,
           y.sourceAxisKeys[E.sourceIndex],
           y.receiverAxisKeys[E.receiverIndex],
           D
@@ -4921,18 +4966,18 @@ function Zc({
     De(null), gn({}), Un({ completed: 0, total: b.length });
     try {
       const E = await _(
-        I,
+        F,
         s,
         b.map(({ matrix: D }) => D),
         (D, Z) => {
           Ye.current === d && Un({ completed: D, total: Z });
         },
-        us
+        hs
       );
       if (Ye.current !== d) return;
       if (E.length !== b.length)
         throw new Error(r("The compensation worker returned an incomplete coefficient sweep."));
-      const $ = {};
+      const R = {};
       for (const D of sn) {
         const Z = b.flatMap((ee, re) => ee.pair.pairKey === D.pairKey ? [re] : []), Q = Ki(
           D,
@@ -4940,18 +4985,18 @@ function Zc({
           Z.map((ee) => E[ee]),
           s
         );
-        Q && ($[D.pairKey] = Q);
+        Q && (R[D.pairKey] = Q);
       }
-      gn($), it(((N = sn[0]) == null ? void 0 : N.pairKey) ?? null);
+      gn(R), it(((N = sn[0]) == null ? void 0 : N.pairKey) ?? null);
     } catch (E) {
       if (Ye.current !== d) return;
-      const $ = E instanceof Error ? E.message : String(E);
-      De(/cancel/i.test($) ? r("Exact coefficient sweep cancelled.") : $);
+      const R = E instanceof Error ? E.message : String(E);
+      De(/cancel/i.test(R) ? r("Exact coefficient sweep cancelled.") : R);
     } finally {
       Ye.current === d && Un(null);
     }
   }, dr = () => {
-    const d = (I == null ? void 0 : I.scientific.kind) === "flow-spillover" && !!Y ? (q == null ? void 0 : q.rows.find(({ active: N, profile: E }) => N && E !== null)) ?? null : null, b = d && q ? q.planSwitch(d) : null;
+    const d = (F == null ? void 0 : F.scientific.kind) === "flow-spillover" && !!Y ? (q == null ? void 0 : q.rows.find(({ active: N, profile: E }) => N && E !== null)) ?? null : null, b = d && q ? q.planSwitch(d) : null;
     return /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-revision-agreement", children: [
       b && /* @__PURE__ */ e.jsxs("p", { children: [
         r("Every file in the workspace ({count}) is compensated with the revised matrix.", { count: b.fileCount }),
@@ -4966,7 +5011,7 @@ function Zc({
           "input",
           {
             type: "checkbox",
-            checked: gs,
+            checked: vs,
             disabled: se,
             onChange: (N) => xs(N.currentTarget.checked)
           }
@@ -4975,25 +5020,25 @@ function Zc({
       ] })
     ] });
   }, ur = () => {
-    Ye.current++, R == null || R(), Un(null), zn(null), De(r("Exact coefficient sweep cancelled."));
+    Ye.current++, $ == null || $(), Un(null), zn(null), De(r("Exact coefficient sweep cancelled."));
   }, hr = async () => {
     var b, N;
-    if (!I || !hn || !a || Object.keys(me).length === 0 || !gs) return;
-    const s = I.scientific.kind === "flow-spillover" && Y ? Y : a, d = `${Us(I.name)} · edited`;
+    if (!F || !hn || !a || Object.keys(me).length === 0 || !vs) return;
+    const s = F.scientific.kind === "flow-spillover" && Y ? Y : a, d = `${Bs(F.name)} · edited`;
     ue(null), $e(!1), tn(!0), un(d), Ke(null);
     try {
-      const $ = {
+      const R = {
         profileId: `comp-edit-${((N = (b = globalThis.crypto) == null ? void 0 : b.randomUUID) == null ? void 0 : N.call(b)) ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`}`,
         name: d,
         createdAt: /* @__PURE__ */ new Date(),
         note: `Edited ${Object.keys(me).length} compensation coefficient${Object.keys(me).length === 1 ? "" : "s"} in GateLab.`
-      }, D = (P == null ? void 0 : P.recordType) === "baseline" && Gc(hn, P.scientific.matrix.matrix) ? await Pr(I, P, $) : await Or(
-        I,
-        Vc(I, hn),
-        $
+      }, D = (P == null ? void 0 : P.recordType) === "baseline" && Gc(hn, P.scientific.matrix.matrix) ? await Pr(F, P, R) : await Or(
+        F,
+        Vc(F, hn),
+        R
       );
-      await s(D, Ke), xs(!1), Ct({}), Kn({}), gn({}), kn({}), zn(null), De(null), ps((Z) => Z + 1), be.length > 0 && (_n("attention"), ae(be[0].pairKey), it(be[0].pairKey)), ue(r("Applied revised matrix for {name}. Original measurements and the complete compensation revision history remain available.{flagged}", {
-        name: Us(D.name),
+      await s(D, Ke), xs(!1), Ct({}), Kn({}), gn({}), kn({}), zn(null), De(null), fs((Z) => Z + 1), be.length > 0 && (_n("attention"), ae(be[0].pairKey), it(be[0].pairKey)), ue(r("Applied revised matrix for {name}. Original measurements and the complete compensation revision history remain available.{flagged}", {
+        name: Bs(D.name),
         flagged: be.length > 0 ? r(
           be.length === 1 ? " Retained {count} flagged pair for post-correction review." : " Retained {count} flagged pairs for post-correction review.",
           { count: be.length }
@@ -5017,7 +5062,7 @@ function Zc({
       "aria-orientation": "vertical",
       "aria-valuemin": 360,
       "aria-valuemax": 900,
-      "aria-valuenow": ve,
+      "aria-valuenow": xe,
       tabIndex: 0,
       title: r("Drag to resize the coefficient inspector; use Left/Right arrow keys for fine control"),
       onPointerDown: Qa,
@@ -5025,15 +5070,15 @@ function Zc({
       children: /* @__PURE__ */ e.jsx("span", { "aria-hidden": "true" })
     }
   ), mr = (s) => {
-    L(null), ae(s), ls(!0), Cs.some((d) => d.pairKey === s) && (He.some((d) => d.pairKey === s) || (wt("all"), ri("")), li(s));
+    L(null), ae(s), cs(!0), Ss.some((d) => d.pairKey === s) && (He.some((d) => d.pairKey === s) || (wt("all"), ri("")), li(s));
   }, Ut = (s, d = !1) => {
     var we;
-    const b = K ? Vn.has(K.pairKey) : !1, N = K ? be.find(({ pairKey: oe }) => oe === K.pairKey) ?? null : null, E = K ? ks(K.pairKey, K.value) : null, $ = K ? ct(K.pairKey, K.value) : null, D = K ? Ra[K.pairKey] : null, Z = K ? y.sourceAxisKeys[K.sourceIndex] : "", Q = K ? y.receiverAxisKeys[K.receiverIndex] : "", ee = K != null && K.interaction && K.interaction !== "self" && K.interaction !== "other" ? 1 : 0, re = K && y.kind === "cytof" ? ((we = Tn.result) == null ? void 0 : we.pairs.find((oe) => oe.source === Z && oe.receiver === Q)) ?? null : null, fe = re ? sa(re) : null, mn = re ? na(re) : null, Je = re && Tn.data && Ts && ye === "screen" ? bl(Tn.data, Ts, Z, Q) : null, an = K && (Ue != null && Ue.ready) && y.kind !== "cytof" ? qs({
+    const b = K ? Vn.has(K.pairKey) : !1, N = K ? be.find(({ pairKey: oe }) => oe === K.pairKey) ?? null : null, E = K ? Es(K.pairKey, K.value) : null, R = K ? ct(K.pairKey, K.value) : null, D = K ? Ra[K.pairKey] : null, Z = K ? y.sourceAxisKeys[K.sourceIndex] : "", Q = K ? y.receiverAxisKeys[K.receiverIndex] : "", ee = K != null && K.interaction && K.interaction !== "self" && K.interaction !== "other" ? 1 : 0, re = K && y.kind === "cytof" ? ((we = Tn.result) == null ? void 0 : we.pairs.find((oe) => oe.source === Z && oe.receiver === Q)) ?? null : null, fe = re ? sa(re) : null, mn = re ? na(re) : null, Je = re && Tn.data && As && ye === "screen" ? bl(Tn.data, As, Z, Q) : null, an = K && (Ue != null && Ue.ready) && y.kind !== "cytof" ? qs({
       coefficient: K.value,
       physicalPrior: ee,
       evidence: Ue.preview.evidence
-    }, y.kind, ln) : null, pn = K ? Wc(P, Z, Q) : null, Fn = (K == null ? void 0 : K.value) ?? null, qn = K ? me[K.pairKey] : void 0, Gn = !!(K && (I == null ? void 0 : I.scientific.kind) === "flow-spillover" && O && Object.keys(me).length > 0), pt = cn.state !== "idle" && cn.state !== "error" && cn.pairKey === (K == null ? void 0 : K.pairKey) ? cn.preview : null, Hn = pt ?? (Ue != null && Ue.ready ? Ue.preview : null), wn = [];
-    pn !== null && Fn !== null && ((I == null ? void 0 : I.recordType) === "revision" || pn !== Fn) && wn.push({ label: r("Baseline"), value: pn }), Fn !== null && wn.push({ label: r("Installed"), value: Fn }), qn !== void 0 && wn.push({ label: r("Staged"), value: qn });
+    }, y.kind, ln) : null, pn = K ? Wc(P, Z, Q) : null, Fn = (K == null ? void 0 : K.value) ?? null, qn = K ? me[K.pairKey] : void 0, Gn = !!(K && (F == null ? void 0 : F.scientific.kind) === "flow-spillover" && O && Object.keys(me).length > 0), pt = cn.state !== "idle" && cn.state !== "error" && cn.pairKey === (K == null ? void 0 : K.pairKey) ? cn.preview : null, Hn = pt ?? (Ue != null && Ue.ready ? Ue.preview : null), wn = [];
+    pn !== null && Fn !== null && ((F == null ? void 0 : F.recordType) === "revision" || pn !== Fn) && wn.push({ label: r("Baseline"), value: pn }), Fn !== null && wn.push({ label: r("Installed"), value: Fn }), qn !== void 0 && wn.push({ label: r("Staged"), value: qn });
     const Bt = be.findIndex(({ pairKey: oe }) => oe === te);
     return /* @__PURE__ */ e.jsxs("section", { className: `gl-comp-inspector${d ? " is-global" : ""}`, "aria-labelledby": "comp-selected-heading", children: [
       /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-panel-head gl-comp-inspector-head", children: [
@@ -5116,7 +5161,7 @@ function Zc({
             {
               type: "button",
               className: "gl-mini-btn",
-              disabled: !I || se,
+              disabled: !F || se,
               onClick: () => An(K.pairKey, mn),
               children: r("Stage {value}", { value: Be(mn) })
             }
@@ -5137,7 +5182,7 @@ function Zc({
             {
               type: "checkbox",
               checked: b,
-              disabled: !I || !Ee.has(y.sourceAxisKeys[K.sourceIndex]) || !Ee.has(y.receiverAxisKeys[K.receiverIndex]),
+              disabled: !F || !Ee.has(y.sourceAxisKeys[K.sourceIndex]) || !Ee.has(y.receiverAxisKeys[K.receiverIndex]),
               onChange: (oe) => dt(K.pairKey, oe.currentTarget.checked)
             }
           ),
@@ -5158,7 +5203,7 @@ function Zc({
             ] })
           ] })
         ] }, `${oe.label}:${ft}`)) }),
-        I && te === K.pairKey && !ie && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-editor", children: [
+        F && te === K.pairKey && !ie && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-coefficient-editor", children: [
           /* @__PURE__ */ e.jsxs("label", { children: [
             /* @__PURE__ */ e.jsx("span", { children: r("Coefficient (%)") }),
             /* @__PURE__ */ e.jsx(
@@ -5168,12 +5213,12 @@ function Zc({
                 value: St,
                 disabled: se,
                 onValueChange: (oe) => {
-                  fs(oe), I.scientific.kind === "flow-spillover" && oe.trim() !== "" && Number.isFinite(Number(oe)) && An(K.pairKey, Number(oe) / 100);
+                  gs(oe), F.scientific.kind === "flow-spillover" && oe.trim() !== "" && Number.isFinite(Number(oe)) && An(K.pairKey, Number(oe) / 100);
                 }
               }
             )
           ] }),
-          I.scientific.kind === "flow-spillover" ? /* @__PURE__ */ e.jsx("small", { className: "gl-comp-live-edit-hint", children: r("Type, use arrows, or drag ↕ · previews immediately") }) : /* @__PURE__ */ e.jsx(
+          F.scientific.kind === "flow-spillover" ? /* @__PURE__ */ e.jsx("small", { className: "gl-comp-live-edit-hint", children: r("Type, use arrows, or drag ↕ · previews immediately") }) : /* @__PURE__ */ e.jsx(
             "button",
             {
               type: "button",
@@ -5252,7 +5297,7 @@ function Zc({
             compensatedTitle: r(pt ? "Candidate" : "Compensated")
           }
         ) : Ue && !Ue.ready ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-biplot-unavailable", children: r(Ue.reason) }) : null),
-        b && N && E && $ && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-bounds-tool", children: [
+        b && N && E && R && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-bounds-tool", children: [
           /* @__PURE__ */ e.jsxs("div", { children: [
             /* @__PURE__ */ e.jsx("strong", { children: r("Sweep bounds") }),
             /* @__PURE__ */ e.jsx("span", { children: r("Four exact candidates will be interpolated across these endpoints.") })
@@ -5287,18 +5332,18 @@ function Zc({
               {
                 type: "button",
                 className: "gl-mini-btn",
-                disabled: se || Ie !== null || ze !== null || $.error !== null,
+                disabled: se || Ie !== null || ze !== null || R.error !== null,
                 onClick: () => void lr(N),
                 children: r(ze === K.pairKey ? "Previewing…" : "Preview endpoints")
               }
             )
           ] }),
-          $.error ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-bounds-error", children: r($.error) }) : /* @__PURE__ */ e.jsx("small", { children: r("Fast preview: exact solver on {preview} frozen events. Screening only; the four-option sweep uses up to {sweep} events.", {
+          R.error ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-bounds-error", children: r(R.error) }) : /* @__PURE__ */ e.jsx("small", { children: r("Fast preview: exact solver on {preview} frozen events. Screening only; the four-option sweep uses up to {sweep} events.", {
             preview: Math.min(Se, Po).toLocaleString(),
             sweep: Math.min(Se, Lo).toLocaleString()
           }) }),
           D && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-bounds-preview", children: D.values.map((oe) => /* @__PURE__ */ e.jsx("div", { className: oe.isCurrent ? "is-current" : void 0, children: /* @__PURE__ */ e.jsx(
-            ss,
+            is,
             {
               title: `${oe.isCurrent ? `${r("Current")} · ` : ""}${(oe.value * 100).toFixed(2)}%`,
               panel: oe.preview.compensated,
@@ -5314,7 +5359,7 @@ function Zc({
         /* @__PURE__ */ e.jsx("p", { className: "gl-hint", children: r(y.coefficientNote) })
       ] }) : /* @__PURE__ */ e.jsx("div", { className: "gl-comp-inspector-empty", children: r("No coefficient selected.") })
     ] });
-  }, $s = (s, d, b = lt) => /* @__PURE__ */ e.jsx(
+  }, Rs = (s, d, b = lt) => /* @__PURE__ */ e.jsx(
     Mc,
     {
       dataset: d,
@@ -5324,7 +5369,7 @@ function Zc({
       flagged: Vn.has(s.pairKey),
       selected: te === s.pairKey,
       onSelect: () => {
-        L(null), ae(s.pairKey), ls(!0);
+        L(null), ae(s.pairKey), cs(!0);
       },
       onFlag: (N) => dt(s.pairKey, N)
     },
@@ -5350,16 +5395,16 @@ function Zc({
     }));
     await Ol(b, {
       sampleName: t,
-      profileName: (I == null ? void 0 : I.name) ?? r(y.title),
+      profileName: (F == null ? void 0 : F.name) ?? r(y.title),
       populationName: (ce == null ? void 0 : ce.name) ?? r("All Events"),
       filterLabel: Ci,
       densitySmoothing: jn,
-      densityColorPower: x,
+      densityColorPower: v,
       pointAlpha: Rt,
       pointSize: Lt
     }, s, d);
   };
-  return H ? /* @__PURE__ */ e.jsx(si.Provider, { value: x, children: /* @__PURE__ */ e.jsx(ii.Provider, { value: Rt, children: /* @__PURE__ */ e.jsx(oi.Provider, { value: Lt, children: /* @__PURE__ */ e.jsxs(
+  return H ? /* @__PURE__ */ e.jsx(si.Provider, { value: v, children: /* @__PURE__ */ e.jsx(ii.Provider, { value: Rt, children: /* @__PURE__ */ e.jsx(oi.Provider, { value: Lt, children: /* @__PURE__ */ e.jsxs(
     "div",
     {
       className: "gl-tab-panel gl-tab-fill gl-compensation-tab gl-plotting-workspace gl-comp-workspace",
@@ -5368,7 +5413,7 @@ function Zc({
           /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-overview-title", children: [
             /* @__PURE__ */ e.jsxs("h2", { className: "gl-tab-title", children: [
               r("Compensation"),
-              /* @__PURE__ */ e.jsx(Ar, { intro: xe })
+              /* @__PURE__ */ e.jsx(Ar, { intro: ve })
             ] }),
             !U && /* @__PURE__ */ e.jsx("span", { className: "gl-comp-method", children: Dt })
           ] }),
@@ -5381,9 +5426,9 @@ function Zc({
               title: r("{source} · {method} · {count} solve channels · {status} · {assay}", {
                 source: Kt,
                 method: Dt,
-                count: Fs,
+                count: Is,
                 status: r(J.state === "ready" ? "Ready" : "Unavailable"),
-                assay: r(i ? "Compensated assay active" : "Original assay active")
+                assay: r(o ? "Compensated assay active" : "Original assay active")
               }),
               children: [
                 /* @__PURE__ */ e.jsx("span", { className: `gl-comp-status-dot${J.state === "ready" ? " is-ready" : " is-stale"}`, "aria-hidden": "true" }),
@@ -5400,10 +5445,10 @@ function Zc({
                 /* @__PURE__ */ e.jsx("strong", { children: Ga }),
                 /* @__PURE__ */ e.jsx("span", { children: r("{method} · {count} ch · {status}", {
                   method: Dt,
-                  count: Fs,
+                  count: Is,
                   status: J.state === "ready" ? r("Ready") : r("Unavailable")
                 }) }),
-                /* @__PURE__ */ e.jsx("em", { children: r(i ? "Comp active" : "Original active") })
+                /* @__PURE__ */ e.jsx("em", { children: r(o ? "Comp active" : "Original active") })
               ]
             }
           ) : /* @__PURE__ */ e.jsx(
@@ -5411,11 +5456,11 @@ function Zc({
             {
               className: "gl-comp-summary",
               "aria-label": r("Compensation summary"),
-              "data-active-layer": i ? "compensated" : "original",
+              "data-active-layer": o ? "compensated" : "original",
               children: r("{source} · {assay} · {count} channels", {
                 source: r($i),
-                assay: r(i ? "Compensated assay active" : "Original assay active"),
-                count: Fs
+                assay: r(o ? "Compensated assay active" : "Original assay active"),
+                count: Is
               })
             }
           ),
@@ -5425,7 +5470,7 @@ function Zc({
               type: "button",
               className: "gl-mini-btn gl-comp-header-replace",
               disabled: se,
-              onClick: Is,
+              onClick: $s,
               children: r("Replace matrix…")
             }
           ),
@@ -5454,7 +5499,7 @@ function Zc({
               }
             )
           ] }),
-          Ha && /* @__PURE__ */ e.jsx(Fr, { intro: xe, className: "gl-comp-global-layer-note", children: r("Assay selection in the top bar applies to every tab.") })
+          Ha && /* @__PURE__ */ e.jsx(Fr, { intro: ve, className: "gl-comp-global-layer-note", children: r("Assay selection in the top bar applies to every tab.") })
         ] }),
         /* @__PURE__ */ e.jsxs("aside", { className: `gl-plotting-inspector gl-comp-inspector-left section-${ai}`, "aria-label": r("Compensation controls"), children: [
           /* @__PURE__ */ e.jsx("nav", { className: "gl-presentation-tabs", "aria-label": r("Compensation settings"), children: Ic.map(({ id: s, label: d }) => /* @__PURE__ */ e.jsx("button", { type: "button", "aria-pressed": ai === s, onClick: () => Na(s), children: r(d) }, s)) }),
@@ -5463,7 +5508,7 @@ function Zc({
               wc,
               {
                 ...q,
-                ...n.instrument === "cytof" ? { chooseImport: Is } : {},
+                ...n.instrument === "cytof" ? { chooseImport: $s } : {},
                 onEditStarted: (s) => {
                   _n("matrix"), $e(!1), ue(r("Editing {name}: type a percentage in the matrix, or select a pair to see its plots. Apply revised matrix compensates every file with the changes.", { name: s }));
                 }
@@ -5475,7 +5520,7 @@ function Zc({
                 /* @__PURE__ */ e.jsxs("p", { className: "gl-comp-pane-line", children: [
                   /* @__PURE__ */ e.jsx("span", { id: "comp-flow-enable-heading", children: r(X ? "SCE spillover matrix" : "Embedded FCS matrix") }),
                   /* @__PURE__ */ e.jsx(
-                    zs,
+                    Us,
                     {
                       label: r("About editing this matrix"),
                       text: r("Install this exact matrix as the immutable baseline to edit coefficients and preview their effect.")
@@ -5535,7 +5580,7 @@ function Zc({
                 /* @__PURE__ */ e.jsxs("p", { className: "gl-comp-pane-line", children: [
                   /* @__PURE__ */ e.jsx("span", { id: "comp-flow-empty-heading", children: r("Empty matrix") }),
                   /* @__PURE__ */ e.jsx(
-                    zs,
+                    Us,
                     {
                       label: r("About the empty matrix"),
                       text: r("Start from an identity matrix over the file's fluorescence channels, every spillover at zero, and set the coefficients by hand.")
@@ -5574,7 +5619,7 @@ function Zc({
                 /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-staged-actions", children: [
                   /* @__PURE__ */ e.jsxs("span", { children: [
                     r("{count} pending edits", { count: Object.keys(me).length }),
-                    (I == null ? void 0 : I.scientific.kind) === "cytof-spillover" ? ` · ${r("{files} checked FCS files", { files: bn })}` : ""
+                    (F == null ? void 0 : F.scientific.kind) === "cytof-spillover" ? ` · ${r("{files} checked FCS files", { files: bn })}` : ""
                   ] }),
                   /* @__PURE__ */ e.jsx(
                     "button",
@@ -5593,7 +5638,7 @@ function Zc({
                     {
                       type: "button",
                       className: "gl-btn",
-                      disabled: se || !gs || Ie !== null || ze !== null || !a || (I == null ? void 0 : I.scientific.kind) === "cytof-spillover" && bn === 0,
+                      disabled: se || !vs || Ie !== null || ze !== null || !a || (F == null ? void 0 : F.scientific.kind) === "cytof-spillover" && bn === 0,
                       onClick: () => void hr(),
                       children: r("Apply revised matrix")
                     }
@@ -5607,7 +5652,7 @@ function Zc({
             /* @__PURE__ */ e.jsxs("section", { children: [
               /* @__PURE__ */ e.jsxs("h3", { children: [
                 r("Review scope"),
-                /* @__PURE__ */ e.jsx(zs, { label: r("About the review scope"), text: r("The population and the events the biplots, the attention ranking and the sweeps are drawn from. Membership is frozen from the current assay; Apply always uses every event.") })
+                /* @__PURE__ */ e.jsx(Us, { label: r("About the review scope"), text: r("The population and the events the biplots, the attention ranking and the sweeps are drawn from. Membership is frozen from the current assay; Apply always uses every event.") })
               ] }),
               /* @__PURE__ */ e.jsxs("label", { className: "gl-comp-review-population", children: [
                 /* @__PURE__ */ e.jsx("span", { children: r("Review population") }),
@@ -5617,7 +5662,7 @@ function Zc({
                     "aria-label": r("Compensation review population"),
                     value: (ce == null ? void 0 : ce.id) ?? "all",
                     disabled: Ie !== null || ze !== null,
-                    onChange: (s) => ds(s.currentTarget.value),
+                    onChange: (s) => us(s.currentTarget.value),
                     children: [
                       /* @__PURE__ */ e.jsx("option", { value: "all", children: r("All Events") }),
                       g.map((s) => /* @__PURE__ */ e.jsx("option", { value: s.id, children: `${"· ".repeat(s.depth)}${s.name} (${s.eventCount.toLocaleString()})` }, s.id))
@@ -5652,9 +5697,9 @@ function Zc({
                 }) })
               ] })
             ] }),
-            S !== void 0 && k !== void 0 && A && /* @__PURE__ */ e.jsxs("section", { children: [
+            S !== void 0 && M !== void 0 && I && /* @__PURE__ */ e.jsxs("section", { children: [
               /* @__PURE__ */ e.jsx("h3", { children: r("Apply") }),
-              S !== void 0 && k !== void 0 && A && /* @__PURE__ */ e.jsxs(
+              S !== void 0 && M !== void 0 && I && /* @__PURE__ */ e.jsxs(
                 "label",
                 {
                   className: "gl-comp-worker-control",
@@ -5667,13 +5712,13 @@ function Zc({
                         "aria-label": r("Compensation Apply worker count"),
                         value: S,
                         disabled: se,
-                        onChange: (s) => A(Number(s.currentTarget.value)),
-                        children: Array.from({ length: k }, (s, d) => d + 1).map((s) => /* @__PURE__ */ e.jsx("option", { value: s, children: s }, s))
+                        onChange: (s) => I(Number(s.currentTarget.value)),
+                        children: Array.from({ length: M }, (s, d) => d + 1).map((s) => /* @__PURE__ */ e.jsx("option", { value: s, children: s }, s))
                       }
                     ),
                     /* @__PURE__ */ e.jsxs("small", { children: [
                       "/ ",
-                      k
+                      M
                     ] })
                   ]
                 }
@@ -5720,7 +5765,7 @@ function Zc({
                       step: "1",
                       value: jn,
                       "aria-label": r("Compensation biplot density smoothing"),
-                      onChange: (s) => va(Number(s.currentTarget.value))
+                      onChange: (s) => xa(Number(s.currentTarget.value))
                     }
                   ),
                   /* @__PURE__ */ e.jsx("output", { children: jn })
@@ -5780,7 +5825,7 @@ function Zc({
               $r,
               {
                 className: "gl-comp-density-colour",
-                value: x,
+                value: v,
                 onChange: G
               }
             )
@@ -5872,7 +5917,7 @@ function Zc({
                   type: "button",
                   className: he ? "gl-btn-ghost" : "gl-btn",
                   disabled: se,
-                  onClick: Is,
+                  onClick: $s,
                   children: r(he ? "Choose another matrix…" : "Import matrix…")
                 }
               ) })
@@ -5914,7 +5959,7 @@ function Zc({
                       type: "button",
                       className: "gl-mini-btn",
                       disabled: se,
-                      onClick: () => xn(new Set(Me.matchedChannels)),
+                      onClick: () => vn(new Set(Me.matchedChannels)),
                       children: r("All matched")
                     }
                   ),
@@ -5925,7 +5970,7 @@ function Zc({
                       className: "gl-mini-btn",
                       disabled: se,
                       title: r("Include only the matched channels that carry a marker name, leaving out those named by their isotope alone (such as 131Xe or 133Cs) or not named at all"),
-                      onClick: () => xn(new Set(Me.matchedChannels.filter((s) => Rr(Kc(n, s), s)))),
+                      onClick: () => vn(new Set(Me.matchedChannels.filter((s) => Rr(Kc(n, s), s)))),
                       children: r("Named only")
                     }
                   ),
@@ -5935,7 +5980,7 @@ function Zc({
                       type: "button",
                       className: "gl-mini-btn",
                       disabled: se,
-                      onClick: () => xn(/* @__PURE__ */ new Set()),
+                      onClick: () => vn(/* @__PURE__ */ new Set()),
                       children: r("None")
                     }
                   )
@@ -6028,7 +6073,7 @@ function Zc({
                           value: (yn == null ? void 0 : yn.id) ?? "",
                           disabled: se,
                           onChange: (s) => {
-                            vi(s.currentTarget.value), Tt(!1);
+                            xi(s.currentTarget.value), Tt(!1);
                           },
                           children: u.map((s) => /* @__PURE__ */ e.jsx("option", { value: s.id, children: s.label === s.id ? s.id : `${s.label} (${s.id})` }, s.id))
                         }
@@ -6039,7 +6084,7 @@ function Zc({
                         "input",
                         {
                           type: "checkbox",
-                          checked: vs,
+                          checked: bs,
                           disabled: se,
                           onChange: (s) => Tt(s.currentTarget.checked)
                         }
@@ -6051,7 +6096,7 @@ function Zc({
                       {
                         type: "button",
                         className: "gl-btn-ghost",
-                        disabled: se || !yn || !vs || bn === 0 || !Me.canApply || w && !qe,
+                        disabled: se || !yn || !bs || bn === 0 || !Me.canApply || w && !qe,
                         onClick: () => void sr(),
                         children: r("Use existing assay — no recomputation")
                       }
@@ -6074,7 +6119,7 @@ function Zc({
             {
               ref: En,
               className: "gl-comp-common-path",
-              style: { gridTemplateColumns: Ns ? `minmax(440px, 1fr) 8px ${ve}px` : "minmax(0, 1fr)" },
+              style: { gridTemplateColumns: Cs ? `minmax(440px, 1fr) 8px ${xe}px` : "minmax(0, 1fr)" },
               children: [
                 /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-matrix-panel", "aria-labelledby": "comp-matrix-heading", children: [
                   /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-panel-head gl-comp-matrix-head", children: [
@@ -6089,7 +6134,7 @@ function Zc({
                           {
                             type: "button",
                             className: "gl-mini-btn",
-                            "aria-pressed": ys === "fit",
+                            "aria-pressed": js === "fit",
                             title: r("Fit the whole matrix to the panel; where the cells are too small for their values they show colour alone, and each names its value on hover"),
                             onClick: () => wi("fit"),
                             children: r("Fit")
@@ -6209,7 +6254,7 @@ function Zc({
                                     className: "gl-comp-matrix-row",
                                     "aria-rowindex": d + 1,
                                     children: s.map((b, N) => {
-                                      const E = y.sourceAxisKeys[d], $ = y.receiverAxisKeys[N], D = `${E}${_e}${$}`, Z = me[D], Q = Z ?? b, ee = E === $, re = (K == null ? void 0 : K.sourceIndex) === d && K.receiverIndex === N, fe = (K == null ? void 0 : K.sourceIndex) === d, mn = (K == null ? void 0 : K.receiverIndex) === N, Je = je[d], an = ke[N], pn = y.kind === "cytof" ? et(E, $) : null, Fn = Ho(
+                                      const E = y.sourceAxisKeys[d], R = y.receiverAxisKeys[N], D = `${E}${_e}${R}`, Z = me[D], Q = Z ?? b, ee = E === R, re = (K == null ? void 0 : K.sourceIndex) === d && K.receiverIndex === N, fe = (K == null ? void 0 : K.sourceIndex) === d, mn = (K == null ? void 0 : K.receiverIndex) === N, Je = je[d], an = ke[N], pn = y.kind === "cytof" ? et(E, R) : null, Fn = Ho(
                                         Q,
                                         Li,
                                         ee
@@ -6253,7 +6298,7 @@ function Zc({
                                             });
                                           }
                                         },
-                                        $
+                                        R
                                       ) : /* @__PURE__ */ e.jsx(
                                         "button",
                                         {
@@ -6287,7 +6332,7 @@ function Zc({
                                           onKeyDown: (we) => rr(we, d, N),
                                           children: /* @__PURE__ */ e.jsx("span", { children: Hn })
                                         },
-                                        $
+                                        R
                                       );
                                     })
                                   },
@@ -6301,8 +6346,8 @@ function Zc({
                     }
                   ) })
                 ] }),
-                Ns && zt(),
-                Ns && Ut(() => {
+                Cs && zt(),
+                Cs && Ut(() => {
                   L(null), ae(null);
                 })
               ]
@@ -6313,13 +6358,13 @@ function Zc({
               ref: En,
               className: `gl-comp-common-path gl-comp-global-path${st ? " has-details" : ""}`,
               style: {
-                gridTemplateColumns: st ? `minmax(440px, 1fr) 8px ${ve}px` : "minmax(0, 1fr)"
+                gridTemplateColumns: st ? `minmax(440px, 1fr) 8px ${xe}px` : "minmax(0, 1fr)"
               },
               children: [
                 /* @__PURE__ */ e.jsx(
                   kc,
                   {
-                    stateKey: F,
+                    stateKey: A,
                     header: /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
                       /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-global-head-title", children: [
                         /* @__PURE__ */ e.jsx("h3", { id: "comp-global-inspector-heading", children: r("Global data inspector") }),
@@ -6409,7 +6454,7 @@ function Zc({
                           title: r("The Global gallery uses one fixed representative event set so every pair and both assay layers remain directly comparable."),
                           children: r("{pairs} pairs · {shown} / {total} events · {population}", {
                             pairs: He.length.toLocaleString(),
-                            shown: ws.length.toLocaleString(),
+                            shown: Ns.length.toLocaleString(),
                             total: Se.toLocaleString(),
                             population: (ce == null ? void 0 : ce.name) ?? r("All Events")
                           })
@@ -6421,7 +6466,7 @@ function Zc({
                       {
                         className: "gl-comp-global-gallery",
                         "data-event-signature": pe.dataset.eventSignature,
-                        children: He.map((s) => $s(s, pe.dataset))
+                        children: He.map((s) => Rs(s, pe.dataset))
                       }
                     ) : Pe === "matrix" && y ? /* @__PURE__ */ e.jsxs(
                       "div",
@@ -6429,10 +6474,10 @@ function Zc({
                         ref: Si,
                         className: "gl-comp-global-matrix",
                         "data-event-signature": pe.dataset.eventSignature,
-                        "data-tile-size": Ms,
+                        "data-tile-size": ks,
                         role: "grid",
                         "aria-label": r("Compensation pairs arranged as the matrix"),
-                        style: { gridTemplateColumns: `92px repeat(${y.receiverChannels.length}, ${Ms}px)` },
+                        style: { gridTemplateColumns: `92px repeat(${y.receiverChannels.length}, ${ks}px)` },
                         children: [
                           /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-global-matrix-corner", children: [
                             /* @__PURE__ */ e.jsx("span", { children: r("Source ↓") }),
@@ -6449,14 +6494,14 @@ function Zc({
                             ] }),
                             y.receiverChannels.map((b, N) => {
                               const E = Ua.get(`${d}:${N}`);
-                              if (E) return $s(E, pe.dataset, Ms);
-                              const $ = y.sourceAxisKeys[d] === y.receiverAxisKeys[N];
+                              if (E) return Rs(E, pe.dataset, ks);
+                              const R = y.sourceAxisKeys[d] === y.receiverAxisKeys[N];
                               return /* @__PURE__ */ e.jsx(
                                 "div",
                                 {
-                                  className: `gl-comp-global-matrix-blank${$ ? " is-diagonal" : ""}`,
-                                  title: $ ? r("{channel} into itself", { channel: s.label }) : r("{source} into {receiver}: not shown under the current filter", { source: s.label, receiver: b.label }),
-                                  children: $ ? /* @__PURE__ */ e.jsx("span", { children: s.label }) : null
+                                  className: `gl-comp-global-matrix-blank${R ? " is-diagonal" : ""}`,
+                                  title: R ? r("{channel} into itself", { channel: s.label }) : r("{source} into {receiver}: not shown under the current filter", { source: s.label, receiver: b.label }),
+                                  children: R ? /* @__PURE__ */ e.jsx("span", { children: s.label }) : null
                                 },
                                 `${d}:${N}`
                               );
@@ -6470,21 +6515,21 @@ function Zc({
                         className: "gl-comp-global-groups",
                         "data-event-signature": pe.dataset.eventSignature,
                         "data-layout": Pe,
-                        children: Ss.map((s) => /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-global-group", children: [
+                        children: Ms.map((s) => /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-global-group", children: [
                           /* @__PURE__ */ e.jsxs("header", { children: [
                             /* @__PURE__ */ e.jsx("span", { children: r(Pe === "source" ? "Source channel" : "Receiver") }),
                             /* @__PURE__ */ e.jsx("strong", { title: s.channel.combined, children: s.channel.label }),
                             /* @__PURE__ */ e.jsx("small", { children: s.channel.pnn }),
                             /* @__PURE__ */ e.jsx("em", { children: r("{count} pairs", { count: s.pairs.length }) })
                           ] }),
-                          /* @__PURE__ */ e.jsx("div", { className: "gl-comp-global-group-plots", children: s.pairs.map((d) => $s(d, pe.dataset)) })
+                          /* @__PURE__ */ e.jsx("div", { className: "gl-comp-global-group-plots", children: s.pairs.map((d) => Rs(d, pe.dataset)) })
                         ] }, s.channel.key))
                       }
                     ) : /* @__PURE__ */ e.jsx("div", { className: "gl-comp-global-empty", children: r(pe.reason) }) : /* @__PURE__ */ e.jsx("div", { className: "gl-comp-global-empty", children: r("No matrix is available for the global inspector.") })
                   }
                 ),
                 st && zt(),
-                st && Ut(() => ls(!1), !0)
+                st && Ut(() => cs(!1), !0)
               ]
             }
           ) : y && ye === "screen" && y.kind === "cytof" ? /* @__PURE__ */ e.jsxs(
@@ -6492,7 +6537,7 @@ function Zc({
             {
               ref: En,
               className: "gl-comp-common-path",
-              style: { gridTemplateColumns: `minmax(440px, 1fr) 8px ${ve}px` },
+              style: { gridTemplateColumns: `minmax(440px, 1fr) 8px ${xe}px` },
               children: [
                 /* @__PURE__ */ e.jsx(
                   Cl,
@@ -6505,8 +6550,8 @@ function Zc({
                       L(null), ae(`${s}${_e}${d}`);
                     },
                     isStaged: (s, d) => me[`${s}${_e}${d}`] !== void 0,
-                    canStage: !!I && !se,
-                    pairInMatrix: (s, d) => !!I && I.scientific.matrix.sourceChannels.includes(s) && I.scientific.matrix.receiverChannels.includes(d),
+                    canStage: !!F && !se,
+                    pairInMatrix: (s, d) => !!F && F.scientific.matrix.sourceChannels.includes(s) && F.scientific.matrix.receiverChannels.includes(d),
                     onStage: (s) => {
                       for (const d of s) An(`${d.source}${_e}${d.receiver}`, d.value);
                     },
@@ -6522,7 +6567,7 @@ function Zc({
             {
               ref: En,
               className: "gl-comp-common-path",
-              style: { gridTemplateColumns: `minmax(440px, 1fr) 8px ${ve}px` },
+              style: { gridTemplateColumns: `minmax(440px, 1fr) 8px ${xe}px` },
               children: [
                 /* @__PURE__ */ e.jsxs("section", { className: "gl-comp-attention gl-comp-attention-panel", "aria-labelledby": "comp-attention-heading", children: [
                   /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-attention-head", children: [
@@ -6537,9 +6582,9 @@ function Zc({
                           "select",
                           {
                             "aria-label": r("Compensation sweep workers"),
-                            value: us,
+                            value: hs,
                             disabled: Ie !== null || ze !== null,
-                            onChange: (s) => hs(Number(s.currentTarget.value)),
+                            onChange: (s) => ms(Number(s.currentTarget.value)),
                             children: Array.from({ length: Do }, (s, d) => d + 1).map((s) => /* @__PURE__ */ e.jsx("option", { value: s, children: s }, s))
                           }
                         )
@@ -6549,7 +6594,7 @@ function Zc({
                         {
                           type: "button",
                           className: "gl-btn",
-                          disabled: !I || !_ || sn.length === 0 || Es > 0 || se || ze !== null,
+                          disabled: !F || !_ || sn.length === 0 || Ts > 0 || se || ze !== null,
                           onClick: () => void cr(),
                           children: r("Run four-value sweeps ({count})", { count: sn.length })
                         }
@@ -6570,7 +6615,7 @@ function Zc({
                           value: ln,
                           disabled: se || Ie !== null || ze !== null,
                           onChange: (s) => {
-                            Ma(s.currentTarget.value), ps((d) => d + 1), gn({}), kn({}), De(null);
+                            Ma(s.currentTarget.value), fs((d) => d + 1), gn({}), kn({}), De(null);
                           },
                           children: [
                             /* @__PURE__ */ e.jsx("option", { value: "biological", children: r("Biological sample (conservative)") }),
@@ -6586,7 +6631,7 @@ function Zc({
                         className: "gl-mini-btn",
                         disabled: se || Ie !== null || ze !== null,
                         onClick: () => {
-                          ps((s) => s + 1), gn({}), kn({}), De(null), $e(!1), ue(
+                          fs((s) => s + 1), gn({}), kn({}), De(null), $e(!1), ue(
                             r(be.length === 1 ? "Recomputed compensation suggestions for {population}. {count} flagged pair was retained." : "Recomputed compensation suggestions for {population}. {count} flagged pairs were retained.", {
                               population: (ce == null ? void 0 : ce.name) ?? r("All Events"),
                               count: be.length
@@ -6608,11 +6653,11 @@ function Zc({
                     /* @__PURE__ */ e.jsx("span", { children: r("{completed} / {total} exact candidate solves · {workers} workers", {
                       completed: Ie.completed,
                       total: Ie.total,
-                      workers: us
+                      workers: hs
                     }) })
                   ] }),
                   ui && /* @__PURE__ */ e.jsx("div", { className: "gl-comp-warning", role: "status", children: r(ui) }),
-                  I ? /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
+                  F ? /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
                     /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-manual-followup", role: "group", "aria-label": r("Add compensation pair for follow-up"), children: [
                       /* @__PURE__ */ e.jsx("strong", { children: r("Add a pair") }),
                       /* @__PURE__ */ e.jsxs("label", { children: [
@@ -6624,7 +6669,7 @@ function Zc({
                             value: Xe,
                             options: y.sourceAxisKeys.flatMap((s, d) => Ee.has(s) ? [{ value: s, label: je[d].combined }] : []),
                             onChange: (s) => {
-                              ci(s), We === s && ms(y.receiverAxisKeys.find((d) => d !== s && Ee.has(d)) ?? "");
+                              ci(s), We === s && ps(y.receiverAxisKeys.find((d) => d !== s && Ee.has(d)) ?? "");
                             }
                           }
                         )
@@ -6638,7 +6683,7 @@ function Zc({
                             label: r("Follow-up receiver channel"),
                             value: We,
                             options: y.receiverAxisKeys.flatMap((s, d) => s !== Xe && Ee.has(s) ? [{ value: s, label: ke[d].combined }] : []),
-                            onChange: ms
+                            onChange: ps
                           }
                         )
                       ] }),
@@ -6660,7 +6705,7 @@ function Zc({
                           /* @__PURE__ */ e.jsx("span", { children: r("Only these pairs are included when you run sweeps.") })
                         ] }) }),
                         sn.length === 0 ? /* @__PURE__ */ e.jsx("div", { className: "gl-comp-attention-empty", children: r("No pairs are flagged yet. Tick “Flag for follow-up” in the inspector, add a pair above, or accept a suggestion below.") }) : /* @__PURE__ */ e.jsx("div", { className: "gl-comp-sweep-list", children: sn.map((s, d) => {
-                          const b = $a[s.pairKey], N = La === s.pairKey, E = ct(s.pairKey, s.coefficient), $ = ks(s.pairKey, s.coefficient);
+                          const b = $a[s.pairKey], N = La === s.pairKey, E = ct(s.pairKey, s.coefficient), R = Es(s.pairKey, s.coefficient);
                           return /* @__PURE__ */ e.jsxs("article", { className: `gl-comp-sweep-pair${te === s.pairKey ? " is-selected" : ""}`, children: [
                             /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-sweep-pair-head-row", children: [
                               /* @__PURE__ */ e.jsxs(
@@ -6711,12 +6756,12 @@ function Zc({
                                 /* @__PURE__ */ e.jsx("span", { children: r("Four values across") }),
                                 /* @__PURE__ */ e.jsxs("label", { children: [
                                   r("Lower (%)"),
-                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: $.lowerPercent, disabled: se || Ie !== null || ze !== null, onValueChange: (D) => Pt(s.pairKey, s.coefficient, "lowerPercent", D) })
+                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: R.lowerPercent, disabled: se || Ie !== null || ze !== null, onValueChange: (D) => Pt(s.pairKey, s.coefficient, "lowerPercent", D) })
                                 ] }),
                                 /* @__PURE__ */ e.jsx("span", { children: r("to") }),
                                 /* @__PURE__ */ e.jsxs("label", { children: [
                                   r("Upper (%)"),
-                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: $.upperPercent, disabled: se || Ie !== null || ze !== null, onValueChange: (D) => Pt(s.pairKey, s.coefficient, "upperPercent", D) })
+                                  /* @__PURE__ */ e.jsx(Jn, { step: "0.1", value: R.upperPercent, disabled: se || Ie !== null || ze !== null, onValueChange: (D) => Pt(s.pairKey, s.coefficient, "upperPercent", D) })
                                 ] }),
                                 E.error && /* @__PURE__ */ e.jsx("small", { children: r(E.error) })
                               ] }),
@@ -6726,7 +6771,7 @@ function Zc({
                                   className: `gl-comp-sweep-value${D.isCurrent ? " is-current" : ""}${me[s.pairKey] === D.value ? " is-staged" : ""}`,
                                   children: [
                                     /* @__PURE__ */ e.jsx(
-                                      ss,
+                                      is,
                                       {
                                         title: `${D.isCurrent ? `${r("Current")} · ` : ""}${(D.value * 100).toFixed(2)}%`,
                                         panel: D.preview.compensated,
@@ -6842,19 +6887,19 @@ function Zc({
           (y || U) && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-advanced", role: "group", "aria-label": r("Advanced compensation tools"), children: [
             ne.evidence && /* @__PURE__ */ e.jsxs("section", { id: "comp-drawer-evidence", role: "region", "aria-labelledby": "comp-drawer-evidence-button", className: "gl-comp-drawer-region", children: [
               /* @__PURE__ */ e.jsx("h3", { children: r("Matrix evidence") }),
-              U ? I ? /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
+              U ? F ? /* @__PURE__ */ e.jsxs(e.Fragment, { children: [
                 /* @__PURE__ */ e.jsxs("dl", { className: "gl-comp-evidence-grid", children: [
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Profile ID") }),
-                    /* @__PURE__ */ e.jsx("dd", { children: I.profileId })
+                    /* @__PURE__ */ e.jsx("dd", { children: F.profileId })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Created") }),
-                    /* @__PURE__ */ e.jsx("dd", { children: new Date(I.createdAt).toLocaleString() })
+                    /* @__PURE__ */ e.jsx("dd", { children: new Date(F.createdAt).toLocaleString() })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Matrix source") }),
-                    /* @__PURE__ */ e.jsx("dd", { children: Xc(I, r) })
+                    /* @__PURE__ */ e.jsx("dd", { children: Xc(F, r) })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Orientation") }),
@@ -6863,8 +6908,8 @@ function Zc({
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Imported dimensions") }),
                     /* @__PURE__ */ e.jsx("dd", { children: r("{sources} sources × {receivers} receivers", {
-                      sources: I.scientific.matrix.sourceChannels.length,
-                      receivers: I.scientific.matrix.receiverChannels.length
+                      sources: F.scientific.matrix.sourceChannels.length,
+                      receivers: F.scientific.matrix.receiverChannels.length
                     }) })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
@@ -6876,36 +6921,36 @@ function Zc({
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Matrix hash") }),
-                    /* @__PURE__ */ e.jsxs("dd", { title: I.matrixHash, children: [
-                      I.matrixHash.slice(0, 19),
+                    /* @__PURE__ */ e.jsxs("dd", { title: F.matrixHash, children: [
+                      F.matrixHash.slice(0, 19),
                       "…"
                     ] })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Profile hash") }),
-                    /* @__PURE__ */ e.jsxs("dd", { title: I.profileHash, children: [
-                      I.profileHash.slice(0, 19),
+                    /* @__PURE__ */ e.jsxs("dd", { title: F.profileHash, children: [
+                      F.profileHash.slice(0, 19),
                       "…"
                     ] })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Provenance") }),
-                    /* @__PURE__ */ e.jsx("dd", { children: r(((Ui = I.provenance) == null ? void 0 : Ui.sourceDescription) ?? "No additional source note supplied") })
+                    /* @__PURE__ */ e.jsx("dd", { children: r(((Ui = F.provenance) == null ? void 0 : Ui.sourceDescription) ?? "No additional source note supplied") })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("dt", { children: r("Estimation") }),
-                    /* @__PURE__ */ e.jsx("dd", { children: r(((Bi = I.provenance) == null ? void 0 : Bi.estimationMethod) ?? "Imported coefficients preserved exactly") })
+                    /* @__PURE__ */ e.jsx("dd", { children: r(((Bi = F.provenance) == null ? void 0 : Bi.estimationMethod) ?? "Imported coefficients preserved exactly") })
                   ] })
                 ] }),
                 /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-method-card", "aria-label": r("Installed compensation method"), children: [
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("span", { children: r("Pipeline") }),
-                    /* @__PURE__ */ e.jsx("strong", { children: r(I.scientific.kind === "cytof-spillover" ? "Original counts → NNLS → Compensated counts → arcsinh display" : "Original values → linear matrix inverse → Compensated values → display transform") })
+                    /* @__PURE__ */ e.jsx("strong", { children: r(F.scientific.kind === "cytof-spillover" ? "Original counts → NNLS → Compensated counts → arcsinh display" : "Original values → linear matrix inverse → Compensated values → display transform") })
                   ] }),
                   /* @__PURE__ */ e.jsxs("div", { children: [
                     /* @__PURE__ */ e.jsx("span", { children: r("Solver") }),
-                    /* @__PURE__ */ e.jsx("strong", { children: I.scientific.solverVersion }),
-                    /* @__PURE__ */ e.jsx("small", { children: I.scientific.solverSettings.map(({ key: s, value: d }) => `${s}=${String(d)}`).join(" · ") })
+                    /* @__PURE__ */ e.jsx("strong", { children: F.scientific.solverVersion }),
+                    /* @__PURE__ */ e.jsx("small", { children: F.scientific.solverSettings.map(({ key: s, value: d }) => `${s}=${String(d)}`).join(" · ") })
                   ] })
                 ] }),
                 Qe && /* @__PURE__ */ e.jsxs("div", { className: "gl-comp-impact", "aria-label": r("Original versus Compensated preview"), children: [
@@ -6957,7 +7002,7 @@ function Zc({
                 status: J.state
               }) }) : /* @__PURE__ */ e.jsx("p", { children: r("Embedded $SPILLOVER · {channels} matched channels · {warnings} coefficient warnings.", {
                 channels: B.channels.length,
-                warnings: As.length || r("no")
+                warnings: Fs.length || r("no")
               }) })
             ] }),
             ne.review && /* @__PURE__ */ e.jsxs("section", { id: "comp-drawer-review", role: "region", "aria-labelledby": "comp-drawer-review-button", className: "gl-comp-drawer-region", children: [
@@ -7014,9 +7059,9 @@ function Zc({
           Pa && y && /* @__PURE__ */ e.jsx(
             ra,
             {
-              profileLabel: (I == null ? void 0 : I.name) ?? (X ? "SCE_spillover" : "embedded_FCS"),
+              profileLabel: (F == null ? void 0 : F.name) ?? (X ? "SCE_spillover" : "embedded_FCS"),
               installedLabel: r(
-                I ? "Installed matrix" : X ? "SCE spillover matrix" : "Embedded FCS matrix"
+                F ? "Installed matrix" : X ? "SCE spillover matrix" : "Embedded FCS matrix"
               ),
               installedMatrix: {
                 ...Ot,
@@ -7052,8 +7097,8 @@ function Zc({
   );
 }
 function Qc(n, t) {
-  const o = n.visible !== !1, i = t.visible !== !1;
-  return o || i ? !1 : n.sample === t.sample && n.stateKey === t.stateKey;
+  const i = n.visible !== !1, o = t.visible !== !1;
+  return i || o ? !1 : n.sample === t.sample && n.stateKey === t.stateKey;
 }
 const nd = T.memo(Zc, Qc);
 export {
