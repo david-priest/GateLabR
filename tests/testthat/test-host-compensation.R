@@ -838,14 +838,17 @@ test_that("Apply compensates linear values once and refuses arcsinh values", {
   expect_error(robust_apply(applied$sce, applied$result$output_assay_id), "is already compensated")
 })
 
-test_that("Apply warns, naming the evidence, when a stored matrix may already have been applied", {
+test_that("Apply on flow data warns, naming the evidence, when a stored matrix may already have been applied", {
   sce <- host_compensation_sce()
   S4Vectors::metadata(sce)$instrument_type <- "flow"
   # counts already compensated with the stored matrix (CATALYST::compCytof(overwrite = TRUE)
   # leaves no other trace): the name says uncompensated, the stored matrix says it may not be.
   S4Vectors::metadata(sce)$spillover <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE, dimnames = list(c("A", "B"), c("A", "B")))
-  expect_warning(robust_apply(sce, "counts"),
+  # Flow data: a matrix from the files' $SPILLOVER beside uncompensated counts is the usual case,
+  # so it is said, to the console and to the app with the result, and the Apply goes ahead.
+  expect_warning(applied <- robust_apply(sce, "counts"),
                  "'counts' is taken as uncompensated from its name alone, and metadata\\(sce\\)\\$spillover holds a spillover matrix")
+  expect_match(applied$result$notes, "GateLabR cannot tell whether 'counts' was compensated with it already")
   # Stated as uncompensated: silent. Stated as compensated: refused.
   S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "counts")
   expect_no_warning(robust_apply(sce, "counts"))

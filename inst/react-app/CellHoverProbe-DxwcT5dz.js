@@ -1,4 +1,4 @@
-import { r as P } from "./embed-BYRrHXDg.js";
+import { r as P } from "./embed-BbPcCyX7.js";
 import { p as H, i as K, a as S, b as U } from "./plotGeometry-CJtfGMFK.js";
 function j(u, r, I = {}) {
   const v = Math.min(u.length, r.length), g = I.maxPoints ?? 1e6;

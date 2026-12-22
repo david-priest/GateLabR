@@ -114,7 +114,7 @@ test_that("H-D3: a launch on samples the stored workspace opens on their compens
   expect_match(note, "`exprs` is not compensated", fixed = TRUE)
 })
 
-test_that("H-D4: counts compensated in place with a stored matrix is compensated twice by an Apply, and said", {
+test_that("H-D4: mass cytometry counts with a stored matrix and no stated role is refused, naming the evidence", {
   sce <- hosted_defect_sce()
   spill <- matrix(c(1, 0.1, 0.2, 1), nrow = 2, byrow = TRUE, dimnames = list(c("A", "B"), c("A", "B")))
   raw <- SummarizedExperiment::assay(sce, "counts")
@@ -122,18 +122,29 @@ test_that("H-D4: counts compensated in place with a stored matrix is compensated
   once[c("A", "B"), ] <- t(t(raw[c("A", "B"), ]) %*% solve(spill))
   SummarizedExperiment::assay(sce, "counts") <- once   # CATALYST::compCytof(overwrite = TRUE)
   S4Vectors::metadata(sce)$spillover <- spill
-  # Nothing in the object says counts is compensated: GateLabR can only say it cannot tell.
+  # Mass cytometry data as stated (channels A and B alone would read as flow), applied with an
+  # NNLS profile as the app's CyTOF Apply sends.
+  S4Vectors::metadata(sce)$instrument_type_source <- "user"
+  expect_identical(GateLabR:::.gatelabr_sce_instrument(sce), "cytof")
+  nnls <- function(sce) shared_apply(sce, shared_profile("cytof-spillover", c("A", "B"), list(spill[1, ], spill[2, ])))
+  # Nothing in the object says counts is compensated, and an Apply would compensate it twice:
+  # refused (David, 2026-12-16), with what GateLabR saw and how to state it.
   expect_identical(GateLabR:::.gatelabr_assay_role("counts", sce), "counts")
-  expect_warning(applied <- hosted_apply(sce, unname(spill)), "cannot tell whether 'counts' was compensated with it already")
-  twice <- once
-  twice[c("A", "B"), ] <- t(t(once[c("A", "B"), ]) %*% solve(spill))
-  expect_equal(unname(SummarizedExperiment::assay(applied$sce, "gatelab_compensated")[, 1:2]), unname(twice[, 1:2]), tolerance = 1e-12)
-  # The app is told too: the warning goes with the Apply result as a note.
-  expect_length(applied$result$notes, 1L)
-  expect_match(applied$result$notes, "metadata\\(sce\\)\\$spillover holds a spillover matrix")
-  # Stated, it is refused.
+  expect_error(nnls(sce),
+               "refused: the source assay 'counts' is taken as uncompensated from its name alone, and metadata\\(sce\\)\\$spillover holds a spillover matrix\\. In mass cytometry data that is what CATALYST::compCytof\\(overwrite = TRUE\\) leaves")
+  # Stated compensated: refused as compensated.
   S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "compensated")
-  expect_error(hosted_apply(sce, unname(spill)), "'counts' is already compensated")
+  expect_error(nnls(sce), "'counts' is already compensated")
+  # Stated uncompensated (raw counts beside the matrix computeSpillmat() stored): applied, with
+  # nothing said, and its output not compensated again.
+  SummarizedExperiment::assay(sce, "counts") <- raw
+  S4Vectors::metadata(sce)$gatelabr_assay_roles <- list(counts = "counts")
+  expect_no_warning(applied <- nnls(sce))
+  expect_null(applied$result$notes)
+  output <- applied$result$output_assay_id
+  expect_identical(GateLabR:::.gatelabr_assay_role(output, applied$sce), "compensated")
+  expect_error(shared_apply(applied$sce, shared_profile("cytof-spillover", c("A", "B"), list(spill[1, ], spill[2, ])), source = output),
+               "is already compensated")
 })
 
 test_that("an Apply with nothing to say sends no notes", {
